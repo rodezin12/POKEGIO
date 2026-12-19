@@ -3,16 +3,23 @@ set -euo pipefail
 bt="$ANDROID_HOME/build-tools/35.0.0"
 api="$ANDROID_HOME/platforms/android-35/android.jar"
 if [[ ! -x "$bt/aapt2" ]]; then bt=$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -type d -name '[0-9]*' | sort -V | tail -1); fi
-mkdir -p work/{classes,gen,dex}
+mkdir -p work/{classes,gen,dex,sizetest}
+javac -encoding UTF-8 -d work/sizetest android/PanelSize.java tools/PanelSizeTest.java
+java -ea -cp work/sizetest br.com.pokegio.flex.PanelSizeTest
 "$bt/aapt2" compile --dir work/res -o work/res.zip
 "$bt/aapt2" link -I "$api" --manifest android/AndroidManifest.xml -A work/assets --java work/gen -o work/base.apk work/res.zip
-javac -encoding UTF-8 -source 8 -target 8 -classpath "$api" -d work/classes android/Main.java work/gen/br/com/pokegio/live/R.java
+javac -encoding UTF-8 -source 8 -target 8 -classpath "$api" -d work/classes android/Main.java android/PanelSize.java work/gen/br/com/pokegio/flex/R.java
 jar cf work/classes.jar -C work/classes .
 "$bt/d8" --lib "$api" --min-api 26 --output work/dex work/classes.jar
 zip -q -j work/base.apk work/dex/classes.dex
 "$bt/zipalign" -f -p 4 work/base.apk work/aligned.apk
-# Uma atualização do guia nunca altera a identidade da instalação.
-if [[ -f previous/POKEGIO-Android.apk && -z "${ANDROID_KEYSTORE_B64:-}" ]]; then
+# Preserve o instalador assinado para atualizações de conteúdo da mesma edição.
+identity(){ "$bt/aapt" dump badging "$1" | sed -n "s/^package: name='\\([^']*\\)' versionCode='\\([^']*\\)'.*/\\1:\\2/p"; }
+target="$(identity work/aligned.apk)"
+test "$target" = "br.com.pokegio.flex:180"
+previous_id=''
+if [[ -s previous/POKEGIO-Android.apk ]]; then previous_id="$(identity previous/POKEGIO-Android.apk)"; fi
+if [[ "$previous_id" == "$target" && -z "${ANDROID_KEYSTORE_B64:-}" ]]; then
   cp previous/POKEGIO-Android.apk dist/POKEGIO-Android.apk
   echo 'Mantida a assinatura da primeira instalação. O guia é atualizado pela rede.'
 else
@@ -27,6 +34,7 @@ else
   fi
   "$bt/apksigner" sign --ks "$keyfile" --ks-pass env:STORE_PASSWORD --ks-key-alias pokegio --out dist/POKEGIO-Android.apk work/aligned.apk
 fi
+test "$(identity dist/POKEGIO-Android.apk)" = "$target"
 "$bt/apksigner" verify --verbose --print-certs dist/POKEGIO-Android.apk
 "$bt/zipalign" -c -p 4 dist/POKEGIO-Android.apk
 "$bt/aapt" dump badging dist/POKEGIO-Android.apk | head -n 12 || true

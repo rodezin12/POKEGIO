@@ -1,10 +1,10 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.com.pokegio.live" android:versionCode="170" android:versionName="1.7.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.com.pokegio.flex" android:versionCode="180" android:versionName="1.8.0">
  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
  <uses-permission android:name="android.permission.INTERNET"/>
  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
- <application android:label="POKEGIO" android:icon="@drawable/icon" android:usesCleartextTraffic="false" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar">
+ <application android:label="POKEGIO Flex" android:icon="@drawable/icon" android:usesCleartextTraffic="false" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar">
   <activity android:name=".Main" android:exported="true" android:launchMode="singleTop" android:theme="@android:style/Theme.Material.Dialog.NoActionBar" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>

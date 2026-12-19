@@ -25,6 +25,6 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Instale uma vez para receber o guia automaticamente. No Windows extraia o ZIP inteiro. No Android escolha o APK ou o ZIP que contém o APK. O guia inclui Gym Rerun e Red. A versão do guia pode ser mais recente que o instalador." --latest dist/POKEGIO* dist/SHA256SUMS.txt
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "O guia é atualizado automaticamente. No Windows, extraia o ZIP inteiro e abra o EXE. Para a nova janela redimensionável no Android, instale o POKEGIO Flex pelo APK ou pelo ZIP. É uma instalação separada da edição 1.7, com progresso próprio. Toque em Tamanho e use − ou +, ou arraste o canto azul. Veja os itens antes de iniciar a run. Durante a batalha, toque no adversário para ver os turnos. Fim da rota volta ao menu e deixa Mahogany como ponto de partida." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
 gh release view "$tag" --json url,assets --jq '.url, (.assets[] | [.name,.size] | @tsv)'

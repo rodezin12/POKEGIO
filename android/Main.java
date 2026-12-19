@@ -1,4 +1,4 @@
-package br.com.pokegio.live;
+package br.com.pokegio.flex;
 
 import android.app.*;
 import android.content.*;
@@ -49,7 +49,7 @@ public class Main extends Activity {
   LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);
   int p=dp(this,18);box.setPadding(p,p,p,p);box.setBackgroundColor(0xff081523);
   box.addView(text(this,"POKEGIO",25));
-  TextView tip=text(this,"Permita a sobreposição para consultar o guia durante o jogo. Você também pode abrir o guia em uma janela comum.",15);
+  TextView tip=text(this,"Para usar o guia sobre o jogo, ative a janela flutuante. Arraste o título para mover. Toque em Tamanho para usar − ou + ou arraste o canto azul.",15);
   tip.setPadding(0,p,0,p);box.addView(tip);
   Button enable=new Button(this);enable.setText("Ativar janela flutuante");box.addView(enable);
   Button skip=new Button(this);skip.setText("Abrir sem sobreposição");box.addView(skip);
@@ -58,7 +58,7 @@ public class Main extends Activity {
    catch(Exception e){Toast.makeText(this,"Use as configurações de sobreposição do Android.",Toast.LENGTH_LONG).show();}
   });
   skip.setOnClickListener(v->regular());
-  setContentView(box);
+  ScrollView intro=new ScrollView(this);intro.addView(box);setContentView(intro);
  }
  void regular(){normal=true;standalone=browser(this,false);setContentView(standalone);getWindow().setLayout(-1,-1);}
  @Override public void onResume(){
@@ -74,10 +74,12 @@ public class Main extends Activity {
  public static class Overlay extends Service {
   WindowManager wm;WindowManager.LayoutParams lp;
   LinearLayout panel;FrameLayout shell;ImageView icon;WebView web;
-  int width,height,top,left,screenW,screenH;boolean small,attached,wide;
+  PanelSize bounds;
+  LinearLayout bar,tools;
+  TextView drag,grip;
+  boolean small,attached;
   SharedPreferences pref;
   int d(int n){return dp(this,n);}
-  static int clamp(int n,int min,int max){return Math.max(Math.min(min,max),Math.min(max,n));}
   @Override public IBinder onBind(Intent i){return null;}
   @Override public void onCreate(){
    super.onCreate();String id="guia";
@@ -100,16 +102,33 @@ public class Main extends Activity {
    shell=new FrameLayout(this);GradientDrawable bg=new GradientDrawable();bg.setCornerRadius(d(16));bg.setColor(0xff0a1a2d);bg.setStroke(d(1),0xff33546b);
    shell.setBackground(bg);shell.setClipToOutline(true);panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);
    shell.addView(panel,new FrameLayout.LayoutParams(-1,-1));
-   LinearLayout bar=new LinearLayout(this);
-   TextView drag=text(this,"⠿  POKEGIO",14);drag.setGravity(Gravity.CENTER_VERTICAL);drag.setPadding(d(12),0,0,0);
+   bar=new LinearLayout(this);
+   drag=text(this,"⠿  POKEGIO",13);drag.setGravity(Gravity.CENTER_VERTICAL);drag.setPadding(d(10),0,0,0);drag.setSingleLine();
    drag.setContentDescription("Mover janela");drag.setOnTouchListener(motion(false));
    bar.addView(drag,new LinearLayout.LayoutParams(0,-1,1));
-   TextView minus=text(this,"−",25),close=text(this,"×",24),resize=text(this,"◢",17);
+   TextView minus=text(this,"−",25),close=text(this,"×",24),resize=text(this,"Tamanho",13);
    minus.setContentDescription("Minimizar");minus.setOnClickListener(v->collapse(true));
    close.setContentDescription("Fechar");close.setOnClickListener(v->stopSelf());
-   resize.setContentDescription("Ajustar tamanho");resize.setOnTouchListener(motion(true));
-   bar.addView(resize,d(44),-1);bar.addView(minus,d(44),-1);bar.addView(close,d(44),-1);
-   panel.addView(bar,-1,d(40));web=browser(this,true);panel.addView(web,new LinearLayout.LayoutParams(-1,0,1));
+   resize.setContentDescription("Tamanho. Toque para ajustar ou arraste para redimensionar.");
+   resize.setTextColor(0xff76edfa);resize.setBackgroundColor(0xff12364a);
+   resize.setOnClickListener(v->sizing(true));resize.setOnTouchListener(motion(true));
+   bar.addView(resize,d(78),-1);bar.addView(minus,d(40),-1);bar.addView(close,d(40),-1);
+   panel.addView(bar,-1,d(38));
+   tools=new LinearLayout(this);tools.setVisibility(View.GONE);
+   addTool("−","Diminuir janela",v->scale(-1));
+   addTool("Padrão","Restaurar tamanho e posição",v->{
+    lp.width=bounds.defaultW;lp.height=bounds.defaultH;
+    lp.x=defaultLeft(lp.width);lp.y=(bounds.screenH-lp.height)/2;layout();remember();
+   });
+   addTool("+","Aumentar janela",v->scale(1));
+   addTool("OK","Concluir ajuste",v->sizing(false));
+   panel.addView(tools,-1,d(38));
+   web=browser(this,true);panel.addView(web,new LinearLayout.LayoutParams(-1,0,1));
+   // A alça aparece só durante o ajuste e nunca cobre o botão Próximo no uso normal.
+   grip=text(this,"◢",23);grip.setBackgroundColor(0xff15536e);grip.setTextColor(0xff96f5ff);
+   grip.setContentDescription("Arraste o canto para ajustar a largura e a altura");
+   grip.setVisibility(View.GONE);grip.setOnTouchListener(motion(true));
+   shell.addView(grip,new FrameLayout.LayoutParams(d(42),d(42),Gravity.BOTTOM|Gravity.RIGHT));
    icon=new ImageView(this);icon.setImageResource(R.drawable.icon);icon.setContentDescription("Restaurar POKEGIO");
    icon.setVisibility(View.GONE);icon.setOnClickListener(v->collapse(false));icon.setOnTouchListener(motion(false));
    shell.addView(icon,new FrameLayout.LayoutParams(-1,-1));
@@ -117,16 +136,34 @@ public class Main extends Activity {
      WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,PixelFormat.TRANSLUCENT);
    lp.gravity=Gravity.TOP|Gravity.LEFT;readSize();wm.addView(shell,lp);attached=true;
   }
-  String key(){return wide?"l":"p";}
+  void addTool(String label,String desc,View.OnClickListener action){
+   boolean middle=label.equals("Padrão");
+   TextView button=text(this,label,label.length()==1?24:13);
+   button.setContentDescription(desc);button.setTextColor(0xff85f1ff);
+   button.setOnClickListener(action);
+   tools.addView(button,new LinearLayout.LayoutParams(0,-1,middle?1.7f:1f));
+  }
+  void sizing(boolean edit){
+   bar.setVisibility(edit?View.GONE:View.VISIBLE);
+   tools.setVisibility(edit?View.VISIBLE:View.GONE);
+   grip.setVisibility(edit?View.VISIBLE:View.GONE);
+  }
+  void scale(int step){
+   lp.width=bounds.width(lp.width+step*d(20));
+   lp.height=bounds.height(lp.height+step*d(20));
+   layout();remember();
+  }
+  String key(){return bounds.landscape?"l":"p";}
+  int defaultLeft(int w){return bounds.landscape?bounds.screenW-w-d(8):(bounds.screenW-w)/2;}
   void readSize(){
    DisplayMetrics dm=new DisplayMetrics();wm.getDefaultDisplay().getMetrics(dm);
-   screenW=dm.widthPixels;screenH=dm.heightPixels;wide=screenW>screenH;
-   String k=key();int w=pref.getInt(k+"w",Math.min(d(376),(int)(screenW*(wide?.40:.87))));
-   int h=pref.getInt(k+"h",Math.min(d(650),(int)(screenH*(wide?.81:.71))));
-   width=clamp(w,d(224),screenW);height=clamp(h,d(184),screenH);
-   left=pref.getInt(k+"x",wide?screenW-width-d(8):(screenW-width)/2);top=pref.getInt(k+"y",(screenH-height)/2);
-   lp.width=small?d(54):width;lp.height=small?d(54):height;
-   lp.x=small?pref.getInt(k+"ix",screenW-d(60)):left;lp.y=small?pref.getInt(k+"iy",screenH/2):top;layout();
+   bounds=new PanelSize(dm.widthPixels,dm.heightPixels,dm.density);
+   String k=key();
+   lp.width=small?d(54):bounds.width(pref.getInt(k+"w",bounds.defaultW));
+   lp.height=small?d(54):bounds.height(pref.getInt(k+"h",bounds.defaultH));
+   lp.x=small?pref.getInt(k+"ix",bounds.screenW-d(60)):pref.getInt(k+"x",defaultLeft(lp.width));
+   lp.y=small?pref.getInt(k+"iy",bounds.screenH/2):pref.getInt(k+"y",(bounds.screenH-lp.height)/2);
+   layout();
   }
   void remember(){
    String k=key();SharedPreferences.Editor e=pref.edit();
@@ -134,9 +171,11 @@ public class Main extends Activity {
    else e.putInt(k+"x",lp.x).putInt(k+"y",lp.y).putInt(k+"w",lp.width).putInt(k+"h",lp.height);
    e.apply();
   }
-  void collapse(boolean now){remember();small=now;panel.setVisibility(now?View.GONE:View.VISIBLE);icon.setVisibility(now?View.VISIBLE:View.GONE);if(now)web.onPause();else web.onResume();readSize();}
+  void collapse(boolean now){sizing(false);remember();small=now;panel.setVisibility(now?View.GONE:View.VISIBLE);icon.setVisibility(now?View.VISIBLE:View.GONE);if(now)web.onPause();else web.onResume();readSize();}
   void layout(){
-   lp.x=clamp(lp.x,0,screenW-lp.width);lp.y=clamp(lp.y,0,screenH-lp.height);
+   lp.x=bounds.left(lp.x,lp.width);lp.y=bounds.top(lp.y,lp.height);
+   String title=lp.width<d(262)?"⠿":"⠿  POKEGIO";
+   if(!title.contentEquals(drag.getText()))drag.setText(title);
    if(attached)try{wm.updateViewLayout(shell,lp);}catch(RuntimeException e){stopSelf();}
   }
   View.OnTouchListener motion(boolean size){
@@ -148,9 +187,9 @@ public class Main extends Activity {
       case MotionEvent.ACTION_DOWN:a=ev.getRawX();b=ev.getRawY();x=lp.x;y=lp.y;w=lp.width;h=lp.height;moved=false;break;
       case MotionEvent.ACTION_MOVE:
        if(!moved&&Math.abs(dx)+Math.abs(dy)<d(5))break;moved=true;
-       if(size){lp.width=clamp(w+dx,d(224),screenW);lp.height=clamp(h+dy,d(184),screenH);}
+       if(size){lp.width=bounds.width(w+dx);lp.height=bounds.height(h+dy);lp.x=x;lp.y=y;}
        else{lp.x=x+dx;lp.y=y+dy;}layout();break;
-      case MotionEvent.ACTION_UP:if(!moved&&v==icon)v.performClick();else remember();break;
+      case MotionEvent.ACTION_UP:if(!moved&&v.isClickable())v.performClick();else remember();break;
       case MotionEvent.ACTION_CANCEL:remember();break;
      }
      return true;

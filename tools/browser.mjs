@@ -29,6 +29,20 @@ for(const android of [false,true]){
  await p.goto(target);
  await p.locator('#pg-channel').filter({hasText:'Em dia'}).waitFor();
  await p.locator('#pg-gym').click();await p.locator('#pg-dance').click();
+ const bag=p.locator('#pg-star .gs-pack');
+ await bag.locator('summary').first().click();
+ assert.match(await bag.locator('summary').first().textContent(),/5 equipados \+ 25 na mochila/);
+ for(const [section,expected] of Object.entries({
+  held:[['Choice Specs',3],['Choice Scarf',2]],spare:[['Choice Scarf',1],['Choice Band',1]],
+  use:[['X. SpA',16],['X. Acc',3],['X. Speed',3],['Leppa Berry',1]]
+ })){
+  assert.deepEqual(await bag.locator('[data-stock="'+section+'"] [data-item]').evaluateAll(els=>
+   els.map(el=>[el.dataset.item,parseInt(el.querySelector('b').textContent,10)])),expected);
+ }
+ await bag.locator('[data-switch]').click();
+ assert.match(await bag.innerText(),/Precisão X/);
+ await bag.locator('[data-switch]').click();
+ await bag.locator('summary').first().click();
  // Compare both team views with the first item swap in the route.
  const starters=[['Weezing','Choice Scarf','Cachecol Escolha'],['Blastoise','Choice Specs','Óculos Escolha']];
  for(const [name,item,pt] of starters){
@@ -55,11 +69,43 @@ for(const android of [false,true]){
  mode='offline';await p.reload();await p.locator('body[data-updated=yes]').waitFor();
  assert.equal(await p.evaluate(()=>localStorage.getItem('pg-current')),'1');
  await p.locator('#pg-gym').click();await p.locator('#pg-dance').click();await p.locator('#pg-star [data-start]').click();await p.locator('#pg-guide').waitFor();
+ assert.equal(await p.locator('#routePos').textContent(),'2 de 33','retomar após saída parcial');
  await p.locator('#place0').click();
  await p.locator('#done').click();
+ const variations=[3,3,1,2,1,1,1,2,1,2,2,1,1,0,1,1,1,0,0,4,1,0,1,0,3,1,4,3,2,3,2,2,1];
+ let total=0;
  for(let i=0;i<33;i++){
   assert.equal(await p.locator('#routePos').textContent(),(i+1)+' de 33');
   const next=p.locator('#next');
+  const buttons=p.locator('#rngPlans [data-rng]'),panel=p.locator('#rngPanel');
+  assert.equal(await buttons.count(),variations[i]?variations[i]+1:0,'opções em '+i);
+  assert.match(await panel.textContent(),/Estratégia padrão/);
+  if(i===0)assert.deepEqual(await buttons.evaluateAll(bs=>bs.map(b=>b.getAttribute('aria-label'))),['Padrão','Mamoswine','Walrein ou Glalie','Froslass']);
+  for(let j=1;j<=variations[i];j++){
+   const choice=buttons.nth(j);
+   await choice.click();
+   total++;
+   assert.equal(await choice.getAttribute('aria-pressed'),'true');
+   assert.equal(await p.locator('#rngPlans [data-rng][aria-pressed=true]').count(),1);
+   assert.equal(await panel.locator('.play:not(.note11)').count(),1);
+   assert(await panel.locator('.instruction').count()>0);
+   const txt=await panel.textContent();
+   assert(!txt.includes('Estratégia padrão'));
+   if(i===0&&j===1){assert(txt.includes('Incinerate'));assert(!txt.includes('Assurance'))}
+   if(i===0&&j===2){assert(txt.includes('X. SpA')&&txt.includes('Tentacruel')&&txt.includes('Weavile'));assert(!txt.includes('Froslass'))}
+   if(i===4)assert(txt.includes('Fake Out')&&txt.includes('Blizzard'));
+   if(i===9&&j===1)assert(txt.includes('queimar')&&txt.includes('X. SpA')&&txt.includes('Turno 3'));
+   if(i===15)assert.match(await p.locator('#rngPlans').textContent(),/Leppa Berry/);
+   if(i===29&&j===3)assert(txt.includes('128'));
+   if(i===0&&android)await panel.locator('.rngSwap').click();
+  }
+  if(i===0){
+   await buttons.first().click();
+   assert.match(await panel.textContent(),/Estratégia padrão/);
+   assert(!(await panel.textContent()).includes('Incinerate'));
+  }
+  assert(await p.locator('#rngPlans').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'largura do seletor em '+i);
+
   if(i===1||i===3){
    const expected=i===1?'Choice Scarf → Choice Band':'Choice Specs → Choice Scarf';
    assert((await p.locator('#content .exitStep').textContent()).includes(expected));
@@ -77,7 +123,27 @@ for(const android of [false,true]){
  assert.equal(await p.evaluate(()=>location.hash),'#home');
  assert.equal(await p.evaluate(()=>localStorage.getItem('pg-last')),'#home');
  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('pmmodone'))[0]),true);
- console.log('OK: itens iniciais, trocas de Ecruteak e Cianwood, Fim da rota, menu principal e marcações.');
+ assert.equal(await p.evaluate(()=>localStorage.getItem('pg-current')),'0');
+ await p.locator('#pg-gym').click();await p.locator('#pg-dance').click();
+ assert.equal(await p.locator('#pg-star [data-city]').textContent(),'Mahogany');
+ await p.locator('#pg-star [data-start]').click();await p.locator('#pg-guide').waitFor();
+ assert.equal(await p.locator('#routePos').textContent(),'1 de 33');
+ assert.equal(await p.locator('#rngPlans [aria-pressed=true]').textContent(),'Padrão');
+ if(android){
+  for(const [width,height] of [[267,402],[280,214],[224,214],[200,130]]){
+   await p.setViewportSize({width,height});
+   await p.locator('#rngPlans [data-rng="2"]').click();
+   assert.match(await p.locator('#rngPanel').textContent(),/X. SpA/);
+   assert(await p.locator('#rngPlans').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   assert(await p.locator('#next').evaluate(el=>el.getBoundingClientRect().right<=innerWidth+1));
+   assert(await p.locator('#content').evaluate(el=>el.clientHeight>45));
+   await p.locator('#rngPanel .rngSwap').click();
+  }
+  await p.locator('#next').click();
+  assert.equal(await p.locator('#routePos').textContent(),'2 de 33');
+ }
+ assert.equal(total,52);
+ console.log('OK: '+total+' variações, mochila, trocas, retomada parcial, Fim da rota, marcações e reinício em Mahogany.');
  console.log(android?'Android simulado':'PC file:', 'OK: 33 ginásios, Red, integridade, nova versão, modo offline e progresso.');
  await ctx.close();
 }

@@ -12,7 +12,20 @@ Guia de PokeMMO da Lobos Brancos Guild para Android e Windows. Inclui os 33 gin�
 
 **Windows.** Extraia o ZIP inteiro e abra o POKEGIO.exe. Mantenha o HTML na mesma pasta. O executável usa o Microsoft Edge WebView2 e não tem certificado de editor. Se você já tem a janela 1.5, pode substituir apenas o POKEGIO.html na mesma pasta após guardar a cópia anterior.
 
-**Android.** Instale uma vez o aplicativo desta página. A edição com atualizações automáticas tem um novo identificador e mantém progresso próprio. Autorize a sobreposição para jogar com o guia aberto ou use a janela comum. Arraste o título para mover, o triângulo para redimensionar e toque em “−” para recolher. Toque no ícone para restaurar. A notificação e o botão “×” permitem fechar o guia.
+**Android.** Para a nova janela, instale o **POKEGIO Flex** uma vez e permita a sobreposição. O Flex convive com a edição anterior, com progresso próprio. A edição 1.7 também recebe as novas estratégias pela internet e mantém as marcações anteriores.
+
+- Arraste a barra pelo lado esquerdo para mover a janela.
+- Toque em **Tamanho** e use **−** ou **+**. Para ajustar largura e altura separadamente, puxe o canto azul. Toque em **OK** para terminar. Você também pode arrastar o próprio botão **Tamanho**.
+- Use **Padrão** para voltar ao tamanho inicial. A janela salva a posição e as medidas de cada orientação.
+- Na barra normal, **−** minimiza o guia. Toque no ícone para restaurar. A notificação e o botão **×** permitem fechar o guia.
+
+## Gym Rerun
+
+Abra **Delibird’s Starry Dance** e toque em **Itens da run** para conferir as quantidades. O inventário cobre uma rota inteira desde Mahogany. Com a equipe montada, separe uma Choice Band, uma Choice Scarf e a reserva de consumíveis. O guia calcula a reserva por tipo de item e por ginásio. A quantidade usada depende das RNGs.
+
+Em **Iniciar run**, cada ginásio abre na estratégia padrão. Toque no nome do adversário para ver os turnos daquela variação. As trocas de item e curas ficam logo depois. Os ginásios com uma única estratégia abrem direto nos turnos.
+
+**Fim da rota** volta ao menu e deixa o próximo início em Mahogany. As marcações manuais de **Feito** são preservadas. Se sair antes de terminar, você retoma do ginásio em que parou.
 
 ## Como as atualizações chegam
 
