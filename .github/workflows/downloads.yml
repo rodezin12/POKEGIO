@@ -1,0 +1,64 @@
+name: Conferir downloads públicos e atualização real
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/downloads.yml']
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['POKEGIO • testar e publicar']
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  downloads:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Baixar APK, ZIP e HTML pelos links dos jogadores
+        run: |
+          set -euo pipefail
+          url='https://github.com/rodezin12/POKEGIO/releases/latest/download'
+          for file in POKEGIO-Android.apk POKEGIO-Android.zip POKEGIO-Windows-x64.zip POKEGIO.html SHA256SUMS.txt; do
+            curl -fsSL --retry 3 --retry-all-errors --retry-delay 4 --max-time 60 "$url/$file" -o "$file"
+          done
+          sha256sum -c SHA256SUMS.txt
+          unzip -p POKEGIO-Android.zip POKEGIO-Android.apk | cmp - POKEGIO-Android.apk
+          unzip -p POKEGIO-Windows-x64.zip POKEGIO.html | cmp - POKEGIO.html
+          unzip -p POKEGIO-Android.apk assets/index.html > mobile.html
+      - name: Verificar a versão publicada partindo de uma cópia antiga
+        run: |
+          npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.55.0
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {chromium} from 'playwright-core';
+          import {pathToFileURL} from 'node:url';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch({channel:'chrome'});
+          try{
+            for(const mobile of [false,true]){
+              const ctx=await browser.newContext({reducedMotion:'reduce', viewport:mobile?{width:320,height:258}:{width:480,height:860}});
+              const p=await ctx.newPage();
+              const target=mobile?'https://appassets.androidplatform.net/assets/index.html?floating=1':pathToFileURL('old.html').href;
+              const raw=fs.readFileSync(mobile?'mobile.html':'POKEGIO.html','utf8');
+              const old=raw.replace(/const BASE='[0-9.]+';/,"const BASE='0.0.0';");
+              assert.notEqual(raw,old);
+              if(mobile)await p.route('https://appassets.androidplatform.net/**',r=>r.fulfill({contentType:'text/html',body:old}));
+              else fs.writeFileSync('old.html',old);
+              p.on('response',r=>{if(r.url().startsWith('https://raw.githubusercontent.com/'))console.log('GitHub',r.status(),r.url())});
+              p.on('pageerror',e=>console.log(e.message));
+              await p.goto(target);
+              await p.waitForFunction(()=>/^v[1-9].*Em dia/.test(document.querySelector('#pg-channel')?.textContent||''),null,{timeout:55000});
+              const version=await p.locator('#pg-channel').innerText();
+              await ctx.setOffline(true);
+              await p.reload();
+              await p.waitForFunction(()=>/^v[1-9].*offline/.test(document.querySelector('#pg-channel')?.textContent||''),null,{timeout:20000});
+              await p.locator('#pg-gym').click();
+              await p.locator('#pg-dance').click();
+              await p.locator('[data-start]').click();
+              assert.equal(await p.locator('#tabs button').count(),33);
+              console.log(mobile?'Android (Chrome)':'Windows (Chrome)',version,'Atualização real e reabertura sem rede confirmadas.');
+              await ctx.close();
+            }
+          }finally{await browser.close()}
+          JS
