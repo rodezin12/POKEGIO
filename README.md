@@ -29,11 +29,13 @@ Em **Iniciar run**, cada ginásio abre na estratégia padrão. Toque no nome do 
 
 ## Como as atualizações chegam
 
-O guia compara sua versão com o [canal estável](https://github.com/rodezin12/POKEGIO/blob/stable/channel.json) ao iniciar, ao retornar após cinco minutos e a cada 15 minutos em primeiro plano. Você pode tocar na versão no menu para verificar. O GitHub pode levar alguns minutos para atualizar o cache.
+O guia procura novas versões ao abrir, ao recuperar a conexão e a cada cinco minutos em primeiro plano. Quando houver uma versão disponível, você verá um aviso na própria janela. Toque em **Atualizar** para baixar e aplicar o guia ou em **Depois** para continuar jogando. O atalho **Atualizar** fica disponível no menu. A atualização preserva o ginásio e as marcações locais. Se o aparelho estiver offline, o app carrega a última cópia válida.
 
-Uma versão nova é conferida e guardada no dispositivo. Ela entra no menu inicial ou na próxima abertura. Durante a run você continua na tela atual. Se a conexão falhar, o guia abre a última cópia válida disponível ou a versão incluída na instalação. O progresso fica no dispositivo. Não é necessário informar uma conta do GitHub.
+Quem já usa o POKEGIO Flex ou a edição com atualizações automáticas do Windows recebe a transição para 1.9.0 pelo mecanismo anterior. Com internet, abra o menu e aguarde essa primeira sincronização. Os avisos com confirmação valem a partir da próxima versão. Mudanças no executável ou no serviço Android podem exigir instalação.
 
-O mecanismo atualiza mapas, sprites, fichas, rotações, estratégias e a interface do guia. Alterações no executável ou nas permissões e serviços do Android podem exigir outra instalação.
+## Na janela compacta
+
+Os botões de RNG aparecem juntos quando há espaço. Em uma janela pequena, toque em **RNG ▾** para trocar de adversário. **Mapa** abre uma camada separada. Toque na imagem para ampliar e em **Fechar** para voltar à estratégia. As setas numeradas percorrem os detalhes sem mudar de ginásio. Em **Rota**, toque em **Progresso** para acessar suas marcações.
 
 [Histórico de versões](https://github.com/rodezin12/POKEGIO/releases) · [Verificações](https://github.com/rodezin12/POKEGIO/actions) · [Manutenção](MANUTENCAO.md)
 

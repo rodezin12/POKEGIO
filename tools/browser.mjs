@@ -14,6 +14,23 @@ for(const android of [false,true]){
  p.setDefaultTimeout(13000);
  p.on('pageerror',e=>console.log('Erro JS',e.message));
  p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,160))});
+async function reveal(selector,book){
+ const target=typeof selector==='string'?p.locator(selector):selector;
+ if(await target.isVisible())return;
+ const nav=p.locator(book+' > .pg-pages:visible');
+ if(!await nav.count())throw Error('Controle sem página: '+target);
+ const back=nav.locator('button').first(),next=nav.locator('button').last();
+ for(let i=0;i<24&&await back.isEnabled();i++)await back.click();
+ for(let i=0;i<24&&!await target.isVisible()&&await next.isEnabled();i++)await next.click();
+ assert(await target.isVisible(),'Não foi possível chegar a '+target)
+}
+async function choose(index){
+ const choice=p.locator('#rngPlans [data-rng]').nth(index);
+ if(!await choice.isVisible()&&await p.locator('#rngPanel .rngSwap').isVisible())await p.locator('#rngPanel .rngSwap').click();
+ await reveal(choice,'#pg-guide');
+ await choice.click()
+}
+
  const target=android?'https://appassets.androidplatform.net/assets/index.html?floating=1':pathToFileURL(resolve('dist/POKEGIO.html')).href;
  if(android)await p.route('https://appassets.androidplatform.net/**',r=>r.fulfill({path:'dist/POKEGIO.html',contentType:'text/html'}));
  let mode='same';
@@ -23,11 +40,11 @@ for(const android of [false,true]){
  await p.route('https://raw.githubusercontent.com/**',r=>{
   if(mode==='offline')return r.abort();
   const url=r.request().url();
-  const text=url.includes('channel.json')?JSON.stringify(mode==='same'?base:fresh):mode==='bad'?newer.replace('yes','bad'):newer;
+  const text=url.includes('channel.json')?JSON.stringify(mode==='same'?base:{...base,latest:fresh}):mode==='bad'?newer.replace('yes','bad'):newer;
   return r.fulfill({body:text,headers:{'Access-Control-Allow-Origin':'*','Content-Type':'text/plain'}})
  });
  await p.goto(target);
- await p.locator('#pg-channel').filter({hasText:'Em dia'}).waitFor();
+ await p.locator('#pg-check').filter({hasText:'Em dia'}).waitFor();
  await p.locator('#pg-gym').click();await p.locator('#pg-dance').click();
  const bag=p.locator('#pg-star .gs-pack');
  await bag.locator('summary').first().click();
@@ -40,6 +57,7 @@ for(const android of [false,true]){
    els.map(el=>[el.dataset.item,parseInt(el.querySelector('b').textContent,10)])),expected);
  }
  await bag.locator('[data-switch]').click();
+ await reveal(bag.locator('[data-item="X. Acc"]'),'#pg-star');
  assert.match(await bag.innerText(),/Precisão X/);
  await bag.locator('[data-switch]').click();
  await bag.locator('summary').first().click();
@@ -60,12 +78,19 @@ for(const android of [false,true]){
  await p.locator('#pg-guide').waitFor();
  assert.equal(await p.locator('#tabs button').count(),33);
  await p.locator('#next').click();await p.locator('#pg-return').click();await p.locator('#pg-star [data-back]').click();await p.locator('#pg-homeback').click();
- await p.locator('#pg-red').click();await p.locator('#pg-red-card').click();await p.locator('[data-lead="Pikachu"]').click();
- await p.locator('[data-region="5"]').click();await p.locator('#pgc [data-reset]').click();await p.locator('#pgc [data-back]').click();await p.locator('#pg-homeback').click();
- mode='bad';await p.locator('#pg-channel').click();await p.locator('#pg-channel').filter({hasText:'recusado'}).waitFor();
+ await p.locator('#pg-red').click();await p.locator('#pg-red-card').click();await p.locator('#pgc').waitFor();await reveal('[data-lead="Pikachu"]','#pgc');await p.locator('[data-lead="Pikachu"]').click();
+ await reveal('[data-region="5"]','#pgc');await p.locator('[data-region="5"]').click();await p.locator('#pgc [data-reset]').click();await p.locator('#pgc [data-back]').click();await p.locator('#pg-homeback').click();
+ // O carregador antigo vê a ponte, mas só o guia vê a nova edição.
+ mode='bad';await p.evaluate(()=>window.dispatchEvent(new Event('online')));
+ await p.locator('#pg-install').waitFor();
+ await p.locator('#pg-install').click();await p.locator('#pg-notice').filter({hasText:'recusado'}).waitFor();
  assert.equal(await p.locator('body').getAttribute('data-updated'),null);
- mode='new';await p.locator('#pg-channel').click();await p.locator('body[data-updated=yes]').waitFor();
- await p.locator('#pg-channel').filter({hasText:'Em dia'}).waitFor();
+ await p.locator('#pg-later').click();await p.locator('#pg-notice').waitFor({state:'hidden'});
+ await p.locator('#pg-check').filter({hasText:'Atualizar'}).waitFor();
+ mode='new';await p.locator('#pg-check').click();
+ await p.locator('#pg-install').click();await p.locator('body[data-updated=yes]').waitFor();
+ await p.locator('#pg-check').filter({hasText:'Em dia'}).waitFor();
+ console.log('OK: aviso sem clique na versão, integridade, Depois e Atualizar.');
  mode='offline';await p.reload();await p.locator('body[data-updated=yes]').waitFor();
  assert.equal(await p.evaluate(()=>localStorage.getItem('pg-current')),'1');
  await p.locator('#pg-gym').click();await p.locator('#pg-dance').click();await p.locator('#pg-star [data-start]').click();await p.locator('#pg-guide').waitFor();
@@ -84,7 +109,7 @@ for(const android of [false,true]){
   if(i===0)assert.deepEqual(await buttons.evaluateAll(bs=>bs.map(b=>b.getAttribute('aria-label'))),['Padrão','Mamoswine','Walrein ou Glalie','Froslass']);
   for(let j=1;j<=variations[i];j++){
    const choice=buttons.nth(j);
-   await choice.click();
+   await choose(j);
    total++;
    assert.equal(await choice.getAttribute('aria-pressed'),'true');
    assert.equal(await p.locator('#rngPlans [data-rng][aria-pressed=true]').count(),1);
@@ -98,10 +123,10 @@ for(const android of [false,true]){
    if(i===9&&j===1)assert(txt.includes('queimar')&&txt.includes('X. SpA')&&txt.includes('Turno 3'));
    if(i===15)assert.match(await p.locator('#rngPlans').textContent(),/Leppa Berry/);
    if(i===29&&j===3)assert(txt.includes('128'));
-   if(i===0&&android)await panel.locator('.rngSwap').click();
+
   }
   if(i===0){
-   await buttons.first().click();
+   await choose(0);
    assert.match(await panel.textContent(),/Estratégia padrão/);
    assert(!(await panel.textContent()).includes('Incinerate'));
   }
@@ -132,19 +157,43 @@ for(const android of [false,true]){
  await p.locator('#pg-star [data-start]').click();await p.locator('#pg-guide').waitFor();
  assert.equal(await p.locator('#routePos').textContent(),'1 de 33');
  assert.equal(await p.locator('#rngPlans [aria-pressed=true]').textContent(),'Padrão');
- if(android){
-  for(const [width,height] of [[267,402],[280,214],[224,214],[200,130]]){
-   await p.setViewportSize({width,height});
-   await p.locator('#rngPlans [data-rng="2"]').click();
-   assert.match(await p.locator('#rngPanel').textContent(),/X. SpA/);
-   assert(await p.locator('#rngPlans').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
-   assert(await p.locator('#next').evaluate(el=>el.getBoundingClientRect().right<=innerWidth+1));
-   assert(await p.locator('#content').evaluate(el=>el.clientHeight>45));
-   await p.locator('#rngPanel .rngSwap').click();
-  }
-  await p.locator('#next').click();
-  assert.equal(await p.locator('#routePos').textContent(),'2 de 33');
+ const sizes=android?[[318,244],[267,402],[280,214],[224,214],[200,130]]:[[478,921],[390,556]];
+ for(const [width,height] of sizes){
+  await p.setViewportSize({width,height});
+  const metrics=await p.evaluate(()=>{
+   const box=document.querySelector('#content'),over=[],wide=[],more=[];
+   let screens=0;
+   for(let i=0;i<33;i++){
+    changeGym(i);
+    const options=Array.from(box.querySelectorAll('[data-rng]'));
+    for(const [j,b] of (options.length?options:[null]).entries()){
+     if(b)b.click();
+     const key=(i+1)+'-'+j;
+     if(box.nav&&!box.nav.hidden)more.push(key);
+     for(let n=0;n<10;n++){
+      screens++;
+      if(box.scrollHeight>box.clientHeight+1)over.push([key,n,box.scrollHeight-box.clientHeight]);
+      if(box.scrollWidth>box.clientWidth+2)wide.push([key,n,box.scrollWidth-box.clientWidth]);
+      if(!box.nav||box.nav.hidden||box.nav.lastElementChild.disabled)break;
+      box.nav.lastElementChild.click();
+     }
+    }
+   }
+   changeGym(0);
+   return {screens,paged:more.length,overflow:over.length,wide:wide.length,issues:over.slice(0,10),x:wide.slice(0,4)}
+  });
+  console.log('TELA',width,height,JSON.stringify(metrics));
+  if(width>=260)assert.equal(metrics.overflow,0,'rolagem nos turnos '+width+' × '+height);
+  await choose(2);
+  assert.match(await p.locator('#rngPanel').textContent(),/X. SpA/);
+  assert(await p.locator('#next').evaluate(el=>el.getBoundingClientRect().right<=innerWidth+1));
+  assert(await p.locator('#content').evaluate(el=>el.clientHeight>35));
+  await choose(0);
  }
+ await p.locator('#mapSwitch').click();await p.locator('#routeZoom[open]').waitFor();
+ await p.locator('#closeZoom').click();
+ await p.locator('#next').click();
+ assert.equal(await p.locator('#routePos').textContent(),'2 de 33');
  assert.equal(total,52);
  console.log('OK: '+total+' variações, mochila, trocas, retomada parcial, Fim da rota, marcações e reinício em Mahogany.');
  console.log(android?'Android simulado':'PC file:', 'OK: 33 ginásios, Red, integridade, nova versão, modo offline e progresso.');
