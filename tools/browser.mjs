@@ -261,7 +261,7 @@ async function choose(index){
      if(box.nav&&!box.nav.hidden)more.push(key);
      for(let n=0;n<10;n++){
       screens++;
-      if(box.scrollHeight>box.clientHeight+1)over.push([key,n,box.scrollHeight-box.clientHeight]);
+      if(box.scrollHeight>box.clientHeight+1)over.push([key,n,box.scrollHeight-box.clientHeight,Array.from(box.querySelectorAll('.rngDetailBar,.instruction,.phase,.note11,.exitStep')).map(el=>el.offsetHeight)]);
       if(box.scrollWidth>box.clientWidth+2)wide.push([key,n,box.scrollWidth-box.clientWidth]);
       if(!box.nav||box.nav.hidden||box.nav.lastElementChild.disabled)break;
       box.nav.lastElementChild.click();

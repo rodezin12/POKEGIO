@@ -1010,7 +1010,7 @@ button:enabled:active,.pg-tile:enabled:active{transform:scale(.935);filter:brigh
  #pg-guide #content.rngDetail .play.note11 p{font-size:11px}
 }
 
-#pg-guide #rngPanel .play:has(.instruction):not(:has(.instruction:not(.pg-away))){display:none}
+#pg-guide #rngPanel .play:has(.instruction):not(:has(.instruction:not(.pg-away),.phase:not(.pg-away))){display:none}
 @media(max-height:320px){
  #pg-guide #content.tight #rngPanel .note11 p{padding:3px 5px;line-height:1.2}
  #pg-guide #content.tight .note11 p .party-icon{display:none}
@@ -1027,6 +1027,25 @@ button:enabled:active,.pg-tile:enabled:active{transform:scale(.935);filter:brigh
  #pg-guide #content.rngDetail:has(+.pg-pages:not([hidden])) .rngName{font-size:11px;padding:1px;gap:1px;line-height:1.1}
  #pg-guide #content.rngDetail:has(+.pg-pages:not([hidden])) .rngName .party-icon{display:none}
  #pg-guide #content.tight #rngPanel .note11 p{font-size:12px;line-height:1.15}
+}
+
+#pg-guide #content.measuring{padding-bottom:10px}
+#pg-guide #content .play:has(.instruction):not(.conditional):not(:has(.instruction:not(.pg-away))){display:none}
+@media(max-height:250px){
+ #pg-guide #content.rngDetail.tight{padding-block:2px}
+ #pg-guide #content.rngDetail.tight .rngDetailBar{margin-bottom:2px}
+ #pg-guide #content.rngDetail.tight #rngPanel .instruction{padding-block:2px}
+ #pg-guide #content.rngDetail.tight .play .subline{margin-top:1px}
+ #pg-guide #content.rngDetail.tight.measuring{padding-bottom:8px}
+}
+@media(max-height:175px){
+ #pg-guide #content.shortList .rngChoices button{min-height:22px;padding:1px 2px;font-size:11px;gap:2px}
+ #pg-guide #content.shortList .rngChoices .party-mon{--sprite:16px}
+ #pg-guide #content.rngDetail.tight #rngPanel .note11 p{font-size:11px;line-height:1.12}
+ #pg-guide #content.rngDetail.tight #rngPanel .instruction .subline{font-size:11px;line-height:1.1}
+ #pg-guide #content.rngDetail.tight #rngPanel .moves{font-size:12px;line-height:1.1}
+ #pg-guide #content.rngDetail.tight .play{margin-bottom:1px}
+ #pg-guide #content.rngDetail.tight .phase .party-icon{display:none}
 }
 
 </style>
@@ -1348,7 +1367,7 @@ function gymPlans(i,moves){
   }else if(s.startsWith('Milotic: 1/128')){
    add('Milotic',standard,'Milotic tem 1 chance em 128 de sobreviver.');
   }else if(s.startsWith('Relicanth ')){
-   add('Relicanth',standard,'Relicanth pode sobreviver ao golpe, mas cai com o dano de recuo. Quando Typhlosion entrar, use Hyper Voice + Eruption.');
+   add('Relicanth',standard,'Se Relicanth sobreviver, o recuo o derruba. Quando Typhlosion entrar, use Hyper Voice + Eruption.');
   }else if(s.startsWith('Shuckle ')){
    add('Shuckle',standard,'Shuckle às vezes usa Protect.');
   }else{
@@ -1387,6 +1406,8 @@ function pages(box,parts,name,reset=false,wrappers=[]){
   const title=el.previousElementSibling;
   if(title&&title.matches('.rc-label'))title.classList.toggle('pg-away',hide);
  });
+ // Deixe espaço para a borda da página e o indicador de navegação.
+ if(box===content)box.classList.add('measuring');
  const sheets=[[]];
  units.forEach(a=>show(a,false));
  for(const a of units){
@@ -1396,6 +1417,7 @@ function pages(box,parts,name,reset=false,wrappers=[]){
    sheet.forEach(prev=>show(prev,false));tidy();sheets.push([a]);
   }else sheet.push(a);
  }
+ if(box===content)box.classList.remove('measuring');
  const turn=index=>{
   box.step=Math.min(sheets.length-1,Math.max(0,index));
   const page=sheets[box.step];
@@ -1429,7 +1451,7 @@ function fitGym(reset){
   return
  }
  if(tooTall())content.classList.add('tight');
- const rows=nodes(content,'.instruction,.note11,.exitStep');
+ const rows=nodes(content,'.conditional .phase,.instruction,.note11,.exitStep');
  pages(content,[content.querySelector('.cityHead'),...rows],'Batalha',reset)
 }
 function fitTeam(reset){
