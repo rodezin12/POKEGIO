@@ -1,7 +1,7 @@
 {
   "protocol": 1,
-  "version": "1.7.1",
-  "revision": "3160c13b0029cd83589808868407c8f097a0926a",
-  "size": 2005478,
-  "sha256": "87f7d3c9da1b41a73e3ae46a60670396f05377957120deb52c839f5f721c7cd4"
+  "version": "1.8.0",
+  "revision": "420a56eb96a150ac6f3e66a5747e9c02063b4f54",
+  "size": 2017969,
+  "sha256": "cb6a8b08cbd096efd5b55117ea6f9fef9fccd681b7b58d54464e8c351b9e42e7"
 }
