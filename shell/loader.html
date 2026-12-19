@@ -89,7 +89,10 @@ function render(html,v){
  button.setAttribute('aria-label','Verificar atualizações do POKEGIO');
  button.style.cssText='position:absolute;right:9px;top:8px;max-width:52%;padding:7px 10px;z-index:6;min-height:33px;background:#0d1e30;color:#96e6e8;border:1px solid #234054;border-radius:12px;letter-spacing:0;font:600 12px system-ui;';
  panel.appendChild(button);button.onclick=check;status('v'+current);
- const sync=()=>{button.hidden=!home()||innerHeight<270;if(next)apply()};
+ const sync=()=>{button.hidden=!home()||innerHeight<219;
+  const compact=innerHeight<320;
+  Object.assign(button.style,{top:compact?'3px':'8px',padding:compact?'4px 8px':'7px 10px',minHeight:compact?'28px':'33px',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',maxWidth:compact?'80%':'62%'});
+  if(next)apply()};
  window.addEventListener('hashchange',sync);
  window.addEventListener('resize',sync);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(next)apply();else if(Date.now()-last>300000)check()}});
