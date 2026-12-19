@@ -1,0 +1,24 @@
+name: Verificar projeto
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Conferir ambiente e arquivos
+        run: |
+          node --version
+          java -version
+          ls "$ANDROID_HOME/build-tools/"
+          ls "$ANDROID_HOME/platforms/"
+          test -s README.md
+          if [ -f tools/check.mjs ]; then node tools/check.mjs; fi
