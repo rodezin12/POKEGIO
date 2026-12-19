@@ -49,10 +49,22 @@ jobs:
               p.on('pageerror',e=>console.log(e.message));
               await p.goto(target);
               await p.waitForFunction(()=>/^v[1-9].*Em dia/.test(document.querySelector('#pg-channel')?.textContent||''),null,{timeout:55000});
-              const version=await p.locator('#pg-channel').innerText();
+              const targetVersion=fs.readFileSync('POKEGIO.html','utf8').match(/const BASE='([0-9.]+)';/)[1];
+              const meta=p.locator('meta[name="pokegio-version"]');
+              if(await meta.getAttribute('content')!==targetVersion){
+                await p.locator('#pg-install').waitFor({timeout:335000});
+                assert((await p.locator('#pg-notice').textContent()).includes(targetVersion));
+                await p.locator('#pg-later').click();
+                await p.locator('#pg-check').filter({hasText:'Atualizar'}).click();
+                await p.locator('#pg-install').click();
+                console.log('Aviso recebido e confirmado para',targetVersion);
+              }
+              await p.waitForFunction(v=>document.querySelector('meta[name="pokegio-version"]')?.content===v&&document.querySelector('#pg-check')?.textContent.includes('Em dia'),targetVersion,{timeout:55000});
+              const version=await p.locator('#pg-check').innerText();
               await ctx.setOffline(true);
               await p.reload();
               await p.waitForFunction(()=>/^v[1-9].*offline/.test(document.querySelector('#pg-channel')?.textContent||''),null,{timeout:20000});
+              assert.equal(await meta.getAttribute('content'),targetVersion);
               await p.locator('#pg-gym').click();
               await p.locator('#pg-dance').click();
               await p.locator('[data-start]').click();

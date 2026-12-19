@@ -59,12 +59,14 @@ async function choose(index){
    while(box.nav&&!box.nav.hidden&&!box.nav.firstElementChild.disabled)box.nav.firstElementChild.click();
    return [screen,over,wide]
   });
-  console.log('PÁGINAS',name,result.join('/'))
+  console.log('PÁGINAS',name,result.join('/'));
+  if(result[1]>1||result[2]>2)console.log('Revisar',name,JSON.stringify(result));
  }
  await p.locator('#pg-star').waitFor();
  await report('Time','.gs-body');
  const bag=p.locator('#pg-star .gs-pack');
  await bag.locator('summary').first().click();
+ await p.locator('#pg-star .gs-body.packing').waitFor();
  await report('Mochila','.gs-body');
  assert.match(await bag.locator('summary').first().textContent(),/5 equipados \+ 25 na mochila/);
  for(const [section,expected] of Object.entries({
@@ -206,7 +208,7 @@ async function choose(index){
    return {screens,paged:more.length,overflow:over.length,wide:wide.length,issues:over.slice(0,10),x:wide.slice(0,4)}
   });
   console.log('TELA',width,height,JSON.stringify(metrics));
-  if(width>=260&&(metrics.overflow||metrics.wide))failures.push([width,height,metrics.overflow,metrics.wide]);
+  if(width>=224&&(metrics.overflow||metrics.wide))failures.push([width,height,metrics.overflow,metrics.wide]);
   await choose(2);
   assert.match(await p.locator('#rngPanel').textContent(),/X. SpA/);
   assert(await p.locator('#next').evaluate(el=>el.getBoundingClientRect().right<=innerWidth+1));
