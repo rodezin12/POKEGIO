@@ -40,6 +40,7 @@ for(const android of [false,true]){
  mode='bad';await p.locator('#pg-channel').click();await p.locator('#pg-channel').filter({hasText:'recusado'}).waitFor();
  assert.equal(await p.locator('body').getAttribute('data-updated'),null);
  mode='new';await p.locator('#pg-channel').click();await p.locator('body[data-updated=yes]').waitFor();
+ await p.locator('#pg-channel').filter({hasText:'Em dia'}).waitFor();
  mode='offline';await p.reload();await p.locator('body[data-updated=yes]').waitFor();
  assert.equal(await p.evaluate(()=>localStorage.getItem('pg-current')),'1');
  await p.locator('#pg-gym').click();await p.locator('#pg-dance').click();await p.locator('#pg-star [data-start]').click();await p.locator('#pg-guide').waitFor();

@@ -52,8 +52,8 @@ function home(){return !location.hash||location.hash==='#home'}
 function status(s){if(button)button.textContent=s}
 function apply(){
  if(!next||!home()||document.hidden||Date.now()-initialTime<3300)return;
- const update=next;next=null;render(update.html,update.version);
- status('v'+current+' · Atualizado');
+ next=null;
+ location.reload();
 }
 async function check(){
  if(busy||next){apply();return}
@@ -67,6 +67,8 @@ async function check(){
   const update={...m,html};
   if(!await verify(update))throw Error('integrity');
   await storage(update);
+  const cached=await storage();
+  if(!cached||cached.sha256!==m.sha256||cached.html!==html)throw Error('cache');
   next=update;status('v'+m.version+' pronta');
   setTimeout(apply,Math.max(100,3450-(Date.now()-initialTime)));
  }catch(e){
@@ -80,7 +82,7 @@ function render(html,v){
  document.close();
  const panel=document.getElementById('pg-home');
  if(!panel||!document.getElementById('pg-dance')||typeof document.getElementById('pg-gym').onclick!=='function'){
-  if(current!==BASE){storage(null).catch(()=>{});render(installed(),BASE)}
+  if(current!==BASE){storage(null).then(()=>location.reload()).catch(()=>{document.body.textContent="Guia indisponível. Tente abrir novamente."})}
   return
  }
  button=document.createElement('button');button.type='button';button.id='pg-channel';
@@ -96,7 +98,7 @@ function render(html,v){
 async function boot(){
  let saved;
  try{
-  const item=await Promise.race([storage(),delay(1700)]);
+  const item=await Promise.race([storage(),delay(3200)]);
   if(item&&version(item.version)>version(BASE)&&await verify(item))saved=item
  }catch(e){}
  render(saved?saved.html:installed(),saved?saved.version:BASE);
