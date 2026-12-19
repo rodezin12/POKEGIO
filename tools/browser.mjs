@@ -46,8 +46,26 @@ async function choose(index){
  await p.goto(target);
  await p.locator('#pg-check').filter({hasText:'Em dia'}).waitFor();
  await p.locator('#pg-gym').click();await p.locator('#pg-dance').click();
+ async function report(name,sel){
+  const result=await p.locator(sel).evaluate(box=>{
+   let screen=0,over=0,wide=0;
+   do{
+    screen++;
+    over=Math.max(over,box.scrollHeight-box.clientHeight);
+    wide=Math.max(wide,box.scrollWidth-box.clientWidth);
+    if(!box.nav||box.nav.hidden||box.nav.lastElementChild.disabled)break;
+    box.nav.lastElementChild.click()
+   }while(screen<35);
+   while(box.nav&&!box.nav.hidden&&!box.nav.firstElementChild.disabled)box.nav.firstElementChild.click();
+   return [screen,over,wide]
+  });
+  console.log('PÁGINAS',name,result.join('/'))
+ }
+ await p.locator('#pg-star').waitFor();
+ await report('Time','.gs-body');
  const bag=p.locator('#pg-star .gs-pack');
  await bag.locator('summary').first().click();
+ await report('Mochila','.gs-body');
  assert.match(await bag.locator('summary').first().textContent(),/5 equipados \+ 25 na mochila/);
  for(const [section,expected] of Object.entries({
   held:[['Choice Specs',3],['Choice Scarf',2]],spare:[['Choice Scarf',1],['Choice Band',1]],
@@ -77,9 +95,13 @@ async function choose(index){
  await p.locator('#pg-star [data-start]').click();
  await p.locator('#pg-guide').waitFor();
  assert.equal(await p.locator('#tabs button').count(),33);
+ await p.locator('#routeMenu').click();await report('Rota','#routeDrawer');
+ await p.locator('#routeTools').click();await report('Progresso','#routeDrawer');
+ await p.locator('#drawerClose').click();
  await p.locator('#next').click();await p.locator('#pg-return').click();await p.locator('#pg-star [data-back]').click();await p.locator('#pg-homeback').click();
- await p.locator('#pg-red').click();await p.locator('#pg-red-card').click();await p.locator('#pgc').waitFor();await reveal('[data-lead="Pikachu"]','#pgc');await p.locator('[data-lead="Pikachu"]').click();
- await reveal('[data-region="5"]','#pgc');await p.locator('[data-region="5"]').click();await p.locator('#pgc [data-reset]').click();await p.locator('#pgc [data-back]').click();await p.locator('#pg-homeback').click();
+ await p.locator('#pg-red').click();await p.locator('#pg-red-card').click();await p.locator('#pgc').waitFor();await report('Líderes','.rc-wrap');await reveal('[data-lead="Pikachu"]','#pgc');await p.locator('[data-lead="Pikachu"]').click();
+ await report('Pikachu','.rc-wrap');
+ await reveal('[data-region="5"]','#pgc');await p.locator('[data-region="5"]').click();await report('Unova','.rc-wrap');await p.locator('#pgc [data-reset]').click();await p.locator('#pgc [data-back]').click();await p.locator('#pg-homeback').click();
  // O carregador antigo vê a ponte, mas só o guia vê a nova edição.
  mode='bad';await p.evaluate(()=>window.dispatchEvent(new Event('online')));
  await p.locator('#pg-install').waitFor();
@@ -157,6 +179,7 @@ async function choose(index){
  await p.locator('#pg-star [data-start]').click();await p.locator('#pg-guide').waitFor();
  assert.equal(await p.locator('#routePos').textContent(),'1 de 33');
  assert.equal(await p.locator('#rngPlans [aria-pressed=true]').textContent(),'Padrão');
+ const failures=[];
  const sizes=android?[[318,244],[267,402],[280,214],[224,214],[200,130]]:[[478,921],[390,556]];
  for(const [width,height] of sizes){
   await p.setViewportSize({width,height});
@@ -183,7 +206,7 @@ async function choose(index){
    return {screens,paged:more.length,overflow:over.length,wide:wide.length,issues:over.slice(0,10),x:wide.slice(0,4)}
   });
   console.log('TELA',width,height,JSON.stringify(metrics));
-  if(width>=260)assert.equal(metrics.overflow,0,'rolagem nos turnos '+width+' × '+height);
+  if(width>=260&&(metrics.overflow||metrics.wide))failures.push([width,height,metrics.overflow,metrics.wide]);
   await choose(2);
   assert.match(await p.locator('#rngPanel').textContent(),/X. SpA/);
   assert(await p.locator('#next').evaluate(el=>el.getBoundingClientRect().right<=innerWidth+1));
@@ -194,6 +217,7 @@ async function choose(index){
  await p.locator('#closeZoom').click();
  await p.locator('#next').click();
  assert.equal(await p.locator('#routePos').textContent(),'2 de 33');
+ assert.deepEqual(failures,[],'rolagem nas janelas padrão');
  assert.equal(total,52);
  console.log('OK: '+total+' variações, mochila, trocas, retomada parcial, Fim da rota, marcações e reinício em Mahogany.');
  console.log(android?'Android simulado':'PC file:', 'OK: 33 ginásios, Red, integridade, nova versão, modo offline e progresso.');
