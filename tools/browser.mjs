@@ -126,6 +126,8 @@ for(const android of [false,true]){
  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('pmmodone'))[0]),true);
  assert.equal(await p.evaluate(()=>localStorage.getItem('pg-current')),'0');
  await p.locator('#pg-gym').click();await p.locator('#pg-dance').click();
+ // A troca de hash atualiza a ficha em display(), após o clique.
+ await p.locator('#pg-star [data-city]').waitFor({state:'visible'});
  assert.equal(await p.locator('#pg-star [data-city]').textContent(),'Mahogany');
  await p.locator('#pg-star [data-start]').click();await p.locator('#pg-guide').waitFor();
  assert.equal(await p.locator('#routePos').textContent(),'1 de 33');
