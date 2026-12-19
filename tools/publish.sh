@@ -25,6 +25,6 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Guia compacto para Windows e Android. O app consulta o GitHub e avisa quando uma nova versão está disponível. Escolha Atualizar ou Depois. Quem usa o POKEGIO Flex ou o carregador do Windows 1.7 ou posterior recebe o guia de transição pelo atualizador anterior. O APK mantém o instalador Flex 1.8 e carrega o novo guia pela internet. No Windows extraia o ZIP inteiro e abra o EXE." --latest dist/POKEGIO* dist/SHA256SUMS.txt
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Em Gym Rerun, escolha a RNG na lista vertical. A seta volta às opções e os botões Anterior e Próximo mudam de ginásio. O mapa fica no centro do rodapé. As marcações ficam em Rota → Progresso. As fichas reúnem os golpes em uma única caixa. O Red agora mostra Aberturas. Quem já usa o POKEGIO Flex ou o Windows com atualizador pode tocar em Atualizar no aviso do guia." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
 gh release view "$tag" --json url,assets --jq '.url, (.assets[] | [.name,.size] | @tsv)'

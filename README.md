@@ -23,7 +23,9 @@ Guia de PokeMMO da Lobos Brancos Guild para Android e Windows. Inclui os 33 gin�
 
 Abra **Delibird’s Starry Dance** e toque em **Itens da run** para conferir as quantidades. O inventário cobre uma rota inteira desde Mahogany. Com a equipe montada, separe uma Choice Band, uma Choice Scarf e a reserva de consumíveis. O guia calcula a reserva por tipo de item e por ginásio. A quantidade usada depende das RNGs.
 
-Em **Iniciar run**, cada ginásio abre na estratégia padrão. Toque no nome do adversário para ver os turnos daquela variação. As trocas de item e curas ficam logo depois. Os ginásios com uma única estratégia abrem direto nos turnos.
+Ao tocar em **Iniciar run**, escolha **Padrão** ou o adversário na lista vertical. A tela mostra só a estratégia selecionada, os turnos e os avisos daquela batalha. A seta ao lado do nome volta à mesma opção na lista. Os ginásios com uma única estratégia abrem direto nos turnos.
+
+**Anterior** e **Próximo** mudam de ginásio em ambas as telas. Toque no ícone central para abrir o mapa. Fechar o mapa preserva a estratégia selecionada.
 
 **Fim da rota** volta ao menu e deixa o próximo início em Mahogany. As marcações manuais de **Feito** são preservadas. Se sair antes de terminar, você retoma do ginásio em que parou.
 
@@ -35,7 +37,9 @@ Quem já usa o POKEGIO Flex ou a edição com atualizações automáticas do Win
 
 ## Na janela compacta
 
-Os botões de RNG aparecem juntos quando há espaço. Em uma janela pequena, toque em **RNG ▾** para trocar de adversário. **Mapa** abre uma camada separada. Toque na imagem para ampliar e em **Fechar** para voltar à estratégia. As setas numeradas percorrem os detalhes sem mudar de ginásio. Em **Rota**, toque em **Progresso** para acessar suas marcações.
+Se a lista ou as instruções ocuparem mais de uma página, use as setas numeradas para percorrê-las sem mudar de ginásio. Acesse **Rota → Progresso** para marcar o ginásio atual como feito ou desfazer uma marcação. Toque na imagem do mapa para ampliar.
+
+Os golpes de cada Pokémon ficam juntos na ficha do time, com os avisos de PP e Ocarina quando aplicáveis. No guia **Red → Colored**, procure o adversário em **Aberturas**.
 
 [Histórico de versões](https://github.com/rodezin12/POKEGIO/releases) · [Verificações](https://github.com/rodezin12/POKEGIO/actions) · [Manutenção](MANUTENCAO.md)
 
