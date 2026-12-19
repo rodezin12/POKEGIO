@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+bt="$ANDROID_HOME/build-tools/35.0.0"
+api="$ANDROID_HOME/platforms/android-35/android.jar"
+if [[ ! -x "$bt/aapt2" ]]; then bt=$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -type d -name '[0-9]*' | sort -V | tail -1); fi
+mkdir -p work/{classes,gen,dex}
+"$bt/aapt2" compile --dir work/res -o work/res.zip
+"$bt/aapt2" link -I "$api" --manifest android/AndroidManifest.xml -A work/assets --java work/gen -o work/base.apk work/res.zip
+javac -encoding UTF-8 -source 8 -target 8 -classpath "$api" -d work/classes android/Main.java work/gen/br/com/pokegio/live/R.java
+jar cf work/classes.jar -C work/classes .
+"$bt/d8" --lib "$api" --min-api 26 --output work/dex work/classes.jar
+zip -q -j work/base.apk work/dex/classes.dex
+"$bt/zipalign" -f -p 4 work/base.apk work/aligned.apk
+# Uma atualização do guia nunca altera a identidade da instalação.
+if [[ -f previous/POKEGIO-Android.apk && -z "${ANDROID_KEYSTORE_B64:-}" ]]; then
+  cp previous/POKEGIO-Android.apk dist/POKEGIO-Android.apk
+  echo 'Mantida a assinatura da primeira instalação. O guia é atualizado pela rede.'
+else
+  keyfile="$(mktemp -d)/signing.p12"
+  trap 'rm -f "$keyfile"' EXIT
+  if [[ -n "${ANDROID_KEYSTORE_B64:-}" ]]; then
+    printf '%s' "$ANDROID_KEYSTORE_B64" | base64 -d > "$keyfile"
+    test -n "$STORE_PASSWORD"
+  else
+    export STORE_PASSWORD="$(openssl rand -hex 30)"
+    keytool -genkeypair -alias pokegio -keystore "$keyfile" -storetype PKCS12 -storepass:env STORE_PASSWORD -keyalg RSA -keysize 3072 -validity 10950 -dname 'CN=POKEGIO' -noprompt
+  fi
+  "$bt/apksigner" sign --ks "$keyfile" --ks-pass env:STORE_PASSWORD --ks-key-alias pokegio --out dist/POKEGIO-Android.apk work/aligned.apk
+fi
+"$bt/apksigner" verify --verbose --print-certs dist/POKEGIO-Android.apk
+"$bt/zipalign" -c -p 4 dist/POKEGIO-Android.apk
+"$bt/aapt" dump badging dist/POKEGIO-Android.apk | head -n 12 || true
+rm -f dist/*.idsig
+zip -q -j dist/POKEGIO-Android.zip dist/POKEGIO-Android.apk

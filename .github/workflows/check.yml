@@ -1,24 +1,54 @@
-name: Verificar projeto
+name: POKEGIO • testar e publicar
 on:
   push:
     branches: [main]
+    paths: ['app/**', 'android/**', 'shell/**', 'tools/**', 'windows/**', '.github/workflows/check.yml']
   pull_request:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: pokegio-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  verificar:
+  validar:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Conferir ambiente e arquivos
+      - run: node tools/check.mjs
+      - name: Testar PC e tela flutuante no Chrome
         run: |
-          node --version
-          java -version
-          ls "$ANDROID_HOME/build-tools/"
-          ls "$ANDROID_HOME/platforms/"
-          test -s README.md
-          if [ -f tools/check.mjs ]; then node tools/check.mjs; fi
+          npm install --ignore-scripts --prefix work --no-save --no-audit --no-fund playwright-core@1.55.0
+          node tools/browser.mjs
+  publicar:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar versão e recuperar instalação atual
+        run: |
+          node tools/check.mjs
+          if git ls-remote --exit-code origin refs/heads/stable >/dev/null; then
+            git fetch --depth=1 origin refs/heads/stable:refs/remotes/origin/stable
+            mkdir -p previous
+            git show origin/stable:POKEGIO-Android.apk > previous/POKEGIO-Android.apk
+            git show origin/stable:channel.json > previous/channel.json
+            node tools/version.mjs
+          fi
+      - name: Compilar e validar o APK
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.POKEGIO_KEYSTORE_B64 }}
+          STORE_PASSWORD: ${{ secrets.POKEGIO_KEYSTORE_PASSWORD }}
+        run: bash tools/android.sh
+      - name: Publicar pacotes e canal estável
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/publish.sh

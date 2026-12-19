@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POKEGIO</title>
+<!-- POLICY -->
+<style>body{background:#050b16;color:#7febff;font:700 18px system-ui;margin:0}#loading{height:100vh;display:grid;place-items:center}</style></head>
+<body><div id="loading">POKEGIO</div>
+<script type="application/octet-stream" id="bundle">__BUNDLE__</script>
+<script>
+(function(){
+'use strict';
+const ROOT='https://raw.githubusercontent.com/rodezin12/POKEGIO/';
+const BASE='__VERSION__';
+const POLICY=document.querySelector('meta[http-equiv]').outerHTML;
+const original=document.getElementById('bundle').textContent.trim();
+const installed=()=>new TextDecoder().decode(Uint8Array.from(atob(original),c=>c.charCodeAt(0)));
+const enc=new TextEncoder();
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+const version=v=>typeof v==='string'&&/^(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})$/.test(v)?v.split('.').reduce((a,b)=>a*10000+Number(b),0):-1;
+const valid=m=>m&&m.protocol===1&&version(m.version)>=0&&Number.isInteger(m.size)&&m.size>50000&&m.size<12000000&&/^[a-f0-9]{40}$/.test(m.revision)&&/^[a-f0-9]{64}$/.test(m.sha256);
+async function verify(m){
+ if(!valid(m)||typeof m.html!=='string')return false;
+ const buf=enc.encode(m.html);
+ if(buf.length!==m.size||!m.html.includes('<meta name="pokegio-version" content="'+m.version+'">')||!m.html.includes('id="pg-guide"')||!m.html.includes('id="pg-home"')||!m.html.includes('id="clip-data"'))return false;
+ const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',buf));
+ return Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')===m.sha256;
+}
+function storage(value){
+ return new Promise((resolve,reject)=>{
+  const dbReq=indexedDB.open('pokegio-channel-v1',1);
+  dbReq.onupgradeneeded=()=>dbReq.result.createObjectStore('versions');
+  dbReq.onerror=dbReq.onblocked=()=>reject(Error('cache'));
+  dbReq.onsuccess=()=>{
+   const db=dbReq.result,tx=db.transaction('versions',value===undefined?'readonly':'readwrite'),s=tx.objectStore('versions');
+   const task=value===undefined?s.get('active'):value===null?s.delete('active'):s.put(value,'active');
+   tx.oncomplete=()=>{db.close();resolve(task.result)};
+   tx.onerror=tx.onabort=()=>{db.close();reject(Error('cache'))};
+  }
+ })
+}
+async function fetchText(path,max){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+ try{
+  const r=await fetch(ROOT+path,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});
+  if(!r.ok||Number(r.headers.get('Content-Length'))>max)throw Error('download');
+  const a=await r.arrayBuffer();
+  if(a.byteLength>max)throw Error('size');
+  return new TextDecoder('utf-8',{fatal:true}).decode(a);
+ }finally{clearTimeout(timer)}
+}
+let current=BASE,next=null,busy=false,button,last=0,initialTime=Date.now();
+function home(){return !location.hash||location.hash==='#home'}
+function status(s){if(button)button.textContent=s}
+function apply(){
+ if(!next||!home()||document.hidden||Date.now()-initialTime<3300)return;
+ const update=next;next=null;render(update.html,update.version);
+ status('v'+current+' · Atualizado');
+}
+async function check(){
+ if(busy||next){apply();return}
+ last=Date.now();busy=true;status('Buscando atualizações…');
+ try{
+  const m=JSON.parse(await fetchText('stable/channel.json?t='+Math.floor(Date.now()/300000),4096));
+  if(!valid(m))throw Error('channel');
+  if(version(m.version)<=version(current)){status('v'+current+' · Em dia');return}
+  status('Baixando v'+m.version+'…');
+  const html=await fetchText(m.revision+'/app/index.html',m.size);
+  const update={...m,html};
+  if(!await verify(update))throw Error('integrity');
+  await storage(update);
+  next=update;status('v'+m.version+' pronta');
+  setTimeout(apply,Math.max(100,3450-(Date.now()-initialTime)));
+ }catch(e){
+  status('v'+current+' · '+(e.message==='integrity'?'Arquivo recusado':e.message==='cache'?'Sem cache':'Modo offline'));
+ }finally{busy=false}
+}
+function render(html,v){
+ current=v;
+ document.open();
+ document.write(html.replace('<head>','<head>'+POLICY));
+ document.close();
+ const panel=document.getElementById('pg-home');
+ if(!panel||!document.getElementById('pg-dance')||typeof document.getElementById('pg-gym').onclick!=='function'){
+  if(current!==BASE){storage(null).catch(()=>{});render(installed(),BASE)}
+  return
+ }
+ button=document.createElement('button');button.type='button';button.id='pg-channel';
+ button.setAttribute('aria-label','Verificar atualizações do POKEGIO');
+ button.style.cssText='position:absolute;right:9px;top:8px;max-width:52%;padding:7px 10px;z-index:6;min-height:33px;background:#0d1e30;color:#96e6e8;border:1px solid #234054;border-radius:12px;letter-spacing:0;font:600 12px system-ui;';
+ panel.appendChild(button);button.onclick=check;status('v'+current);
+ const sync=()=>{button.hidden=!home()||innerHeight<270;if(next)apply()};
+ window.addEventListener('hashchange',sync);
+ window.addEventListener('resize',sync);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(next)apply();else if(Date.now()-last>300000)check()}});
+ sync()
+}
+async function boot(){
+ let saved;
+ try{
+  const item=await Promise.race([storage(),delay(1700)]);
+  if(item&&version(item.version)>version(BASE)&&await verify(item))saved=item
+ }catch(e){}
+ render(saved?saved.html:installed(),saved?saved.version:BASE);
+ check();
+ setInterval(()=>{if(!document.hidden)check()},900000)
+}
+boot().catch(()=>{document.body.textContent='Não foi possível abrir o guia. Reinicie o POKEGIO.'});
+})();
+</script></body></html>
