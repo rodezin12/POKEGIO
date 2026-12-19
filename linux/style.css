@@ -1,0 +1,39 @@
+window.background {
+  color: #e4f7ff;
+  background-color: #07111e;
+}
+headerbar#topo {
+  background-image: none;
+  background-color: #0d1e30;
+  padding: 2px 5px 2px 10px;
+  min-height: 35px;
+  border: none;
+  border-radius: 11px 11px 0 0;
+  border-bottom: 1px solid #233d51;
+  box-shadow: none;
+  color: #e4f7ff;
+  font-weight: 800;
+  text-shadow: none;
+}
+#topo button {
+  min-width: 30px;
+  min-height: 28px;
+  padding: 1px 4px;
+  margin: 1px;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+  color: #def6ff;
+  font-size: 19px;
+  border-radius: 8px;
+}
+#topo button:checked, #topo button:hover {
+  background-color: #123a4c;
+  border-color: #2c7386;
+  color: #74edfd;
+}
+#topo button.toggle { font-size: 12px; padding: 1px 8px; }
+#topo button:active { background-color: #285969; }
+#topo #fechar:hover { background-color: #87324a; color: white; border-color: #ba4866; }
+window#mini { background-color: #0d1e30; border: 1px solid #44cfe5; }

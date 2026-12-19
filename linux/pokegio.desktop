@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=POKEGIO
+GenericName=Guia de PokeMMO
+Comment=Consulte Gym Rerun e as aberturas de Red
+Exec=pokegio
+Icon=pokegio
+Terminal=false
+Categories=Utility;
+Keywords=PokeMMO;Gym;Rerun;Red;
+StartupNotify=true
+StartupWMClass=Pokegio

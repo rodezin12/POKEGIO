@@ -1,0 +1,74 @@
+name: POKEGIO • Linux
+on:
+  push:
+    branches: [main]
+    paths: ['linux/**', '.github/workflows/linux.yml']
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['POKEGIO • testar e publicar']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: pokegio-linux
+  cancel-in-progress: false
+jobs:
+  compilar:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verificar o guia e preparar o Linux
+        run: |
+          node tools/check.mjs
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev libglib2.0-bin desktop-file-utils rpm xvfb xauth dbus-x11 openbox xdotool
+      - name: Gerar DEB, RPM e pasta portátil
+        run: bash linux/build.sh
+      - name: Instalar no Ubuntu e testar GTK, WebKit, GitHub e modo offline
+        run: |
+          sudo apt-get install -y ./out/POKEGIO-Linux-x86_64.deb
+          cmp /usr/bin/pokegio work/linux/pokegio
+          timeout 165s dbus-run-session -- xvfb-run -a -s '-screen 0 1280x1024x24' bash linux/test.sh
+      - name: Instalar o RPM e conferir as bibliotecas no Fedora
+        run: docker run --rm -v "$PWD:/src:ro" -w /src registry.fedoraproject.org/fedora:44 bash linux/fedora.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-x86-64
+          path: |
+            out/*
+            dist/channel.json
+          if-no-files-found: error
+          retention-days: 7
+  publicar:
+    needs: compilar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-x86-64
+      - name: Anexar os pacotes à versão estável e verificar os downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/contents/channel.json?ref=stable" --jq '.content' | base64 -d > stable.json
+          jq -e --slurpfile src dist/channel.json '(.latest // .) | .version == $src[0].version and .sha256 == $src[0].sha256' stable.json
+          tag=v$(jq -r .version dist/channel.json)
+          gh release view "$tag" -R "$GITHUB_REPOSITORY" --json url --jq .url
+          (cd out && sha256sum -c SHA256SUMS-Linux.txt)
+          gh release upload "$tag" out/POKEGIO-Linux-x86_64.{deb,rpm,tar.gz} out/SHA256SUMS-Linux.txt -R "$GITHUB_REPOSITORY" --clobber
+          mkdir verify
+          cd verify
+          for file in POKEGIO-Linux-x86_64.{deb,rpm,tar.gz} SHA256SUMS-Linux.txt; do
+            curl -fsSL --retry 4 --retry-all-errors -o "$file" "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$file"
+          done
+          cmp SHA256SUMS-Linux.txt ../out/SHA256SUMS-Linux.txt
+          sha256sum -c SHA256SUMS-Linux.txt

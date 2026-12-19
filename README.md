@@ -1,6 +1,6 @@
 # POKEGIO
 
-Guia de PokeMMO da Lobos Brancos Guild para Android e Windows. Inclui os 33 ginásios de **Delibird’s Starry Dance** e as estratégias de **Red · Colored**.
+Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance** e as estratégias de **Red · Colored**.
 
 ## Downloads
 
@@ -8,7 +8,17 @@ Guia de PokeMMO da Lobos Brancos Guild para Android e Windows. Inclui os 33 gin�
 | --- | --- |
 | Android 8 ou superior | [Instalar o APK](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android.apk) · [APK em ZIP](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android.zip) |
 | Windows x64 | [Baixar ZIP com o executável](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Windows-x64.zip) |
+| Ubuntu, Linux Mint ou Debian x86_64 | [Instalar o DEB](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Linux-x86_64.deb) |
+| Fedora x86_64 | [Instalar o RPM](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Linux-x86_64.rpm) |
+| Linux x86_64 sem instalação | [Extrair o TAR.GZ](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Linux-x86_64.tar.gz) · [SHA-256](https://github.com/rodezin12/POKEGIO/releases/latest/download/SHA256SUMS-Linux.txt) |
 | Navegador | [Baixar guia HTML](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO.html) |
+
+**Linux.** Abra o pacote da sua distribuição com o instalador de aplicativos, clique em **Instalar** e procure **POKEGIO** no menu de aplicativos. Se preferir o terminal, abra-o na pasta do download e use `sudo apt install ./POKEGIO-Linux-x86_64.deb` no Ubuntu, Mint ou Debian, ou `sudo dnf install ./POKEGIO-Linux-x86_64.rpm` no Fedora.
+
+- Arraste o topo para mover e as bordas para redimensionar. A janela guarda o tamanho. **Fixar** pede ao sistema que mantenha o guia acima das outras janelas.
+- Use **−** para recolher o guia. Arraste o ícone para movê-lo ou clique para voltar. No Wayland, a posição e a sobreposição dependem do ambiente gráfico.
+- O pacote portátil usa GTK 3 e WebKitGTK 4.1. Extraia a pasta e abra **POKEGIO**. A cópia **POKEGIO.html** funciona no navegador e tem progresso próprio.
+- O programa recebe as atualizações do guia pelo GitHub. Para mudanças na janela nativa, instale o novo pacote da distribuição.
 
 **Windows.** Extraia o ZIP inteiro e abra o POKEGIO.exe. Mantenha o HTML na mesma pasta. O executável usa o Microsoft Edge WebView2 e não tem certificado de editor. Se você já tem a janela 1.5, pode substituir apenas o POKEGIO.html na mesma pasta após guardar a cópia anterior.
 
