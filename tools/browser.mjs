@@ -72,7 +72,7 @@ for(const android of [false,true]){
  assert.equal(await p.locator('#routePos').textContent(),'2 de 33','retomar após saída parcial');
  await p.locator('#place0').click();
  await p.locator('#done').click();
- const variations=[3,3,1,2,1,1,1,2,1,2,2,1,1,0,1,1,1,0,0,4,1,0,1,0,3,1,4,3,2,3,2,2,1];
+ const variations=[3,3,1,2,1,1,1,2,1,2,2,1,1,0,1,1,2,0,0,4,1,0,1,0,3,1,4,3,2,3,2,2,1];
  let total=0;
  for(let i=0;i<33;i++){
   assert.equal(await p.locator('#routePos').textContent(),(i+1)+' de 33');
@@ -80,6 +80,7 @@ for(const android of [false,true]){
   const buttons=p.locator('#rngPlans [data-rng]'),panel=p.locator('#rngPanel');
   assert.equal(await buttons.count(),variations[i]?variations[i]+1:0,'opções em '+i);
   assert.match(await panel.textContent(),/Estratégia padrão/);
+  if(i===16)assert.deepEqual(await buttons.allTextContents(),['Padrão','Torterra','Sableye']);
   if(i===0)assert.deepEqual(await buttons.evaluateAll(bs=>bs.map(b=>b.getAttribute('aria-label'))),['Padrão','Mamoswine','Walrein ou Glalie','Froslass']);
   for(let j=1;j<=variations[i];j++){
    const choice=buttons.nth(j);
