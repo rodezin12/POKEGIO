@@ -29,8 +29,19 @@ for(const android of [false,true]){
  await p.goto(target);
  await p.locator('#pg-channel').filter({hasText:'Em dia'}).waitFor();
  await p.locator('#pg-gym').click();await p.locator('#pg-dance').click();
- await p.locator('#pg-star [data-mon="2"]').click();
- assert.match(await p.locator('#pg-star .gs-info').innerText(),/Neutralizing Gas/);
+ // Compare both team views with the first item swap in the route.
+ const starters=[['Weezing','Choice Scarf','Cachecol Escolha'],['Blastoise','Choice Specs','Óculos Escolha']];
+ for(const [name,item,pt] of starters){
+  await p.locator('#pg-star [data-mon]').filter({hasText:name}).click();
+  const first=p.locator('#pg-star .gs-pair>div').first();
+  assert.equal(await first.locator('span').textContent(),'Item inicial');
+  assert.equal(await first.locator('b').textContent(),item);
+  await p.locator('#pg-star [data-l="pt"]').click();
+  assert.equal(await first.locator('b').textContent(),pt);
+  await p.locator('#pg-star [data-l="en"]').click();
+  const drawer=p.locator('.box-team .poke-card').filter({hasText:name});
+  assert.equal(await drawer.locator('.poke-field').first().locator('span').textContent(),item);
+ }
  await p.locator('#pg-star [data-start]').click();
  await p.locator('#pg-guide').waitFor();
  assert.equal(await p.locator('#tabs button').count(),33);
@@ -44,6 +55,29 @@ for(const android of [false,true]){
  mode='offline';await p.reload();await p.locator('body[data-updated=yes]').waitFor();
  assert.equal(await p.evaluate(()=>localStorage.getItem('pg-current')),'1');
  await p.locator('#pg-gym').click();await p.locator('#pg-dance').click();await p.locator('#pg-star [data-start]').click();await p.locator('#pg-guide').waitFor();
+ await p.locator('#place0').click();
+ await p.locator('#done').click();
+ for(let i=0;i<33;i++){
+  assert.equal(await p.locator('#routePos').textContent(),(i+1)+' de 33');
+  const next=p.locator('#next');
+  if(i===1||i===3){
+   const expected=i===1?'Choice Scarf → Choice Band':'Choice Specs → Choice Scarf';
+   assert((await p.locator('#content .exitStep').textContent()).includes(expected));
+  }
+  assert(await next.isEnabled());
+  if(i===32){
+   assert.equal(await next.textContent(),'Fim da rota');
+   assert.equal(await p.locator('#content .cityHead h2').textContent(),'Pastoria');
+  }
+  await next.click();
+ }
+ await p.locator('#pg-gym').waitFor();
+ assert(await p.locator('#pg-red').isVisible());
+ assert(await p.locator('#pg-guide').isHidden());
+ assert.equal(await p.evaluate(()=>location.hash),'#home');
+ assert.equal(await p.evaluate(()=>localStorage.getItem('pg-last')),'#home');
+ assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('pmmodone'))[0]),true);
+ console.log('OK: itens iniciais, trocas de Ecruteak e Cianwood, Fim da rota, menu principal e marcações.');
  console.log(android?'Android simulado':'PC file:', 'OK: 33 ginásios, Red, integridade, nova versão, modo offline e progresso.');
  await ctx.close();
 }
