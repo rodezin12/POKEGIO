@@ -23,7 +23,7 @@ Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 
 
 **Windows.** Extraia o ZIP inteiro e abra o POKEGIO.exe. Mantenha o HTML na mesma pasta. O executável usa o Microsoft Edge WebView2 e não tem certificado de editor. Se você já tem a janela 1.5, pode substituir apenas o POKEGIO.html na mesma pasta após guardar a cópia anterior.
 
-**Android.** Se já usa o Flex ou a edição 1.7, mantenha o aplicativo instalado e toque em **Atualizar** no menu para preservar seu progresso. Em uma instalação nova, o Flex precisa de conexão para obter o guia atualizado. Aguarde a primeira sincronização no menu e aceite a atualização. O **POKEGIO Offline** já vem com o guia 1.11.0 e pode ser aberto sem conexão desde a primeira vez. Tem armazenamento próprio, separado do Flex. Ambos recebem os próximos avisos de atualização quando houver internet. Para usar a janela flutuante, permita a sobreposição.
+**Android.** Se já usa o Flex ou a edição 1.7, mantenha o aplicativo instalado e toque em **Atualizar** no menu para preservar seu progresso. Em uma instalação nova, o Flex precisa de conexão para obter o guia atualizado. Aguarde a primeira sincronização no menu e aceite a atualização. O **POKEGIO Offline** já vem com o guia 1.11.0 e pode ser aberto sem conexão desde a primeira vez. Tem armazenamento próprio, separado do Flex. Para receber o guia 1.11.1 no Flex ou no Offline, conecte-se à internet e toque em **Atualizar**. Depois, o guia atualizado funciona sem conexão. Para usar a janela flutuante, permita a sobreposição.
 
 - Arraste a barra pelo lado esquerdo para mover a janela.
 - Toque em **Tamanho** e use **−** ou **+**. Para ajustar largura e altura separadamente, puxe o canto azul. Toque em **OK** para terminar. Você também pode arrastar o próprio botão **Tamanho**.
@@ -32,7 +32,7 @@ Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 
 
 ## Calculadora de dano
 
-Toque em **Calculadora** ao lado de **MENU**. Escolha o atacante e o defensor e ajuste o nível de cada um. Em **Atributos, habilidade e item**, selecione a natureza, a habilidade e o item. Cada lado tem até 510 EVs. O contador mostra quantos você já distribuiu.
+Toque em **Calculadora de dano** ao lado de **MENU**. Escolha o atacante e o defensor e ajuste o nível de cada um. Em **Atributos, habilidade e item**, selecione a natureza, a habilidade e o item. Cada lado tem até 510 EVs. O contador mostra quantos você já distribuiu.
 
 Escolha o golpe, o clima e, se necessário, marque **Crítico**. A faixa mostra o dano mínimo e máximo contra um defensor com HP cheio. O trecho mais claro da barra representa o mínimo e a extensão indica até onde o dano pode chegar. **Inverter** troca os dois Pokémon com seus atributos e mantém o golpe, o clima e a opção de crítico.
 
@@ -42,7 +42,9 @@ Os resultados usam as regras de batalhas individuais da Geração V (Black/White
 
 ## Gym Rerun
 
-Abra **Delibird’s Starry Dance** e toque em **Itens da run** para conferir as quantidades. O inventário cobre uma rota inteira desde Mahogany. Com a equipe montada, separe uma Choice Band, uma Choice Scarf e a reserva de consumíveis. O guia calcula a reserva por tipo de item e por ginásio. A quantidade usada depende das RNGs.
+Abra **Delibird’s Starry Dance** e toque em **Itens da run** para conferir as quantidades. O inventário cobre uma rota inteira desde Mahogany. Com a equipe montada, separe uma Choice Band, uma Choice Scarf e a reserva de consumíveis. A quantidade de itens X usada depende das RNGs.
+
+Separe **2 Leppa Berries** para a rota completa. Depois de **Castelia**, use uma no **Vanilluxe** para recuperar os PPs de **Blizzard** antes de seguir para **Opelucid**. Em **Mistralton**, use a outra no **Blastoise** para recuperar os PPs de **Water Spout**.
 
 Ao tocar em **Iniciar run**, escolha **Padrão** ou o adversário na lista vertical. A tela mostra só a estratégia selecionada, os turnos e os avisos daquela batalha. A seta ao lado do nome volta à mesma opção na lista. Os ginásios com uma única estratégia abrem direto nos turnos.
 

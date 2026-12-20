@@ -62,6 +62,7 @@ export async function testDamage(browser,overlay){
  const L=id=>page.locator('#damagePanel #'+id);
  const home=page.locator('#pg-home:not(.starting) #pg-calc:enabled');
  await home.waitFor();
+ assert.equal(await home.textContent(),'Calculadora de dano');
  const dimensions=[[200,130],[224,214],[267,402],[280,214],[318,244],[320,450],[360,740],[390,844],[412,915],[844,390],[640,320],[768,1024],[1366,768],[1920,1080]];
  const problems=[];
  for(const [width,height] of dimensions){
@@ -69,7 +70,9 @@ export async function testDamage(browser,overlay){
   const bounds=await page.evaluate(()=>{
    const rect=id=>document.getElementById(id).getBoundingClientRect();
    const c=rect('pg-calc'),title=rect('pg-title'),g=rect('pg-gym'),r=rect('pg-red');
-   return {title:title.width>0&&title.right<=c.left&&title.bottom>=c.top,inside:c.top>=0&&c.right<=innerWidth+1&&g.left>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&c.bottom<=g.top,tiles:g.width===r.width&&g.height===r.height&&c.width>c.height,coords:[c.x,c.y,c.width,c.height,g.x,r.right,r.bottom]};
+   const label=document.querySelector('#pg-calc span').getBoundingClientRect();
+   const fits=label.left>=c.left&&label.right<=c.right&&label.top>=c.top&&label.bottom<=c.bottom;
+   return {title:title.width>0&&c.left-title.right>=11.5&&title.bottom>=c.top,inside:fits&&title.left>=0&&c.top>=0&&c.right<=innerWidth+1&&g.left>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&c.bottom<=g.top,tiles:g.width===r.width&&g.height===r.height&&c.width>c.height,coords:[c.x,c.y,c.width,c.height,g.x,r.right,r.bottom]};
   });
   if(!bounds.title||!bounds.inside||!bounds.tiles)problems.push([width,height,'menu',bounds]);
  }
