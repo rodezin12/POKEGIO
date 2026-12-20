@@ -19,13 +19,17 @@ jobs:
         run: |
           set -euo pipefail
           url='https://github.com/rodezin12/POKEGIO/releases/latest/download'
-          for file in POKEGIO-Android.apk POKEGIO-Android.zip POKEGIO-Windows-x64.zip POKEGIO.html SHA256SUMS.txt; do
+          for file in POKEGIO-Android-Offline.apk POKEGIO-Android.apk POKEGIO-Android.zip POKEGIO-Windows-x64.zip POKEGIO.html SHA256SUMS.txt; do
             curl -fsSL --retry 3 --retry-all-errors --retry-delay 4 --max-time 60 "$url/$file" -o "$file"
           done
           sha256sum -c SHA256SUMS.txt
           unzip -p POKEGIO-Android.zip POKEGIO-Android.apk | cmp - POKEGIO-Android.apk
           unzip -p POKEGIO-Windows-x64.zip POKEGIO.html | cmp - POKEGIO.html
           unzip -p POKEGIO-Android.apk assets/index.html > mobile.html
+          unzip -p POKEGIO-Android-Offline.apk assets/index.html > offline.html
+          if grep -Fq "const BASE='1.11.0';" POKEGIO.html; then
+            cmp offline.html POKEGIO.html
+          fi
       - name: Verificar a versão publicada partindo de uma cópia antiga
         run: |
           npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.55.0
@@ -65,6 +69,11 @@ jobs:
               await p.reload();
               await p.waitForFunction(()=>/^v[1-9].*offline/.test(document.querySelector('#pg-channel')?.textContent||''),null,{timeout:20000});
               assert.equal(await meta.getAttribute('content'),targetVersion);
+              await p.locator('#pg-calc').click();
+              await p.locator('#damagePanel #output').waitFor();
+              assert.equal(await p.locator('#damagePanel #damage').textContent(),'138 – 164 de 187 HP');
+              await p.locator('#damagePanel #back').click();
+              console.log('Calculadora disponível offline após atualização do guia',targetVersion);
               await p.locator('#pg-gym').click();
               await p.locator('#pg-dance').click();
               await p.locator('[data-start]').click();
