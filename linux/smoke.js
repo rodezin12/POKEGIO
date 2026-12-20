@@ -18,7 +18,7 @@ try {
       if (offline) {
         check(localStorage.getItem('pg-current') === '1', 'Progresso ao reiniciar');
         check(localStorage.getItem('linux-test') === 'saved', 'Armazenamento local');
-        return go('#pg-gym', 1);
+        return go('#pg-calc',20);
       }
       if (!has('#pg-check','Em dia')) return 'WAIT GitHub ' + q('#pg-check').textContent;
       localStorage.setItem('linux-test','saved');
@@ -32,7 +32,24 @@ try {
       return 'PASS GitHub e WebCrypto';
     case -1: return 'WAIT IndexedDB';
     case -2: throw Error('IndexedDB indisponível');
-    case 10: return go('#pg-gym',1);
+    case 10: return go('#pg-calc',20);
+    case 20: {
+      const root=q('#damagePanel')?.shadowRoot;
+      if(!visible('#damagePanel')||!root) return 'WAIT calculadora';
+      const field=id=>root.getElementById(id);
+      check(field('damage').textContent==='138 – 164 de 187 HP','Dano contra Metagross');
+      check(field('percent').textContent==='73,8% – 87,7%','Porcentagem');
+      check(field('sheet').scrollWidth<=field('sheet').clientWidth+1,'Largura da calculadora');
+      const button=root.querySelector('.editStats');
+      button.click();
+      check(button.parentElement.open&&button.offsetHeight>=46,'Atributos');
+      field('swap').click();
+      check(field('a').value==='Metagross'&&field('d').value==='Garchomp','Inverter');
+      field('back').click();
+      window.phase=21;
+      return 'PASS calculadora WebKit '+(offline?'offline':'online');
+    }
+    case 21: return go('#pg-gym',1);
     case 1: return go('#pg-dance',2);
     case 2:
       if (!visible('#pg-star [data-start]')) return 'WAIT time';

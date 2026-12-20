@@ -40,3 +40,37 @@ test "$(identity dist/POKEGIO-Android.apk)" = "$target"
 "$bt/aapt" dump badging dist/POKEGIO-Android.apk | head -n 12 || true
 rm -f dist/*.idsig
 zip -q -j dist/POKEGIO-Android.zip dist/POKEGIO-Android.apk
+
+# O Flex legado mantém a assinatura e as preferências. Para a primeira
+# instalação sem rede, distribua também o mesmo guia em uma identidade isolada.
+offline=dist/POKEGIO-Android-Offline.apk
+if git cat-file -e origin/stable:POKEGIO-Android-Offline.apk 2>/dev/null; then
+  git show origin/stable:POKEGIO-Android-Offline.apk > "$offline"
+  echo 'Preservada a instalação Offline. Novos guias chegam pelo canal do aplicativo.'
+else
+  sed -e 's/br.com.pokegio.flex/br.com.pokegio.offline/' \
+      -e 's/android:name="\.Main/android:name="br.com.pokegio.flex.Main/g' \
+      -e 's/POKEGIO Flex/POKEGIO Offline/' \
+      -e 's/android:versionCode="180"/android:versionCode="11100"/' \
+      -e "s/android:versionName=\"1.8.0\"/android:versionName=\"$(cat work/version)\"/" \
+      android/AndroidManifest.xml > work/offline.xml
+  "$bt/aapt2" link -I "$api" --manifest work/offline.xml -A work/assets -o work/offline.apk work/res.zip
+  zip -q -j work/offline.apk work/dex/classes.dex
+  "$bt/zipalign" -f -p 4 work/offline.apk work/offline-aligned.apk
+  (
+    temp="$(mktemp -d)"
+    trap 'rm -f "$temp/offline.p12"; rmdir "$temp"' EXIT
+    export OFFLINE_PASSWORD="$(openssl rand -hex 30)"
+    keytool -genkeypair -alias pokegio -keystore "$temp/offline.p12" -storetype PKCS12 -storepass:env OFFLINE_PASSWORD -keyalg RSA -keysize 3072 -validity 10950 -dname 'CN=POKEGIO Offline' -noprompt
+    "$bt/apksigner" sign --ks "$temp/offline.p12" --ks-pass env:OFFLINE_PASSWORD --ks-key-alias pokegio --out "$offline" work/offline-aligned.apk
+  )
+  unzip -p "$offline" assets/index.html | cmp - dist/POKEGIO.html
+  unzip -p "$offline" classes.dex | cmp - work/dex/classes.dex
+  echo "Guia integrado ao APK Offline e classes conferidas."
+fi
+rm -f "$offline.idsig"
+test "$(identity "$offline")" = "br.com.pokegio.offline:11100"
+"$bt/apksigner" verify --verbose "$offline"
+"$bt/zipalign" -c -p 4 "$offline"
+"$bt/aapt" dump badging "$offline" > work/offline-badging.txt
+grep -F "launchable-activity: name='br.com.pokegio.flex.Main'" work/offline-badging.txt

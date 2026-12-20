@@ -1,3 +1,4 @@
+import {testDamage} from './damage.mjs';
 import {chromium} from '../work/node_modules/playwright-core/index.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -8,6 +9,7 @@ const guide=fs.readFileSync('app/index.html','utf8');
 const base=JSON.parse(fs.readFileSync('dist/channel.json'));
 const browser=await chromium.launch({channel:'chrome',headless:true});
 try{
+for(const overlay of [false,true])await testDamage(browser,overlay);
 for(const android of [false,true]){
  const ctx=await browser.newContext({viewport:android?{width:318,height:244}:{width:478,height:921},reducedMotion:'reduce'});
  const p=await ctx.newPage();
