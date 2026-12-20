@@ -25,12 +25,12 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "O menu agora separa os guias das calculadoras. A Calculadora de dano e a nova Calculadora de IV ficam lado a lado em janelas altas e se ajustam ao espaço na janela flutuante.
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Elite 4 · Escolha o treinador na lista e depois toque no Pokémon inicial. Os ícones e os nomes aparecem em quadrados arredondados, três por linha, sem os contadores.
 
-Elite 4 · Abra DingXianYou, confira a equipe e selecione região, treinador e Pokémon inicial. As listas mostram os retratos dos treinadores e os ícones de 221 Pokémon e formas. Das 622 opções de abertura, três rotas estão em teste e duas ainda não têm estratégia confirmada.
+Android · Instale o POKEGIO Janela para usar os novos controles. Arraste os cantos inferiores para mudar a largura e a altura ou puxe o centro da borda para ajustar só a altura. O quadrado entre − e × maximiza a janela sobre o jogo. Toque de novo para restaurar o tamanho e a posição.
 
-Calculadora de IV · Simule um cruzamento ou planeje um breed de 2 a 6 IVs. Consulte a árvore de cruzamentos e informe os preços para estimar o custo em Pokéyens.
+Os links de APK normal e Offline entregam o mesmo aplicativo com o guia 1.13.0 incluído. Basta instalar um. A nova edição tem progresso próprio. Mantenha o Flex ou Offline antigo para preservar seus dados. Neles, o botão Atualizar traz a grade da Elite 4 e mantém os controles antigos.
 
-Para manter seu progresso, abra o menu com internet e toque em Atualizar. Os APKs Flex e Offline mantêm as assinaturas originais. O APK Offline inclui o guia 1.11.0 e precisa de uma conexão para baixar o guia 1.12.0. Depois, você pode consultar o guia sem internet." --latest dist/POKEGIO* dist/SHA256SUMS.txt
+Windows e Linux · Use Atualizar no menu para receber o novo guia." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
 gh release view "$tag" --json url,assets --jq '.url, (.assets[] | [.name,.size] | @tsv)'

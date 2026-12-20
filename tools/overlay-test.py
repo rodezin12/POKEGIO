@@ -1,0 +1,119 @@
+"""Exercita a janela real em um emulador Android descartável do CI."""
+import os
+import re
+import subprocess
+import time
+
+serial = os.environ["ANDROID_SERIAL"]
+if not serial.startswith("emulator-"):
+    raise RuntimeError("Use um emulador de testes")
+package = "br.com.pokegio.janela"
+
+
+def adb(*args):
+    return subprocess.check_output(["adb", "-s", serial, *map(str, args)], text=True, timeout=45).strip()
+
+
+def shell(*args):
+    return adb("shell", *args)
+
+
+def window():
+    dump = shell("dumpsys", "window", "windows")
+    for entry in re.split(r"(?m)^\s*Window #\d+ ", dump):
+        if package not in entry or "APPLICATION_OVERLAY" not in entry:
+            continue
+        match = re.search(r"\b(?:mFrame|frame)=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]", entry)
+        if match:
+            x, y, right, bottom = map(int, match.groups())
+            if right > x and bottom > y:
+                return x, y, right - x, bottom - y
+    return None
+
+
+def wait_for(label, condition, timeout=10):
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        time.sleep(0.75)
+        rect = window()
+        if condition(rect):
+            print(label, rect, flush=True)
+            return rect
+    raise AssertionError((label, rect))
+
+
+def swipe(x, y, dx, dy):
+    shell("input", "swipe", x, y, x + dx, y + dy, 480)
+
+
+def title(rect, button):
+    x, y, w, _ = rect
+    shell("input", "tap", x + w - (22 + 44 * button) * 2, y + 40)
+
+
+def run():
+    print(shell("wm", "size"), shell("wm", "density"))
+    for key in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
+        shell("settings", "put", "global", key, 0)
+    # O launcher do Pixel normalmente bloqueia a orientação em retrato.
+    shell("wm", "fixed-to-user-rotation", "enabled")
+    shell("wm", "set-ignore-orientation-request", "true")
+    shell("wm", "user-rotation", "lock", 0)
+    shell("wm", "dismiss-keyguard")
+    print(adb("install", "-r", "dist/POKEGIO-Android.apk"))
+    shell("appops", "set", package, "SYSTEM_ALERT_WINDOW", "allow")
+    # A tela de permissões do sistema pode ocultar sobreposições.
+    shell("input", "keyevent", "KEYCODE_HOME")
+    time.sleep(3)
+    shell("am", "start", "-W", "-n", package + "/.Main")
+    initial = wait_for("Sobreposição inicial", lambda b: b and b[2] >= 400, 35)
+    time.sleep(6)
+    x, y, w, h = initial
+    swipe(x + w - 38, y + h - 24, -76, -88)
+    right = wait_for("Canto direito", lambda b: b and b[:2] == (x, y) and b[2] < w - 40 and b[3] < h - 45)
+    x, y, w, h = right
+    swipe(x + 38, y + h - 24, -50, 60)
+    left = wait_for("Canto esquerdo", lambda b: b and b[0] < x - 20 and b[0] + b[2] == x + w and b[3] > h + 25)
+    x, y, w, h = left
+    swipe(x + w // 2, y + h - 24, 20, -80)
+    regular = wait_for("Altura", lambda b: b and b[:3] == left[:3] and b[3] < h - 40)
+    title(regular, 1)
+    full = wait_for("Maximizada", lambda b: b and b[2] >= 700 and b[3] >= 1200)
+    title(full, 2)
+    icon = wait_for("Minimizada", lambda b: b and b[2:] == (108, 108))
+    shell("input", "tap", icon[0] + 54, icon[1] + 54)
+    wait_for("Reaberta em tela cheia", lambda b: b == full)
+    title(full, 1)
+    wait_for("Posição e tamanho restaurados", lambda b: b == regular)
+    title(regular, 1)
+    wait_for("Maximizada de novo", lambda b: b == full)
+    shell("wm", "user-rotation", "lock", 1)
+    wide = wait_for("Tela cheia em paisagem", lambda b: b and b[2] >= 1200 and b[3] >= 500, 20)
+    time.sleep(1)
+    title(wide, 1)
+    landscape = wait_for("Janela em paisagem", lambda b: b and b[0] > 600 and 395 <= b[2] < 700)
+    x, y, w, h = landscape
+    swipe(x + 38, y + h - 24, -90, -39)
+    changed = wait_for("Ajuste em paisagem", lambda b: b and b[2] > w + 55 and b[3] < h)
+    shell("wm", "user-rotation", "lock", 0)
+    wait_for("Retrato salvo", lambda b: b == regular, 20)
+    shell("wm", "user-rotation", "lock", 1)
+    wait_for("Paisagem salva", lambda b: b == changed, 20)
+    shell("wm", "user-rotation", "lock", 0)
+    wait_for("Retrato restaurado", lambda b: b == regular, 20)
+    time.sleep(1)
+    title(regular, 0)
+    wait_for("Janela fechada", lambda b: b is None)
+
+
+try:
+    run()
+except Exception:
+    for entry in re.split(r"(?m)^\s*Window #\d+ ", shell("dumpsys", "window", "windows")):
+        if package in entry and "APPLICATION_OVERLAY" in entry:
+            print(entry[:3800])
+    print("\n".join(line for line in shell("dumpsys", "input").splitlines()
+                    if package in line or "FocusedWindow" in line or "touchableRegion=" in line)[:3700])
+    print("\n".join(line for line in adb("logcat", "-d").splitlines()
+                    if package in line or "AndroidRuntime: FATAL" in line or "InputDispatcher" in line)[-2300:])
+    raise

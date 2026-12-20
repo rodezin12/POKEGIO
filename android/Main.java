@@ -1,4 +1,4 @@
-package br.com.pokegio.flex;
+package br.com.pokegio.janela;
 
 import android.app.*;
 import android.content.*;
@@ -9,6 +9,9 @@ import android.net.Uri;
 import android.os.*;
 import android.provider.Settings;
 import android.util.DisplayMetrics;
+import android.hardware.display.DisplayManager;
+import br.com.pokegio.janela.PanelSize.Box;
+import br.com.pokegio.janela.PanelSize.Handle;
 import android.view.*;
 import android.webkit.*;
 import android.widget.*;
@@ -49,7 +52,7 @@ public class Main extends Activity {
   LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);
   int p=dp(this,18);box.setPadding(p,p,p,p);box.setBackgroundColor(0xff081523);
   box.addView(text(this,"POKEGIO",25));
-  TextView tip=text(this,"Para usar o guia sobre o jogo, ative a janela flutuante. Arraste o título para mover. Toque em Tamanho para usar − ou + ou arraste o canto azul.",15);
+  TextView tip=text(this,"Para usar o guia sobre o jogo, ative a janela flutuante. Arraste o título para mover e os cantos inferiores para redimensionar. O quadrado entre − e × maximiza ou restaura a janela.",15);
   tip.setPadding(0,p,0,p);box.addView(tip);
   Button enable=new Button(this);enable.setText("Ativar janela flutuante");box.addView(enable);
   Button skip=new Button(this);skip.setText("Abrir sem sobreposição");box.addView(skip);
@@ -75,9 +78,12 @@ public class Main extends Activity {
   WindowManager wm;WindowManager.LayoutParams lp;
   LinearLayout panel;FrameLayout shell;ImageView icon;WebView web;
   PanelSize bounds;
-  LinearLayout bar,tools;
-  TextView drag,grip;
-  boolean small,attached;
+  Box window,bubble;
+  TextView drag;
+  View maximize;
+  LinearLayout edge;
+  GradientDrawable background;
+  boolean small,maximized,attached;
   SharedPreferences pref;
   int d(int n){return dp(this,n);}
   @Override public IBinder onBind(Intent i){return null;}
@@ -91,7 +97,12 @@ public class Main extends Activity {
    startForeground(17,new Notification.Builder(this,id).setSmallIcon(R.drawable.icon).setContentTitle("POKEGIO")
     .setContentText("Toque para restaurar o guia.").setContentIntent(open).setOngoing(true)
     .addAction(new Notification.Action.Builder((android.graphics.drawable.Icon)null,"Fechar",quit).build()).build());
-   wm=getSystemService(WindowManager.class);pref=getSharedPreferences("janela",MODE_PRIVATE);
+   Context ui=this;
+   if(Build.VERSION.SDK_INT>=30){
+    Display display=getSystemService(DisplayManager.class).getDisplay(Display.DEFAULT_DISPLAY);
+    ui=createDisplayContext(display).createWindowContext(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,null);
+   }
+   wm=ui.getSystemService(WindowManager.class);pref=getSharedPreferences("janela",MODE_PRIVATE);
   }
   @Override public int onStartCommand(Intent it,int flags,int startId){
    if(!Settings.canDrawOverlays(this)||it==null||"close".equals(it.getAction())){stopSelf();return START_NOT_STICKY;}
@@ -99,104 +110,170 @@ public class Main extends Activity {
    return START_NOT_STICKY;
   }
   void setup(){
-   shell=new FrameLayout(this);GradientDrawable bg=new GradientDrawable();bg.setCornerRadius(d(16));bg.setColor(0xff0a1a2d);bg.setStroke(d(1),0xff33546b);
-   shell.setBackground(bg);shell.setClipToOutline(true);panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);
+   shell=new FrameLayout(this);shell.setMotionEventSplittingEnabled(false);
+   background=new GradientDrawable();background.setColor(0xff0a1a2d);background.setStroke(d(1),0xff33546b);
+   shell.setBackground(background);shell.setClipToOutline(true);
+   panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);
    shell.addView(panel,new FrameLayout.LayoutParams(-1,-1));
-   bar=new LinearLayout(this);
+   LinearLayout bar=new LinearLayout(this);
+   bar.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
    drag=text(this,"⠿  POKEGIO",13);drag.setGravity(Gravity.CENTER_VERTICAL);drag.setPadding(d(10),0,0,0);drag.setSingleLine();
-   drag.setContentDescription("Mover janela");drag.setOnTouchListener(motion(false));
+   drag.setOnTouchListener(motion(Handle.MOVE));
    bar.addView(drag,new LinearLayout.LayoutParams(0,-1,1));
-   TextView minus=text(this,"−",25),close=text(this,"×",24),resize=text(this,"Tamanho",13);
+   TextView minus=text(this,"−",25),close=text(this,"×",24);
    minus.setContentDescription("Minimizar");minus.setOnClickListener(v->collapse(true));
    close.setContentDescription("Fechar");close.setOnClickListener(v->stopSelf());
-   resize.setContentDescription("Tamanho. Toque para ajustar ou arraste para redimensionar.");
-   resize.setTextColor(0xff76edfa);resize.setBackgroundColor(0xff12364a);
-   resize.setOnClickListener(v->sizing(true));resize.setOnTouchListener(motion(true));
-   bar.addView(resize,d(78),-1);bar.addView(minus,d(40),-1);bar.addView(close,d(40),-1);
-   panel.addView(bar,-1,d(38));
-   tools=new LinearLayout(this);tools.setVisibility(View.GONE);
-   addTool("−","Diminuir janela",v->scale(-1));
-   addTool("Padrão","Restaurar tamanho e posição",v->{
-    lp.width=bounds.defaultW;lp.height=bounds.defaultH;
-    lp.x=defaultLeft(lp.width);lp.y=(bounds.screenH-lp.height)/2;layout();remember();
-   });
-   addTool("+","Aumentar janela",v->scale(1));
-   addTool("OK","Concluir ajuste",v->sizing(false));
-   panel.addView(tools,-1,d(38));
+   maximize=new View(this){
+    final Paint stroke=linePaint();
+    @Override protected void onDraw(Canvas c){
+     float x=getWidth()/2f,y=getHeight()/2f,r=d(7);
+     if(maximized){
+      c.translate(-d(2),d(2));
+      c.drawLine(x-r+d(4),y-r,x-r+d(4),y-r-d(4),stroke);
+      c.drawLine(x-r+d(4),y-r-d(4),x+r+d(4),y-r-d(4),stroke);
+      c.drawLine(x+r+d(4),y-r-d(4),x+r+d(4),y+r-d(4),stroke);
+      c.drawLine(x+r+d(4),y+r-d(4),x+r,y+r-d(4),stroke);
+     }
+     c.drawRoundRect(x-r,y-r,x+r,y+r,d(2),d(2),stroke);
+    }
+   };
+   maximize.setFocusable(true);
+   maximize.setOnClickListener(v->{maximized=!maximized;showMode();});
+   bar.addView(minus,d(44),-1);bar.addView(maximize,d(44),-1);bar.addView(close,d(44),-1);
+   panel.addView(bar,-1,d(PanelSize.BAR_DP));
    web=browser(this,true);panel.addView(web,new LinearLayout.LayoutParams(-1,0,1));
-   // A alça aparece só durante o ajuste e nunca cobre o botão Próximo no uso normal.
-   grip=text(this,"◢",23);grip.setBackgroundColor(0xff15536e);grip.setTextColor(0xff96f5ff);
-   grip.setContentDescription("Arraste o canto para ajustar a largura e a altura");
-   grip.setVisibility(View.GONE);grip.setOnTouchListener(motion(true));
-   shell.addView(grip,new FrameLayout.LayoutParams(d(42),d(42),Gravity.BOTTOM|Gravity.RIGHT));
+   // Borda própria para não interceptar rolagem, links nem o botão Próximo.
+   edge=new LinearLayout(this);edge.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+   edge.addView(grip(Handle.LOWER_LEFT,"Arraste o canto esquerdo para redimensionar"),d(60),-1);
+   edge.addView(grip(Handle.BOTTOM,"Arraste para ajustar a altura"),new LinearLayout.LayoutParams(0,-1,1));
+   edge.addView(grip(Handle.LOWER_RIGHT,"Arraste o canto direito para redimensionar"),d(60),-1);
+   panel.addView(edge,-1,d(PanelSize.EDGE_DP));
    icon=new ImageView(this);icon.setImageResource(R.drawable.icon);icon.setContentDescription("Restaurar POKEGIO");
-   icon.setVisibility(View.GONE);icon.setOnClickListener(v->collapse(false));icon.setOnTouchListener(motion(false));
+   icon.setVisibility(View.GONE);icon.setOnClickListener(v->collapse(false));icon.setOnTouchListener(motion(Handle.MOVE));
    shell.addView(icon,new FrameLayout.LayoutParams(-1,-1));
    lp=new WindowManager.LayoutParams(d(300),d(450),WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
      WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,PixelFormat.TRANSLUCENT);
-   lp.gravity=Gravity.TOP|Gravity.LEFT;readSize();wm.addView(shell,lp);attached=true;
+   lp.gravity=Gravity.TOP|Gravity.LEFT;
+   readSize();wm.addView(shell,lp);attached=true;
   }
-  void addTool(String label,String desc,View.OnClickListener action){
-   boolean middle=label.equals("Padrão");
-   TextView button=text(this,label,label.length()==1?24:13);
-   button.setContentDescription(desc);button.setTextColor(0xff85f1ff);
-   button.setOnClickListener(action);
-   tools.addView(button,new LinearLayout.LayoutParams(0,-1,middle?1.7f:1f));
+  Paint linePaint(){
+   Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);p.setColor(0xff84e8fa);
+   p.setStrokeWidth(d(2));p.setStrokeCap(Paint.Cap.ROUND);p.setStyle(Paint.Style.STROKE);return p;
   }
-  void sizing(boolean edit){
-   bar.setVisibility(edit?View.GONE:View.VISIBLE);
-   tools.setVisibility(edit?View.VISIBLE:View.GONE);
-   grip.setVisibility(edit?View.VISIBLE:View.GONE);
-  }
-  void scale(int step){
-   lp.width=bounds.width(lp.width+step*d(20));
-   lp.height=bounds.height(lp.height+step*d(20));
-   layout();remember();
+  View grip(Handle handle,String hint){
+   View v=new View(this){
+    final Paint stroke=linePaint();
+    @Override protected void onDraw(Canvas c){
+     float x=getWidth()/2f,y=getHeight()/2f;
+     if(handle==Handle.BOTTOM){
+      c.drawLine(x-d(16),y,x+d(16),y,stroke);return;
+     }
+     if(handle==Handle.LOWER_RIGHT)c.scale(-1,1,x,y);
+     c.drawLine(d(10),y-d(6),d(22),y+d(6),stroke);
+     c.drawLine(d(18),y-d(6),d(30),y+d(6),stroke);
+    }
+   };
+   v.setContentDescription(hint);v.setOnTouchListener(motion(handle));return v;
   }
   String key(){return bounds.landscape?"l":"p";}
   int defaultLeft(int w){return bounds.landscape?bounds.screenW-w-d(8):(bounds.screenW-w)/2;}
+  // O serviço pode receber a rotação antes de o WindowContext atualizar as
+  // métricas. Espere a orientação certa antes de consultar as preferências.
+  int orientation,framesLeft;
+  final Runnable refreshBounds=()->{if(attached)readSize();};
   void readSize(){
-   DisplayMetrics dm=new DisplayMetrics();wm.getDefaultDisplay().getMetrics(dm);
-   bounds=new PanelSize(dm.widthPixels,dm.heightPixels,dm.density);
+   PanelSize next;
+   DisplayMetrics dm=getResources().getDisplayMetrics();
+   if(Build.VERSION.SDK_INT>=30){
+    WindowMetrics metrics=wm.getCurrentWindowMetrics();
+    Rect screen=metrics.getBounds();
+    int types=WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout();
+    lp.setFitInsetsTypes(types);
+    Insets insets=metrics.getWindowInsets().getInsetsIgnoringVisibility(types);
+    next=new PanelSize(screen.width()-insets.left-insets.right,screen.height()-insets.top-insets.bottom,dm.density);
+   }else{
+    DisplayMetrics legacy=new DisplayMetrics();wm.getDefaultDisplay().getMetrics(legacy);
+    next=new PanelSize(legacy.widthPixels,legacy.heightPixels,legacy.density);
+   }
+   if(orientation!=Configuration.ORIENTATION_UNDEFINED &&
+      next.landscape!=(orientation==Configuration.ORIENTATION_LANDSCAPE) && framesLeft>0){
+    framesLeft--;shell.postOnAnimation(refreshBounds);return;
+   }
+   bounds=next;
    String k=key();
-   lp.width=small?d(54):bounds.width(pref.getInt(k+"w",bounds.defaultW));
-   lp.height=small?d(54):bounds.height(pref.getInt(k+"h",bounds.defaultH));
-   lp.x=small?pref.getInt(k+"ix",bounds.screenW-d(60)):pref.getInt(k+"x",defaultLeft(lp.width));
-   lp.y=small?pref.getInt(k+"iy",bounds.screenH/2):pref.getInt(k+"y",(bounds.screenH-lp.height)/2);
-   layout();
+   int w=bounds.width(pref.getInt(k+"w",bounds.defaultW)),h=bounds.height(pref.getInt(k+"h",bounds.defaultH));
+   window=bounds.fit(pref.getInt(k+"x",defaultLeft(w)),pref.getInt(k+"y",(bounds.screenH-h)/2),w,h);
+   int size=Math.min(d(54),Math.min(bounds.screenW,bounds.screenH));
+   bubble=new Box(bounds.left(pref.getInt(k+"ix",bounds.screenW-d(60)),size),
+      bounds.top(pref.getInt(k+"iy",bounds.screenH/2),size),size,size);
+   showMode();
   }
   void remember(){
    String k=key();SharedPreferences.Editor e=pref.edit();
-   if(small)e.putInt(k+"ix",lp.x).putInt(k+"iy",lp.y);
-   else e.putInt(k+"x",lp.x).putInt(k+"y",lp.y).putInt(k+"w",lp.width).putInt(k+"h",lp.height);
+   if(small)e.putInt(k+"ix",bubble.x).putInt(k+"iy",bubble.y);
+   else if(!maximized)e.putInt(k+"x",window.x).putInt(k+"y",window.y).putInt(k+"w",window.w).putInt(k+"h",window.h);
    e.apply();
   }
-  void collapse(boolean now){sizing(false);remember();small=now;panel.setVisibility(now?View.GONE:View.VISIBLE);icon.setVisibility(now?View.VISIBLE:View.GONE);if(now)web.onPause();else web.onResume();readSize();}
+  void collapse(boolean now){
+   small=now;panel.setVisibility(now?View.GONE:View.VISIBLE);icon.setVisibility(now?View.VISIBLE:View.GONE);
+   if(now)web.onPause();else web.onResume();
+   showMode();
+  }
+  void showMode(){
+   edge.setVisibility(maximized?View.GONE:View.VISIBLE);
+   background.setCornerRadius(small?d(16):maximized?0:d(14));
+   drag.setContentDescription(maximized?"POKEGIO":"Mover janela");
+   maximize.setContentDescription(maximized?"Restaurar janela":"Maximizar");
+   maximize.invalidate();layout();
+  }
   void layout(){
-   lp.x=bounds.left(lp.x,lp.width);lp.y=bounds.top(lp.y,lp.height);
-   String title=lp.width<d(262)?"⠿":"⠿  POKEGIO";
+   Box box=bounds.visible(window,bubble,small,maximized);
+   lp.x=box.x;lp.y=box.y;
+   boolean full=maximized&&!small;
+   lp.width=full?WindowManager.LayoutParams.MATCH_PARENT:box.w;
+   lp.height=full?WindowManager.LayoutParams.MATCH_PARENT:box.h;
+   String title=full?"POKEGIO":box.w<d(242)?"⠿":"⠿  POKEGIO";
    if(!title.contentEquals(drag.getText()))drag.setText(title);
    if(attached)try{wm.updateViewLayout(shell,lp);}catch(RuntimeException e){stopSelf();}
   }
-  View.OnTouchListener motion(boolean size){
+  View.OnTouchListener motion(Handle handle){
    return new View.OnTouchListener(){
-    int x,y,w,h;float a,b;boolean moved;
+    Box start;PanelSize display;
+    float a,b;boolean moved;
     public boolean onTouch(View v,MotionEvent ev){
+     int action=ev.getActionMasked();
+     if(action==MotionEvent.ACTION_DOWN){
+      if(maximized&&!small)return false;
+      display=bounds;start=small?bubble:window;
+      a=ev.getRawX();b=ev.getRawY();moved=false;return true;
+     }
+     if(start==null||display!=bounds)return true;
+     if(action==MotionEvent.ACTION_CANCEL||action==MotionEvent.ACTION_POINTER_DOWN){
+      if(moved)remember();start=null;return true;
+     }
+     if(action!=MotionEvent.ACTION_MOVE&&action!=MotionEvent.ACTION_UP)return true;
      int dx=Math.round(ev.getRawX()-a),dy=Math.round(ev.getRawY()-b);
-     switch(ev.getActionMasked()){
-      case MotionEvent.ACTION_DOWN:a=ev.getRawX();b=ev.getRawY();x=lp.x;y=lp.y;w=lp.width;h=lp.height;moved=false;break;
-      case MotionEvent.ACTION_MOVE:
-       if(!moved&&Math.abs(dx)+Math.abs(dy)<d(5))break;moved=true;
-       if(size){lp.width=bounds.width(w+dx);lp.height=bounds.height(h+dy);lp.x=x;lp.y=y;}
-       else{lp.x=x+dx;lp.y=y+dy;}layout();break;
-      case MotionEvent.ACTION_UP:if(!moved&&v.isClickable())v.performClick();else remember();break;
-      case MotionEvent.ACTION_CANCEL:remember();break;
+     if(moved||Math.abs(dx)+Math.abs(dy)>=d(5)){
+      moved=true;
+      Box next=bounds.drag(start,handle,dx,dy);
+      if(small)bubble=next;else window=next;
+      layout();
+     }
+     if(action==MotionEvent.ACTION_UP){
+      start=null;
+      if(moved)remember();else if(v.isClickable())v.performClick();
      }
      return true;
     }
    };
   }
-  @Override public void onConfigurationChanged(Configuration c){super.onConfigurationChanged(c);if(attached)readSize();}
-  @Override public void onDestroy(){if(attached){wm.removeViewImmediate(shell);attached=false;}if(web!=null)web.destroy();stopForeground(true);super.onDestroy();}
+  @Override public void onConfigurationChanged(Configuration c){
+   super.onConfigurationChanged(c);
+   if(!attached)return;
+   orientation=c.orientation;framesLeft=12;
+   shell.removeCallbacks(refreshBounds);
+   shell.postOnAnimation(refreshBounds);
+  }
+  @Override public void onDestroy(){if(attached){shell.removeCallbacks(refreshBounds);wm.removeViewImmediate(shell);attached=false;}if(web!=null)web.destroy();stopForeground(true);super.onDestroy();}
  }
 }

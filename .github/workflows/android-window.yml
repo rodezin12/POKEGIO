@@ -1,0 +1,65 @@
+name: POKEGIO • Janela Android
+on:
+  pull_request:
+    paths: ['android/**', 'tools/android.sh', 'tools/overlay-test.py', '.github/workflows/android-window.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  janela:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      ANDROID_SERIAL: emulator-5554
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Gerar APK de teste sem credenciais
+        run: |
+          node tools/check.mjs
+          bash tools/android.sh
+      - name: Testar gestos em Android 14 sobre outro aplicativo
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          image="system-images;android-34;default;x86_64"
+          sdkmanager "emulator" "$image" > work/sdk.log || { tail -c 1000 work/sdk.log; exit 1; }
+          avdmanager create avd -n janela -k "$image" --device pixel_2 --force
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx janela
+          config="$ANDROID_AVD_HOME/janela.avd/config.ini"
+          sed -i -E '/^hw.lcd.(width|height|density)\s*=/d' "$config"
+          printf '\nhw.lcd.width=720\nhw.lcd.height=1440\nhw.lcd.density=320\n' >> "$config"
+          if [[ ! -w /dev/kvm ]]; then
+            if ! command -v setfacl >/dev/null; then
+              sudo apt-get update -qq
+              sudo apt-get install -y --no-install-recommends acl
+            fi
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          adb start-server
+          trap 'adb emu kill || true' EXIT
+          # Só repita a inicialização quando o processo do emulador cair.
+          # Falha em um gesto com o emulador ativo deve reprovar o teste.
+          ulimit -c 0
+          for gpu in lavapipe off; do
+            "$ANDROID_HOME/emulator/emulator" -avd janela -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -wipe-data -gpu "$gpu" -memory 3072 -cores 2 > work/avd.log 2>&1 &
+            pid=$!
+            echo "Renderização do emulador · $gpu"
+            for attempt in {1..90}; do
+              sleep 2
+              kill -0 "$pid" 2>/dev/null || break
+              if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then
+                sleep 8
+                if python3 tools/overlay-test.py; then exit 0; fi
+                sleep 2
+                if kill -0 "$pid" 2>/dev/null; then exit 1; fi
+                break
+              fi
+            done
+            tail -15 work/avd.log
+            if kill -0 "$pid" 2>/dev/null; then exit 1; fi
+          done
+          exit 1

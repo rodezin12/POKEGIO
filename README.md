@@ -6,8 +6,7 @@ Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 
 
 | Aparelho | Arquivo |
 | --- | --- |
-| Android 8 ou superior | [Instalar o APK](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android.apk) · [APK em ZIP](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android.zip) |
-| Android 8 ou superior, instalação inicial sem internet | [POKEGIO Offline](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android-Offline.apk) · progresso separado do Flex |
+| Android 8 ou superior, com guia offline | [POKEGIO Janela](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android.apk) · [APK em ZIP](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android.zip) |
 | Windows x64 | [Baixar ZIP com o executável](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Windows-x64.zip) |
 | Ubuntu, Linux Mint ou Debian x86_64 | [Instalar o DEB](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Linux-x86_64.deb) |
 | Fedora x86_64 | [Instalar o RPM](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Linux-x86_64.rpm) |
@@ -23,18 +22,21 @@ Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 
 
 **Windows.** Extraia o ZIP inteiro e abra o POKEGIO.exe. Mantenha o HTML na mesma pasta. O executável usa o Microsoft Edge WebView2 e não tem certificado de editor. Se você já tem a janela 1.5, pode substituir apenas o POKEGIO.html na mesma pasta após guardar a cópia anterior.
 
-**Android.** Se já usa o Flex ou a edição 1.7, mantenha o aplicativo instalado e toque em **Atualizar** no menu para preservar seu progresso. Em uma instalação nova, o Flex precisa de conexão para obter o guia atualizado. Aguarde a primeira sincronização no menu e aceite a atualização. O **POKEGIO Offline** já vem com o guia 1.11.0 e pode ser aberto sem conexão desde a primeira vez. Tem armazenamento próprio, separado do Flex. Para receber o guia 1.12.0 no Flex ou no Offline, conecte-se à internet e toque em **Atualizar**. Depois, o guia atualizado funciona sem conexão. Para usar a janela flutuante, permita a sobreposição.
+**Android.** Instale **POKEGIO Janela** para usar os novos controles. O guia 1.13.0 já vem no APK e abre sem internet. Os links de APK normal e Offline da versão 1.13.0 entregam a mesma edição. Basta instalar uma vez.
 
-- Arraste a barra pelo lado esquerdo para mover a janela.
-- Toque em **Tamanho** e use **−** ou **+**. Para ajustar largura e altura separadamente, puxe o canto azul. Toque em **OK** para terminar. Você também pode arrastar o próprio botão **Tamanho**.
-- Use **Padrão** para voltar ao tamanho inicial. A janela salva a posição e as medidas de cada orientação.
-- Na barra normal, **−** minimiza o guia. Toque no ícone para restaurar. A notificação e o botão **×** permitem fechar o guia.
+Se usa **Flex** ou **Offline**, mantenha a instalação antiga para conservar seu progresso. O botão **Atualizar** nela traz a nova grade da Elite 4. Os controles da janela exigem o novo APK, que é instalado ao lado do antigo e tem progresso próprio. Os [instaladores anteriores](https://github.com/rodezin12/POKEGIO/releases/tag/v1.12.0) continuam disponíveis.
+
+Ao abrir o novo app, permita a sobreposição para usar o guia por cima do jogo.
+
+- Arraste o título para mover. Puxe um dos cantos inferiores para ajustar a largura e a altura. Arraste o centro da borda inferior para ajustar só a altura. As medidas e a posição são salvas por orientação.
+- Toque no quadrado entre **−** e **×** para ocupar a tela disponível. Toque de novo para voltar ao tamanho e à posição anteriores.
+- Use **−** para minimizar. Arraste o ícone para movê-lo ou toque nele para reabrir o guia. Use **×** ou a notificação para fechar.
 
 ## Elite 4
 
 Abra **Elite 4** e confira os seis Pokémon em **Equipe e preparo**. Mantenha Politoed no nível 25 e desligue o Exp. Reamplifier antes de começar.
 
-Toque em **DingXianYou** para escolher a região, o treinador e o Pokémon que ele enviou primeiro. A lista mostra a última seleção. Para acompanhar uma luta com decisões, abra **Kanto → Lorelei → Bronzong**. Depois de Stealth Rock, escolha a reação do adversário. Use **Passo anterior** para rever uma decisão ou **Trocar inicial** para consultar outra abertura.
+Toque em **DingXianYou** para escolher a região, o treinador e o Pokémon que ele enviou primeiro. Os cinco treinadores aparecem em lista. Na tela seguinte, os Pokémon aparecem em quadrados arredondados, três por linha. A última escolha fica destacada. Para acompanhar uma luta com decisões, abra **Kanto → Lorelei → Bronzong**. Depois de Stealth Rock, escolha a reação do adversário. Use **Passo anterior** para rever uma decisão ou **Trocar inicial** para consultar outra abertura.
 
 Há 622 opções de abertura, com 221 Pokémon e formas nas cinco regiões. Três rotas estão em teste (Lorelei com Dewgong ou Weavile e Alder com Accelgor). Shauntal com Jellicent ou Persian aparece sem rota confirmada.
 
