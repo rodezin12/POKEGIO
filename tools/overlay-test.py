@@ -55,8 +55,10 @@ def run():
     print(shell("wm", "size"), shell("wm", "density"))
     for key in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
         shell("settings", "put", "global", key, 0)
-    shell("settings", "put", "system", "accelerometer_rotation", 0)
-    shell("settings", "put", "system", "user_rotation", 0)
+    # O launcher do Pixel normalmente bloqueia a orientação em retrato.
+    shell("wm", "fixed-to-user-rotation", "enabled")
+    shell("wm", "set-ignore-orientation-request", "true")
+    shell("wm", "user-rotation", "lock", 0)
     shell("wm", "dismiss-keyguard")
     print(adb("install", "-r", "dist/POKEGIO-Android.apk"))
     shell("appops", "set", package, "SYSTEM_ALERT_WINDOW", "allow")
@@ -66,7 +68,6 @@ def run():
     shell("am", "start", "-W", "-n", package + "/.Main")
     initial = wait_for("Sobreposição inicial", lambda b: b and b[2] >= 400, 35)
     time.sleep(6)
-    print([line for line in shell("dumpsys", "input").splitlines() if package in line or "mCurrentFocus" in line])
     x, y, w, h = initial
     swipe(x + w - 38, y + h - 24, -76, -88)
     right = wait_for("Canto direito", lambda b: b and b[:2] == (x, y) and b[2] < w - 40 and b[3] < h - 45)
@@ -86,12 +87,14 @@ def run():
     wait_for("Posição e tamanho restaurados", lambda b: b == regular)
     title(regular, 1)
     wait_for("Maximizada de novo", lambda b: b == full)
-    shell("settings", "put", "system", "user_rotation", 1)
+    shell("wm", "user-rotation", "lock", 1)
     wide = wait_for("Tela cheia em paisagem", lambda b: b and b[2] >= 1200 and b[3] >= 500, 20)
+    time.sleep(1)
     title(wide, 1)
     wait_for("Janela em paisagem", lambda b: b and 395 <= b[2] < 700)
-    shell("settings", "put", "system", "user_rotation", 0)
+    shell("wm", "user-rotation", "lock", 0)
     wait_for("Retrato salvo", lambda b: b == regular, 20)
+    time.sleep(1)
     title(regular, 0)
     wait_for("Janela fechada", lambda b: b is None)
 
