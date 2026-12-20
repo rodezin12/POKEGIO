@@ -39,6 +39,7 @@ const cases=[
  [['Garchomp',{level:100}],['Aron',{level:1,ability:'Sturdy'}],'Earthquake'],
  [['Garchomp',{level:100}],['Eevee',{level:1,item:'Focus Sash'}],'Earthquake'],
  [startA,startD,'Swords Dance'],
+ [startA,['Metagross',{level:50,nature:'Adamant'}],'Earthquake'],
 ];
 function expected([a,d,m,weather,isCrit]){
  const A=new C.Pokemon(gen,...a),D=new C.Pokemon(gen,...d);
@@ -170,8 +171,9 @@ export async function testDamage(browser,overlay){
  console.log('Smogon 0.12.0:',results.out.length,'combates',results.out[0],'mediana ms',results.times.sort((a,b)=>a-b)[Math.floor(results.times.length/2)]);
  assert.match(results.out[13][2],/Nocaute garantido/);assert.match(results.out[14][2],/Sem dano/);assert.match(results.out[15][2],/Sobrevive/);
  assert.match(results.out[17][2],/Sturdy/);assert.match(results.out[18][2],/Focus Sash/);
+ assert.match(results.out[20][2],/Pode nocautear/);
  await L('back').click();await home.waitFor();
- await home.click();await L('back').waitFor();assert.equal(await L('move').inputValue(),'Swords Dance');
+ await home.click();await L('back').waitFor();assert.equal(await L('move').inputValue(),'Earthquake');
  await page.goBack();await home.waitFor();
  assert.deepEqual(await page.evaluate(()=>['pg-current','pmmodone','pg-star-idioma'].map(k=>localStorage.getItem(k))),['9','{"2":true}','pt']);
  assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);assert.deepEqual(problems,[]);

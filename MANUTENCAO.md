@@ -20,3 +20,11 @@ O APK Flex 1.8.0 usa o identificador `br.com.pokegio.flex`. A edição 1.7 usava
 ## Verificação dos pacotes
 
 Use o arquivo SHA256SUMS.txt da release. O SHA-256 serve para conferir os arquivos. Ele não substitui uma assinatura independente do editor.
+
+## Calculadora de dano
+
+O guia mantém os dois arquivos originais de `@smogon/calc` 0.12.0 dentro de `loadDamageEngine`, na ordem `dist/data/production.min.js` e `dist/production.min.js`. O motor é inicializado no primeiro acesso. O painel usa Shadow DOM. Para adaptar regras específicas do PokeMMO, separe-as em `battle` em vez de editar os arquivos minificados. Ao atualizar a biblioteca, revise a licença, os dois arquivos, o número da versão e os testes de referência.
+
+O comando `node tools/browser.mjs` após a preparação habitual chama `tools/damage.mjs`. Apenas o ambiente de testes usa npm para comparar os arquivos e as saídas com uma instalação separada. O navegador roda os testes da calculadora sem rede, inclusive nos tamanhos mínimos do Flex.
+
+O APK adicional `br.com.pokegio.offline` incorpora o guia 1.11.0 e usa as mesmas classes do Flex com um manifesto separado. Seu armazenamento é independente. O fluxo preserva a cópia assinada em `stable` e distribui novos guias pelo canal comum. Assim como no Flex original, a chave inicial é temporária. Alterações nativas futuras exigem planejar a assinatura e a migração. Use a atualização pelo próprio aplicativo para manter o progresso.
