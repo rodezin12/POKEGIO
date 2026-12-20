@@ -52,8 +52,9 @@ def title(rect, button):
 
 
 def run():
-    shell("wm", "size", "720x1440")
-    shell("wm", "density", 320)
+    print(shell("wm", "size"), shell("wm", "density"))
+    for key in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
+        shell("settings", "put", "global", key, 0)
     shell("settings", "put", "system", "accelerometer_rotation", 0)
     shell("settings", "put", "system", "user_rotation", 0)
     shell("wm", "dismiss-keyguard")
@@ -64,10 +65,8 @@ def run():
     time.sleep(3)
     shell("am", "start", "-W", "-n", package + "/.Main")
     initial = wait_for("Sobreposição inicial", lambda b: b and b[2] >= 400, 35)
-    time.sleep(4)
-    # O serviço continua visível e interativo quando outro app fica em primeiro plano.
-    shell("input", "keyevent", "KEYCODE_HOME")
-    time.sleep(1)
+    time.sleep(6)
+    print([line for line in shell("dumpsys", "input").splitlines() if package in line or "mCurrentFocus" in line])
     x, y, w, h = initial
     swipe(x + w - 38, y + h - 24, -76, -88)
     right = wait_for("Canto direito", lambda b: b and b[:2] == (x, y) and b[2] < w - 40 and b[3] < h - 45)
