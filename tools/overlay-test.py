@@ -34,7 +34,7 @@ def window():
 def wait_for(label, condition, timeout=10):
     end = time.monotonic() + timeout
     while time.monotonic() < end:
-        time.sleep(0.45)
+        time.sleep(0.75)
         rect = window()
         if condition(rect):
             print(label, rect, flush=True)
@@ -59,10 +59,15 @@ def run():
     shell("wm", "dismiss-keyguard")
     print(adb("install", "-r", "dist/POKEGIO-Android.apk"))
     shell("appops", "set", package, "SYSTEM_ALERT_WINDOW", "allow")
-    shell("am", "start", "-W", "-a", "android.settings.SETTINGS")
+    # A tela de permissões do sistema pode ocultar sobreposições.
+    shell("input", "keyevent", "KEYCODE_HOME")
+    time.sleep(3)
     shell("am", "start", "-W", "-n", package + "/.Main")
     initial = wait_for("Sobreposição inicial", lambda b: b and b[2] >= 400, 35)
-    time.sleep(2)
+    time.sleep(4)
+    # O serviço continua visível e interativo quando outro app fica em primeiro plano.
+    shell("input", "keyevent", "KEYCODE_HOME")
+    time.sleep(1)
     x, y, w, h = initial
     swipe(x + w - 38, y + h - 24, -76, -88)
     right = wait_for("Canto direito", lambda b: b and b[:2] == (x, y) and b[2] < w - 40 and b[3] < h - 45)
@@ -95,7 +100,11 @@ def run():
 try:
     run()
 except Exception:
-    print("\n".join(line for line in shell("dumpsys", "window", "windows").splitlines()
-                    if package in line or "APPLICATION_OVERLAY" in line or "Frame=" in line or " frame=" in line)[-3200:])
-    print(adb("logcat", "-d", "-s", "AndroidRuntime:E", "WindowManager:W", "ActivityManager:W")[-2200:])
+    for entry in re.split(r"(?m)^\s*Window #\d+ ", shell("dumpsys", "window", "windows")):
+        if package in entry and "APPLICATION_OVERLAY" in entry:
+            print(entry[:3800])
+    print("\n".join(line for line in shell("dumpsys", "input").splitlines()
+                    if package in line or "FocusedWindow" in line or "touchableRegion=" in line)[:3700])
+    print("\n".join(line for line in adb("logcat", "-d").splitlines()
+                    if package in line or "AndroidRuntime: FATAL" in line or "InputDispatcher" in line)[-2300:])
     raise
