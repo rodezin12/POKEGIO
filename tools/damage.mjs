@@ -1,0 +1,179 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+
+// Instalação isolada para testes. O aplicativo distribuído não carrega módulos da rede.
+const prefix='work/reference';
+const require=createRequire(resolve(prefix,'entry.cjs'));
+if(!fs.existsSync(prefix+'/node_modules/@smogon/calc/package.json')){
+ execFileSync('npm',['install','--prefix',prefix,'--ignore-scripts','--no-save','--no-audit','--no-fund','@smogon/calc@0.12.0'],{stdio:'inherit'});
+}
+const C=require('@smogon/calc');
+assert.equal(require('@smogon/calc/package.json').version,'0.12.0');
+const source=fs.readFileSync('app/index.html','utf8');
+const hash=s=>createHash('sha256').update(s).digest('hex');
+for(const path of ['dist/data/production.min.js','dist/production.min.js']){
+ const official=fs.readFileSync(prefix+'/node_modules/@smogon/calc/'+path,'utf8').trim();
+ const embedded=source.split('// '+path+'\n')[1].split('\n')[0];
+ console.log(path,official.length,embedded.length,hash(official),hash(embedded));
+ assert.equal(hash(embedded),hash(official),'O pacote embutido deve ser idêntico ao publicado no npm');
+}
+const gen=C.Generations.get(5);
+const startA=['Garchomp',{level:50,nature:'Jolly',evs:{atk:252}}];
+const startD=['Metagross',{level:50,nature:'Adamant',evs:{hp:252}}];
+const special=['Kingdra',{level:67,nature:'Modest',item:'Choice Specs',ability:'Swift Swim',evs:{spa:252,spe:252,hp:6},ivs:{atk:0,spa:27},boosts:{spa:1,spe:-1}}];
+const wall=['Blissey',{level:81,nature:'Calm',ability:'Natural Cure',item:'Leftovers',evs:{hp:252,spd:200},ivs:{hp:21,spd:16},boosts:{spd:2}}];
+const cases=[
+ [startA,startD,'Earthquake'],
+ [startD,startA,'Meteor Mash'],
+ ...[undefined,'Sun','Rain','Sand','Hail'].flatMap(w=>[false,true].map(c=>[special,wall,'Surf',w,c])),
+ [wall,special,'Seismic Toss'],
+ [['Pikachu',{level:100,item:'Light Ball'}],['Magikarp',{level:1}],'Thunderbolt'],
+ [['Pikachu',{level:1}],['Garchomp',{level:100}],'Thunderbolt'],
+ [['Smeargle',{level:1}],['Snorlax',{level:100}],'Tackle'],
+ [['Cloyster',{level:50,ability:'Skill Link'}],['Dragonite',{level:50}],'Icicle Spear'],
+ [['Garchomp',{level:100}],['Aron',{level:1,ability:'Sturdy'}],'Earthquake'],
+ [['Garchomp',{level:100}],['Eevee',{level:1,item:'Focus Sash'}],'Earthquake'],
+ [startA,startD,'Swords Dance'],
+];
+function expected([a,d,m,weather,isCrit]){
+ const A=new C.Pokemon(gen,...a),D=new C.Pokemon(gen,...d);
+ const move=new C.Move(gen,m,{ability:A.ability,item:A.item,isCrit});
+ const [x,y]=C.calculate(gen,A,D,move,new C.Field({weather,gameType:'Singles'})).range();
+ const hp=D.maxHP(),pct=v=>(v*100/hp).toFixed(1).replace('.',',')+'%';
+ return [x+' – '+y+' de '+hp+' HP',pct(x)+' – '+pct(y)];
+}
+export async function testDamage(browser,overlay){
+ const initial=overlay?{width:318,height:244}:{width:1280,height:800};
+ const ctx=await browser.newContext({viewport:initial,reducedMotion:overlay?'reduce':'no-preference',hasTouch:overlay,offline:true});
+ const page=await ctx.newPage(),errors=[],requests=[];
+ page.setDefaultTimeout(8500);
+ page.on('pageerror',err=>errors.push(err.message));
+ page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().includes('appassets.androidplatform.net')&&!r.url().includes('/stable/channel.json'))requests.push(r.url())});
+ const target=overlay?'https://appassets.androidplatform.net/assets/index.html?floating=1':pathToFileURL(resolve('dist/POKEGIO.html')).href;
+ if(overlay)await page.route('https://appassets.androidplatform.net/**',r=>r.fulfill({path:'dist/POKEGIO.html',contentType:'text/html'}));
+ await page.addInitScript(()=>{localStorage.setItem('pg-current','9');localStorage.setItem('pmmodone','{"2":true}');localStorage.setItem('pg-star-idioma','pt')});
+ await page.goto(target);
+ const L=id=>page.locator('#damagePanel #'+id);
+ const home=page.locator('#pg-home:not(.starting) #pg-calc:enabled');
+ await home.waitFor();
+ const dimensions=[[200,130],[224,214],[267,402],[280,214],[318,244],[320,450],[360,740],[390,844],[412,915],[844,390],[640,320],[768,1024],[1366,768],[1920,1080]];
+ const problems=[];
+ for(const [width,height] of dimensions){
+  await page.setViewportSize({width,height});
+  const bounds=await page.evaluate(()=>{
+   const rect=id=>document.getElementById(id).getBoundingClientRect();
+   const c=rect('pg-calc'),title=rect('pg-title'),g=rect('pg-gym'),r=rect('pg-red');
+   return {title:title.width>0&&title.right<=c.left&&title.bottom>=c.top,inside:c.top>=0&&c.right<=innerWidth+1&&g.left>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&c.bottom<=g.top,tiles:g.width===r.width&&g.height===r.height&&c.width>c.height,coords:[c.x,c.y,c.width,c.height,g.x,r.right,r.bottom]};
+  });
+  if(!bounds.title||!bounds.inside||!bounds.tiles)problems.push([width,height,'menu',bounds]);
+ }
+ await page.setViewportSize(initial);
+ assert.equal(await page.evaluate(()=>document.querySelector('#damagePanel').shadowRoot),null);
+ const time=Date.now();
+ await home.click();await L('output').waitFor();
+ console.log('Abertura offline até o primeiro cálculo (ms)',Date.now()-time);
+ assert(await page.locator('#pg-home').isHidden());
+ assert.equal(ctx.pages().length,1);
+ assert.deepEqual([await L('damage').textContent(),await L('percent').textContent()],expected(cases[0]));
+ assert(!/PRÉVIA/i.test(await L('sheet').innerText()));
+ await page.locator('#damagePanel').evaluate(async p=>{await Promise.all(p.getAnimations().map(a=>a.finished.catch(()=>{})))});
+ const summary=page.locator('#damagePanel .editStats');
+ for(const i of [0,1]){
+  const el=summary.nth(i),box=await el.boundingBox();
+  assert(box.height>=46);
+  await el.click({position:{x:box.width-10,y:box.height/2}});
+  const grid=page.locator('#damagePanel .grid').nth(i);
+  assert(await grid.isVisible());await el.click({position:{x:4,y:10}});assert(await grid.isHidden());await el.click();
+ }
+ if(overlay){
+  const pick=async(id,v,letter)=>{
+   await L('pick-'+id).tap();
+   if(letter){await L('alpha').tap();await L('letters').getByText(letter,{exact:true}).tap()}
+   await L('choices').getByText(v,{exact:true}).tap();
+   assert.equal(await L(id).inputValue(),v);
+  };
+  await pick('a','Kingdra','K');await pick('alvl','67');await pick('aspaev','252');
+  await pick('ahpev','6');assert.equal(await L('atotal').textContent(),'EVs · 510 / 510');
+  await pick('aspeup','-6');await pick('move','Surf','S');await pick('weather','Chuva');
+  await L('pick-dit').tap();await L('cancel').tap();assert.equal(await L('dit').inputValue(),'Nenhum');
+ }else{
+  await L('alvl').fill('67');await L('dlvl').fill('81');await L('alvl').blur();
+  await L('a').selectOption('Kingdra');await L('anat').selectOption('Modest');
+  await L('aab').selectOption('Swift Swim');await L('ait').selectOption('Choice Specs');
+  await L('aspaev').fill('252');await L('ahpev').fill('200');assert.equal(await L('ahpev').inputValue(),'6');
+  await L('aspeup').selectOption('-6');await L('aatkiv').fill('0');
+  await L('move').selectOption('Surf');await L('weather').selectOption('Chuva');
+  await L('dspdiv').fill('60');assert.equal(await L('dspdiv').inputValue(),'31');
+  await L('ddefev').fill('300');assert.equal(await L('ddefev').inputValue(),'252');
+  await L('dlvl').fill('110');assert.equal(await L('dlvl').inputValue(),'100');
+  await L('dlvl').fill('0');assert.equal(await L('dlvl').inputValue(),'1');
+  await L('dlvl').fill('81');
+ }
+ assert.equal(await L('alvl').inputValue(),'67');assert.equal(await L('dlvl').inputValue(),overlay?'50':'81');
+ assert.equal(await L('d').inputValue(),'Metagross');
+ assert.equal(await L('dspeup').inputValue(),'0');
+ await L('crit').check();
+ const state=()=>page.locator('#damagePanel').evaluate(host=>{
+  const root=host.shadowRoot;
+  return ['attack','defense'].map(id=>Array.from(root.getElementById(id).querySelectorAll('input,select'),el=>el.value));
+ });
+ const before=await state();
+ await L('swap').click();assert.deepEqual(await state(),before.slice().reverse());
+ assert.equal(await L('weather').inputValue(),'Chuva');assert(await L('crit').isChecked());assert.equal(await L('move').inputValue(),'Surf');
+ await L('swap').click();assert.deepEqual(await state(),before);
+ await L('license').locator('summary').click();
+ for(const [width,height] of dimensions){
+  await page.setViewportSize({width,height});
+  const bad=await page.locator('#damagePanel').evaluate(host=>{
+   const root=host.shadowRoot,s=root.getElementById('sheet'),main=root.querySelector('main');
+   const bad=[];
+   if(s.scrollWidth>s.clientWidth+1||main.scrollWidth>main.clientWidth+1||host.scrollWidth>host.clientWidth+1)bad.push('largura');
+   for(const el of root.querySelectorAll('input,select,button,.editStats,.result,.grid,.grid>span,.pair')){
+    if(!el.offsetHeight)continue;
+    const r=el.getBoundingClientRect();
+    if(r.left< -1||r.right>innerWidth+1||el.matches('.editStats')&&r.height<46||el.matches('button,.grid>span')&&el.scrollWidth>el.clientWidth+1)bad.push(el.id||el.className||el.textContent.slice(0,15));
+   }
+   return bad;
+  });
+  if(bad.length)problems.push([width,height,'painel',bad]);
+ }
+ await page.setViewportSize(initial);
+ console.log('Dimensões',dimensions.length,overlay?'overlay':'desktop e celular',JSON.stringify(problems));
+ const results=await page.locator('#damagePanel').evaluate((host,cases)=>{
+  const root=host.shadowRoot,q=id=>root.getElementById(id),set=(id,v)=>{q(id).value=v;if(q(id).value!==String(v))throw Error('Opção ausente '+id+' '+v)};
+  const times=[],out=[];
+  for(const [a,d,m,w,crit] of cases){
+   const t=performance.now();
+   for(const [s,[name,opts]] of [['a',a],['d',d]]){
+    set(s,name);set(s+'lvl',opts.level);set(s+'nat',opts.nature||'Serious');set(s+'ab',opts.ability||'Automática');set(s+'it',opts.item||'Nenhum');
+    for(const k of ['hp','atk','def','spa','spd','spe']){
+     set(s+k+'ev',opts.evs?.[k]??0);set(s+k+'iv',opts.ivs?.[k]??31);
+     const n=opts.boosts?.[k]??0;if(k!=='hp')set(s+k+'up',n>0?'+'+n:String(n));
+    }
+   }
+   set('move',m);q('weather').selectedIndex=[undefined,'Sun','Rain','Sand','Hail'].indexOf(w||undefined);q('crit').checked=!!crit;
+   q('move').dispatchEvent(new Event('input',{bubbles:true}));
+   if(q('output').hidden)throw Error(q('notice').textContent);
+   out.push(['damage','percent','verdict'].map(id=>q(id).textContent));
+   times.push(performance.now()-t);
+  }
+  return {out,times}
+ },cases);
+ for(const [i,actual] of results.out.entries()){
+  assert.deepEqual(actual.slice(0,2),expected(cases[i]),'Dano '+i+' '+cases[i][2]);
+ }
+ console.log('Smogon 0.12.0:',results.out.length,'combates',results.out[0],'mediana ms',results.times.sort((a,b)=>a-b)[Math.floor(results.times.length/2)]);
+ assert.match(results.out[13][2],/Nocaute garantido/);assert.match(results.out[14][2],/Sem dano/);assert.match(results.out[15][2],/Sobrevive/);
+ assert.match(results.out[17][2],/Sturdy/);assert.match(results.out[18][2],/Focus Sash/);
+ await L('back').click();await home.waitFor();
+ await home.click();await L('back').waitFor();assert.equal(await L('move').inputValue(),'Swords Dance');
+ await page.goBack();await home.waitFor();
+ assert.deepEqual(await page.evaluate(()=>['pg-current','pmmodone','pg-star-idioma'].map(k=>localStorage.getItem(k))),['9','{"2":true}','pt']);
+ assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);assert.deepEqual(problems,[]);
+ await ctx.close();
+}
