@@ -177,7 +177,12 @@ public class Main extends Activity {
   }
   String key(){return bounds.landscape?"l":"p";}
   int defaultLeft(int w){return bounds.landscape?bounds.screenW-w-d(8):(bounds.screenW-w)/2;}
+  // O serviço pode receber a rotação antes de o WindowContext atualizar as
+  // métricas. Espere a orientação certa antes de consultar as preferências.
+  int orientation,framesLeft;
+  final Runnable refreshBounds=()->{if(attached)readSize();};
   void readSize(){
+   PanelSize next;
    DisplayMetrics dm=getResources().getDisplayMetrics();
    if(Build.VERSION.SDK_INT>=30){
     WindowMetrics metrics=wm.getCurrentWindowMetrics();
@@ -185,11 +190,16 @@ public class Main extends Activity {
     int types=WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout();
     lp.setFitInsetsTypes(types);
     Insets insets=metrics.getWindowInsets().getInsetsIgnoringVisibility(types);
-    bounds=new PanelSize(screen.width()-insets.left-insets.right,screen.height()-insets.top-insets.bottom,dm.density);
+    next=new PanelSize(screen.width()-insets.left-insets.right,screen.height()-insets.top-insets.bottom,dm.density);
    }else{
     DisplayMetrics legacy=new DisplayMetrics();wm.getDefaultDisplay().getMetrics(legacy);
-    bounds=new PanelSize(legacy.widthPixels,legacy.heightPixels,legacy.density);
+    next=new PanelSize(legacy.widthPixels,legacy.heightPixels,legacy.density);
    }
+   if(orientation!=Configuration.ORIENTATION_UNDEFINED &&
+      next.landscape!=(orientation==Configuration.ORIENTATION_LANDSCAPE) && framesLeft>0){
+    framesLeft--;shell.postOnAnimation(refreshBounds);return;
+   }
+   bounds=next;
    String k=key();
    int w=bounds.width(pref.getInt(k+"w",bounds.defaultW)),h=bounds.height(pref.getInt(k+"h",bounds.defaultH));
    window=bounds.fit(pref.getInt(k+"x",defaultLeft(w)),pref.getInt(k+"y",(bounds.screenH-h)/2),w,h);
@@ -257,7 +267,13 @@ public class Main extends Activity {
     }
    };
   }
-  @Override public void onConfigurationChanged(Configuration c){super.onConfigurationChanged(c);if(attached)readSize();}
-  @Override public void onDestroy(){if(attached){wm.removeViewImmediate(shell);attached=false;}if(web!=null)web.destroy();stopForeground(true);super.onDestroy();}
+  @Override public void onConfigurationChanged(Configuration c){
+   super.onConfigurationChanged(c);
+   if(!attached)return;
+   orientation=c.orientation;framesLeft=12;
+   shell.removeCallbacks(refreshBounds);
+   shell.postOnAnimation(refreshBounds);
+  }
+  @Override public void onDestroy(){if(attached){shell.removeCallbacks(refreshBounds);wm.removeViewImmediate(shell);attached=false;}if(web!=null)web.destroy();stopForeground(true);super.onDestroy();}
  }
 }
