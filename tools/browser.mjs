@@ -26,6 +26,13 @@ async function reveal(selector,book){
  for(let i=0;i<24&&!await target.isVisible()&&await next.isEnabled();i++)await next.click();
  assert(await target.isVisible(),'Não foi possível chegar a '+target)
 }
+async function checkLeppa(panel,i){
+ const note=panel.locator('.note11 p').filter({hasText:'Leppa Berry'});
+ await reveal(note,'#pg-guide');
+ const txt=await note.textContent();
+ if(i===8)assert.match(txt,/Opelucid.*1 Leppa Berry.*Vanilluxe.*PPs de Blizzard/);
+ else assert.match(txt,/Leppa Berry.*Water Spout/);
+}
 async function choose(index){
  const choice=p.locator('#rngPlans [data-rng]').nth(index);
  const back=p.locator('#rngBack');
@@ -93,17 +100,23 @@ async function choose(index){
  await bag.locator('summary').first().click();
  await p.locator('#pg-star .gs-body.packing').waitFor();
  await report('Mochila','.gs-body');
- assert.match(await bag.locator('summary').first().textContent(),/5 equipados \+ 25 na mochila/);
+ assert.match(await bag.locator('summary').first().textContent(),/5 equipados \+ 26 na mochila/);
  for(const [section,expected] of Object.entries({
   held:[['Choice Specs',3],['Choice Scarf',2]],spare:[['Choice Scarf',1],['Choice Band',1]],
-  use:[['X. SpA',16],['X. Acc',3],['X. Speed',3],['Leppa Berry',1]]
+  use:[['X. SpA',16],['X. Acc',3],['X. Speed',3],['Leppa Berry',2]]
  })){
   assert.deepEqual(await bag.locator('[data-stock="'+section+'"] [data-item]').evaluateAll(els=>
    els.map(el=>[el.dataset.item,parseInt(el.querySelector('b').textContent,10)])),expected);
  }
+ assert.match(await bag.locator('[data-stock="use"] .gs-label').textContent(),/24$/);
+ const berries=bag.locator('.gs-stock > p').filter({hasText:'Castelia'});
+ await reveal(berries,'#pg-star');
+ assert.match(await berries.innerText(),/Leppa Berry.*Castelia.*Blizzard.*Vanilluxe.*Mistralton.*Water Spout.*Blastoise/);
+ assert.match(await bag.locator('.gs-stock details p').filter({hasText:'Leppa Berry'}).textContent(),/Castelia · Mistralton/);
  await bag.locator('[data-switch]').click();
  await reveal(bag.locator('[data-item="X. Acc"]'),'#pg-star');
  assert.match(await bag.innerText(),/Precisão X/);
+ assert.match(await berries.textContent(),/Fruta Leppa.*Nevasca.*Jato de Água/);
  await bag.locator('[data-switch]').click();
  await bag.locator('summary').first().click();
  // Compare both team views with the first item swap in the route.
@@ -189,6 +202,7 @@ async function choose(index){
    await choose(0);
   }else assert.equal(await p.locator('#rngBack').count(),0);
   assert.match(await panel.textContent(),/Estratégia padrão/);
+  if(i===8||i===15)await checkLeppa(panel,i);
   if(i===16)assert.deepEqual(await buttons.allTextContents(),['Padrão','Torterra','Sableye']);
   if(i===0)assert.deepEqual(await buttons.evaluateAll(bs=>bs.map(b=>b.getAttribute('aria-label'))),['Padrão','Mamoswine','Walrein ou Glalie','Froslass']);
   for(let j=1;j<=variations[i];j++){
@@ -205,7 +219,7 @@ async function choose(index){
    if(i===0&&j===2){assert(txt.includes('X. SpA')&&txt.includes('Tentacruel')&&txt.includes('Weavile'));assert(!txt.includes('Froslass'))}
    if(i===4)assert(txt.includes('Fake Out')&&txt.includes('Blizzard'));
    if(i===9&&j===1)assert(txt.includes('queimar')&&txt.includes('X. SpA')&&txt.includes('Turno 3'));
-   if(i===15)assert.match(await p.locator('#rngPlans').textContent(),/Leppa Berry/);
+   if(i===8||i===15)await checkLeppa(panel,i);
    if(i===29&&j===3)assert(txt.includes('128'));
 
   }

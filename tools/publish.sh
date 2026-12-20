@@ -25,8 +25,10 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Abra Calculadora ao lado de MENU para simular batalhas individuais da Geração V com o motor offline do Pokémon Showdown (@smogon/calc 0.12.0, MIT). Configure os dois lados, inverta os Pokémon e veja o dano em HP e porcentagem. O overlay inclui controles por toque. As regras específicas do PokeMMO ainda não são aplicadas.
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "O botão Calculadora de dano agora fica mais afastado de MENU.
 
-Se já usa o guia, toque em Atualizar no próprio aplicativo para manter o progresso. No Android, o Flex original precisa de internet para a primeira atualização. Para instalar do zero sem conexão, use POKEGIO-Android-Offline.apk. Essa instalação tem dados separados. Os pacotes para Linux são anexados após os testes da janela nativa." --latest dist/POKEGIO* dist/SHA256SUMS.txt
+Em Gym Rerun, separe 2 Leppa Berries. Após Castelia, use uma no Vanilluxe para recuperar os PPs de Blizzard antes de ir a Opelucid. O aviso aparece nas estratégias Padrão e Escavalier. A outra continua reservada para Water Spout do Blastoise em Mistralton.
+
+Para manter seu progresso, abra o menu com internet e toque em Atualizar. Os instaladores Android Flex e Offline mantêm as assinaturas originais. O APK Offline inclui o guia 1.11.0 e precisa de uma conexão para baixar esta atualização. Depois, você pode consultar o guia sem conexão." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
 gh release view "$tag" --json url,assets --jq '.url, (.assets[] | [.name,.size] | @tsv)'
