@@ -40,10 +40,26 @@ jobs:
             sudo setfacl -m "u:$(id -un):rw" /dev/kvm
           fi
           adb start-server
-          "$ANDROID_HOME/emulator/emulator" -avd janela -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -feature -Vulkan -memory 3072 -cores 2 > work/avd.log 2>&1 &
           trap 'adb emu kill || true' EXIT
-          sleep 5
-          kill -0 "$!" || { tail -60 work/avd.log; exit 1; }
-          timeout 220 bash -c 'until [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" == 1 ]]; do sleep 2; done' || { tail -60 work/avd.log; exit 1; }
-          sleep 8
-          python3 tools/overlay-test.py || { tail -25 work/avd.log; exit 1; }
+          # Só repita a inicialização quando o processo do emulador cair.
+          # Falha em um gesto com o emulador ativo deve reprovar o teste.
+          ulimit -c 0
+          for gpu in lavapipe off; do
+            "$ANDROID_HOME/emulator/emulator" -avd janela -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -wipe-data -gpu "$gpu" -memory 3072 -cores 2 > work/avd.log 2>&1 &
+            pid=$!
+            echo "Renderização do emulador · $gpu"
+            for attempt in {1..90}; do
+              sleep 2
+              kill -0 "$pid" 2>/dev/null || break
+              if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then
+                sleep 8
+                if python3 tools/overlay-test.py; then exit 0; fi
+                sleep 2
+                if kill -0 "$pid" 2>/dev/null; then exit 1; fi
+                break
+              fi
+            done
+            tail -15 work/avd.log
+            if kill -0 "$pid" 2>/dev/null; then exit 1; fi
+          done
+          exit 1
