@@ -50,6 +50,28 @@ export async function testExtras(page,overlay){
  assert.deepEqual(await at('.dx-region small').allTextContents(),['Blue','Lance','Wallace','Cynthia','Alder']);
  await at('.dx-region').first().click();
  await at('.dx-trainer').first().click();
+ const initial=page.viewportSize();
+ for(const [width,height] of [[200,130],[240,180],[318,244],[360,740],[844,390],[1280,800]]){
+   await page.setViewportSize({width,height});
+   const problem=await page.evaluate(()=>{
+     const root=document.querySelector('#pg-elite-info');
+     const grid=root.querySelector('.dx-leads');
+     const cards=[...grid.children],box=e=>e.getBoundingClientRect();
+     if(cards.length<4||root.scrollWidth>root.clientWidth+1)return 'Área da grade';
+     for(const [i,button] of cards.entries()){
+       const a=box(button),col=box(cards[i%3]),row=box(cards[i-i%3]);
+       const img=box(button.querySelector('img')),label=box(button.querySelector('span'));
+       if(Math.abs(a.width-a.height)>1||a.width<44||a.left!==col.left||a.top!==row.top||
+          (i%3&&a.left<box(cards[i-1]).right)||(i>=3&&a.top<box(cards[i-3]).bottom)||
+          !parseFloat(getComputedStyle(button).borderRadius)||img.height<10||img.top<a.top||
+          label.top<img.bottom-1||label.bottom>a.bottom+1||button.scrollWidth>button.clientWidth+1)
+         return [i,button.textContent,a.toJSON(),img.toJSON(),label.toJSON()];
+     }
+     return null;
+   });
+   assert.equal(problem,null,'Grade '+width+'x'+height+' '+JSON.stringify(problem));
+ }
+ await page.setViewportSize(initial);
  await at('.dx-lead').filter({hasText:'Bronzong'}).click();
  assert.match(await read('.dx-steps'),/Stealth Rock/);
  await at('.dx-choice').first().click();
@@ -68,10 +90,13 @@ export async function testExtras(page,overlay){
      go('.dx-region',r);
      const trainers=list('.dx-grid button');
      if(trainers.length!==5||new Set(trainers.map(b=>b.offsetTop)).size!==5)throw Error('Lista de treinadores');
+     if(trainers.some(b=>/\d+\s+iniciais/i.test(b.textContent+' '+b.getAttribute('aria-label'))))throw Error('Contagem de iniciais');
      for(let c=0;c<5;c++){
        portraits.add(await check(list('.dx-grid img')[c]));
        go('.dx-grid button',c);
        const leads=list('.dx-lead');
+       if(list('.dx-lead-title')[0].textContent!=='Qual Pokémon entrou primeiro?')throw Error('Título dos iniciais');
+       if(new Set(leads.map(b=>b.offsetLeft)).size!==3||leads.some(b=>Math.abs(b.offsetWidth-b.offsetHeight)>1))throw Error('Grade de iniciais');
        for(const img of list('.dx-lead img'))icons.add(await check(img));
        for(let l=0;l<leads.length;l++){
          go('.dx-lead',l);count++;

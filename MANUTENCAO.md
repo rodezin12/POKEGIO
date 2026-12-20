@@ -15,7 +15,9 @@ O fluxo aceita os secrets de Actions `POKEGIO_KEYSTORE_B64` e `POKEGIO_KEYSTORE_
 
 Sem esses secrets, o primeiro instalador usa uma chave temporária e a compilação preserva o mesmo APK nas publicações seguintes. A chave privada não é publicada nem guardada. O conteúdo é atualizado dentro do carregador. Não remova a branch stable nem descarte a cópia do primeiro APK. Uma nova compilação nativa com assinatura diferente exigirá instalação separada ou reinstalação. Uma chave permanente adicionada depois não reproduz a assinatura antiga.
 
-O APK Flex 1.8.0 usa o identificador `br.com.pokegio.flex`. A edição 1.7 usava `br.com.pokegio.live`. As duas consultam o mesmo canal e têm armazenamento local separado. O script `tools/android.sh` confere a identidade e a versão nativa do instalador antes de reutilizá-lo. Mudanças nativas futuras exigem revisar a versão do manifesto, a identidade esperada no script e a continuidade da assinatura. O teste de dimensões em `tools/PanelSizeTest.java` usa a mesma classe de limites do serviço Android.
+O POKEGIO Janela usa `br.com.pokegio.janela`, versão nativa 1.13.0, código 11300. A distribuição inclui o guia e usa o mesmo APK nos links padrão e Offline. As edições Flex (`br.com.pokegio.flex`), Offline (`br.com.pokegio.offline`) e 1.7 (`br.com.pokegio.live`) continuam no mesmo canal de conteúdo, com armazenamento independente e controles nativos antigos. Os dois instaladores anteriores permanecem na release v1.12.0.
+
+O script `tools/android.sh` verifica o identificador, a atividade inicial, a assinatura e o alinhamento. Para uma alteração nativa, revise a versão no manifesto e a identidade esperada no script antes de compilar. Se a chave da versão instalada não estiver disponível, preserve a instalação antiga e use outra identidade. O teste `tools/PanelSizeTest.java` cobre os limites do arraste, a tela cheia e a restauração em retrato e paisagem.
 
 ## Verificação dos pacotes
 
@@ -27,4 +29,3 @@ O guia mantém os dois arquivos originais de `@smogon/calc` 0.12.0 dentro de `lo
 
 O comando `node tools/browser.mjs` após a preparação habitual chama `tools/damage.mjs`. Apenas o ambiente de testes usa npm para comparar os arquivos e as saídas com uma instalação separada. O navegador roda os testes da calculadora sem rede, inclusive nos tamanhos mínimos do Flex.
 
-O APK adicional `br.com.pokegio.offline` incorpora o guia 1.11.0 e usa as mesmas classes do Flex com um manifesto separado. Seu armazenamento é independente. O fluxo preserva a cópia assinada em `stable` e distribui novos guias pelo canal comum. Assim como no Flex original, a chave inicial é temporária. Alterações nativas futuras exigem planejar a assinatura e a migração. Use a atualização pelo próprio aplicativo para manter o progresso.
