@@ -25,10 +25,12 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "O botão Calculadora de dano agora fica mais afastado de MENU.
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "O menu agora separa os guias das calculadoras. A Calculadora de dano e a nova Calculadora de IV ficam lado a lado em janelas altas e se ajustam ao espaço na janela flutuante.
 
-Em Gym Rerun, separe 2 Leppa Berries. Após Castelia, use uma no Vanilluxe para recuperar os PPs de Blizzard antes de ir a Opelucid. O aviso aparece nas estratégias Padrão e Escavalier. A outra continua reservada para Water Spout do Blastoise em Mistralton.
+Elite 4 · Abra DingXianYou, confira a equipe e selecione região, treinador e Pokémon inicial. As listas mostram os retratos dos treinadores e os ícones de 221 Pokémon e formas. Das 622 opções de abertura, três rotas estão em teste e duas ainda não têm estratégia confirmada.
 
-Para manter seu progresso, abra o menu com internet e toque em Atualizar. Os instaladores Android Flex e Offline mantêm as assinaturas originais. O APK Offline inclui o guia 1.11.0 e precisa de uma conexão para baixar esta atualização. Depois, você pode consultar o guia sem conexão." --latest dist/POKEGIO* dist/SHA256SUMS.txt
+Calculadora de IV · Simule um cruzamento ou planeje um breed de 2 a 6 IVs. Consulte a árvore de cruzamentos e informe os preços para estimar o custo em Pokéyens.
+
+Para manter seu progresso, abra o menu com internet e toque em Atualizar. Os APKs Flex e Offline mantêm as assinaturas originais. O APK Offline inclui o guia 1.11.0 e precisa de uma conexão para baixar o guia 1.12.0. Depois, você pode consultar o guia sem internet." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
 gh release view "$tag" --json url,assets --jq '.url, (.assets[] | [.name,.size] | @tsv)'
