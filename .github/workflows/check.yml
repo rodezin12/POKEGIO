@@ -27,6 +27,22 @@ jobs:
       - name: Conferir os dois APKs sem credenciais de publicação
         if: github.event_name == 'pull_request'
         run: bash tools/android.sh
+  validar-webkit:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validar a calculadora no WebKitGTK com e sem rede
+        run: |
+          node tools/check.mjs
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev libglib2.0-bin desktop-file-utils rpm xvfb xauth dbus-x11 openbox xdotool
+          bash linux/build.sh
+          sudo apt-get install -y ./out/POKEGIO-Linux-x86_64.deb
+          timeout 165s dbus-run-session -- xvfb-run -a -s '-screen 0 1280x1024x24' bash linux/test.sh
   publicar:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: validar
