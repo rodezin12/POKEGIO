@@ -19,6 +19,8 @@ A edição Opacidade usa `br.com.pokegio.opacidade`, versão 1.15.0, código 115
 
 O script `tools/android.sh` verifica o identificador, a atividade inicial, a assinatura e o alinhamento. Para uma alteração nativa, revise a versão no manifesto e a identidade esperada no script antes de compilar. Se a chave da versão instalada não estiver disponível, preserve a instalação antiga e use outra identidade. O teste `tools/PanelSizeTest.java` cobre os limites do arraste, a tela cheia e a restauração em retrato e paisagem.
 
+O teste `tools/overlay-test.py` também verifica a minimização repetida e a rotação com o guia recolhido. Somente no emulador, ele compila uma segunda cópia com o serviço de teste `tools/OverlayProbe.java` e pacote próprio. Essa cópia simula a perda da janela, a interrupção do renderizador e uma falha transitória ao redimensionar. Em cada caso o ícone deve continuar acessível e o guia precisa responder após a restauração, sem trocar o processo do aplicativo. O log local usa a etiqueta `PokegioOverlay`.
+
 ## Equipes adversárias
 
 O bloco `e4-rivals` em `app/index.html` contém as formações por região e treinador em ordem numérica. Cada Pokémon tem nome, item e golpes. O nome Blue corresponde a Gary e o nome do treinador sem sufixo é usado dentro de cada região. Conserve a numeração e as seis posições por formação ao revisar. O filtro de golpes usa a primeira reação da rota para evitar atribuir ações posteriores ao inicial. A opção Dark Pulse de Will contra Lucario diverge das fichas e permanece sem combinação automática.

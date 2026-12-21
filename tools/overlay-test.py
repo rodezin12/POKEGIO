@@ -93,9 +93,13 @@ def install_probe():
 def check_recovery():
     global package
     package = install_probe()
+    def logs():
+        return adb("logcat", "-d", "-s", "OverlayProbe:I")
+
     failures = []
     for number, event in enumerate(("Janela removida antes de minimizar",
-                                    "Renderizador encerrado com o guia minimizado"), 1):
+                                    "Renderizador encerrado com o guia minimizado",
+                                    "Atualização recusada uma vez"), 1):
         try:
             shell("am", "start", "-W", "-n", package + "/.Main")
             original = wait_for("Guia de teste", lambda b: b and b[2] >= 400, 30)
@@ -103,8 +107,6 @@ def check_recovery():
             pid = shell("pidof", package)
             title(original, 2)
             time.sleep(1)
-            def logs():
-                return adb("logcat", "-d", "-s", "OverlayProbe:I")
             assert event in logs(), ("Falha não simulada", event, logs())
             print(event, flush=True)
             icon = wait_for("Ícone preservado", lambda b: b and b[2:] == (108, 108))
@@ -188,6 +190,18 @@ def run():
     shell("wm", "user-rotation", "lock", 0)
     wait_for("Retrato restaurado", lambda b: b == regular, 20)
     time.sleep(1)
+    pid = shell("pidof", package)
+    for cycle in range(3):
+        title(regular, 2)
+        icon = wait_for(f"Minimização {cycle + 1}", lambda b: b and b[2:] == (108, 108))
+        if cycle == 1:
+            shell("wm", "user-rotation", "lock", 1)
+            wait_for("Ícone em paisagem", lambda b: b and b[0] > 720 and b[2:] == (108, 108), 20)
+            shell("wm", "user-rotation", "lock", 0)
+            wait_for("Ícone de volta ao retrato", lambda b: b == icon, 20)
+        shell("input", "tap", icon[0] + 54, icon[1] + 54)
+        wait_for(f"Restauração {cycle + 1}", lambda b: b == regular)
+        assert pid and shell("pidof", package) == pid, "Processo reiniciado"
     title(regular, 0)
     wait_for("Janela fechada", lambda b: b is None)
 
