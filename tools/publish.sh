@@ -25,8 +25,8 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Elite 4 · Passe o mouse sobre a nota do oponente no PC ou toque nela no celular para ver os seis Pokémon e os itens. Quando houver várias possibilidades, escolha o número do time para consultá-lo.
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "O menu ganhou fundo preto e azul, borda RGB no Red, azul mais vivo no Gym Rerun e bordas neon na Elite 4 e na Calculadora de IV. Os ícones e a posição dos botões continuam iguais.
 
-Use Atualizar no menu do POKEGIO para receber o guia 1.15.1. Quem já usa a janela 1.15.0 pode manter a instalação atual." --latest dist/POKEGIO* dist/SHA256SUMS.txt
+Quem já usa o POKEGIO pode abrir o menu e selecionar Atualizar para receber o guia $version. No Android, o APK mantém a janela assinada da versão 1.15.0. Após instalar, toque em Atualizar com acesso à internet." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
 gh release view "$tag" --json url,assets --jq '.url, (.assets[] | [.name,.size] | @tsv)'
