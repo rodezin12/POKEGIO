@@ -22,7 +22,7 @@ Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 
 
 **Windows.** Extraia o ZIP inteiro e abra `POKEGIO.exe`. Mantenha os dois executáveis e o HTML juntos. O botão **◐** acompanha a borda da janela. O controle requer .NET Framework 4.7.2 ou superior e a janela usa Microsoft Edge WebView2. Os executáveis não têm certificado de editor. Para abrir a janela clássica, use `POKEGIO-Janela.exe`.
 
-**Android.** Instale **POKEGIO Opacidade** para ajustar a janela flutuante. Os links padrão e Offline entregam a mesma edição, com o guia 1.15.0 incluído. A edição nova tem progresso próprio. Mantenha a antiga para conservar os dados que já salvou.
+**Android.** Instale **POKEGIO Opacidade** para ajustar a janela flutuante. Os links padrão e Offline entregam a mesma edição, com o guia 1.15.0 incluído e atualização pelo menu para 1.15.1. A edição nova tem progresso próprio. Mantenha a antiga para conservar os dados que já salvou.
 
 Se usa **Janela**, **Flex** ou **Offline**, mantenha a instalação antiga para conservar seu progresso. Use **Atualizar** para receber as duas equipes da Elite 4. Os controles da janela exigem o novo APK, que é instalado ao lado do antigo e tem progresso próprio. Os [instaladores anteriores](https://github.com/rodezin12/POKEGIO/releases/tag/v1.12.0) continuam disponíveis.
 
@@ -45,14 +45,13 @@ Abra **Elite 4** e escolha **DingXianYou** (Volcarona) ou **Oni Swamp** (Quagsir
 - **DingXianYou** — use Poliwrath **5×31** com Ataque Especial livre. Deixe Politoed no nível 25 e desligue o Exp. Reamplifier. São 622 opções de abertura. Três estão em teste (Lorelei com Dewgong ou Weavile e Alder com Accelgor). Shauntal com Jellicent ou Persian aparece sem rota confirmada.
 - **Oni Swamp** — confira os golpes marcados com PP Max e o Egg Move Recover de Quagsire. Das 624 opções, 614 têm sequências sem ressalva inicial e três estão em teste (Lance de Kanto com Hydreigon, Grimsley com Liepard e Caitlin com Altaria). Contra Phoebe, a anotação de Zoroark só menciona Trick. Seis aberturas ainda não têm rota (Lorelei com Dewgong ou Weavile, Shauntal com Cofagrigus, Jellicent ou Persian e Alder com Accelgor).
 
-### Equipe rival por RNG
+### Time do oponente
 
-Selecione o inicial e toque em **Equipe rival**. O guia compara as 204 formações cadastradas para 25 treinadores das cinco regiões. Gary tem 12 formações e cada um dos demais treinadores tem oito. A numeração vale apenas para o treinador selecionado.
+A nota **Oponente está usando o time 4** indica qual time combina com a batalha. No PC, passe o mouse sobre a nota. No celular, toque nela. Você verá os seis Pokémon e os itens em duas fileiras de três. Para fechar, retire o mouse, toque de novo ou pressione Esc.
 
-- As opções da rota que identificam o primeiro golpe ou uma entrada específica podem reduzir a lista. Informe o golpe do inicial, o item, outros Pokémon vistos ou o número da RNG para refinar a seleção. Toque em qualquer integrante para ver seus golpes.
-- Se houver várias possibilidades, espere uma pista. Contra **Drake**, o **Lucario** com High Jump Kick indica a RNG 7 com **Choice Scarf**. Close Combat indica a RNG 8 com **Life Orb**. Contra **Alder**, High Jump Kick sozinho ainda admite dois itens. Se também aparecer Braviary, resta a formação com Choice Scarf.
-- Choice Scarf, Choice Band e Choice Specs prendem o usuário ao golpe enquanto o item estiver ativo e ele continuar em campo. Encore pode ser necessário contra outro alvo. Sem item Choice, siga as instruções específicas da rota.
-- Se uma pista não combinar com o cadastro, confira o que apareceu em campo. Use **Limpar filtros** ou **Verificar sem a reação**. O POKEGIO funciona offline e usa apenas suas escolhas.
+Quando houver mais de uma possibilidade, passe o mouse ou toque no número que quiser conferir. As escolhas da rota ajudam a identificar a equipe. Por exemplo, contra Drake, Lucario com High Jump Kick indica o time 7, com Choice Scarf. Close Combat indica o time 8, com Life Orb. Se a reação não corresponder aos registros, aparece **Time não identificado**.
+
+O guia consulta 204 times offline. A numeração vale para cada treinador. O item Leftovers de Skarmory no time 8 de Glacia vem da referência complementar de rebatalhas.
 
 ### Sequência de batalha
 

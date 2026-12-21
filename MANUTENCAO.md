@@ -23,7 +23,7 @@ O teste `tools/overlay-test.py` também verifica a minimização repetida e a ro
 
 ## Equipes adversárias
 
-O bloco `e4-rivals` em `app/index.html` contém as formações por região e treinador em ordem numérica. Cada Pokémon tem nome, item e golpes. O nome Blue corresponde a Gary e o nome do treinador sem sufixo é usado dentro de cada região. Conserve a numeração e as seis posições por formação ao revisar. O filtro de golpes usa a primeira reação da rota para evitar atribuir ações posteriores ao inicial. A opção Dark Pulse de Will contra Lucario diverge das fichas e permanece sem combinação automática.
+O bloco `e4-rivals` em `app/index.html` contém as formações por região e treinador em ordem numérica. Cada Pokémon tem nome, item e golpes. O nome Blue corresponde a Gary e o nome do treinador sem sufixo é usado dentro de cada região. Conserve a numeração e as seis posições por formação ao revisar. O filtro de golpes usa a primeira reação da rota para evitar atribuir ações posteriores ao inicial. As entradas seguintes só contam quando indicam um integrante pelo nome. Se não houver correspondência, a nota indica que o time não foi identificado. O bloco `e4-icons` complementa os ícones dos iniciais e traz os itens para uso offline. Os testes de `tools/extras.mjs` verificam as 204 equipes, a ordem dos seis integrantes, a navegação por mouse e o toque nas duas estratégias.
 
 ## Verificação dos pacotes
 
