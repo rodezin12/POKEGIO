@@ -25,7 +25,9 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "O fundo preto e as bordas coloridas do menu agora aparecem em todas as abas, inclusive nas telas de batalha, nos mapas e nas calculadoras. Cada seção mantém sua cor. Os ícones, o progresso e as estratégias foram preservados.
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "O Ho-Oh agora aparece de asas inteiras apenas no botão do menu. O guia usa os cartões e a navegação da Elite 4 com bordas douradas.
+
+Abra Allen Yatsura e toque em Shuckle, Rotom-Heat ou Ducklett para conferir a ficha e os golpes. Iniciar run abre as duas fases da batalha. Ao voltar ao preparo, o Pokémon selecionado continua em destaque. Os atributos e a estratégia permanecem iguais.
 
 Quem já usa o POKEGIO pode abrir o menu e selecionar Atualizar para receber o guia $version. No Android, o APK mantém a janela assinada da versão 1.15.0. Após instalar, toque em Atualizar com acesso à internet." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
