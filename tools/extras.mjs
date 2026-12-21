@@ -45,6 +45,17 @@ export async function testExtras(page,overlay){
  await click('#pg-iv');
  assert.equal(await at('#iv-c0').inputValue(),'500');
  await click('.pg-ivback');
+ const eliteBox=await at('#pg-elite').boundingBox(),hoohBox=await at('#pg-hooh').boundingBox();
+ assert(eliteBox&&hoohBox&&Math.abs(eliteBox.y-hoohBox.y)<1&&hoohBox.x>eliteBox.x,'Ho-oH ao lado de Elite 4');
+ await click('#pg-hooh');
+ await at('#pg-hooh-panel').waitFor();
+ assert(await at('#pg-hooh-panel').isVisible());
+ assert.equal(new URL(page.url()).hash,'#hooh');
+ await at('#pg-hooh-art').evaluate(img=>img.decode());
+ assert.equal(await at('#pg-hooh-art').evaluate(img=>img.naturalWidth),860);
+ await click('#pg-hooh-back');
+ await at('#pg-home').waitFor();
+ assert(await at('#pg-home').isVisible());
  await click('#pg-elite');
  await at('.dx-team').first().waitFor();
  await checkPalette(page,'#pg-elite','#pg-elite-info');

@@ -2,7 +2,7 @@
 
 Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp e as calculadoras de **dano** e **IV**.
 
-Na **1.15.3**, todas as abas usam o fundo preto do menu. As bordas dos botões seguem a cor de cada seção. Gym Rerun usa azul vivo, Red usa um degradê RGB, Elite 4 usa turquesa neon, a calculadora de dano usa azul royal e a de IV usa verde neon. Os botões selecionados têm um contorno interno e fundo mais claro.
+Na **1.15.4**, Ho-oH ganha um botão próprio ao lado de Elite 4. Todas as abas usam o fundo preto do menu. As bordas dos botões seguem a cor de cada seção. Gym Rerun usa azul vivo, Red usa um degradê RGB, Elite 4 usa turquesa neon, a calculadora de dano usa azul royal e a de IV usa verde neon. Os botões selecionados têm um contorno interno e fundo mais claro.
 
 ## Downloads
 
@@ -24,7 +24,7 @@ Na **1.15.3**, todas as abas usam o fundo preto do menu. As bordas dos botões s
 
 **Windows.** Extraia o ZIP inteiro e abra `POKEGIO.exe`. Mantenha os dois executáveis e o HTML juntos. O botão **◐** acompanha a borda da janela. O controle requer .NET Framework 4.7.2 ou superior e a janela usa Microsoft Edge WebView2. Os executáveis não têm certificado de editor. Para abrir a janela clássica, use `POKEGIO-Janela.exe`.
 
-**Android.** Instale **POKEGIO Opacidade** para ajustar a janela flutuante. Os links padrão e Offline entregam a mesma edição, com o guia 1.15.0 incluído e atualização pelo menu para 1.15.3. A edição nova tem progresso próprio. Mantenha a antiga para conservar os dados que já salvou.
+**Android.** Instale **POKEGIO Opacidade** para ajustar a janela flutuante. Os links padrão e Offline entregam a mesma edição, com o guia 1.15.0 incluído e atualização pelo menu para 1.15.4. A edição nova tem progresso próprio. Mantenha a antiga para conservar os dados que já salvou.
 
 Se usa **Janela**, **Flex** ou **Offline**, mantenha a instalação antiga para conservar seu progresso. Use **Atualizar** para receber as duas equipes da Elite 4. Os controles da janela exigem o novo APK, que é instalado ao lado do antigo e tem progresso próprio. Os [instaladores anteriores](https://github.com/rodezin12/POKEGIO/releases/tag/v1.12.0) continuam disponíveis.
 
