@@ -36,5 +36,8 @@ fs.copyFileSync('windows/POKEGIO.exe','work/POKEGIO-Janela.exe');
 const ctl=fs.readFileSync('work/POKEGIO.exe');
 assert.equal(ctl.readUInt16LE(ctl.readUInt32LE(0x3c)+4),0x8664,'Controle x64');
 fs.writeFileSync('work/LEIA-ME.txt','POKEGIO '+version+'\r\n\r\nExtraia o ZIP inteiro. Mantenha os dois executáveis e o HTML juntos. Abra POKEGIO.exe e use a aba ◐ junto à borda para ajustar a opacidade. Requer .NET Framework 4.7.2 ou superior e Microsoft Edge WebView2.\r\nPara abrir diretamente a janela clássica, sem a aba, use POKEGIO-Janela.exe.\r\nAs atualizações do guia chegam pelo GitHub. Abra o menu para ver a versão.\r\n');
-execFileSync('zip',['-q','-j','dist/POKEGIO-Windows-x64.zip','work/POKEGIO.exe','work/POKEGIO-Janela.exe','work/LEIA-ME.txt','dist/POKEGIO.html']);
+if(process.platform==='win32'){
+  execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',
+   "$ErrorActionPreference='Stop'; Compress-Archive -Force -LiteralPath work/POKEGIO.exe,work/POKEGIO-Janela.exe,work/LEIA-ME.txt,dist/POKEGIO.html -DestinationPath dist/POKEGIO-Windows-x64.zip"],{stdio:'inherit'});
+}else execFileSync('zip',['-q','-j','dist/POKEGIO-Windows-x64.zip','work/POKEGIO.exe','work/POKEGIO-Janela.exe','work/LEIA-ME.txt','dist/POKEGIO.html']);
 console.log('Guia '+version+', '+size+' bytes. SHA-256 '+sha256);
