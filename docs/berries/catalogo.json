@@ -1,0 +1,1095 @@
+{
+  "version": "1.0.0",
+  "asOf": "2026-12-21",
+  "game": "PokeMMO",
+  "scope": "community-reference",
+  "evidenceFile": "FONTES.md",
+  "sources": {
+    "catalog": ["HB", "HI", "MM", "ZH"],
+    "yield": ["HB", "MM", "OF", "PK"],
+    "watering": ["WG", "FR", "MM", "PP"],
+    "extraction": ["ZH", "PS", "BG"],
+    "experimentalDrops": ["XQ", "HB", "HT", "DT"]
+  },
+  "seedSlots": 3,
+  "flavorLabelsPtBR": {
+    "spicy": "Picante",
+    "dry": "Seca",
+    "sweet": "Doce",
+    "bitter": "Amarga",
+    "sour": "Azeda"
+  },
+  "seeds": [
+    {
+      "id": "plain-sour-seed",
+      "hubItemId": 701,
+      "flavor": "sour",
+      "points": 1,
+      "name": "Plain Sour Seed"
+    },
+    {
+      "id": "plain-sweet-seed",
+      "hubItemId": 702,
+      "flavor": "sweet",
+      "points": 1,
+      "name": "Plain Sweet Seed"
+    },
+    {
+      "id": "plain-bitter-seed",
+      "hubItemId": 703,
+      "flavor": "bitter",
+      "points": 1,
+      "name": "Plain Bitter Seed"
+    },
+    {
+      "id": "plain-spicy-seed",
+      "hubItemId": 704,
+      "flavor": "spicy",
+      "points": 1,
+      "name": "Plain Spicy Seed"
+    },
+    {
+      "id": "plain-dry-seed",
+      "hubItemId": 705,
+      "flavor": "dry",
+      "points": 1,
+      "name": "Plain Dry Seed"
+    },
+    {
+      "id": "very-sour-seed",
+      "hubItemId": 706,
+      "flavor": "sour",
+      "points": 2,
+      "name": "Very Sour Seed"
+    },
+    {
+      "id": "very-sweet-seed",
+      "hubItemId": 707,
+      "flavor": "sweet",
+      "points": 2,
+      "name": "Very Sweet Seed"
+    },
+    {
+      "id": "very-bitter-seed",
+      "hubItemId": 708,
+      "flavor": "bitter",
+      "points": 2,
+      "name": "Very Bitter Seed"
+    },
+    {
+      "id": "very-spicy-seed",
+      "hubItemId": 709,
+      "flavor": "spicy",
+      "points": 2,
+      "name": "Very Spicy Seed"
+    },
+    {
+      "id": "very-dry-seed",
+      "hubItemId": 710,
+      "flavor": "dry",
+      "points": 2,
+      "name": "Very Dry Seed"
+    }
+  ],
+  "extractionEstimate": {
+    "seedsPerBerry": 1,
+    "toolsPerBerry": 1,
+    "flavorWeight": "flavorPoints",
+    "veryChanceAtOnePoint": 0,
+    "veryChanceAtTwoOrMorePoints": 0.3
+  },
+  "water": {
+    "initialDrops": 2,
+    "fullDrops": 5,
+    "maxDropsBeforeWatering": 4,
+    "profiles": {
+      "short": {
+        "firstReferenceHours": 7,
+        "repeatReferenceHours": 12,
+        "firstCheckHours": 4,
+        "repeatCheckHours": 10,
+        "hubOtherWaterTimeHours": 2
+      },
+      "long": {
+        "firstReferenceHours": 8,
+        "repeatReferenceHours": 15,
+        "firstCheckHours": 5,
+        "repeatCheckHours": 12,
+        "hubOtherWaterTimeHours": 3
+      },
+      "check42": {
+        "firstReferenceHours": null,
+        "repeatReferenceHours": null,
+        "firstCheckHours": 4,
+        "repeatCheckHours": 11,
+        "hubOtherWaterTimeHours": 2.5,
+        "uncertain": true
+      }
+    },
+    "schedules": {
+      "16": {
+        "profile": "short",
+        "exampleWaterHoursFromPlanting": [0, 8],
+        "minimumReportedWaterings": 1
+      },
+      "20": {
+        "profile": "short",
+        "exampleWaterHoursFromPlanting": [0, 10],
+        "minimumReportedWaterings": 2
+      },
+      "42": {
+        "profile": "long",
+        "exampleWaterHoursFromPlanting": [0, 12, 24, 36],
+        "minimumReportedWaterings": 3
+      },
+      "44": {
+        "profile": "long",
+        "exampleWaterHoursFromPlanting": [0, 12, 24, 36],
+        "minimumReportedWaterings": 3
+      },
+      "67": {
+        "profile": "long",
+        "exampleWaterHoursFromPlanting": [0, 12, 24, 36, 48, 60],
+        "minimumReportedWaterings": 4
+      },
+      "check42": {
+        "profile": "check42",
+        "exampleWaterHoursFromPlanting": [0, 11, 22, 33],
+        "minimumReportedWaterings": null
+      }
+    },
+    "hubFirstWaterTimeHours": 3
+  },
+  "harvest": {
+    "remindAtMaturity": true,
+    "followUpHours": 6,
+    "riskAfterHours": 7,
+    "alternativeReportHours": 8,
+    "deathAfterHours": null
+  },
+  "berries": [
+    {
+      "id": "cheri",
+      "name": "Cheri Berry",
+      "hubItemId": 600,
+      "growthHours": 16,
+      "yieldPerPlot": [3, 6],
+      "flavorPoints": {
+        "spicy": 3
+      },
+      "recipes": [
+        ["plain-spicy-seed", "plain-spicy-seed", "plain-spicy-seed"],
+        ["very-spicy-seed", "plain-spicy-seed"]
+      ]
+    },
+    {
+      "id": "chesto",
+      "name": "Chesto Berry",
+      "hubItemId": 601,
+      "growthHours": 16,
+      "yieldPerPlot": [3, 6],
+      "flavorPoints": {
+        "dry": 3
+      },
+      "recipes": [
+        ["plain-dry-seed", "plain-dry-seed", "plain-dry-seed"],
+        ["very-dry-seed", "plain-dry-seed"]
+      ]
+    },
+    {
+      "id": "pecha",
+      "name": "Pecha Berry",
+      "hubItemId": 602,
+      "growthHours": 16,
+      "yieldPerPlot": [3, 6],
+      "flavorPoints": {
+        "sweet": 3
+      },
+      "recipes": [
+        ["plain-sweet-seed", "plain-sweet-seed", "plain-sweet-seed"],
+        ["very-sweet-seed", "plain-sweet-seed"]
+      ]
+    },
+    {
+      "id": "aspear",
+      "name": "Aspear Berry",
+      "hubItemId": 603,
+      "growthHours": 16,
+      "yieldPerPlot": [3, 6],
+      "flavorPoints": {
+        "sour": 3
+      },
+      "recipes": [
+        ["plain-sour-seed", "plain-sour-seed", "plain-sour-seed"],
+        ["very-sour-seed", "plain-sour-seed"]
+      ]
+    },
+    {
+      "id": "rawst",
+      "name": "Rawst Berry",
+      "hubItemId": 604,
+      "growthHours": 16,
+      "yieldPerPlot": [3, 6],
+      "flavorPoints": {
+        "bitter": 3
+      },
+      "recipes": [
+        ["plain-bitter-seed", "plain-bitter-seed", "plain-bitter-seed"],
+        ["very-bitter-seed", "plain-bitter-seed"]
+      ]
+    },
+    {
+      "id": "persim",
+      "name": "Persim Berry",
+      "hubItemId": 605,
+      "growthHours": 16,
+      "yieldPerPlot": [3, 6],
+      "flavorPoints": {
+        "spicy": 1,
+        "dry": 1,
+        "sweet": 1
+      },
+      "recipes": [
+        ["plain-spicy-seed", "plain-dry-seed", "plain-sweet-seed"]
+      ]
+    },
+    {
+      "id": "oran",
+      "name": "Oran Berry",
+      "hubItemId": 606,
+      "growthHours": 16,
+      "yieldPerPlot": [3, 6],
+      "flavorPoints": {
+        "dry": 1,
+        "bitter": 1,
+        "sour": 1
+      },
+      "recipes": [
+        ["plain-dry-seed", "plain-bitter-seed", "plain-sour-seed"]
+      ]
+    },
+    {
+      "id": "razz",
+      "name": "Razz Berry",
+      "hubItemId": 607,
+      "growthHours": 16,
+      "yieldPerPlot": [3, 6],
+      "flavorPoints": {
+        "spicy": 1,
+        "dry": 2
+      },
+      "recipes": [
+        ["plain-spicy-seed", "plain-dry-seed", "plain-dry-seed"],
+        ["plain-spicy-seed", "very-dry-seed"]
+      ],
+      "review": "Razz"
+    },
+    {
+      "id": "bluk",
+      "name": "Bluk Berry",
+      "hubItemId": 608,
+      "growthHours": 16,
+      "yieldPerPlot": [3, 6],
+      "flavorPoints": {
+        "dry": 1,
+        "sweet": 2
+      },
+      "recipes": [
+        ["plain-dry-seed", "plain-sweet-seed", "plain-sweet-seed"],
+        ["plain-dry-seed", "very-sweet-seed"]
+      ]
+    },
+    {
+      "id": "nanab",
+      "name": "Nanab Berry",
+      "hubItemId": 609,
+      "growthHours": 16,
+      "yieldPerPlot": [3, 6],
+      "flavorPoints": {
+        "sweet": 2,
+        "bitter": 1
+      },
+      "recipes": [
+        ["plain-sweet-seed", "plain-sweet-seed", "plain-bitter-seed"],
+        ["very-sweet-seed", "plain-bitter-seed"]
+      ]
+    },
+    {
+      "id": "wepear",
+      "name": "Wepear Berry",
+      "hubItemId": 610,
+      "growthHours": 16,
+      "yieldPerPlot": [3, 6],
+      "flavorPoints": {
+        "bitter": 1,
+        "sour": 2
+      },
+      "recipes": [
+        ["plain-bitter-seed", "plain-sour-seed", "plain-sour-seed"],
+        ["plain-bitter-seed", "very-sour-seed"]
+      ],
+      "review": "Wepear"
+    },
+    {
+      "id": "pinap",
+      "name": "Pinap Berry",
+      "hubItemId": 611,
+      "growthHours": 16,
+      "yieldPerPlot": [3, 6],
+      "flavorPoints": {
+        "spicy": 1,
+        "sour": 2
+      },
+      "recipes": [
+        ["plain-spicy-seed", "plain-sour-seed", "plain-sour-seed"],
+        ["plain-spicy-seed", "very-sour-seed"]
+      ]
+    },
+    {
+      "id": "leppa",
+      "name": "Leppa Berry",
+      "hubItemId": 612,
+      "growthHours": 20,
+      "yieldPerPlot": [5, 7],
+      "flavorPoints": {
+        "spicy": 2,
+        "sweet": 1,
+        "bitter": 1
+      },
+      "recipes": [
+        ["very-spicy-seed", "plain-sweet-seed", "plain-bitter-seed"]
+      ]
+    },
+    {
+      "id": "figy",
+      "name": "Figy Berry",
+      "hubItemId": 613,
+      "growthHours": 20,
+      "yieldPerPlot": [4, 7],
+      "flavorPoints": {
+        "spicy": 4
+      },
+      "recipes": [
+        ["very-spicy-seed", "plain-spicy-seed", "plain-spicy-seed"],
+        ["very-spicy-seed", "very-spicy-seed"]
+      ]
+    },
+    {
+      "id": "wiki",
+      "name": "Wiki Berry",
+      "hubItemId": 614,
+      "growthHours": 20,
+      "yieldPerPlot": [4, 7],
+      "flavorPoints": {
+        "dry": 4
+      },
+      "recipes": [
+        ["very-dry-seed", "plain-dry-seed", "plain-dry-seed"],
+        ["very-dry-seed", "very-dry-seed"]
+      ]
+    },
+    {
+      "id": "mago",
+      "name": "Mago Berry",
+      "hubItemId": 615,
+      "growthHours": 20,
+      "yieldPerPlot": [4, 7],
+      "flavorPoints": {
+        "sweet": 4
+      },
+      "recipes": [
+        ["very-sweet-seed", "plain-sweet-seed", "plain-sweet-seed"],
+        ["very-sweet-seed", "very-sweet-seed"]
+      ]
+    },
+    {
+      "id": "aguav",
+      "name": "Aguav Berry",
+      "hubItemId": 616,
+      "growthHours": 20,
+      "yieldPerPlot": [4, 7],
+      "flavorPoints": {
+        "bitter": 4
+      },
+      "recipes": [
+        ["very-bitter-seed", "plain-bitter-seed", "plain-bitter-seed"],
+        ["very-bitter-seed", "very-bitter-seed"]
+      ]
+    },
+    {
+      "id": "iapapa",
+      "name": "Iapapa Berry",
+      "hubItemId": 617,
+      "growthHours": 20,
+      "yieldPerPlot": [4, 7],
+      "flavorPoints": {
+        "sour": 4
+      },
+      "recipes": [
+        ["very-sour-seed", "plain-sour-seed", "plain-sour-seed"],
+        ["very-sour-seed", "very-sour-seed"]
+      ]
+    },
+    {
+      "id": "cornn",
+      "name": "Cornn Berry",
+      "hubItemId": 618,
+      "growthHours": 20,
+      "yieldPerPlot": [4, 7],
+      "flavorPoints": {
+        "dry": 3,
+        "sweet": 1
+      },
+      "recipes": [
+        ["very-dry-seed", "plain-dry-seed", "plain-sweet-seed"]
+      ]
+    },
+    {
+      "id": "magost",
+      "name": "Magost Berry",
+      "hubItemId": 619,
+      "growthHours": 20,
+      "yieldPerPlot": [4, 7],
+      "flavorPoints": {
+        "sweet": 3,
+        "bitter": 1
+      },
+      "recipes": [
+        ["very-sweet-seed", "plain-sweet-seed", "plain-bitter-seed"]
+      ]
+    },
+    {
+      "id": "rabuta",
+      "name": "Rabuta Berry",
+      "hubItemId": 620,
+      "growthHours": 20,
+      "yieldPerPlot": [4, 7],
+      "flavorPoints": {
+        "bitter": 3,
+        "sour": 1
+      },
+      "recipes": [
+        ["very-bitter-seed", "plain-bitter-seed", "plain-sour-seed"]
+      ]
+    },
+    {
+      "id": "nomel",
+      "name": "Nomel Berry",
+      "hubItemId": 621,
+      "growthHours": 20,
+      "yieldPerPlot": [4, 7],
+      "flavorPoints": {
+        "spicy": 1,
+        "sour": 3
+      },
+      "recipes": [
+        ["plain-spicy-seed", "very-sour-seed", "plain-sour-seed"]
+      ]
+    },
+    {
+      "id": "spelon",
+      "name": "Spelon Berry",
+      "hubItemId": 622,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "spicy": 4,
+        "dry": 1
+      },
+      "recipes": [
+        ["very-spicy-seed", "very-spicy-seed", "plain-dry-seed"]
+      ]
+    },
+    {
+      "id": "pamtre",
+      "name": "Pamtre Berry",
+      "hubItemId": 623,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "dry": 4,
+        "sweet": 1
+      },
+      "recipes": [
+        ["very-dry-seed", "very-dry-seed", "plain-sweet-seed"]
+      ],
+      "review": "Pamtre e Watmel",
+      "scheduleOverride": "check42"
+    },
+    {
+      "id": "watmel",
+      "name": "Watmel Berry",
+      "hubItemId": 624,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "sweet": 4,
+        "bitter": 1
+      },
+      "recipes": [
+        ["very-sweet-seed", "very-sweet-seed", "plain-bitter-seed"]
+      ],
+      "review": "Pamtre e Watmel",
+      "scheduleOverride": "check42"
+    },
+    {
+      "id": "durin",
+      "name": "Durin Berry",
+      "hubItemId": 625,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "bitter": 4,
+        "sour": 1
+      },
+      "recipes": [
+        ["very-bitter-seed", "very-bitter-seed", "plain-sour-seed"]
+      ]
+    },
+    {
+      "id": "belue",
+      "name": "Belue Berry",
+      "hubItemId": 626,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "spicy": 1,
+        "sour": 4
+      },
+      "recipes": [
+        ["plain-spicy-seed", "very-sour-seed", "very-sour-seed"]
+      ],
+      "review": "Belue"
+    },
+    {
+      "id": "occa",
+      "name": "Occa Berry",
+      "hubItemId": 627,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "spicy": 3,
+        "sweet": 2
+      },
+      "recipes": [
+        ["very-spicy-seed", "plain-spicy-seed", "very-sweet-seed"]
+      ]
+    },
+    {
+      "id": "passho",
+      "name": "Passho Berry",
+      "hubItemId": 628,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "dry": 3,
+        "bitter": 2
+      },
+      "recipes": [
+        ["very-dry-seed", "plain-dry-seed", "very-bitter-seed"]
+      ]
+    },
+    {
+      "id": "wacan",
+      "name": "Wacan Berry",
+      "hubItemId": 629,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "sweet": 3,
+        "sour": 2
+      },
+      "recipes": [
+        ["very-sweet-seed", "plain-sweet-seed", "very-sour-seed"]
+      ]
+    },
+    {
+      "id": "rindo",
+      "name": "Rindo Berry",
+      "hubItemId": 630,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "spicy": 2,
+        "bitter": 3
+      },
+      "recipes": [
+        ["very-spicy-seed", "very-bitter-seed", "plain-bitter-seed"]
+      ]
+    },
+    {
+      "id": "yache",
+      "name": "Yache Berry",
+      "hubItemId": 631,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "dry": 2,
+        "sour": 3
+      },
+      "recipes": [
+        ["very-dry-seed", "very-sour-seed", "plain-sour-seed"]
+      ]
+    },
+    {
+      "id": "chople",
+      "name": "Chople Berry",
+      "hubItemId": 632,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "spicy": 3,
+        "bitter": 2
+      },
+      "recipes": [
+        ["very-spicy-seed", "plain-spicy-seed", "very-bitter-seed"]
+      ]
+    },
+    {
+      "id": "kebia",
+      "name": "Kebia Berry",
+      "hubItemId": 633,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "dry": 3,
+        "sour": 2
+      },
+      "recipes": [
+        ["very-dry-seed", "plain-dry-seed", "very-sour-seed"]
+      ]
+    },
+    {
+      "id": "shuca",
+      "name": "Shuca Berry",
+      "hubItemId": 634,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "spicy": 2,
+        "sweet": 3
+      },
+      "recipes": [
+        ["very-spicy-seed", "very-sweet-seed", "plain-sweet-seed"]
+      ]
+    },
+    {
+      "id": "coba",
+      "name": "Coba Berry",
+      "hubItemId": 635,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "dry": 2,
+        "bitter": 3
+      },
+      "recipes": [
+        ["very-dry-seed", "very-bitter-seed", "plain-bitter-seed"]
+      ]
+    },
+    {
+      "id": "payapa",
+      "name": "Payapa Berry",
+      "hubItemId": 636,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "sweet": 2,
+        "sour": 3
+      },
+      "recipes": [
+        ["very-sweet-seed", "very-sour-seed", "plain-sour-seed"]
+      ]
+    },
+    {
+      "id": "tanga",
+      "name": "Tanga Berry",
+      "hubItemId": 637,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "spicy": 3,
+        "sour": 2
+      },
+      "recipes": [
+        ["very-spicy-seed", "plain-spicy-seed", "very-sour-seed"]
+      ]
+    },
+    {
+      "id": "charti",
+      "name": "Charti Berry",
+      "hubItemId": 638,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "spicy": 2,
+        "dry": 3
+      },
+      "recipes": [
+        ["very-spicy-seed", "very-dry-seed", "plain-dry-seed"]
+      ]
+    },
+    {
+      "id": "kasib",
+      "name": "Kasib Berry",
+      "hubItemId": 639,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "dry": 2,
+        "sweet": 3
+      },
+      "recipes": [
+        ["very-dry-seed", "very-sweet-seed", "plain-sweet-seed"]
+      ]
+    },
+    {
+      "id": "haban",
+      "name": "Haban Berry",
+      "hubItemId": 640,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "sweet": 2,
+        "bitter": 3
+      },
+      "recipes": [
+        ["very-sweet-seed", "very-bitter-seed", "plain-bitter-seed"]
+      ]
+    },
+    {
+      "id": "colbur",
+      "name": "Colbur Berry",
+      "hubItemId": 641,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "spicy": 2,
+        "sour": 3
+      },
+      "recipes": [
+        ["very-spicy-seed", "very-sour-seed", "plain-sour-seed"]
+      ],
+      "review": "Colbur"
+    },
+    {
+      "id": "babiri",
+      "name": "Babiri Berry",
+      "hubItemId": 642,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "spicy": 3,
+        "dry": 2
+      },
+      "recipes": [
+        ["very-spicy-seed", "plain-spicy-seed", "very-dry-seed"]
+      ]
+    },
+    {
+      "id": "chilan",
+      "name": "Chilan Berry",
+      "hubItemId": 643,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "dry": 3,
+        "sweet": 2
+      },
+      "recipes": [
+        ["very-dry-seed", "plain-dry-seed", "very-sweet-seed"]
+      ]
+    },
+    {
+      "id": "enigma",
+      "name": "Enigma Berry",
+      "hubItemId": 644,
+      "growthHours": 42,
+      "yieldPerPlot": [7, 10],
+      "flavorPoints": {
+        "spicy": 4,
+        "dry": 2
+      },
+      "recipes": [
+        ["very-spicy-seed", "very-spicy-seed", "very-dry-seed"]
+      ],
+      "review": "Enigma"
+    },
+    {
+      "id": "pomeg",
+      "name": "Pomeg Berry",
+      "hubItemId": 645,
+      "growthHours": 44,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "spicy": 3,
+        "bitter": 1
+      },
+      "recipes": [
+        ["very-spicy-seed", "plain-spicy-seed", "plain-bitter-seed"]
+      ]
+    },
+    {
+      "id": "kelpsy",
+      "name": "Kelpsy Berry",
+      "hubItemId": 646,
+      "growthHours": 44,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "dry": 3,
+        "sour": 1
+      },
+      "recipes": [
+        ["very-dry-seed", "plain-dry-seed", "plain-sour-seed"]
+      ]
+    },
+    {
+      "id": "qualot",
+      "name": "Qualot Berry",
+      "hubItemId": 647,
+      "growthHours": 44,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "spicy": 1,
+        "sweet": 3
+      },
+      "recipes": [
+        ["plain-spicy-seed", "very-sweet-seed", "plain-sweet-seed"]
+      ]
+    },
+    {
+      "id": "hondew",
+      "name": "Hondew Berry",
+      "hubItemId": 648,
+      "growthHours": 44,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "dry": 1,
+        "bitter": 3
+      },
+      "recipes": [
+        ["plain-dry-seed", "very-bitter-seed", "plain-bitter-seed"]
+      ]
+    },
+    {
+      "id": "grepa",
+      "name": "Grepa Berry",
+      "hubItemId": 649,
+      "growthHours": 44,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "sweet": 1,
+        "sour": 3
+      },
+      "recipes": [
+        ["plain-sweet-seed", "very-sour-seed", "plain-sour-seed"]
+      ]
+    },
+    {
+      "id": "tamato",
+      "name": "Tamato Berry",
+      "hubItemId": 650,
+      "growthHours": 44,
+      "yieldPerPlot": [7, 9],
+      "flavorPoints": {
+        "spicy": 3,
+        "dry": 1
+      },
+      "recipes": [
+        ["very-spicy-seed", "plain-spicy-seed", "plain-dry-seed"]
+      ]
+    },
+    {
+      "id": "micle",
+      "name": "Micle Berry",
+      "hubItemId": 651,
+      "growthHours": 44,
+      "yieldPerPlot": [7, 10],
+      "flavorPoints": {
+        "dry": 4,
+        "sweet": 2
+      },
+      "recipes": [
+        ["very-dry-seed", "very-dry-seed", "very-sweet-seed"]
+      ]
+    },
+    {
+      "id": "custap",
+      "name": "Custap Berry",
+      "hubItemId": 652,
+      "growthHours": 44,
+      "yieldPerPlot": [7, 10],
+      "flavorPoints": {
+        "sweet": 4,
+        "bitter": 2
+      },
+      "recipes": [
+        ["very-sweet-seed", "very-sweet-seed", "very-bitter-seed"]
+      ]
+    },
+    {
+      "id": "jaboca",
+      "name": "Jaboca Berry",
+      "hubItemId": 653,
+      "growthHours": 44,
+      "yieldPerPlot": [7, 10],
+      "flavorPoints": {
+        "bitter": 4,
+        "sour": 2
+      },
+      "recipes": [
+        ["very-bitter-seed", "very-bitter-seed", "very-sour-seed"]
+      ]
+    },
+    {
+      "id": "rowap",
+      "name": "Rowap Berry",
+      "hubItemId": 654,
+      "growthHours": 44,
+      "yieldPerPlot": [7, 10],
+      "flavorPoints": {
+        "spicy": 2,
+        "sour": 4
+      },
+      "recipes": [
+        ["very-spicy-seed", "very-sour-seed", "very-sour-seed"]
+      ],
+      "review": "Rowap"
+    },
+    {
+      "id": "lum",
+      "name": "Lum Berry",
+      "hubItemId": 655,
+      "growthHours": 44,
+      "yieldPerPlot": [7, 10],
+      "flavorPoints": {
+        "spicy": 2,
+        "dry": 2,
+        "sweet": 2
+      },
+      "recipes": [
+        ["very-spicy-seed", "very-dry-seed", "very-sweet-seed"]
+      ]
+    },
+    {
+      "id": "sitrus",
+      "name": "Sitrus Berry",
+      "hubItemId": 656,
+      "growthHours": 44,
+      "yieldPerPlot": [7, 10],
+      "flavorPoints": {
+        "sweet": 2,
+        "bitter": 2,
+        "sour": 2
+      },
+      "recipes": [
+        ["very-sweet-seed", "very-bitter-seed", "very-sour-seed"]
+      ]
+    },
+    {
+      "id": "liechi",
+      "name": "Liechi Berry",
+      "hubItemId": 657,
+      "growthHours": 67,
+      "yieldPerPlot": [10, 13],
+      "flavorPoints": {
+        "spicy": 2,
+        "dry": 1,
+        "sweet": 2
+      },
+      "recipes": [
+        ["very-spicy-seed", "plain-dry-seed", "very-sweet-seed"]
+      ]
+    },
+    {
+      "id": "ganlon",
+      "name": "Ganlon Berry",
+      "hubItemId": 658,
+      "growthHours": 67,
+      "yieldPerPlot": [10, 13],
+      "flavorPoints": {
+        "dry": 2,
+        "sweet": 1,
+        "bitter": 2
+      },
+      "recipes": [
+        ["very-dry-seed", "plain-sweet-seed", "very-bitter-seed"]
+      ]
+    },
+    {
+      "id": "salac",
+      "name": "Salac Berry",
+      "hubItemId": 659,
+      "growthHours": 67,
+      "yieldPerPlot": [10, 13],
+      "flavorPoints": {
+        "sweet": 2,
+        "bitter": 1,
+        "sour": 2
+      },
+      "recipes": [
+        ["very-sweet-seed", "plain-bitter-seed", "very-sour-seed"]
+      ]
+    },
+    {
+      "id": "petaya",
+      "name": "Petaya Berry",
+      "hubItemId": 660,
+      "growthHours": 67,
+      "yieldPerPlot": [10, 13],
+      "flavorPoints": {
+        "spicy": 2,
+        "bitter": 2,
+        "sour": 1
+      },
+      "recipes": [
+        ["very-spicy-seed", "very-bitter-seed", "plain-sour-seed"]
+      ]
+    },
+    {
+      "id": "apicot",
+      "name": "Apicot Berry",
+      "hubItemId": 661,
+      "growthHours": 67,
+      "yieldPerPlot": [10, 13],
+      "flavorPoints": {
+        "spicy": 1,
+        "dry": 2,
+        "sour": 2
+      },
+      "recipes": [
+        ["plain-spicy-seed", "very-dry-seed", "very-sour-seed"]
+      ]
+    },
+    {
+      "id": "starf",
+      "name": "Starf Berry",
+      "hubItemId": 662,
+      "growthHours": 67,
+      "yieldPerPlot": [11, 13],
+      "flavorPoints": {
+        "dry": 2,
+        "sweet": 2,
+        "bitter": 2
+      },
+      "recipes": [
+        ["very-dry-seed", "very-sweet-seed", "very-bitter-seed"]
+      ]
+    },
+    {
+      "id": "lansat",
+      "name": "Lansat Berry",
+      "hubItemId": 663,
+      "growthHours": 67,
+      "yieldPerPlot": [11, 13],
+      "flavorPoints": {
+        "spicy": 2,
+        "sweet": 2,
+        "sour": 2
+      },
+      "recipes": [
+        ["very-spicy-seed", "very-sweet-seed", "very-sour-seed"]
+      ]
+    }
+  ]
+}
