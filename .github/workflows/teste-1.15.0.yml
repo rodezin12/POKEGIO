@@ -1,0 +1,62 @@
+name: POKEGIO • Compilar 1.15.0 para teste
+on:
+  push:
+    branches: [build/teste-1.15.0]
+permissions:
+  contents: read
+jobs:
+  pacotes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4a62eb9a7ad2f4120f8125c8e054070ac03a8c8d
+          persist-credentials: false
+      - name: Compilar Android, Windows e HTML sem credenciais de publicação
+        run: |
+          set -euo pipefail
+          node tools/check.mjs
+          test "$(cat work/version)" = 1.15.0
+          test "$(git rev-parse HEAD)" = "4a62eb9a7ad2f4120f8125c8e054070ac03a8c8d"
+          bash tools/android.sh
+          unzip -tq dist/POKEGIO-Windows-x64.zip
+          unzip -p dist/POKEGIO-Windows-x64.zip POKEGIO.html | cmp - dist/POKEGIO.html
+          unzip -p dist/POKEGIO-Android.apk assets/index.html | cmp - dist/POKEGIO.html
+          (cd dist && sha256sum POKEGIO* > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: POKEGIO-1.15.0-teste-Android-Windows-HTML
+          path: |
+            dist/POKEGIO*
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4a62eb9a7ad2f4120f8125c8e054070ac03a8c8d
+          persist-credentials: false
+      - name: Verificar o guia e preparar o Linux
+        run: |
+          node tools/check.mjs
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev libglib2.0-bin desktop-file-utils rpm xvfb xauth dbus-x11 openbox xdotool
+      - name: Gerar DEB, RPM e pasta portátil
+        run: bash linux/build.sh
+      - name: Instalar no Ubuntu e testar GTK, WebKit, GitHub e modo offline
+        run: |
+          sudo apt-get install -y ./out/POKEGIO-Linux-x86_64.deb
+          cmp /usr/bin/pokegio work/linux/pokegio
+          timeout 165s dbus-run-session -- xvfb-run -a -s '-screen 0 1280x1024x24' bash linux/test.sh
+      - name: Instalar o RPM e conferir as bibliotecas no Fedora
+        run: docker run --rm -v "$PWD:/src:ro" -w /src registry.fedoraproject.org/fedora:44 bash linux/fedora.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: POKEGIO-1.15.0-teste-Linux
+          path: out/*
+          if-no-files-found: error
+          retention-days: 7
