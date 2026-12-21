@@ -45,34 +45,96 @@ export async function testExtras(page,overlay){
  await click('#pg-iv');
  assert.equal(await at('#iv-c0').inputValue(),'500');
  await click('.pg-ivback');
+ await testHooh(page);
+ await testElite(page,overlay);
+}
+
+async function testHooh(page){
+ const at=s=>page.locator(s);
+ const click=s=>at(s).click();
+ const read=s=>at(s).textContent();
+ const panel=at('#pg-hooh-panel');
+ const palette=()=>checkPalette(page,'#pg-hooh','#pg-hooh-panel');
+ const initial=page.viewportSize();
+ async function checkLayout(selector){
+   for(const width of [200,318,720]){
+     await page.setViewportSize({width,height:width===318?244:380});
+     assert(await panel.evaluate((root,selector)=>{
+       const controls=[...root.querySelectorAll(selector)];
+       return root.scrollWidth<=root.clientWidth+1&&controls.length>0&&controls.every(el=>
+         el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1);
+     },selector),'Conteúdo do Ho-oH sem cortes em '+width+' px · '+selector);
+   }
+   await page.setViewportSize(initial);
+ }
  const eliteBox=await at('#pg-elite').boundingBox(),hoohBox=await at('#pg-hooh').boundingBox();
  assert(eliteBox&&hoohBox&&Math.abs(eliteBox.y-hoohBox.y)<1&&hoohBox.x>eliteBox.x,'Ho-oH ao lado de Elite 4');
+ assert(await at('#pg-hooh img').evaluate(async img=>{
+   await img.decode();
+   const canvas=document.createElement('canvas');
+   canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+   const ctx=canvas.getContext('2d');
+   ctx.drawImage(img,0,0);
+   const {data}=ctx.getImageData(0,0,canvas.width,canvas.height);
+   const margin=Math.floor(canvas.height*.02)*canvas.width*4;
+   let visible=false;
+   for(let i=3;i<data.length;i+=4){
+     if(data[i]<128)continue;
+     if(i<margin||i>=data.length-margin)return false;
+     visible=true;
+   }
+   const box=img.getBoundingClientRect(),button=img.parentElement.getBoundingClientRect();
+   return visible&&getComputedStyle(img).objectFit==='contain'&&box.top>button.top&&box.bottom<button.bottom;
+ }),'Ícone do Ho-oH com espaço acima e abaixo da arte');
  await click('#pg-hooh');
  await at('#pg-hooh-panel').waitFor();
  assert(await at('#pg-hooh-panel').isVisible());
  assert.equal(new URL(page.url()).hash,'#hooh');
- await at('#pg-hooh-art').evaluate(img=>img.decode());
- assert.equal(await at('#pg-hooh-art').evaluate(img=>img.naturalWidth),860);
- assert.equal(await read('.hooh-heading'),'Escolha uma equipe');
+ await palette();
+ assert.deepEqual(await panel.locator('img').evaluateAll(imgs=>imgs.map(i=>i.alt)),['Ducklett']);
+ assert.equal(await panel.locator('.dx-spec,.dx-start').count(),0);
+ assert.equal(await read('.hooh-heading'),'Ho-oH');
+ await checkLayout('#pg-hooh-team');
+ assert(await at('#pg-hooh-team').evaluate(card=>{
+   const box=card.getBoundingClientRect(),grid=card.parentElement.getBoundingClientRect();
+   return Math.abs(box.width-box.height)<=1&&Math.abs(box.left+box.right-grid.left-grid.right)<=2;
+ }),'Cartão da equipe quadrado e centralizado');
  assert.match(await read('#pg-hooh-team'),/Allen Yatsura/);
  assert.equal(await at('#pg-hooh-team img').getAttribute('alt'),'Ducklett');
  assert.equal(await at('#pg-hooh-team img').evaluate(async img=>{await img.decode();return img.naturalWidth}),96);
  await click('#pg-hooh-team');
- assert.deepEqual(await at('.hooh-member h3').allTextContents(),['Shuckle','Rotom-Heat','Ducklett']);
- assert.deepEqual(await at('.hooh-member').evaluateAll(cards=>cards.map(card=>({
-   facts:[...card.querySelectorAll('.hooh-fact')].map(row=>[row.querySelector('b').textContent,row.querySelector('span').textContent]),
-   moves:[...card.querySelectorAll('.hooh-move')].map(move=>move.textContent),
-   sprite:card.querySelector('img').alt
- }))),[
-   {facts:[['Nível','100'],['Item','Sitrus Berry'],['Natureza','Bold'],['EVs','252 Def / 252 SpD / 4 HP'],['IVs','31 HP / 31 Def / 31 SpD']],moves:['Guard Split','Bind'],sprite:'Shuckle'},
-   {facts:[['Nível','100'],['Item','Shell Bell'],['Natureza','Modest'],['EVs','252 HP / 252 SpA / 4 SpD'],['IVs','25 HP / 25 Def / 31 SpA / 25 SpD']],moves:['Nasty Plot','Snatch','Discharge','Thunderbolt'],sprite:'Rotom-Heat'},
-   {facts:[],moves:['Fly','Aqua Ring'],sprite:'Ducklett'}
+ await palette();
+ const members=at('.hooh-member');
+ assert.deepEqual(await members.allTextContents(),['Shuckle','Rotom-Heat','Ducklett']);
+ assert.equal(await panel.locator('img').count(),3);
+ assert.equal(await read('.hooh-member[aria-pressed=true]'),'Shuckle');
+ assert(await members.evaluateAll(async cards=>{
+   await Promise.all(cards.map(card=>card.querySelector('img').decode()));
+   return cards.every(card=>card.offsetTop===cards[0].offsetTop&&card.querySelector('img').naturalWidth===96);
+ }),'Três Pokémon lado a lado');
+ const specs=[];
+ for(const card of await members.all()){
+   await card.click();
+   const name=await card.textContent();
+   assert.equal(await read('.hooh-member[aria-pressed=true]'),name);
+   assert.equal(await read('#hooh-spec strong'),name);
+   specs.push(await at('#hooh-spec').evaluate(spec=>({
+     facts:[...spec.querySelectorAll('.hooh-fact')].map(row=>[row.querySelector('b').textContent,row.querySelector('span').textContent]),
+     moves:[...spec.querySelectorAll('.hooh-move')].map(move=>move.textContent)
+   })));
+ }
+ assert.deepEqual(specs,[
+   {facts:[['Nível','100'],['Item','Sitrus Berry'],['Natureza','Bold'],['EVs','252 Def / 252 SpD / 4 HP'],['IVs','31 HP / 31 Def / 31 SpD']],moves:['Guard Split','Bind']},
+   {facts:[['Nível','100'],['Item','Shell Bell'],['Natureza','Modest'],['EVs','252 HP / 252 SpA / 4 SpD'],['IVs','25 HP / 25 Def / 31 SpA / 25 SpD']],moves:['Nasty Plot','Snatch','Discharge','Thunderbolt']},
+   {facts:[],moves:['Fly','Aqua Ring']}
  ]);
- assert.equal(await at('.hooh-member img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));return imgs.every(img=>img.naturalWidth===96)}),true);
- assert(await at('.hooh-member').evaluateAll(cards=>cards.every(card=>card.scrollWidth<=card.clientWidth+1&&card.querySelector('img').width<=46)),'Fichas compactas sem overflow');
+ await members.nth(1).click();
+ await checkLayout('.hooh-member,#hooh-spec,.hooh-start');
  assert(await at('.hooh-start').isEnabled(),'Iniciar run ativo');
- assert.match(await at('.hooh-start').evaluate(el=>getComputedStyle(el).backgroundImage),/linear-gradient/,'Botão Iniciar run com gradiente RGB');
  await click('.hooh-start');
+ await palette();
+ await checkLayout('.hooh-tab,.hooh-action,.hooh-next');
+ assert.equal(await panel.locator('img').count(),0);
  assert.deepEqual(await at('.hooh-phase-tab').allTextContents(),['Ho-oH · primeira fase','Ho-oH Shiny']);
  assert.deepEqual(await at('.hooh-turn-tab').allTextContents(),['Turno 1','Turno 2','Turno 3','Turno 4','Turno 5+']);
  assert.deepEqual(await at('.hooh-action').allTextContents(),['Shuckle — Guard Split no Rotom','Rotom — Snatch em si mesmo','Ducklett — Aqua Ring']);
@@ -96,13 +158,14 @@ export async function testExtras(page,overlay){
  assert.deepEqual(await at('.hooh-action').allTextContents(),['Rotom — Discharge']);
  await click('.hooh-next');
  assert.equal(await read('.hooh-turn-title'),'Turno 6');
+ await palette();
  await click('#hooh-phase-change');
- assert.equal(await read('.hooh-phase-title'),'Ho-oH Shiny');
+ assert.equal(await read('.hooh-phase-tab[aria-selected=true]'),'Ho-oH Shiny');
  await at('.hooh-phase-tab').nth(1).press('ArrowLeft');
- assert.equal(await read('.hooh-phase-title'),'Ho-oH · primeira fase');
+ assert.equal(await read('.hooh-phase-tab[aria-selected=true]'),'Ho-oH · primeira fase');
  assert.equal(await at('.hooh-phase-tab').first().evaluate(el=>el===document.activeElement),true);
  await at('.hooh-phase-tab').first().press('ArrowRight');
- assert.equal(await read('.hooh-phase-title'),'Ho-oH Shiny');
+ assert.equal(await read('.hooh-phase-tab[aria-selected=true]'),'Ho-oH Shiny');
  assert.equal(await at('.hooh-phase-tab').nth(1).getAttribute('aria-selected'),'true');
  assert.equal(await at('.hooh-phase-tab').nth(1).evaluate(el=>el===document.activeElement),true);
  assert.equal(await read('.hooh-turn-title'),'Turno 1');
@@ -113,21 +176,35 @@ export async function testExtras(page,overlay){
  assert.equal(await read('.hooh-turn-title'),'Turno 2');
  assert.deepEqual(await at('.hooh-action').allTextContents(),['Rotom — Thunderbolt']);
  assert.match(await read('.hooh-run-note'),/ataque que reseta os status, use Nasty Plot/);
+ await palette();
  assert.equal(await at('#hooh-finish').textContent(),'FIM DO GUIA');
  await click('#hooh-finish');
  await at('#pg-home').waitFor();
  assert(await at('#pg-home').isVisible());
  await click('#pg-hooh');
  await click('#pg-hooh-team');
+ await members.nth(1).click();
  await click('.hooh-start');
  await click('#pg-hooh-back');
  assert.equal(await read('.hooh-heading'),'Allen Yatsura');
+ assert.equal(await read('.hooh-member[aria-pressed=true]'),'Rotom-Heat');
  await click('#pg-hooh-back');
- assert.equal(await read('.hooh-heading'),'Escolha uma equipe');
+ assert.equal(await read('.hooh-heading'),'Ho-oH');
  assert.equal(await at('.hooh-heading').evaluate(el=>el===document.activeElement),true);
  await click('#pg-hooh-back');
  await at('#pg-home').waitFor();
- await click('#pg-elite');
+ await click('#pg-hooh');
+ await click('#pg-hooh-team');
+ await panel.locator('.dx-menu').click();
+ await at('#pg-home').waitFor();
+}
+
+async function testElite(page,overlay){
+ const panel=page.locator('#pg-elite-info');
+ const at=s=>panel.locator(s);
+ const click=s=>at(s).click();
+ const read=s=>at(s).textContent();
+ await page.locator('#pg-elite').click();
  await at('.dx-team').first().waitFor();
  await checkPalette(page,'#pg-elite','#pg-elite-info');
  assert.deepEqual(await at('.dx-team').allTextContents(),['DingXianYou','Oni Swamp']);
@@ -286,7 +363,7 @@ export async function testExtras(page,overlay){
  await checkTeam(4,'Focus Sash');
  for(const [width,height] of [[200,130],[318,244],[478,750],[960,680]]){
    await page.setViewportSize({width,height});
-   if(width===478)await at("#pg-elite-info").evaluate(el=>{el.scrollTop=0});
+   if(width===478)await panel.evaluate(el=>{el.scrollTop=0});
    console.log('Grade da nota',overlay?'toque':'mouse',width,height);
    await reveal(at(note));
    assert.deepEqual(await at('.rng-slot').allTextContents(),['ArticunoLeftovers','ClaydolChoice Scarf','MantineLife Orb','LucarioFocus Sash','NidokingLife Orb','LaprasLife Orb']);
@@ -383,5 +460,5 @@ export async function testExtras(page,overlay){
  await at('.dx-choice').filter({hasText:'Chansey cai por crítico'}).click();
  assert.deepEqual(await at('.dx-steps li span').allTextContents(),['Use Revive em Chansey','Com Chansey de volta ao campo, use Stealth Rock']);
  console.log('Elite 4 offline e simulador/planejador de IV',overlay?'flutuante':'desktop',{ding,oni});
- await click('.dx-menu');await at('#pg-gym').waitFor();
+ await click('.dx-menu');await page.locator('#pg-gym').waitFor();
 }
