@@ -42,12 +42,34 @@ export async function testExtras(page,overlay){
  assert.equal(await at('#iv-c0').inputValue(),'500');
  await click('.pg-ivback');
  await click('#pg-elite');
- await at('.dx-team').waitFor();
- assert.equal(await at('.dx-mon').count(),6);
+ await at('.dx-team').first().waitFor();
+ assert.deepEqual(await at('.dx-team').allTextContents(),['DingXianYou','Oni Swamp']);
+ assert.equal(await at('.dx-mon,.dx-spec,.dx-start,.dx-region').count(),0);
+ const before=page.viewportSize();
+ for(const width of [200,320,720]){
+   await page.setViewportSize({width,height:380});
+   assert(await at('.dx-team').evaluateAll(async cards=>{
+     for(const card of cards)await card.querySelector('img').decode();
+     return cards[0].offsetTop===cards[1].offsetTop&&cards.every(c=>
+       c.offsetWidth>=44&&Math.abs(c.offsetWidth-c.offsetHeight)<=1&&
+       c.scrollWidth<=c.clientWidth+1&&c.scrollHeight<=c.clientHeight+1&&
+       c.querySelector('img').naturalWidth===96
+     );
+   }),'Equipes quadradas em '+width);
+ }
+ await page.setViewportSize(before);
+ const prepare=async index=>{
+   await at('.dx-team').nth(index).click();
+   assert.equal(await at('.dx-mon').count(),6);
+   assert.equal(await at('.dx-region').count(),0);
+   for(const img of await at('.dx-mon img').all())await img.evaluate(el=>el.decode());
+ };
+ await prepare(0);
  await at('.dx-mon').nth(2).click();
  assert.match(await read('.dx-spec'),/Politoed · Nv. 25.*Damp Rock/);
- await click('.dx-team');
- assert.deepEqual(await at('.dx-region small').allTextContents(),['Blue','Lance','Wallace','Cynthia','Alder']);
+ await click('.dx-start');
+ assert.equal(await at('.dx-mon,.dx-spec').count(),0);
+ assert.deepEqual(await at('.dx-region small').allTextContents(),['Gary','Lance','Wallace','Cynthia','Alder']);
  await at('.dx-region').first().click();
  await at('.dx-trainer').first().click();
  const initial=page.viewportSize();
@@ -79,13 +101,15 @@ export async function testExtras(page,overlay){
  await click('.dx-back');await click('.dx-other');
  assert.equal(await read('.dx-lead[aria-current=true]'),'Bronzong');
  await click('.dx-back');await click('.dx-back');
- const results=await page.evaluate(async()=>{
+ const inspect=()=>page.evaluate(async()=>{
    const root=document.getElementById('pg-elite-info');
    const list=s=>Array.from(root.querySelectorAll(s)),go=(s,i=0)=>list(s)[i].click();
    const icons=new Set(),portraits=new Set();
    const check=async img=>{await img.decode();if(!img.naturalWidth)throw Error('Imagem vazia');return img.src};
-   let count=0,testing=0,missing=0;
-   for(const img of list('.dx-mon img,.dx-region img'))await check(img);
+   let count=0,testing=0,missing=0,incomplete=0;
+   for(const img of list('.dx-region img'))await check(img);
+   const gary=list('.dx-region img')[0];
+   if(gary.alt!=='Gary'||list('.dx-region small')[0].textContent!=='Gary')throw Error('Campeão de Kanto');
    for(let r=0;r<5;r++){
      go('.dx-region',r);
      const trainers=list('.dx-grid button');
@@ -93,7 +117,9 @@ export async function testExtras(page,overlay){
      if(trainers.some(b=>/\d+\s+iniciais/i.test(b.textContent+' '+b.getAttribute('aria-label'))))throw Error('Contagem de iniciais');
      for(let c=0;c<5;c++){
        portraits.add(await check(list('.dx-grid img')[c]));
+       if(!r&&c===4&&(!list('.dx-champ')[0].textContent.startsWith('Gary')||list('.dx-champ img')[0].src!==gary.src))throw Error('Retrato de Gary');
        go('.dx-grid button',c);
+       if(!r&&c===4&&list('.dx-foe h3')[0].textContent!=='Gary')throw Error('Iniciais de Gary');
        const leads=list('.dx-lead');
        if(list('.dx-lead-title')[0].textContent!=='Qual Pokémon entrou primeiro?')throw Error('Título dos iniciais');
        if(new Set(leads.map(b=>b.offsetLeft)).size!==3||leads.some(b=>Math.abs(b.offsetWidth-b.offsetHeight)>1))throw Error('Grade de iniciais');
@@ -103,6 +129,10 @@ export async function testExtras(page,overlay){
          const status=list('.dx-small')[0].textContent;
          if(status.includes('Em teste'))testing++;
          if(status.includes('Sem rota'))missing++;
+         else if(status.includes('incompleta')){
+           incomplete++;
+           if(!list('.dx-alert')[0]?.textContent.includes('Trick')||list('.dx-steps').length)throw Error('Rota parcial');
+         }
          else if(!list('.dx-steps,.dx-choice,.dx-tip').length)throw Error('Estratégia vazia');
          go('.dx-other');
        }
@@ -110,9 +140,56 @@ export async function testExtras(page,overlay){
      }
      go('.dx-back');
    }
-   return [count,icons.size,portraits.size,testing,missing];
+   return [count,icons.size,portraits.size,testing,missing,incomplete];
  });
- console.log('Elite 4 offline e simulador/planejador de IV',overlay?'flutuante':'desktop',results);
- assert.deepEqual(results,[622,221,23,3,2]);
+ const ding=await inspect();
+ assert.deepEqual(ding,[622,221,23,3,2,0]);
+ await click('.dx-back');
+ assert.match(await read('.dx-spec'),/Politoed · Nv. 25/);
+ await click('.dx-back');
+ await prepare(1);
+ assert.deepEqual(await at('.dx-mon').allTextContents(),['Chansey','Quagsire','Gengar','Volcarona','Salamence','Scrafty']);
+ assert.doesNotMatch(await read('.dx-note'),/Politoed|Reamplifier/);
+ await at('.dx-mon').nth(1).click();
+ assert.match(await read('.dx-spec'),/Quagsire · Nv. 100.*Leftovers.*Water Absorb.*Bold.*0 Spe.*EncorePP Max.*RecoverPP Max · Egg Move/);
+ await at('.dx-mon').nth(2).click();
+ assert.match(await read('.dx-spec'),/Gengar · Nv. 100.*Spell Tag.*ThunderboltPP Max/);
+ await click('.dx-start');
+ assert.equal(await at('.dx-region[aria-current]').count(),0);
+ await at('.dx-region').first().click();
+ await at('.dx-trainer').first().click();
+ assert.equal(await at('.dx-lead[aria-current]').count(),0);
+ await at('.dx-lead').filter({hasText:'Bronzong'}).click();
+ await at('.dx-choice').filter({hasText:'Zen Headbutt'}).click();
+ assert.deepEqual(await at('.dx-steps li span').allTextContents(),[
+   'Troque para Quagsire','Yawn até entrar Vileplume','Troque para Gengar',
+   '2× Nasty Plot sem usar Encore','Ataque até entrar Chansey','1× Nasty Plot para chegar a +6'
+ ]);
+ assert.deepEqual(await at('.dx-steps li b').allTextContents(),['1','2','3','4','5','6']);
+ await click('.dx-restart');
+ assert.match(await read('.dx-steps'),/Stealth Rock/);
+ await click('.dx-next');
+ assert.match(await read('.dx-foe'),/Oni Swamp.*Bruno/);
+ await click('.dx-back');await click('.dx-back');
+ const oni=await inspect();
+ assert.deepEqual(oni,[624,222,23,3,6,1]);
+ await at('.dx-region').nth(1).click();
+ await at('.dx-trainer').filter({hasText:'Koga'}).click();
+ await at('.dx-lead').filter({hasText:'Bisharp'}).click();
+ const detour=at('.dx-choice').filter({hasText:'Yawn acerta Gengar'});
+ assert.match(await detour.textContent(),/Após Yawn, com Quagsire/);
+ await detour.click();
+ assert.equal(await at('.dx-cap').first().textContent(),'Após Yawn, com Quagsire');
+ assert.deepEqual(await at('.dx-steps li span').allTextContents(),['Protect','Recover até entrar Lapras','Troque para Volcarona','1× Quiver Dance']);
+ assert.deepEqual(await at('.dx-steps li b').allTextContents(),['1','2','3','4']);
+ await click('.dx-back');
+ assert.equal(await at('.dx-steps li span').first().textContent(),'Stealth Rock');
+ await click('.dx-other');await click('.dx-back');
+ await click('.dx-champ');
+ await at('.dx-lead').filter({hasText:'Lucario'}).click();
+ await at('.dx-choice').filter({hasText:'Close Combat'}).click();
+ await at('.dx-choice').filter({hasText:'Chansey cai por crítico'}).click();
+ assert.deepEqual(await at('.dx-steps li span').allTextContents(),['Use Revive em Chansey','Com Chansey de volta ao campo, use Stealth Rock']);
+ console.log('Elite 4 offline e simulador/planejador de IV',overlay?'flutuante':'desktop',{ding,oni});
  await click('.dx-menu');await at('#pg-gym').waitFor();
 }

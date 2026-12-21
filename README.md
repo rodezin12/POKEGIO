@@ -1,6 +1,6 @@
 # POKEGIO
 
-Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com a equipe DingXianYou e as calculadoras de **dano** e **IV**.
+Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp e as calculadoras de **dano** e **IV**.
 
 ## Downloads
 
@@ -22,9 +22,9 @@ Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 
 
 **Windows.** Extraia o ZIP inteiro e abra o POKEGIO.exe. Mantenha o HTML na mesma pasta. O executável usa o Microsoft Edge WebView2 e não tem certificado de editor. Se você já tem a janela 1.5, pode substituir apenas o POKEGIO.html na mesma pasta após guardar a cópia anterior.
 
-**Android.** Instale **POKEGIO Janela** para usar os novos controles. O guia 1.13.0 já vem no APK e abre sem internet. Os links de APK normal e Offline da versão 1.13.0 entregam a mesma edição. Basta instalar uma vez.
+**Android.** Instale **POKEGIO Janela** para usar os novos controles. Os links padrão e Offline entregam a mesma edição. Se você já tem o aplicativo, abra o menu com internet e toque em **Atualizar**. Confira **1.14.0** no rodapé. O instalador preserva a assinatura da janela e pode abrir com o guia 1.13.0 no primeiro uso. Após a atualização, a nova versão fica disponível offline.
 
-Se usa **Flex** ou **Offline**, mantenha a instalação antiga para conservar seu progresso. O botão **Atualizar** nela traz a nova grade da Elite 4. Os controles da janela exigem o novo APK, que é instalado ao lado do antigo e tem progresso próprio. Os [instaladores anteriores](https://github.com/rodezin12/POKEGIO/releases/tag/v1.12.0) continuam disponíveis.
+Se usa **Flex** ou **Offline**, mantenha a instalação antiga para conservar seu progresso. Use **Atualizar** para receber as duas equipes da Elite 4. Os controles da janela exigem o novo APK, que é instalado ao lado do antigo e tem progresso próprio. Os [instaladores anteriores](https://github.com/rodezin12/POKEGIO/releases/tag/v1.12.0) continuam disponíveis.
 
 Ao abrir o novo app, permita a sobreposição para usar o guia por cima do jogo.
 
@@ -34,11 +34,16 @@ Ao abrir o novo app, permita a sobreposição para usar o guia por cima do jogo.
 
 ## Elite 4
 
-Abra **Elite 4** e confira os seis Pokémon em **Equipe e preparo**. Mantenha Politoed no nível 25 e desligue o Exp. Reamplifier antes de começar.
+Abra **Elite 4** e escolha **DingXianYou** (Volcarona) ou **Oni Swamp** (Quagsire). Toque em cada Pokémon para conferir nível, item, habilidade, natureza, EVs, IVs e golpes. As fichas aparecem só no preparo. Toque em **Iniciar run** para escolher região, treinador e Pokémon inicial do adversário.
 
-Toque em **DingXianYou** para escolher a região, o treinador e o Pokémon que ele enviou primeiro. Os cinco treinadores aparecem em lista. Na tela seguinte, os Pokémon aparecem em quadrados arredondados, três por linha. A última escolha fica destacada. Para acompanhar uma luta com decisões, abra **Kanto → Lorelei → Bronzong**. Depois de Stealth Rock, escolha a reação do adversário. Use **Passo anterior** para rever uma decisão ou **Trocar inicial** para consultar outra abertura.
+- **DingXianYou** — deixe Politoed no nível 25 e desligue o Exp. Reamplifier. São 622 opções de abertura. Três estão em teste (Lorelei com Dewgong ou Weavile e Alder com Accelgor). Shauntal com Jellicent ou Persian aparece sem rota confirmada.
+- **Oni Swamp** — confira os golpes marcados com PP Max e o Egg Move Recover de Quagsire. Das 624 opções, 614 têm sequências sem ressalva inicial e três estão em teste (Lance de Kanto com Hydreigon, Grimsley com Liepard e Caitlin com Altaria). Contra Phoebe, a anotação de Zoroark só menciona Trick. Seis aberturas ainda não têm rota (Lorelei com Dewgong ou Weavile, Shauntal com Cofagrigus, Jellicent ou Persian e Alder com Accelgor).
 
-Há 622 opções de abertura, com 221 Pokémon e formas nas cinco regiões. Três rotas estão em teste (Lorelei com Dewgong ou Weavile e Alder com Accelgor). Shauntal com Jellicent ou Persian aparece sem rota confirmada.
+Cada variação começa no passo 1. Se o adversário mudar a luta antes do fim da lista, toque na opção correspondente assim que isso acontecer. Por exemplo, contra **Johto → Koga → Bisharp** com Oni Swamp, se Yawn acertar Gengar, use Protect com Quagsire e depois Recover até entrar Lapras. Só então troque para Volcarona.
+
+Comece com Chansey. Para experimentar uma decisão com Oni Swamp, escolha **Kanto → Lorelei → Bronzong**. Use Stealth Rock. Se o adversário usar Zen Headbutt, entre com Quagsire e use Yawn até Vileplume entrar. Siga a opção que corresponder à luta. Algumas variações têm avisos próprios.
+
+O campeão de Kanto aparece como **Gary** nas duas equipes. Os cinco treinadores aparecem em lista e os iniciais em quadrados arredondados, três por linha. **Passo anterior** desfaz uma decisão. **Trocar inicial** volta à grade. Para trocar de equipe, volte até **Preparo** e depois **Equipes**. Cada equipe mantém suas próprias escolhas durante a sessão.
 
 ## Calculadora de IV
 
@@ -92,6 +97,7 @@ Os golpes de cada Pokémon ficam juntos na ficha do time, com os avisos de PP e 
 - [Equipe de z彼其娘之](https://pokepast.es/433ccc371e07d52c) e guia Colored de qpsychop. Estratégias complementares do [PokeMMO Guides Hub](https://adefz5ds.github.io/PokeMMO-Guides-Hub/guides/derrotar-red.html).
 - [H4zelcord · breeding-calc.pokemmo](https://github.com/H4zelcord/breeding-calc.pokemmo) · adaptação do simulador e planejador de IV. Licença MIT incluída no painel.
 - [Equipe DingXianYou](https://pokepast.es/e356ee22f26cf6dc) · 616 aberturas do [PokeMMO Compendium](https://github.com/SolaneHub/PokeMMO-Compendium/tree/main/public/data/teams/dingxianyou) e quatro do [WillØwisp](https://github.com/Yulikkkkk/willowisp-APP/tree/main/guide). [FarmOracleMMO](https://github.com/atendimentoreload-boop/FarmOracleMMO/tree/main/data) para equipe e treinadores.
+- [Equipe Oni Swamp](https://pokepast.es/c2239f08e3852618) · ficha e indicações de PP Max e Egg Move conferidas pelo PokéPaste fornecido em imagem. Rotas traduzidas do [PokeMMO Compendium](https://github.com/SolaneHub/PokeMMO-Compendium/tree/5d3ecfdba9076fc30272449c564c65b964d82b35/public/data/teams/oni-swamp) (Unlicense). A identificação pelo código do PokeKing ainda não foi confirmada diretamente.
 - Mapas e imagens do projeto e sprites adicionais da [PokéAPI](https://github.com/PokeAPI/sprites).
 
 Projeto de fãs independente. As marcas e imagens pertencem aos respectivos titulares.
