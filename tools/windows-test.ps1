@@ -30,7 +30,12 @@ public static class WindowProbe {
 }
 "@
 function Wait-Control($root, $name) {
-    $condition = New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::NameProperty, $name)
+    # Em runners sem desktop interativo o provedor Win32 expõe o texto visível.
+    $property = [Windows.Automation.AutomationElement]::NameProperty
+    if ($name -is [Windows.Automation.ControlType]) {
+        $property = [Windows.Automation.AutomationElement]::ControlTypeProperty
+    }
+    $condition = New-Object Windows.Automation.PropertyCondition($property, $name)
     foreach ($attempt in 1..40) {
         $item = $root.FindFirst([Windows.Automation.TreeScope]::Descendants, $condition)
         if ($null -ne $item) { return $item }
@@ -61,14 +66,18 @@ try {
     if ($window -eq [IntPtr]::Zero) { throw "Janela do guia ausente" }
     if ($form -eq [IntPtr]::Zero) { throw "Painel de opacidade ausente" }
     $desktop = [Windows.Automation.AutomationElement]::FromHandle($form)
-    $toggle = Wait-Control $desktop "Ajustar opacidade"
+    $toggle = Wait-Control $desktop ([Windows.Automation.ControlType]::Button)
     Invoke-Control $toggle
-    $range = Wait-Control $desktop "Opacidade da janela em porcentagem"
+    $range = Wait-Control $desktop ([Windows.Automation.ControlType]::Slider)
     $range.GetCurrentPattern([Windows.Automation.RangeValuePattern]::Pattern).SetValue(60)
     Start-Sleep -Milliseconds 700
     $alpha = [WindowProbe]::Alpha($window)
     if ($alpha -ne 153) { throw "Esperado 60%, alpha = $alpha" }
-    Invoke-Control (Wait-Control $desktop "Restaurar opacidade total")
+    $buttons = $desktop.FindAll([Windows.Automation.TreeScope]::Descendants,
+        (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::Button)))
+    $full = $buttons | Where-Object { $_.Current.Name -eq "100%" -or $_.Current.Name -eq "Restaurar opacidade total" } | Select-Object -First 1
+    if (!$full) { throw "Botao 100% ausente" }
+    Invoke-Control $full
     if ([WindowProbe]::Alpha($window) -ne 255) { throw "Falha ao restaurar 100%" }
     Write-Output "OK 60% e 100% na janela do Windows"
     $null = $guide.CloseMainWindow()
