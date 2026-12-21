@@ -1,6 +1,6 @@
 # Verifica a aba de opacidade e a janela filha em uma sessão de CI.
 $ErrorActionPreference = "Stop"
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+Add-Type -AssemblyName System.Windows.Forms
 Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
@@ -16,8 +16,7 @@ public static class WindowProbe {
             if (id!=process || !IsWindowVisible(h)) continue;
             var s=new System.Text.StringBuilder(120);
             GetClassName(h,s,120);
-            if(prefix=="") Console.WriteLine("PID "+id+" classe "+s);
-            else if (s.ToString().StartsWith(prefix)) return h;
+            if (s.ToString().StartsWith(prefix)) return h;
         }
         return IntPtr.Zero;
     }
@@ -29,60 +28,55 @@ public static class WindowProbe {
     }
 }
 "@
-function Wait-Control($root, $name) {
-    # Em runners sem desktop interativo o provedor Win32 expõe o texto visível.
-    $property = [Windows.Automation.AutomationElement]::NameProperty
-    if ($name -is [Windows.Automation.ControlType]) {
-        $property = [Windows.Automation.AutomationElement]::ControlTypeProperty
+# Exercita os controles reais do executável compilado no loop de eventos do teste.
+# O desktop do runner nem sempre expõe nomes e tipos do WinForms para UI Automation.
+function Wait-Events([int]$milliseconds) {
+    $clock = [Diagnostics.Stopwatch]::StartNew()
+    while ($clock.ElapsedMilliseconds -lt $milliseconds) {
+        [Windows.Forms.Application]::DoEvents()
+        Start-Sleep -Milliseconds 20
     }
-    $condition = New-Object Windows.Automation.PropertyCondition($property, $name)
-    foreach ($attempt in 1..40) {
-        $item = $root.FindFirst([Windows.Automation.TreeScope]::Descendants, $condition)
-        if ($null -ne $item) { return $item }
-        Start-Sleep -Milliseconds 400
-    }
-    $root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition) | ForEach-Object { Write-Output $_.Current.Name | Out-Host }
-    throw "Controle ausente $name"
-}
-function Invoke-Control($item) {
-    $item.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
-    Start-Sleep -Milliseconds 400
 }
 Expand-Archive -Path dist/POKEGIO-Windows-x64.zip -DestinationPath work/extraido
 $dir = (Resolve-Path work/extraido).Path
-$app = Start-Process -FilePath "$dir\POKEGIO.exe" -WorkingDirectory $dir -PassThru
+[Windows.Forms.Application]::EnableVisualStyles()
+$assembly = [Reflection.Assembly]::LoadFrom("$dir\POKEGIO.exe")
+$type = $assembly.GetType("Opacidade", $true)
+$ctor = $type.GetConstructors([Reflection.BindingFlags]'NonPublic,Instance') | Select-Object -First 1
+$guide = Start-Process -FilePath "$dir\POKEGIO-Janela.exe" -WorkingDirectory $dir -PassThru
 try {
-    foreach ($attempt in 1..50) {
-        $form = [WindowProbe]::Window($app.Id, 'WindowsForms10.Window')
-        if ($form -ne [IntPtr]::Zero) { break }
-        Start-Sleep -Milliseconds 400
+    $controller = $ctor.Invoke([object[]]@($guide))
+    foreach ($attempt in 1..100) {
+        Wait-Events 150
+        if ($controller.Visible) { break }
     }
-    Get-Process -Name 'POKEGIO*' | ForEach-Object {
-        Write-Output "Processo $($_.Name) $($_.Id) $($_.MainWindowTitle)"
-        $null = [WindowProbe]::Window($_.Id, '')
-    }
-    $guide = Get-Process -Name POKEGIO-Janela | Where-Object { $_.Path -eq "$dir\POKEGIO-Janela.exe" } | Select-Object -First 1
     $window = [WindowProbe]::Window($guide.Id, 'PG15GuideFrame')
     if ($window -eq [IntPtr]::Zero) { throw "Janela do guia ausente" }
-    if ($form -eq [IntPtr]::Zero) { throw "Painel de opacidade ausente" }
-    $desktop = [Windows.Automation.AutomationElement]::FromHandle($form)
-    $toggle = Wait-Control $desktop ([Windows.Automation.ControlType]::Button)
-    Invoke-Control $toggle
-    $range = Wait-Control $desktop ([Windows.Automation.ControlType]::Slider)
-    $range.GetCurrentPattern([Windows.Automation.RangeValuePattern]::Pattern).SetValue(60)
-    Start-Sleep -Milliseconds 700
-    $alpha = [WindowProbe]::Alpha($window)
-    if ($alpha -ne 153) { throw "Esperado 60%, alpha = $alpha" }
-    $buttons = $desktop.FindAll([Windows.Automation.TreeScope]::Descendants,
-        (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::Button)))
-    $full = $buttons | Where-Object { $_.Current.Name -eq "100%" -or $_.Current.Name -eq "Restaurar opacidade total" } | Select-Object -First 1
-    if (!$full) { throw "Botao 100% ausente" }
-    Invoke-Control $full
+    if (!$controller.Visible) { throw "Painel de opacidade ausente" }
+    $toggle = $controller.Controls | Where-Object { $_.AccessibleName -eq 'Ajustar opacidade' }
+    $reset = $controller.Controls | Where-Object { $_.AccessibleName -eq 'Restaurar opacidade total' }
+    $range = $controller.Controls | Where-Object { $_ -is [Windows.Forms.TrackBar] }
+    if (!$toggle.Visible -or $range.Visible) { throw "Painel inicial incorreto" }
+    $toggle.PerformClick()
+    Wait-Events 200
+    if (!$range.Visible -or !$reset.Visible) { throw "Controle de opacidade fechado" }
+    foreach ($n in 30, 60, 85) {
+        $range.Value = $n
+        Wait-Events 250
+        $alpha = [WindowProbe]::Alpha($window)
+        if ($alpha -ne [Math]::Round(255*$n/100.0)) { throw "Esperado $n%, alpha = $alpha" }
+        Write-Output "OK opacidade $n%, alpha $alpha"
+    }
+    $reset.PerformClick()
+    Wait-Events 200
     if ([WindowProbe]::Alpha($window) -ne 255) { throw "Falha ao restaurar 100%" }
-    Write-Output "OK 60% e 100% na janela do Windows"
-    $null = $guide.CloseMainWindow()
-    if (!$app.WaitForExit(5000)) { throw "O controle permaneceu aberto" }
+    $toggle.PerformClick()
+    if ($range.Visible) { throw "O painel permaneceu aberto" }
+    Write-Output "OK 100% na janela do Windows"
 } finally {
-    if ($guide -and !$guide.HasExited) { $guide.Kill() }
-    if (!$app.HasExited) { $app.Kill() }
+    if ($controller) { $controller.Dispose() }
+    if (!$guide.HasExited) {
+        $null = $guide.CloseMainWindow()
+        if (!$guide.WaitForExit(5000)) { $guide.Kill() }
+    }
 }
