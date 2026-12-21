@@ -1,5 +1,8 @@
 """Exercita a janela real em um emulador Android descartável do CI."""
+from pathlib import Path
 import os
+import shutil
+import tempfile
 import re
 import subprocess
 import time
@@ -7,7 +10,7 @@ import time
 serial = os.environ["ANDROID_SERIAL"]
 if not serial.startswith("emulator-"):
     raise RuntimeError("Use um emulador de testes")
-package = "br.com.pokegio.janela"
+package = "br.com.pokegio.opacidade"
 
 
 def adb(*args):
@@ -51,6 +54,76 @@ def title(rect, button):
     shell("input", "tap", x + w - (22 + 44 * button) * 2, y + 40)
 
 
+def check_alpha(low, high):
+    time.sleep(.6)
+    for line in shell("dumpsys", "input").splitlines():
+        if package in line and "alpha=" in line:
+            found = re.search(r"\balpha=([0-9.]+)", line)
+            if found and low <= float(found.group(1)) <= high:
+                print("Opacidade da janela", found.group(1), flush=True)
+                return
+    raise AssertionError(("Opacidade fora do intervalo", low, high))
+
+
+def install_probe():
+    # A cópia isolada usa o mesmo código do app. Só o emulador recebe a subclasse
+    # que provoca falhas. O APK de distribuição e seu manifesto ficam intactos.
+    probe = package + ".teste"
+    with tempfile.TemporaryDirectory() as temp:
+        dest = Path(temp)
+        for path in ("work/assets", "work/res"):
+            shutil.copytree(path, dest / path)
+        (dest / "android").mkdir()
+        (dest / "tools").mkdir()
+        (dest / "dist").mkdir()
+        shutil.copy("dist/POKEGIO.html", dest / "dist")
+        for name in ("android/AndroidManifest.xml", "android/Main.java", "android/PanelSize.java",
+                     "tools/PanelSizeTest.java", "tools/OverlayProbe.java", "tools/android.sh"):
+            code = Path(name).read_text().replace(package, probe)
+            code = code.replace(package.replace(".", "/"), probe.replace(".", "/"))
+            code = code.replace(".Main$Overlay", ".OverlayProbe").replace("Overlay.class", "OverlayProbe.class")
+            code = code.replace("android/Main.java ", "android/Main.java tools/OverlayProbe.java ")
+            (dest / name).write_text(code)
+        subprocess.run(["bash", "tools/android.sh"], cwd=dest, check=True)
+        print(adb("install", dest / "dist/POKEGIO-Android.apk"))
+    shell("appops", "set", probe, "SYSTEM_ALERT_WINDOW", "allow")
+    return probe
+
+
+def check_recovery():
+    global package
+    package = install_probe()
+    def logs():
+        return adb("logcat", "-d", "-s", "OverlayProbe:I")
+
+    failures = []
+    for number, event in enumerate(("Janela removida antes de minimizar",
+                                    "Renderizador encerrado com o guia minimizado",
+                                    "Atualização recusada uma vez"), 1):
+        try:
+            shell("am", "start", "-W", "-n", package + "/.Main")
+            original = wait_for("Guia de teste", lambda b: b and b[2] >= 400, 30)
+            time.sleep(5)
+            pid = shell("pidof", package)
+            title(original, 2)
+            time.sleep(1)
+            assert event in logs(), ("Falha não simulada", event, logs())
+            print(event, flush=True)
+            icon = wait_for("Ícone preservado", lambda b: b and b[2:] == (108, 108))
+            shell("input", "tap", icon[0] + 54, icon[1] + 54)
+            wait_for("Janela recuperada", lambda b: b == original)
+            wait_for("Conteúdo do guia ativo", lambda b: b == original and f"Guia ativo {number}" in logs(), 20)
+            assert pid and shell("pidof", package) == pid, "Processo reiniciado"
+            title(original, 0)
+            wait_for("Fechar após recuperação", lambda b: b is None)
+        except (AssertionError, subprocess.CalledProcessError) as error:
+            print(event, error, flush=True)
+            failures.append(event)
+        finally:
+            shell("am", "force-stop", package)
+    assert not failures, failures
+
+
 def run():
     print(shell("wm", "size"), shell("wm", "density"))
     for key in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
@@ -69,6 +142,21 @@ def run():
     initial = wait_for("Sobreposição inicial", lambda b: b and b[2] >= 400, 35)
     time.sleep(6)
     x, y, w, h = initial
+    title(initial, 3)
+    time.sleep(.5)
+    swipe(x + w - 145, y + 124, -(w - 265) // 2, 0)
+    check_alpha(.40, .85)
+    title(initial, 2)
+    bubble = wait_for("Ícone opaco", lambda b: b and b[2:] == (108, 108))
+    check_alpha(.99, 1)
+    shell("input", "tap", bubble[0] + 54, bubble[1] + 54)
+    wait_for("Reaberta com transparência", lambda b: b == initial)
+    check_alpha(.40, .85)
+    title(initial, 3)
+    time.sleep(.5)
+    shell("input", "tap", x + w - 60, y + 124)
+    check_alpha(.99, 1)
+    title(initial, 3)
     swipe(x + w - 38, y + h - 24, -76, -88)
     right = wait_for("Canto direito", lambda b: b and b[:2] == (x, y) and b[2] < w - 40 and b[3] < h - 45)
     x, y, w, h = right
@@ -102,12 +190,25 @@ def run():
     shell("wm", "user-rotation", "lock", 0)
     wait_for("Retrato restaurado", lambda b: b == regular, 20)
     time.sleep(1)
+    pid = shell("pidof", package)
+    for cycle in range(3):
+        title(regular, 2)
+        icon = wait_for(f"Minimização {cycle + 1}", lambda b: b and b[2:] == (108, 108))
+        if cycle == 1:
+            shell("wm", "user-rotation", "lock", 1)
+            wait_for("Ícone em paisagem", lambda b: b and b[0] > 720 and b[2:] == (108, 108), 20)
+            shell("wm", "user-rotation", "lock", 0)
+            wait_for("Ícone de volta ao retrato", lambda b: b == icon, 20)
+        shell("input", "tap", icon[0] + 54, icon[1] + 54)
+        wait_for(f"Restauração {cycle + 1}", lambda b: b == regular)
+        assert pid and shell("pidof", package) == pid, "Processo reiniciado"
     title(regular, 0)
     wait_for("Janela fechada", lambda b: b is None)
 
 
 try:
     run()
+    check_recovery()
 except Exception:
     for entry in re.split(r"(?m)^\s*Window #\d+ ", shell("dumpsys", "window", "windows")):
         if package in entry and "APPLICATION_OVERLAY" in entry:

@@ -49,6 +49,12 @@ static gboolean sample(gpointer data) {
     return G_SOURCE_REMOVE;
 }
 static void start_smoke_test(void) {
+    gtk_range_set_value(GTK_RANGE(opacity_scale), 55);
+    g_assert_cmpfloat_with_epsilon(gtk_widget_get_opacity(main_window), 0.55, 0.005);
+    g_assert_cmpint(g_key_file_get_integer(settings, "janela", "opacidade", NULL), ==, 55);
+    opacity_reset(NULL, NULL);
+    g_assert_cmpfloat(gtk_widget_get_opacity(main_window), ==, 1.0);
+    g_print("OK opacidade e restauração\n");
     gchar *script = NULL;
     g_assert(g_file_get_contents("linux/smoke.js", &script, NULL, NULL));
     probe = g_strdup_printf("(()=>{const offline=%s;\n%s\n})()",

@@ -37,3 +37,5 @@ headerbar#topo {
 #topo button:active { background-color: #285969; }
 #topo #fechar:hover { background-color: #87324a; color: white; border-color: #ba4866; }
 window#mini { background-color: #0d1e30; border: 1px solid #44cfe5; }
+
+#topo #opacity { color: #84e8fa; font-size: 18px; min-width: 26px; padding: 0 2px; }

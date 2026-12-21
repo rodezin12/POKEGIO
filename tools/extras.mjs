@@ -65,6 +65,9 @@ export async function testExtras(page,overlay){
    for(const img of await at('.dx-mon img').all())await img.evaluate(el=>el.decode());
  };
  await prepare(0);
+ await at('.dx-mon').nth(4).click();
+ assert.match(await read('.dx-spec'),/Poliwrath.*5×31 · Ataque Especial livre/);
+ assert.doesNotMatch(await read('.dx-spec'),/31 em todos/);
  await at('.dx-mon').nth(2).click();
  assert.match(await read('.dx-spec'),/Politoed · Nv. 25.*Damp Rock/);
  await click('.dx-start');
@@ -126,6 +129,8 @@ export async function testExtras(page,overlay){
        for(const img of list('.dx-lead img'))icons.add(await check(img));
        for(let l=0;l<leads.length;l++){
          go('.dx-lead',l);count++;
+         const rng=list('.dx-rng>summary')[0];
+         if(!rng||rng.textContent.includes('Sem combinação'))throw Error('Sem formação '+[r,c,l]);
          const status=list('.dx-small')[0].textContent;
          if(status.includes('Em teste'))testing++;
          if(status.includes('Sem rota'))missing++;
@@ -142,6 +147,38 @@ export async function testExtras(page,overlay){
    }
    return [count,icons.size,portraits.size,testing,missing,incomplete];
  });
+ const openLead=async(region,trainer,lead)=>{
+   await at('.dx-region').nth(region).click();
+   await at('.dx-grid button').filter({hasText:trainer}).click();
+   await at('.dx-lead').filter({hasText:lead}).first().click();
+ };
+ const regions=async()=>{await click('.dx-other');await click('.dx-back');await click('.dx-back')};
+ const rng='.dx-rng>summary';
+ await openLead(2,'Drake','Lucario');
+ assert.match(await read(rng),/3 formações/);
+ await click(rng);
+ await at('.rng-slot').first().waitFor();
+ assert.equal(await at('.rng-slot').count(),18);
+ await at('.rng-move').selectOption('High Jump Kick');
+ assert.match(await read(rng),/RNG 7.*Choice Scarf.*Dispensa Encore/);
+ assert.equal(await at('.rng-slot').count(),6);
+ assert.match(await read('.rng-team'),/Haxorus/);
+ await at('.rng-item').selectOption('Life Orb');
+ assert.match(await read(rng),/Sem combinação/);
+ await click('.rng-clear');
+ await at('.rng-seen').selectOption('Altaria');
+ assert.match(await read(rng),/RNG 8.*Life Orb/);
+ await click(rng);
+ await click('.dx-other');
+ await at('.dx-lead').filter({hasText:'Lucario'}).click();
+ await at('.dx-choice').filter({hasText:'Hi Jump Kick'}).click();
+ assert.match(await read(rng),/RNG 7.*Choice Scarf/);
+ await click('.dx-back');
+ assert.match(await read(rng),/3 formações/);
+ await at('.dx-choice').filter({hasText:'Close Combat'}).click();
+ assert.match(await read(rng),/RNG 8.*Life Orb/);
+ assert.equal(await at('.dx-steps li span').first().textContent(),'Encore');
+ await regions();
  const ding=await inspect();
  assert.deepEqual(ding,[622,221,23,3,2,0]);
  await click('.dx-back');
@@ -171,6 +208,20 @@ export async function testExtras(page,overlay){
  await click('.dx-next');
  assert.match(await read('.dx-foe'),/Oni Swamp.*Bruno/);
  await click('.dx-back');await click('.dx-back');
+ await openLead(4,'Alder','Lucario');
+ await click(rng);
+ await at('.rng-move').selectOption('High Jump Kick');
+ assert.equal(await at('.rng-team').count(),2);
+ await at('.rng-seen').selectOption('Braviary');
+ assert.match(await read(rng),/RNG 7.*Choice Scarf/);
+ await at('.rng-slot').first().locator('summary').click();
+ assert.match(await at('.rng-slot p').first().textContent(),/High Jump Kick/);
+ for(const width of [200,318,478,960]){
+   await page.setViewportSize({width,height:400});
+   assert.ok(await at('#pg-elite-info').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'RNG em '+width);
+ }
+ await page.setViewportSize(initial);
+ await regions();
  const oni=await inspect();
  assert.deepEqual(oni,[624,222,23,3,6,1]);
  await at('.dx-region').nth(1).click();

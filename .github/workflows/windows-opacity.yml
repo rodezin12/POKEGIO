@@ -1,0 +1,21 @@
+name: POKEGIO • Opacidade no Windows
+on:
+  pull_request:
+    paths: ['windows/**', 'tools/windows-test.ps1', 'tools/check.mjs', '.github/workflows/windows-opacity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  opacidade:
+    runs-on: windows-2025
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compilar e verificar o controle sobre a janela do guia
+        shell: powershell
+        run: |
+          node tools/check.mjs
+          if ($LASTEXITCODE) { throw "Falha ao empacotar o Windows" }
+          ./tools/windows-test.ps1
