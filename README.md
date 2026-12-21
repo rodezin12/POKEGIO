@@ -1,8 +1,8 @@
 # POKEGIO
 
-Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp, a equipe **Allen Yatsura** para **Ho-oH** e as calculadoras de **dano** e **IV**.
+Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp, o farm de **Ho-oH** e as calculadoras de **dano** e **IV**.
 
-Na **1.15.7**, o Ho-oH aparece de asas inteiras só no botão do menu. A seção usa o mesmo formato da Elite 4, com bordas douradas. Abra o cartão **Allen Yatsura** e selecione **Shuckle**, **Rotom-Heat** ou **Ducklett** para consultar a ficha e os golpes. Toque em **Iniciar run** para seguir os turnos das duas fases. O botão **Preparo** volta à ficha selecionada e o logotipo do POKEGIO leva ao menu.
+Na **1.15.8**, abra **Ho-oH** e toque em **Time de farm**. Selecione **Shuckle**, **Rotom-Heat** ou **Ducklett** para consultar a ficha e os golpes. Toque em **Iniciar run** para seguir os turnos das duas fases. O botão **Preparo** volta à ficha selecionada e o logotipo do POKEGIO leva ao menu.
 
 ## Downloads
 
@@ -24,7 +24,7 @@ Na **1.15.7**, o Ho-oH aparece de asas inteiras só no botão do menu. A seção
 
 **Windows.** Extraia o ZIP inteiro e abra `POKEGIO.exe`. Mantenha os dois executáveis e o HTML juntos. O botão **◐** acompanha a borda da janela. O controle requer .NET Framework 4.7.2 ou superior e a janela usa Microsoft Edge WebView2. Os executáveis não têm certificado de editor. Para abrir a janela clássica, use `POKEGIO-Janela.exe`.
 
-**Android.** Instale **POKEGIO Opacidade** para ajustar a janela flutuante. Os links padrão e Offline entregam a mesma edição, com o guia 1.15.0 incluído e atualização pelo menu para 1.15.7. A edição nova tem progresso próprio. Mantenha a antiga para conservar os dados que já salvou.
+**Android.** Instale **POKEGIO Opacidade** para ajustar a janela flutuante. Os links padrão e Offline entregam a mesma edição, com o guia 1.15.0 incluído e atualização pelo menu para 1.15.8. A edição nova tem progresso próprio. Mantenha a antiga para conservar os dados que já salvou.
 
 Se usa **Janela**, **Flex** ou **Offline**, mantenha a instalação antiga para conservar seu progresso. Use **Atualizar** para receber as duas equipes da Elite 4. Os controles da janela exigem o novo APK, que é instalado ao lado do antigo e tem progresso próprio. Os [instaladores anteriores](https://github.com/rodezin12/POKEGIO/releases/tag/v1.12.0) continuam disponíveis.
 
@@ -120,7 +120,7 @@ Os golpes de cada Pokémon ficam juntos na ficha do time, com os avisos de PP e 
 - [H4zelcord · breeding-calc.pokemmo](https://github.com/H4zelcord/breeding-calc.pokemmo) · adaptação do simulador e planejador de IV. Licença MIT incluída no painel.
 - [Equipe DingXianYou](https://pokepast.es/e356ee22f26cf6dc) · 616 aberturas do [PokeMMO Compendium](https://github.com/SolaneHub/PokeMMO-Compendium/tree/main/public/data/teams/dingxianyou) e quatro do [WillØwisp](https://github.com/Yulikkkkk/willowisp-APP/tree/main/guide). [FarmOracleMMO](https://github.com/atendimentoreload-boop/FarmOracleMMO/tree/main/data) para equipe e treinadores.
 - [Equipe Oni Swamp](https://pokepast.es/c2239f08e3852618) · ficha e indicações de PP Max e Egg Move conferidas pelo PokéPaste fornecido em imagem. Rotas traduzidas do [PokeMMO Compendium](https://github.com/SolaneHub/PokeMMO-Compendium/tree/5d3ecfdba9076fc30272449c564c65b964d82b35/public/data/teams/oni-swamp) (Unlicense). A identificação pelo código do PokeKing ainda não foi confirmada diretamente.
-- [Equipe Allen Yatsura](https://pokepast.es/95c7ab2b67af6a1a) · fichas de Shuckle, Rotom-Heat e Ducklett.
+- [Time de farm de Ho-oH](https://pokepast.es/95c7ab2b67af6a1a) · fichas de Shuckle, Rotom-Heat e Ducklett.
 - Mapas e imagens do projeto e sprites adicionais da [PokéAPI](https://github.com/PokeAPI/sprites), incluindo a [ilustração do Ho-oH](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/other/official-artwork/250.png).
 
 Projeto de fãs independente. As marcas e imagens pertencem aos respectivos titulares.

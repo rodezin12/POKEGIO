@@ -99,11 +99,14 @@ async function testHooh(page){
    const box=card.getBoundingClientRect(),grid=card.parentElement.getBoundingClientRect();
    return Math.abs(box.width-box.height)<=1&&Math.abs(box.left+box.right-grid.left-grid.right)<=2;
  }),'Cartão da equipe quadrado e centralizado');
- assert.match(await read('#pg-hooh-team'),/Allen Yatsura/);
+ assert.equal(await read('#pg-hooh-team'),'Time de farm');
+ assert.equal(await at('#pg-hooh-team').getAttribute('aria-label'),'Time de farm de Ho-oH');
  assert.equal(await at('#pg-hooh-team img').getAttribute('alt'),'Ducklett');
  assert.equal(await at('#pg-hooh-team img').evaluate(async img=>{await img.decode();return img.naturalWidth}),96);
  await click('#pg-hooh-team');
  await palette();
+ assert.equal(await read('.hooh-heading'),'Time de farm');
+ assert.equal(await panel.getAttribute('aria-label'),'Time de farm de Ho-oH');
  const members=at('.hooh-member');
  assert.deepEqual(await members.allTextContents(),['Shuckle','Rotom-Heat','Ducklett']);
  assert.equal(await panel.locator('img').count(),3);
@@ -132,6 +135,8 @@ async function testHooh(page){
  await checkLayout('.hooh-member,#hooh-spec,.hooh-start');
  assert(await at('.hooh-start').isEnabled(),'Iniciar run ativo');
  await click('.hooh-start');
+ assert.equal(await read('.hooh-run-heading'),'Farm de Ho-oH');
+ assert.equal(await panel.getAttribute('aria-label'),'Farm de Ho-oH');
  await palette();
  await checkLayout('.hooh-tab,.hooh-action,.hooh-next');
  assert.equal(await panel.locator('img').count(),0);
@@ -186,7 +191,7 @@ async function testHooh(page){
  await members.nth(1).click();
  await click('.hooh-start');
  await click('#pg-hooh-back');
- assert.equal(await read('.hooh-heading'),'Allen Yatsura');
+ assert.equal(await read('.hooh-heading'),'Time de farm');
  assert.equal(await read('.hooh-member[aria-pressed=true]'),'Rotom-Heat');
  await click('#pg-hooh-back');
  assert.equal(await read('.hooh-heading'),'Ho-oH');
