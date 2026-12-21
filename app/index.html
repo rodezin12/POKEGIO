@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
 <title>POKEGIO</title>
-<meta name="pokegio-version" content="1.15.5">
+<meta name="pokegio-version" content="1.15.6">
 <style>
 :root{
  --bg:#05070d;--panel:#0a1220;--panel2:#101d31;--line:#24445c;--text:#f2f6ff;
@@ -1318,27 +1318,45 @@ button:enabled:active,.pg-tile:enabled:active{transform:scale(.935);filter:brigh
 #pg-hooh-panel .hooh-team-text small{display:block;margin-top:4px;color:#c5d6e7;font-size:12px}
 #pg-hooh-panel .hooh-team-arrow{color:#ffd16a;font-size:26px;line-height:1}
 #pg-hooh-panel .hooh-roster{display:grid;gap:8px}
-#pg-hooh-panel .hooh-member{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:start;gap:10px;padding:9px;background:#0a1220;border:1px solid #513f2d;border-radius:13px}
-#pg-hooh-panel .hooh-member>img{width:72px;height:72px;object-fit:contain;image-rendering:pixelated}
-#pg-hooh-panel .hooh-member h3{margin:1px 0 6px;color:#fff;font:800 16px/1.2 system-ui,sans-serif;letter-spacing:0;text-transform:none}
+#pg-hooh-panel .hooh-member{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:7px;padding:6px;background:#0a1220;border:1px solid #513f2d;border-radius:10px}
+#pg-hooh-panel .hooh-member>img{width:46px;height:46px;object-fit:contain;image-rendering:pixelated}
+#pg-hooh-panel .hooh-member h3{margin:0 0 4px;color:#fff;font:800 14px/1.15 system-ui,sans-serif;letter-spacing:0;text-transform:none}
 #pg-hooh-panel .hooh-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-#pg-hooh-panel .hooh-fact{min-width:0;padding:5px 7px;background:#101d31;border:1px solid #293b4e;border-radius:8px}
-#pg-hooh-panel .hooh-fact b{display:block;color:#ffcf5c;font-size:10px;letter-spacing:.05em;text-transform:uppercase}
-#pg-hooh-panel .hooh-fact span{display:block;color:#f3f6fc;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
-#pg-hooh-panel .hooh-moves{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:7px}
-#pg-hooh-panel .hooh-moves>b{margin-right:2px;color:#ffcf5c;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
-#pg-hooh-panel .hooh-move{padding:4px 7px;background:#142c2b;border:1px solid #347b5d;border-radius:7px;color:#c8f7dd;font-size:12px}
-#pg-hooh-panel .hooh-start{width:100%;margin-top:12px;color:#fff4df;font-weight:800}
-#pg-hooh-panel .hooh-start:disabled{opacity:.62;cursor:not-allowed}
+#pg-hooh-panel .hooh-fact{min-width:0;padding:2px 4px;background:#101d31;border:1px solid #293b4e;border-radius:6px;line-height:1.25}
+#pg-hooh-panel .hooh-fact b{color:#ffcf5c;font-size:9px;letter-spacing:.02em;text-transform:uppercase}
+#pg-hooh-panel .hooh-fact b::after{content:': '}
+#pg-hooh-panel .hooh-fact span{color:#f3f6fc;font-size:10px;line-height:1.25;overflow-wrap:anywhere}
+#pg-hooh-panel .hooh-moves{display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin-top:4px}
+#pg-hooh-panel .hooh-moves>b{margin-right:2px;color:#ffcf5c;font-size:9px;text-transform:uppercase;letter-spacing:.04em}
+#pg-hooh-panel .hooh-move{padding:2px 5px;background:#142c2b;border:1px solid #347b5d;border-radius:6px;color:#c8f7dd;font-size:10px;line-height:1.2}
+#pg-hooh-panel .hooh-start{width:100%;margin-top:8px;padding:9px 12px;color:#fff;font-weight:850;background:linear-gradient(100deg,#f23c62,#ff9b35,#f5d547,#45d47b,#30b8f2,#6d72ff,#c652e8,#f23c62);background-size:250% 250%;border:1px solid #ffffff9c;box-shadow:0 0 0 2px #ef59cf66,0 0 20px #53c8ff45;animation:hooh-rgb-flow 7s linear infinite}
+#pg-hooh-panel .hooh-start:focus-visible,#pg-hooh-panel .hooh-run-control:focus-visible,#pg-hooh-panel .hooh-tab:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #pg-hooh-panel .hooh-start-note{margin:5px 0 0;text-align:center;color:#b4c9de;font-size:11px}
 @media(max-width:420px){
  #pg-hooh-panel .hooh-team{grid-template-columns:58px minmax(0,1fr) auto;gap:8px;padding-inline:9px}
  #pg-hooh-panel .hooh-team img{width:56px;height:56px}
- #pg-hooh-panel .hooh-member{grid-template-columns:56px minmax(0,1fr);gap:7px;padding:7px}
- #pg-hooh-panel .hooh-member>img{width:56px;height:56px}
- #pg-hooh-panel .hooh-facts{grid-template-columns:1fr}
+ #pg-hooh-panel .hooh-member{grid-template-columns:42px minmax(0,1fr);gap:5px;padding:5px}
+ #pg-hooh-panel .hooh-member>img{width:40px;height:40px}
+ #pg-hooh-panel .hooh-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
 }
-#pg-hooh-panel .hooh-back{flex:none}
+#pg-hooh-panel .hooh-phase-tabs,#pg-hooh-panel .hooh-turn-tabs{display:flex;gap:5px;overflow-x:auto;padding:3px 2px 6px;scrollbar-width:thin;overscroll-behavior-x:contain}
+#pg-hooh-panel .hooh-tab{flex:0 0 auto;min-height:34px;padding:5px 9px;border-radius:9px;font:750 12px/1.2 system-ui,sans-serif;color:#e7eef8;white-space:nowrap}
+#pg-hooh-panel .hooh-tab[aria-selected=true]{border-color:#d7acff;background:linear-gradient(135deg,#27264b,#17364c);box-shadow:inset 0 0 0 1px #69e1ff55;color:#fff}
+#pg-hooh-panel .hooh-run-heading{text-align:center;margin:2px 0 4px;font-size:clamp(19px,4.5cqw,25px);line-height:1.2}
+#pg-hooh-panel .hooh-run-sub{text-align:center;margin:0 auto 8px;color:#b4c9de;font-size:11px}
+#pg-hooh-panel .hooh-phase-title{margin:4px 0 3px;color:#ffcf5c;font-size:13px;text-align:center}
+#pg-hooh-panel .hooh-turn-panel{margin-top:5px;padding:10px;background:#091421;border:1px solid #39516a;border-radius:12px}
+#pg-hooh-panel .hooh-turn-title{margin:0 0 8px;font-size:17px;line-height:1.2}
+#pg-hooh-panel .hooh-actions{margin:0;padding-left:20px;display:grid;gap:6px}
+#pg-hooh-panel .hooh-actions li{padding:6px 8px;background:#101d31;border:1px solid #293b4e;border-radius:8px;color:#f3f6fc;font-size:13px;line-height:1.35}
+#pg-hooh-panel .hooh-run-note{margin:8px 0 0;padding:7px 9px;border-left:3px solid #f1c75b;border-radius:5px;background:#282416;color:#ffebae;font-size:12px;line-height:1.4}
+#pg-hooh-panel .hooh-run-controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+#pg-hooh-panel .hooh-run-control{flex:1 1 150px;min-height:40px;padding:7px 10px;border-radius:9px;font:750 12px/1.25 system-ui,sans-serif;color:#fff}
+#pg-hooh-panel .hooh-next{background:linear-gradient(120deg,#14627b,#1b4d7e);border-color:#51c9e9}
+#pg-hooh-panel .hooh-phase-change{background:linear-gradient(120deg,#543173,#882f78);border-color:#e485e9}
+#pg-hooh-panel .hooh-finish{background:linear-gradient(120deg,#175c43,#167b67);border-color:#69e7b2}
+@keyframes hooh-rgb-flow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){#pg-hooh-panel .hooh-start{animation:none}}
 #pg-elite-info{--ice:var(--rim);--sun:#ffce78;background:var(--pg-sky);border-block:3px solid var(--rim);color:#f0f6ff;padding:clamp(12px,3.5cqw,28px);font:14px/1.48 system-ui,sans-serif;overflow-wrap:anywhere;text-align:left}
 /* Nota da Elite 4. Uma formação por vez, na ordem do catálogo. */
 #pg-elite-info .dx-opponent{position:relative;margin:6px 0 10px}
@@ -1564,7 +1582,7 @@ button:enabled:active,.pg-tile:enabled:active{transform:scale(.935);filter:brigh
 <button type="button" id="pg-red-card" class="pg-tile pg-pair-tile" aria-label="Colored, time com Blissey, Honchkrow, Gliscor, Lapras, Golduck e Breloom" hidden><span class="rc-roster" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAJFBMVEUAAAAQEBBqamqLOUG0tLTFWmLVSmLeg6Te1dX/rMX/xc3///+QyUFmAAAAAXRSTlMAQObYZgAAAq5JREFUWMPtls1u00AUhe34BTKUyEHdpKESqbIpssANrMoKqRtQZYX0DVgaK7rt0i6LK2WVhipMWFYIZboqASloXo47U5e4FZ5J9j6yoizON/fc+bHHcSpVqlSpKC/Y0H8iAlbfAOgJIcJ4A2IwE+IKYieK3ql41nwe57M5h2FfiB+R90qI5zagMeCcX55QMDFX8YQlnXtGfq794juneGJsBnzln2q/oH8zMR/vG4FQ+fm33K/pLWMi4AE/42NxPed3wJN9I5AAFZnwsTYnPc5hYMwUAui2J7fDTzhAPzY2DbCyB3xKA0BsbiJRudmWxkLwbYDDemrslx/zPD4MwdhDraWBRDUyAQUkYFzr7QVfyYcYIDQn2j4vADGjApbD0ekVgCnZfbPfxSJATQNYgGIiAtrPLJPqBveAXZlagCC575c3ZsC73Ui5LqSUvrkJH4o9H1GBdtsEeHALXLQ1QAXeyqVpXl2IFXBxJN+o47mYEYLGhdCblHfJt0dAj18v0TJNT/Ne5U99KE4x841ATW29Lwr4pYDpacbMK9f9nSeSyz0ecmiiilTeRE3KeQGAGBEP4VPWKgNoZf/kAO5NfVWAeviKaWkiOTqa89caoPEZ7DDlRywJVRstu115dakSHSegpeydshIupgQs+GUQ9EEBZ6iVlWZij2QmF/lZw1wdxJ16+TRlIznQR+0D4mf9ENAqP9FLbGKoj+aBinL3lAJNTGt4rppVidKRTDvypmMAHmPdRXwBMDxQ8bsy7cobFw/L9zdTVTAItB+35S5VcJjtTfNPmWxmMrN+qZsrgmHablkBt7MicK0rQSEUW+/6wDb0Ox7TfaTr+oMoes9Ijf01xweIomPHI2w9wO3DkNaqEcFwzWsTpaHfhvXb8LBQw/Km/8/GqjuVKlWq9FB/AbzHyqAFznSXAAAAAElFTkSuQmCC" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAMFBMVEUAAAAQEBApIDkxMTk5OVo5WpxKICBSUlJaWjmLMTmkpLSslDneUlru7vb23jn///9rAZVDAAAAAXRSTlMAQObYZgAAAp5JREFUWMPtlr9r20AUx+9ScDLqOUpdi4bGQvkDTAbPJ57+ABXf7skQ6CI8CAKl7dbJ0MVg6FJjKD0wXUu7GwpeWgoFw+2lgyCQqYt7J8tOMpx1Glv8NcbL+/j7fffjSYTstdde/7t89amiA+7zsyrAOY/400pAl1cCDpQBX2cCKwA5LwBgli0odUNCoes7pQvqtwBUoi4CnHB0S4ADX6fnDABc9YusLJLPUSlvQXlg6LbK0uM91bGsBXofwLC0Z1BV4G3rW+VLCghfpnizrg8ci02A7PP08RpAm207Gma/b1Y4zettDIZZ9mklhCoPrOqPsl+vhx9XcPoT7Y7R8NWjLMtASrXZNgYEXlKAhpSojohVJEJnMpHyR3441qH6pLe7/ttzKaP1cdIWtXl/XjMjp1Kebgw4j7XB4tn8cm6qP5RyKW+B6IzUFm8XXxdGQKXROikOeNdRgFbPDuARIzVYwGLcNyfSWm4dYkLZGzYemYgC+F4AUYSOz1w2Ho9HO4FJvHFAx2XYhObY0MThLAfO482lxnrghoDNkQkQeQsFoE94KwxYwIyRyJUiZmLCTwoDNWfQRd2EwcITYrlcihxY37kgRPQuL03rSoWYzcQ5j4t6ZPorPoyIGVCa8Hg7N/QUgYdGgHhXQrxTw9i9HU0QIOvtBHQD8Z3pt2uc0fdCJPkK1e9kqpvvT+NKJFGxZVuPXU8hdaHzaan/2t30QGzmq97k3IPVbUZH/ueBWk/LWaOS+UHebmj9eFextA8j1lJhqBs69gC9cAhtV6hvJKQKAI1O4pAHtgCFdJAO2uTYFvBeJI207UHnwjbQ9ZOO2rNBeuHYRlq1CU07iS2gCIc0BmmSVtgH4h3/gUEVgMI1XFd7FwXLF7i99trr39ZfvgkmW+1ZlyQAAAAASUVORK5CYII=" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAMFBMVEUAAAAQEBApMWJBQVJaYqRqantzCABze8Wci+6sIDGslAC0pP/FUpTeOWr/3gD////jwsq3AAAAAXRSTlMAQObYZgAAA+NJREFUWMPtlkFrG0cUx3c3gl41npWlxBgSdanWKTlMpyJX7/bRXRC0GKMP4GJMDA1UYmEFOWlZ2Ac+6WLwobeeDQmGCPbgLxDIxRh60MXHHHvNpW9mrbTIu7J8bNE7CEm837z/ezPz3hjG2ta2tv+jwQP9a/j0oUCy3MFfBE6m4Ow+QEF4+RnDVBNf/baKAgWkmKpleu//IWpwGzVcBNyTKWKoiW/zi7k26OXjObCgyUVUgFpnI59Gt8vneTYoyGkVQH+bOeIuaamF5O/UdYlI8AJgKSAtAILTXn4RYo7tQwVYTgVQaDIPEd/kOYnA9qmnw+sMy4C0SAIxz3PtrwFLa13cCJ1EgqpOmyRG+SfHZ1qRm2A1kEVPDdvFN+/px87pTAEmlgLWSAGJA3XD/AVHI0wd//RaKTIBlH+2CEBMgOPDs7p57uIofX7jnx2pI9fSGeBg8bQ4EMcx+PC1YOd/hPj80w3sHLbacyDzFgELlPk+4/LJDcInAr7xlXJbpZdFdwAKoYBOi7EW5fPTOUVrIvosoF9xBHcBqyCQC49EpNB2vADRExCQVID63TNvdiKKEP8gvL/C1G9feg4dX8agsBLAMBnrxDGXzc3Ljx8//GwDFZeLwt9jrPQq2vFgIppR+9cPwEAp4tIpACnLYlCQx6fbB3HMlBTK1ptIWwOMi9IIphTHrydOHMW+qk76eCLGyn9QEYAAuXnE3ZjqROUPmThmSNoGXIqKfsKlZALTUF8OT4rfrzBjtJkVAXQIKaaMtixJcSzl9gGqwlUDKoRgUriYiNFb+v6aCqcWMZYAygRjk+8JkNt/KkFLAK2J8WfHZwdSe7JigWqg2xUBJpvXR1e3wbTVq4H9/WaO7o+z2dVY9lcAjIZw8wRfzGavkPf7+/cDfIsOKb64BgTW/UJUAzXRa2Uu7rzCdJQ2+gUhWDWwlWICBIR6qwmgPMQSQXSNIPGaGCG+pJvf1yGW+RuP6DhzQfc+toNIA/3KPaipQcKFTZelRffeBruhgdIANTWsLuiDbgqX3wWpA573lumsS1fv7RoQ5Lod0lnonOAQvK1pOCZgrxxIIU+mxeQzuUtjizVaUcC7VRFC7H1+Nx+V1ijHqNFvQsgZ65bXqENTJJv3dCvADHh/D1RvMcsBK/rXEIA2tUAC2JLyW77u0Y561QCqGsm9pftltKmrZODSyKrRmfB9vnx/SSr13MgPERzVwIZ1U9z3AlIdzh9h4qbUkYaGUb8PMJ1g4AQ4RISSeVPeVzf0gKDjDf5q7zKrAIYQ1FcDjDYE9iirmgXlI0XNggc9FzdW1/MlyPoVv7a1/Xftb52KlpeJmnxeAAAAAElFTkSuQmCC" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAALVBMVEUAAAAAAAAYQVI5e6RBpOZSUmpaSkFqUhhzxfaLpJSklJTVzcXexYP23qz27uZtpKn+AAAAAXRSTlMAQObYZgAAAu5JREFUWMPtlzFr21AQx61Adr3IgSC7IZEydMjydB6a0egNGdtBSwweM2XpRwh00O61iwYvz1MGLXpQCIaC4XVqx2gIJXQo5DP03pPcBuJIp6FDqQ9sYbgfd/93p3fnXm9rW/tv7Jh1898RwsUHI2MnIubon8ZU4iQG3nPS9EPs0jKKgTHWP09HQASApUL0xdjDQARz9jhmI06Ex2nAwfjAAGIMQAP6AlJMyQIkDY6ojJOB0cj4x+ABrQ4OCPHmeg8FMGqdRZwePlITqoDrH48QdQLef4codKmtKgRDCUAEHDwj9IYhVYMD1rie8V4X4FQvyUCI/kyTgZ4H0TH6X81cKhCdaq0vNbUMPcfF9+1S0wELab3668ASgd2ECgy1rdvhT7cb4MsOgLkABh0BRxUZ/th9SzukCsDXdPpABXwl55LtF+3S7anCvlJSToqFaleCEpYRDBJVLG4GSNGAcKAmSh3eq2L+jlKGKPRVrtQ0U6o1J5SgZxBGGCIvJIYpMpe1AfjWRRxDSIkRiiT75LYDEA7ySnb+OCnumyVYAHwje3qj5upBZhSAI5DLm2KisguXBCzyham2LLJ5I1CWFQCDXKr5hZT4aUjJ+VKWdwCBEVGgd2UtQDmDAC80X5IA9C+XFuBGgJwn+NWg2gJfnwATlchEtgKRrQTmlGC5E5m1ACV6Ywwf81EF86X0eAsQYzOFITe9lGFqLGJuM/CtqgSTi8zDBzSM4Rqwg2sUM+bB2lgTUJpRV8+7FiJ4VYewG0QQmPNtIoL0CRBjjDgK4Hdaz5XvpDVQVkuNWYXigK+s+5l+DrxOxbhcyxbi3C5bcTDEq+1M6+cpBWa1qgBsQBhVgIBj85Js2GT3RrgoQZXTHV4dAOepXZ4ih21afKup/vHWNLi2Nlsf7dFLQxr9MXblrT9f6VV9PNFmwmHoj7HXxK3+Q7zQGHWqbGj9XUPWyFHLfYmkaVBDrpoibCIxypJ1GduMsY5/Qba2tX/XfgGknrzogjUwBgAAAABJRU5ErkJggg==" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAALVBMVEUAAAAQEBAxUmpzahB7e7SLAACLrNWkpDmkxf/V1WrV1dXeGBj2amr//6T///8I49iXAAAAAXRSTlMAQObYZgAAAqNJREFUWMPtlr1q3EAQx1frewCtEVcYArJYCxO4kPjcuDiI9gbhvED6E2K4kMrkFYxZSOe4UemUCaROlTIP4BQhhYqDVA74GbKzdzIq7qS5KgRuUHGg/+/mY2dnJMTOdraz/8/ktkAaCpGw1aEH5IwdTiYkhiLdEpDIByBMkR4uoCFLMcFtAHtV4DaAtdbpZyJhFvZ4CRRJmW0FIAIvqMDpr0jPdRDY91+9nulABMNvr3E2RGA6EMHHt99nBym0HMTdwB/EZ190y4EsuoGjsfn80HbQBchEBNP69Ei3gbToaovkcPLzA0A75Q5AlgDj+qwan5ooZgAyxXJa13VVvQMwTStJLDbFn7oOmpD+InJBISbaYfFGIKWOiyfVSp8uGwqLdAMA1ECxOLtQivRm7juqRNwADOi9e6NCoTUB6D3kBKw96XOrcF6scgefQpkk6UZAPqhqaOMmGwfkmFCFsMjLtcBiUl/bcFVHJKIApYYOALO2gw6m9V0LICLzVdLrAfH05bgBBv7CQRblVFWA9d0dCHGyaArm/zqCE90B+DzawOx+Wl9TSKZzbPsiLYHFk5omYBfQ6hF3ClF2h6bSJmYCrkz7MKrZAB22+T2qTwxjuNJQ8sD9SB0sevUDWKptqRYKsn7g/NIDx/Zqtu8OoXf+DWwDWNwHxsQ/t9YDcwI4G8IBennjXEwM/cBN+yKiVuUDiIeRA5wLzgAfXNImCejuWGCtCJdAFvo9AaA5gKQmouoEhueBAHNLvyLN20JUVOUBYAFJoxcBB0iS/HEdHkJ/EntV/qbKVyqdY+83kISqgtVniaQpk/e4CD6NI1TNIinz8qYvC6VuVQPjqxs0vfcneIwhgPoXGPZXkwMWPyaMG90Gnu+92AbwgzAUO9vZzv6h/QUBxPX04qW1ywAAAABJRU5ErkJggg==" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAJ1BMVEUAAAAAAAAgUjFiSjlilFKDIDmDtHO0nHu9MUrevYv2Ymr23qz///86411PAAAAAXRSTlMAQObYZgAAAuBJREFUWMPtlj2L20AQhvWBe60lorOvsRXha3MoIEzSSLfn+gxxOK5zENsrLhaTypADcZ1IYRZXFzAYdUcqsX8us/IqpXYFKT0Gq5lHM7MzO68M42IXu9j/tCAI+rhbASEkmOj7z8CfZOlk9aAHhKQB8H111AuAFwLAePz76kEPwAh5GOOr1ytHB/Aw2tB8CEBR6AEJpTHdoDApdokWcEPpBn55iDwtwHwf05yC3UIdOjmZN5t4xEQUTw8whjTnHAiaY5zoASPO32JKI08PMG+uOf/sQojvZ8BSTeL0wDlCe5FTItxDohhEk3N+67I8omFi2B/TBVFkZgPwZ85yKMIxPm0SlKmBaMuYTykAfu3hUAkgBoBL8ynkVy6yVHVYaM4YK2kcABCmhKTK/tkjxtAwmDqGtUgXmUY3TFYaJoIXW+SbVr8FcL5OC+xhtwdghHiK6AeVfwQ1uJHRzkWsKNqO4JDYnkbti/2823/OBPHLpxtJ2N3AnLm8FgSiG1kR7czJvuW8PtSi1y2w7S7imtcu5zE022nPzFFMd34HA+6z9mxtBfAj9+4O/C3xmSx2XncCK+SF+Jq/3S+R9PvUCQxOP+GOjXi5KpbtuO+7gKeXI0z0mg2rx2dHAmVXRo/VcQjrHq2r43MiMyo7M6pQI0Hr8fF52gwWr7s6PXhZ4gYg42oJV82OYA12HhKyyBlIxkvsRvGB1/vuRksgm63fZaAVW87K7umekUYWRWICoIw5KiDF4J+SFihVEpSlICUNgDFss61qyYCMChGFdmcNgJQLAPaKCBGKPz9H6pWBQKklkCA90cITkHZRiZYCiSoS2HsIQkz0AfEINQFrJtevpQesZiRzJJDq+FeISEG3iAYweFlVngT+heqyp2NV7M7NWpG1pwQG1VNR7OTd+zp+VVZtolMhuzs4fRlrfGJBw9rkil0lg+kZAKeeAKTn9AAekdkPQILp+dHe1/9iF7uY0v4CSUT/jvoSLS0AAAAASUVORK5CYII=" alt=""></span><span>Colored</span></button>
 <button type="button" id="pg-dance" class="pg-tile" hidden><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAMFBMVEUAAAAQEBAxxaRBOTFBi3tKczFaUlJiWlJ7tFqDc2qUe1q0UmLFtJTN9pzee4v///ZrX+yeAAAAAXRSTlMAQObYZgAAAlVJREFUWMPtlr9r20AUx08cboIniVKMwdDFeyRMUTyEQvGQIcbKYPByQ5euiTFFeGvBIRp6BOPBHHQrdAgB/wGdQpv0B4ZQsOEo3F/QoZTIJYSQ1ye5NKOeyaovCC3vg+773vcdYixXrly57if+7yGrbi8fsspDxtWqwHglQNn+y07UDuiA+0QYY+ZUgqt9YaK2MHMiYI17+g3AlZBUI/7WUQu+nSz0d+onNuPqCQB0qGfyfnyqwqUzoZ6Jj45gB7ZaH6+owLAGcL0RXy7kAc3zMN5AYHa9GNBcl7pxDPCsCl8aZGCWAmKbBvAuNgniFghJ66sVPt3BKcBCyleM11zCmSpw+wvgTJuA19Uoq7zG1ryL258wPdODoKwyAa7cHitPP0y/Ct3YVSpzlbjysaT29vNDIZt1NXYyLatu+vKYkIdDz8m27LhsrYYJRKD/iHrRKJt3meh7OiDu6Nj2VKi8yATEDwxZqec52hDjWh65zHdZwUhJOxP2taBTQLdfkzz4+wWDwxDzjqEtHQ83D7GwI/BMxITXFYa0gPV6Tp1Ekjkxi4yk2C6+W4Z0fdaUBBPF4wn0VXomEoDlcIMAFmJjo2YWULwAOJ3UVRLadW0GmYA1ff+iAr4aIyC0nmV3qXJuwY0fht101IQ5WNPHcFoKQ8zHgaE0iT2HP7aVAEJHHUqWLLDxblpaMJR8P/id3pepBdIG7d0BUlPCumen96WNwIAOMM9BoEEBUguJENimrMN/IOkSCbDvALRN/uNI1iFp03wFIJ2cXAVIJpH/0ubKleue+gunXBIyTif/GQAAAABJRU5ErkJggg==" alt=""><span>Delibird's<br> Starry Dance</span></button>
 </div>
-<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.15.5</div>
+<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.15.6</div>
 <div class="intro-cover" aria-label="Pular abertura"><canvas class="intro-motion" width="1" height="1"></canvas></div>
 </section>
 <div class="pg-extra">
@@ -3601,32 +3619,74 @@ function runInventory(team){
     {name:'Ducklett',sprite:'ducklett',facts:[],moves:['Fly','Aqua Ring']}
    ];
    const back=root.querySelector('#pg-hooh-back'),brand=root.querySelector('.hooh-brand'),body=root.querySelector('.hooh-body'),wrap=root.querySelector('.hooh-wrap');
-   let detail=false;
+   const phases=[
+    {title:'Ho-oH · primeira fase',turns:[
+     {label:'Turno 1',actions:['Shuckle — Guard Split no Rotom','Rotom — Snatch em si mesmo','Ducklett — Aqua Ring']},
+     {label:'Turno 2',actions:['Shuckle — Bind no Ho-oH','Rotom — Nasty Plot','Ducklett — use qualquer movimento; será derrotado neste turno']},
+     {label:'Turno 3',actions:['Shuckle — Bind no Ho-oH','Rotom — Nasty Plot']},
+     {label:'Turno 4',actions:['Se Shuckle ainda estiver vivo — Bind no Ho-oH','Rotom — Nasty Plot'],note:'O Bind de Shuckle é condicional: use-o somente se ainda estiver vivo.'},
+     {label:'Turno 5+',loopStart:5,actions:['Rotom — Discharge'],note:'Repita Discharge a cada turno até derrotar a primeira fase do Ho-oH.',transition:true}
+    ]},
+    {title:'Ho-oH Shiny',turns:[
+     {label:'Turno 1',actions:['Rotom — Nasty Plot'],note:'Os status são resetados assim que o Ho-oH renascer.'},
+     {label:'Turno 2+',loopStart:2,actions:['Rotom — Thunderbolt'],note:'Use Thunderbolt a cada turno até derrotar o Ho-oH. Caso ele use o ataque que reseta os status, use Nasty Plot.',finish:true}
+    ]}
+   ];
+   let screen='select',phaseIndex=0,turnIndex=0;
+   const loopTurns=[5,2];
    const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
    const image=name=>'data:image/png;base64,'+sprite[name];
-   function render(){
-    wrap.classList.toggle('is-detail',detail);
-    root.setAttribute('aria-label',detail?'Equipe Allen Yatsura':'Ho-oH');
-    brand.innerHTML='<span class="dx-logo">POKE<b>GIO</b></span> · '+(detail?'Allen Yatsura':'Ho-oH');
-    back.textContent=detail?'‹ Ho-oH':'‹ Menu';
-    if(!detail){
-     body.innerHTML='<h2 class="hooh-heading" tabindex="-1">Escolha uma equipe</h2><button type="button" id="pg-hooh-team" class="hooh-team" aria-label="Allen Yatsura, equipe de Ho-oH" aria-controls="pg-hooh-body"><img src="'+image('ducklett')+'" alt="Ducklett"><span class="hooh-team-text"><strong>Allen Yatsura</strong><small>Time do Ho-oH</small></span><span class="hooh-team-arrow" aria-hidden="true">›</span></button>';
-     body.querySelector('.hooh-team').onclick=()=>{detail=true;render();body.querySelector('.hooh-heading').focus({preventScroll:true})};
-     return;
-    }
+   function renderSelection(){
+    body.innerHTML='<h2 class="hooh-heading" tabindex="-1">Escolha uma equipe</h2><button type="button" id="pg-hooh-team" class="hooh-team" aria-label="Allen Yatsura, equipe de Ho-oH" aria-controls="pg-hooh-body"><img src="'+image('ducklett')+'" alt="Ducklett"><span class="hooh-team-text"><strong>Allen Yatsura</strong><small>Time do Ho-oH</small></span><span class="hooh-team-arrow" aria-hidden="true">›</span></button>';
+    body.querySelector('.hooh-team').onclick=()=>{screen='detail';render();body.querySelector('.hooh-heading').focus({preventScroll:true})};
+   }
+   function renderDetails(){
     const members=data.map(p=>{
      const facts=p.facts.map(([label,value])=>'<div class="hooh-fact"><b>'+escapeHTML(label)+'</b><span>'+escapeHTML(value)+'</span></div>').join('');
      const moves=p.moves.map(move=>'<span class="hooh-move">'+escapeHTML(move)+'</span>').join('');
      return '<article class="hooh-member"><img src="'+image(p.sprite)+'" alt="'+escapeHTML(p.name)+'"><div><h3>'+escapeHTML(p.name)+'</h3>'+(facts?'<div class="hooh-facts">'+facts+'</div>':'')+'<div class="hooh-moves"><b>Golpes</b>'+moves+'</div></div></article>';
     }).join('');
-    body.innerHTML='<h2 class="hooh-heading" tabindex="-1">Allen Yatsura</h2><p class="hooh-sub">Time para o Ho-oH · 3 Pokémon</p><div class="hooh-roster">'+members+'</div><button type="button" class="hooh-start" disabled title="A funcionalidade de run será adicionada depois" aria-describedby="hooh-start-note">Iniciar run <span aria-hidden="true">›</span></button><p class="hooh-start-note" id="hooh-start-note">A funcionalidade de run será adicionada depois.</p>';
+    body.innerHTML='<h2 class="hooh-heading" tabindex="-1">Allen Yatsura</h2><p class="hooh-sub">Time para o Ho-oH · 3 Pokémon</p><div class="hooh-roster">'+members+'</div><button type="button" class="hooh-start" aria-label="Iniciar run turno a turno">Iniciar run <span aria-hidden="true">›</span></button><p class="hooh-start-note">Estratégia organizada em abas por fase e turno.</p>';
+    body.querySelector('.hooh-start').onclick=()=>{screen='run';phaseIndex=0;turnIndex=0;loopTurns[0]=5;loopTurns[1]=2;render();body.querySelector('.hooh-run-heading').focus({preventScroll:true})};
+   }
+   function renderRun(){
+    const phase=phases[phaseIndex],step=phase.turns[turnIndex],loop=Number.isInteger(step.loopStart);
+    const phaseTabs=phases.map((item,index)=>'<button type="button" role="tab" class="hooh-tab hooh-phase-tab" id="hooh-phase-tab-'+index+'" aria-controls="hooh-run-panel" aria-selected="'+(index===phaseIndex)+'" tabindex="'+(index===phaseIndex?'0':'-1')+'" data-phase="'+index+'">'+escapeHTML(item.title)+'</button>').join('');
+    const turnTabs=phase.turns.map((item,index)=>'<button type="button" role="tab" class="hooh-tab hooh-turn-tab" id="hooh-turn-tab-'+index+'" aria-controls="hooh-current-turn" aria-selected="'+(index===turnIndex)+'" tabindex="'+(index===turnIndex?'0':'-1')+'" data-turn="'+index+'">'+escapeHTML(item.label)+'</button>').join('');
+    const turnTitle=loop?'Turno '+loopTurns[phaseIndex]:step.label;
+    const actions=step.actions.map(action=>'<li class="hooh-action">'+escapeHTML(action)+'</li>').join('');
+    const note=step.note?'<p class="hooh-run-note" role="note">'+escapeHTML(step.note)+'</p>':'';
+    const transition=step.transition?'<button type="button" id="hooh-phase-change" class="hooh-run-control hooh-phase-change">Ho-oH da primeira fase derrotado — iniciar fase Shiny</button>':'';
+    const finish=step.finish?'<button type="button" id="hooh-finish" class="hooh-run-control hooh-finish" aria-label="Fim do guia — voltar ao Menu">FIM DO GUIA</button>':'';
+    body.innerHTML='<h2 class="hooh-run-heading" tabindex="-1">Run Allen Yatsura</h2><p class="hooh-run-sub">Selecione a fase e a aba do turno; use Próximo turno para avançar.</p><div class="hooh-phase-tabs" role="tablist" aria-label="Fases da estratégia">'+phaseTabs+'</div><section id="hooh-run-panel" role="tabpanel" aria-labelledby="hooh-phase-tab-'+phaseIndex+'"><h3 class="hooh-phase-title">'+escapeHTML(phase.title)+'</h3><div class="hooh-turn-tabs" role="tablist" aria-label="Turnos de '+escapeHTML(phase.title)+'">'+turnTabs+'</div><article id="hooh-current-turn" class="hooh-turn-panel" role="tabpanel" aria-labelledby="hooh-turn-tab-'+turnIndex+'"><h4 class="hooh-turn-title" tabindex="-1">'+escapeHTML(turnTitle)+'</h4><ul class="hooh-actions">'+actions+'</ul>'+note+'<div class="hooh-run-controls"><button type="button" class="hooh-run-control hooh-next">Próximo turno</button>'+transition+finish+'</div></article></section>';
+    body.querySelectorAll('[data-phase]').forEach(button=>button.onclick=()=>{phaseIndex=Number(button.dataset.phase);turnIndex=0;renderRun()});
+    body.querySelectorAll('[data-turn]').forEach(button=>button.onclick=()=>{turnIndex=Number(button.dataset.turn);renderRun()});
+	    const enableArrowKeys=selector=>body.querySelectorAll(selector).forEach((button,index,array)=>button.onkeydown=event=>{
+	     if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return;
+	     event.preventDefault();const next=(index+(event.key==='ArrowRight'?1:-1)+array.length)%array.length;array[next].click();body.querySelectorAll(selector)[next].focus({preventScroll:true});
+	    });
+    enableArrowKeys('.hooh-phase-tab');enableArrowKeys('.hooh-turn-tab');
+    body.querySelector('.hooh-next').onclick=()=>{if(loop)loopTurns[phaseIndex]++;else turnIndex=Math.min(turnIndex+1,phase.turns.length-1);renderRun();body.querySelector('.hooh-turn-title').focus({preventScroll:true})};
+    if(step.transition)body.querySelector('#hooh-phase-change').onclick=()=>{phaseIndex=1;turnIndex=0;renderRun();body.querySelector('.hooh-turn-title').focus({preventScroll:true})};
+    if(step.finish)body.querySelector('#hooh-finish').onclick=exit;
+   }
+   function render(){
+    const isRun=screen==='run',isDetail=screen!=='select';
+    wrap.classList.toggle('is-detail',isDetail);
+    root.setAttribute('aria-label',isRun?'Run Ho-oH — Allen Yatsura':screen==='detail'?'Equipe Allen Yatsura':'Ho-oH');
+    brand.innerHTML='<span class="dx-logo">POKE<b>GIO</b></span> · '+(isRun?'Run Allen Yatsura':screen==='detail'?'Allen Yatsura':'Ho-oH');
+    back.textContent=isRun?'‹ Equipe':screen==='detail'?'‹ Ho-oH':'‹ Menu';
+    if(screen==='select')renderSelection();
+    else if(screen==='detail')renderDetails();
+    else renderRun();
    }
    function previous(){
-    if(detail){detail=false;render();body.querySelector('.hooh-team').focus({preventScroll:true})}
+    if(screen==='run'){screen='detail';render();body.querySelector('.hooh-heading').focus({preventScroll:true})}
+    else if(screen==='detail'){screen='select';render();body.querySelector('.hooh-heading').focus({preventScroll:true})}
     else exit();
    }
    back.onclick=previous;
-   return {open(){detail=false;render();back.focus({preventScroll:true})},back:previous};
+   return {open(){screen='select';render();back.focus({preventScroll:true})},back:previous};
  }
  let hoohUI;
  ivButton.onclick=()=>follow(()=>{extraFromMenu=true;loc.hash='iv'},ivButton);
