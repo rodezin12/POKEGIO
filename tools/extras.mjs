@@ -138,7 +138,8 @@ export async function testExtras(page,overlay){
          for(const b of notes){
            const id=Number(b.textContent.match(/\d+$/)[0]),key=[r,c,id].join('/');
            if(tested.has(key))continue;
-           b.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));
+           if(window.matchMedia('(any-hover: hover)').matches)b.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));
+           else b.click();
            const cells=list('.rng-slot'),row=teams[id-1];
            if(cells.length!==6||cells.some((e,i)=>e.textContent!==row[i][0]+row[i][1].replace('*','')||e.querySelectorAll('img').length!==2))throw Error('Time '+key);
            for(const img of list('.rng-slot img'))if(!loaded.has(img.src))loaded.add(await check(img));
@@ -205,9 +206,6 @@ export async function testExtras(page,overlay){
        new Set(slots.map(x=>x.offsetLeft)).size===3&&new Set(slots.map(x=>x.offsetTop)).size===2&&
        el.scrollWidth<=el.clientWidth+1&&pane.scrollWidth<=pane.clientWidth+1&&el.clientHeight>35;
    }),'Grade do time em '+width);
-   if(width===478&&!overlay){
-     console.log('NOTA_E4_IMG '+(await page.screenshot()).toString('base64'));
-   }
    await dismiss(at(note));
  }
  await page.setViewportSize(initial);

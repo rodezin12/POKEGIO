@@ -49,6 +49,8 @@ Abra **Elite 4** e escolha **DingXianYou** (Volcarona) ou **Oni Swamp** (Quagsir
 
 A nota **Oponente está usando o time 4** indica qual time combina com a batalha. No PC, passe o mouse sobre a nota. No celular, toque nela. Você verá os seis Pokémon e os itens em duas fileiras de três. Para fechar, retire o mouse, toque de novo ou pressione Esc.
 
+[Ver a nota do time 4 da Lorelei no PC](docs/elite4-time-4.png)
+
 Quando houver mais de uma possibilidade, passe o mouse ou toque no número que quiser conferir. As escolhas da rota ajudam a identificar a equipe. Por exemplo, contra Drake, Lucario com High Jump Kick indica o time 7, com Choice Scarf. Close Combat indica o time 8, com Life Orb. Se a reação não corresponder aos registros, aparece **Time não identificado**.
 
 O guia consulta 204 times offline. A numeração vale para cada treinador. O item Leftovers de Skarmory no time 8 de Glacia vem da referência complementar de rebatalhas.
