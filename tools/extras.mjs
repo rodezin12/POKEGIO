@@ -53,6 +53,27 @@ export async function testExtras(page,overlay){
  assert.equal(new URL(page.url()).hash,'#hooh');
  await at('#pg-hooh-art').evaluate(img=>img.decode());
  assert.equal(await at('#pg-hooh-art').evaluate(img=>img.naturalWidth),860);
+ assert.equal(await read('.hooh-heading'),'Escolha uma equipe');
+ assert.match(await read('#pg-hooh-team'),/Allen Yatsura/);
+ assert.equal(await at('#pg-hooh-team img').getAttribute('alt'),'Ducklett');
+ assert.equal(await at('#pg-hooh-team img').evaluate(async img=>{await img.decode();return img.naturalWidth}),96);
+ await click('#pg-hooh-team');
+ assert.deepEqual(await at('.hooh-member h3').allTextContents(),['Shuckle','Rotom-Heat','Ducklett']);
+ assert.deepEqual(await at('.hooh-member').evaluateAll(cards=>cards.map(card=>({
+   facts:[...card.querySelectorAll('.hooh-fact')].map(row=>[row.querySelector('b').textContent,row.querySelector('span').textContent]),
+   moves:[...card.querySelectorAll('.hooh-move')].map(move=>move.textContent),
+   sprite:card.querySelector('img').alt
+ }))),[
+   {facts:[['Nível','100'],['Item','Sitrus Berry'],['Natureza','Bold'],['EVs','252 Def / 252 SpD / 4 HP'],['IVs','31 HP / 31 Def / 31 SpD']],moves:['Guard Split','Bind'],sprite:'Shuckle'},
+   {facts:[['Nível','100'],['Item','Shell Bell'],['Natureza','Modest'],['EVs','252 HP / 252 SpA / 4 SpD'],['IVs','25 HP / 25 Def / 31 SpA / 25 SpD']],moves:['Nasty Plot','Snatch','Discharge','Thunderbolt'],sprite:'Rotom-Heat'},
+   {facts:[],moves:['Fly','Aqua Ring'],sprite:'Ducklett'}
+ ]);
+ assert.equal(await at('.hooh-member img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));return imgs.every(img=>img.naturalWidth===96)}),true);
+ assert(await at('.hooh-start').isDisabled(),'Iniciar run permanece sem funcionalidade');
+ assert.match(await read('.hooh-start-note'),/será adicionada depois/);
+ await click('#pg-hooh-back');
+ assert.equal(await read('.hooh-heading'),'Escolha uma equipe');
+ assert.equal(await at('#pg-hooh-team').evaluate(el=>el===document.activeElement),true);
  await click('#pg-hooh-back');
  await at('#pg-home').waitFor();
  assert(await at('#pg-home').isVisible());

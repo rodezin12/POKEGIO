@@ -2,7 +2,7 @@
 
 Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp e as calculadoras de **dano** e **IV**.
 
-Na **1.15.4**, Ho-oH ganha um botão próprio ao lado de Elite 4. Todas as abas usam o fundo preto do menu. As bordas dos botões seguem a cor de cada seção. Gym Rerun usa azul vivo, Red usa um degradê RGB, Elite 4 usa turquesa neon, a calculadora de dano usa azul royal e a de IV usa verde neon. Os botões selecionados têm um contorno interno e fundo mais claro.
+Na **1.15.5**, Ho-oH ganha o fluxo da equipe **Allen Yatsura**: Ducklett identifica o botão, e a seleção abre as fichas de Shuckle, Rotom-Heat e Ducklett. **Iniciar run** aparece como botão reservado para uma funcionalidade futura. Todas as abas usam o fundo preto do menu. As bordas dos botões seguem a cor de cada seção. Gym Rerun usa azul vivo, Red usa um degradê RGB, Elite 4 usa turquesa neon, a calculadora de dano usa azul royal e a de IV usa verde neon. Os botões selecionados têm um contorno interno e fundo mais claro.
 
 ## Downloads
 
@@ -24,7 +24,7 @@ Na **1.15.4**, Ho-oH ganha um botão próprio ao lado de Elite 4. Todas as abas 
 
 **Windows.** Extraia o ZIP inteiro e abra `POKEGIO.exe`. Mantenha os dois executáveis e o HTML juntos. O botão **◐** acompanha a borda da janela. O controle requer .NET Framework 4.7.2 ou superior e a janela usa Microsoft Edge WebView2. Os executáveis não têm certificado de editor. Para abrir a janela clássica, use `POKEGIO-Janela.exe`.
 
-**Android.** Instale **POKEGIO Opacidade** para ajustar a janela flutuante. Os links padrão e Offline entregam a mesma edição, com o guia 1.15.0 incluído e atualização pelo menu para 1.15.4. A edição nova tem progresso próprio. Mantenha a antiga para conservar os dados que já salvou.
+**Android.** Instale **POKEGIO Opacidade** para ajustar a janela flutuante. Os links padrão e Offline entregam a mesma edição, com o guia 1.15.0 incluído e atualização pelo menu para 1.15.5. A edição nova tem progresso próprio. Mantenha a antiga para conservar os dados que já salvou.
 
 Se usa **Janela**, **Flex** ou **Offline**, mantenha a instalação antiga para conservar seu progresso. Use **Atualizar** para receber as duas equipes da Elite 4. Os controles da janela exigem o novo APK, que é instalado ao lado do antigo e tem progresso próprio. Os [instaladores anteriores](https://github.com/rodezin12/POKEGIO/releases/tag/v1.12.0) continuam disponíveis.
 
@@ -120,6 +120,7 @@ Os golpes de cada Pokémon ficam juntos na ficha do time, com os avisos de PP e 
 - [H4zelcord · breeding-calc.pokemmo](https://github.com/H4zelcord/breeding-calc.pokemmo) · adaptação do simulador e planejador de IV. Licença MIT incluída no painel.
 - [Equipe DingXianYou](https://pokepast.es/e356ee22f26cf6dc) · 616 aberturas do [PokeMMO Compendium](https://github.com/SolaneHub/PokeMMO-Compendium/tree/main/public/data/teams/dingxianyou) e quatro do [WillØwisp](https://github.com/Yulikkkkk/willowisp-APP/tree/main/guide). [FarmOracleMMO](https://github.com/atendimentoreload-boop/FarmOracleMMO/tree/main/data) para equipe e treinadores.
 - [Equipe Oni Swamp](https://pokepast.es/c2239f08e3852618) · ficha e indicações de PP Max e Egg Move conferidas pelo PokéPaste fornecido em imagem. Rotas traduzidas do [PokeMMO Compendium](https://github.com/SolaneHub/PokeMMO-Compendium/tree/5d3ecfdba9076fc30272449c564c65b964d82b35/public/data/teams/oni-swamp) (Unlicense). A identificação pelo código do PokeKing ainda não foi confirmada diretamente.
+- [Equipe Allen Yatsura](https://pokepast.es/95c7ab2b67af6a1a) · fichas de Shuckle, Rotom-Heat e Ducklett.
 - Mapas e imagens do projeto e sprites adicionais da [PokéAPI](https://github.com/PokeAPI/sprites).
 
 Projeto de fãs independente. As marcas e imagens pertencem aos respectivos titulares.
