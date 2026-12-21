@@ -1,5 +1,8 @@
 """Exercita a janela real em um emulador Android descartável do CI."""
+from pathlib import Path
 import os
+import shutil
+import tempfile
 import re
 import subprocess
 import time
@@ -60,6 +63,63 @@ def check_alpha(low, high):
                 print("Opacidade da janela", found.group(1), flush=True)
                 return
     raise AssertionError(("Opacidade fora do intervalo", low, high))
+
+
+def install_probe():
+    # A cópia isolada usa o mesmo código do app. Só o emulador recebe a subclasse
+    # que provoca falhas. O APK de distribuição e seu manifesto ficam intactos.
+    probe = package + ".teste"
+    with tempfile.TemporaryDirectory() as temp:
+        dest = Path(temp)
+        for path in ("work/assets", "work/res"):
+            shutil.copytree(path, dest / path)
+        (dest / "android").mkdir()
+        (dest / "tools").mkdir()
+        (dest / "dist").mkdir()
+        shutil.copy("dist/POKEGIO.html", dest / "dist")
+        for name in ("android/AndroidManifest.xml", "android/Main.java", "android/PanelSize.java",
+                     "tools/PanelSizeTest.java", "tools/OverlayProbe.java", "tools/android.sh"):
+            code = Path(name).read_text().replace(package, probe)
+            code = code.replace(package.replace(".", "/"), probe.replace(".", "/"))
+            code = code.replace(".Main$Overlay", ".OverlayProbe").replace("Overlay.class", "OverlayProbe.class")
+            code = code.replace("android/Main.java ", "android/Main.java tools/OverlayProbe.java ")
+            (dest / name).write_text(code)
+        subprocess.run(["bash", "tools/android.sh"], cwd=dest, check=True)
+        print(adb("install", dest / "dist/POKEGIO-Android.apk"))
+    shell("appops", "set", probe, "SYSTEM_ALERT_WINDOW", "allow")
+    return probe
+
+
+def check_recovery():
+    global package
+    package = install_probe()
+    failures = []
+    for number, event in enumerate(("Janela removida antes de minimizar",
+                                    "Renderizador encerrado com o guia minimizado"), 1):
+        try:
+            shell("am", "start", "-W", "-n", package + "/.Main")
+            original = wait_for("Guia de teste", lambda b: b and b[2] >= 400, 30)
+            time.sleep(5)
+            pid = shell("pidof", package)
+            title(original, 2)
+            time.sleep(1)
+            def logs():
+                return adb("logcat", "-d", "-s", "OverlayProbe:I")
+            assert event in logs(), ("Falha não simulada", event, logs())
+            print(event, flush=True)
+            icon = wait_for("Ícone preservado", lambda b: b and b[2:] == (108, 108))
+            shell("input", "tap", icon[0] + 54, icon[1] + 54)
+            wait_for("Janela recuperada", lambda b: b == original)
+            wait_for("Conteúdo do guia ativo", lambda b: b == original and f"Guia ativo {number}" in logs(), 20)
+            assert pid and shell("pidof", package) == pid, "Processo reiniciado"
+            title(original, 0)
+            wait_for("Fechar após recuperação", lambda b: b is None)
+        except (AssertionError, subprocess.CalledProcessError) as error:
+            print(event, error, flush=True)
+            failures.append(event)
+        finally:
+            shell("am", "force-stop", package)
+    assert not failures, failures
 
 
 def run():
@@ -134,6 +194,7 @@ def run():
 
 try:
     run()
+    check_recovery()
 except Exception:
     for entry in re.split(r"(?m)^\s*Window #\d+ ", shell("dumpsys", "window", "windows")):
         if package in entry and "APPLICATION_OVERLAY" in entry:
