@@ -21,6 +21,9 @@ public static class WindowProbe {
         return IntPtr.Zero;
     }
     [DllImport("user32.dll")] public static extern bool GetLayeredWindowAttributes(IntPtr h, out uint color, out byte alpha, out uint flags);
+    public static object Controller(System.Reflection.ConstructorInfo ctor, int pid) {
+        return ctor.Invoke(new object[] { System.Diagnostics.Process.GetProcessById(pid) });
+    }
     public static int Alpha(IntPtr h) {
         uint color, flags;
         byte alpha;
@@ -45,7 +48,7 @@ $type = $assembly.GetType("Opacidade", $true)
 $ctor = $type.GetConstructors([Reflection.BindingFlags]'NonPublic,Instance') | Select-Object -First 1
 $guide = Start-Process -FilePath "$dir\POKEGIO-Janela.exe" -WorkingDirectory $dir -PassThru
 try {
-    $controller = $ctor.Invoke([object[]]@($guide))
+    $controller = [WindowProbe]::Controller($ctor, $guide.Id)
     foreach ($attempt in 1..100) {
         Wait-Events 150
         if ($controller.Visible) { break }
