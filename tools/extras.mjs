@@ -172,6 +172,7 @@ export async function testExtras(page,overlay){
    if(overlay)await target.tap();
    else await target.hover();
    await at(card).waitFor({timeout:3000});
+   if(overlay)assert(await at(card).evaluate(el=>el.classList.contains('rng-inline')),'Toque deve abrir a grade dentro da nota');
  };
  const dismiss=async target=>{
    if(overlay)await target.tap();
@@ -190,8 +191,10 @@ export async function testExtras(page,overlay){
  assert.equal(await at('.dx-opponent select,.dx-opponent details').count(),0);
  assert.equal(await at('.rng-slot').count(),0);
  await checkTeam(4,'Focus Sash');
- for(const [width,height] of [[200,130],[318,244],[478,620],[960,680]]){
+ for(const [width,height] of [[200,130],[318,244],[478,750],[960,680]]){
    await page.setViewportSize({width,height});
+   if(width===478)await at("#pg-elite-info").evaluate(el=>{el.scrollTop=0});
+   console.log('Grade da nota',overlay?'toque':'mouse',width,height);
    await reveal(at(note));
    assert.deepEqual(await at('.rng-slot').allTextContents(),['ArticunoLeftovers','ClaydolChoice Scarf','MantineLife Orb','LucarioFocus Sash','NidokingLife Orb','LaprasLife Orb']);
    assert.ok(await at(card).evaluate(async el=>{

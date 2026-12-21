@@ -2909,12 +2909,13 @@ function showRivals(root,options,icon,items){
  card.className="rng-team";card.id="rng-team";card.hidden=true;
  card.setAttribute("role","tooltip");
  root.append(card);
+ const hover=window.matchMedia("(any-hover: hover)");
  let active,mode;
  function close(){
   if(!active)return false;
   active.setAttribute("aria-expanded","false");
   active.removeAttribute("aria-describedby");
-  active=null;card.hidden=true;card.replaceChildren();
+  active=null;mode=null;card.hidden=true;card.replaceChildren();
   return true;
  }
  function preview(button,team,source){
@@ -2942,7 +2943,7 @@ function showRivals(root,options,icon,items){
   if(!active)return;
   if(mode==="tap"){
    card.classList.add("rng-inline");
-   card.scrollIntoView({block:"nearest"});
+   root.scrollIntoView({block:"nearest"});
   }else{
    // A caixa fica encostada na nota para o mouse poder entrar sem fechá-la.
    card.style.maxHeight="";
@@ -2970,12 +2971,20 @@ function showRivals(root,options,icon,items){
    button.replaceChildren(note.firstElementChild,label);
   }
   button.setAttribute("aria-controls",card.id);button.setAttribute("aria-expanded","false");
-  button.onpointerenter=e=>{if(e.pointerType==="mouse")preview(button,team,"mouse")};
-  button.onfocus=()=>{if(button!==active&&button.matches(":focus-visible"))preview(button,team,"keyboard")};
+  // Em uma tela de toque, os eventos de mouse emulados não devem reabrir a nota.
+  let pressed=false;
+  button.onpointerdown=()=>{pressed=true};
+  button.onpointercancel=()=>{pressed=false};
+  button.onblur=()=>{pressed=false};
+  button.onpointerenter=e=>{
+   if(e.pointerType==="mouse"&&hover.matches&&mode!=="tap")preview(button,team,"mouse");
+  };
+  button.onfocus=()=>{if(!pressed&&button!==active)preview(button,team,"keyboard")};
   button.onclick=e=>{
-   if(button===active){
-    if(mode!=="mouse"||!e.detail)close();
-   }else preview(button,team,"tap");
+   pressed=false;
+   if(button===active&&mode==="mouse"&&e.pointerType==="mouse")return;
+   if(button===active&&mode!=="mouse")close();
+   else preview(button,team,"tap");
   };
   note.append(button);
  }
