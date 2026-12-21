@@ -107,7 +107,9 @@ export async function testExtras(page,overlay){
  const inspect=()=>page.evaluate(async()=>{
    const root=document.getElementById('pg-elite-info');
    const list=s=>Array.from(root.querySelectorAll(s)),go=(s,i=0)=>list(s)[i].click();
-   const icons=new Set(),portraits=new Set();
+   const icons=new Set(),portraits=new Set(),tested=new Set(),loaded=new Set();
+   const catalog=JSON.parse(document.querySelector('#e4-rivals').textContent);
+   const regions=['Kanto','Johto','Hoenn','Sinnoh','Unova'];
    const check=async img=>{await img.decode();if(!img.naturalWidth)throw Error('Imagem vazia');return img.src};
    let count=0,testing=0,missing=0,incomplete=0;
    for(const img of list('.dx-region img'))await check(img);
@@ -129,8 +131,20 @@ export async function testExtras(page,overlay){
        for(const img of list('.dx-lead img'))icons.add(await check(img));
        for(let l=0;l<leads.length;l++){
          go('.dx-lead',l);count++;
-         const rng=list('.dx-rng>summary')[0];
-         if(!rng||rng.textContent.includes('Sem combinação'))throw Error('Sem formação '+[r,c,l]);
+         const notes=list('.rng-note button');
+         if(!notes.length||list('.dx-opponent select,.dx-opponent details').length)throw Error('Nota inválida '+[r,c,l]);
+         const trainer=list('.dx-foe h3')[0].textContent;
+         const teams=catalog[regions[r]][trainer];
+         for(const b of notes){
+           const id=Number(b.textContent.match(/\d+$/)[0]),key=[r,c,id].join('/');
+           if(tested.has(key))continue;
+           if(window.matchMedia('(any-hover: hover)').matches)b.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));
+           else b.click();
+           const cells=list('.rng-slot'),row=teams[id-1];
+           if(cells.length!==6||cells.some((e,i)=>e.textContent!==row[i][0]+row[i][1].replace('*','')||e.querySelectorAll('img').length!==2))throw Error('Time '+key);
+           for(const img of list('.rng-slot img'))if(!loaded.has(img.src))loaded.add(await check(img));
+           tested.add(key);
+         }
          const status=list('.dx-small')[0].textContent;
          if(status.includes('Em teste'))testing++;
          if(status.includes('Sem rota'))missing++;
@@ -145,6 +159,7 @@ export async function testExtras(page,overlay){
      }
      go('.dx-back');
    }
+   if(tested.size!==204)throw Error('Formações verificadas '+tested.size);
    return [count,icons.size,portraits.size,testing,missing,incomplete];
  });
  const openLead=async(region,trainer,lead)=>{
@@ -153,30 +168,65 @@ export async function testExtras(page,overlay){
    await at('.dx-lead').filter({hasText:lead}).first().click();
  };
  const regions=async()=>{await click('.dx-other');await click('.dx-back');await click('.dx-back')};
- const rng='.dx-rng>summary';
+ const note='.rng-single',card='.rng-team';
+ const reveal=async target=>{
+   if(overlay)await target.tap();
+   else await target.hover();
+   await at(card).waitFor({timeout:3000});
+   if(overlay)assert(await at(card).evaluate(el=>el.classList.contains('rng-inline')),'Toque deve abrir a grade dentro da nota');
+ };
+ const dismiss=async target=>{
+   if(overlay)await target.tap();
+   else await page.mouse.move(1,1);
+   await at(card).waitFor({state:'hidden',timeout:3000});
+ };
+ const checkTeam=async (id,item)=>{
+   assert.equal(await read(note),'Oponente está usando o time '+id);
+   await reveal(at(note));
+   assert.equal(await read(card+' h4'),'Time '+id);
+   assert.equal(await at('.rng-slot').count(),6);
+   assert.equal(await at('.rng-slot').filter({hasText:'Lucario'}).locator('small').textContent(),item);
+   await dismiss(at(note));
+ };
+ await openLead(0,'Lorelei','Articuno');
+ assert.equal(await at('.dx-opponent select,.dx-opponent details').count(),0);
+ assert.equal(await at('.rng-slot').count(),0);
+ await checkTeam(4,'Focus Sash');
+ for(const [width,height] of [[200,130],[318,244],[478,750],[960,680]]){
+   await page.setViewportSize({width,height});
+   if(width===478)await at("#pg-elite-info").evaluate(el=>{el.scrollTop=0});
+   console.log('Grade da nota',overlay?'toque':'mouse',width,height);
+   await reveal(at(note));
+   assert.deepEqual(await at('.rng-slot').allTextContents(),['ArticunoLeftovers','ClaydolChoice Scarf','MantineLife Orb','LucarioFocus Sash','NidokingLife Orb','LaprasLife Orb']);
+   assert.ok(await at(card).evaluate(async el=>{
+     const slots=[...el.querySelectorAll('.rng-slot')],images=[...el.querySelectorAll('img')];
+     await Promise.all(images.map(i=>i.decode()));
+     const pane=document.querySelector('#pg-elite-info');
+     return images.length===12&&images.every(i=>i.naturalWidth>0)&&
+       new Set(slots.map(x=>x.offsetLeft)).size===3&&new Set(slots.map(x=>x.offsetTop)).size===2&&
+       el.scrollWidth<=el.clientWidth+1&&pane.scrollWidth<=pane.clientWidth+1&&el.clientHeight>35;
+   }),'Grade do time em '+width);
+   await dismiss(at(note));
+ }
+ await page.setViewportSize(initial);
+ if(!overlay){
+   await at('.dx-menu').focus();
+   await page.keyboard.press('Tab');
+   assert.ok(await at(note).evaluate(e=>e===document.activeElement),'Foco na nota');
+   await at(card).waitFor({timeout:3000});
+   await page.keyboard.press('Escape');
+   assert(await at(card).isHidden());
+   assert.equal(await read(note),'Oponente está usando o time 4');
+ }
+ await regions();
  await openLead(2,'Drake','Lucario');
- assert.match(await read(rng),/3 formações/);
- await click(rng);
- await at('.rng-slot').first().waitFor();
- assert.equal(await at('.rng-slot').count(),18);
- await at('.rng-move').selectOption('High Jump Kick');
- assert.match(await read(rng),/RNG 7.*Choice Scarf.*Dispensa Encore/);
- assert.equal(await at('.rng-slot').count(),6);
- assert.match(await read('.rng-team'),/Haxorus/);
- await at('.rng-item').selectOption('Life Orb');
- assert.match(await read(rng),/Sem combinação/);
- await click('.rng-clear');
- await at('.rng-seen').selectOption('Altaria');
- assert.match(await read(rng),/RNG 8.*Life Orb/);
- await click(rng);
- await click('.dx-other');
- await at('.dx-lead').filter({hasText:'Lucario'}).click();
+ assert.deepEqual(await at('.rng-number').allTextContents(),['6','7','8']);
  await at('.dx-choice').filter({hasText:'Hi Jump Kick'}).click();
- assert.match(await read(rng),/RNG 7.*Choice Scarf/);
+ await checkTeam(7,'Choice Scarf');
  await click('.dx-back');
- assert.match(await read(rng),/3 formações/);
+ assert.deepEqual(await at('.rng-number').allTextContents(),['6','7','8']);
  await at('.dx-choice').filter({hasText:'Close Combat'}).click();
- assert.match(await read(rng),/RNG 8.*Life Orb/);
+ await checkTeam(8,'Life Orb');
  assert.equal(await at('.dx-steps li span').first().textContent(),'Encore');
  await regions();
  const ding=await inspect();
@@ -209,18 +259,17 @@ export async function testExtras(page,overlay){
  assert.match(await read('.dx-foe'),/Oni Swamp.*Bruno/);
  await click('.dx-back');await click('.dx-back');
  await openLead(4,'Alder','Lucario');
- await click(rng);
- await at('.rng-move').selectOption('High Jump Kick');
- assert.equal(await at('.rng-team').count(),2);
- await at('.rng-seen').selectOption('Braviary');
- assert.match(await read(rng),/RNG 7.*Choice Scarf/);
- await at('.rng-slot').first().locator('summary').click();
- assert.match(await at('.rng-slot p').first().textContent(),/High Jump Kick/);
- for(const width of [200,318,478,960]){
-   await page.setViewportSize({width,height:400});
-   assert.ok(await at('#pg-elite-info').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'RNG em '+width);
+ await at('.dx-choice').filter({hasText:'High Jump Kick (HP verde)'}).click();
+ assert.deepEqual(await at('.rng-number').allTextContents(),['4','7']);
+ for(const [i,item] of ['Life Orb','Choice Scarf'].entries()){
+   const number=at('.rng-number').nth(i);
+   await reveal(number);
+   assert.equal(await at('.rng-slot').count(),6);
+   assert.equal(await at('.rng-slot').filter({hasText:'Lucario'}).locator('small').textContent(),item);
+   await dismiss(number);
  }
- await page.setViewportSize(initial);
+ await at('.dx-choice').filter({hasText:'Latias'}).click();
+ await checkTeam(4,'Life Orb');
  await regions();
  const oni=await inspect();
  assert.deepEqual(oni,[624,222,23,3,6,1]);

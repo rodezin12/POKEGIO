@@ -25,10 +25,8 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Opacidade · Instale a nova janela e toque em ◐ para ajustar entre 30% e 100%. No Android, POKEGIO Opacidade funciona em paralelo com a edição anterior, com progresso próprio. Mantenha a instalação antiga para conservar seus dados. No Windows, extraia todos os arquivos juntos.
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Elite 4 · Passe o mouse sobre a nota do oponente no PC ou toque nela no celular para ver os seis Pokémon e os itens. Quando houver várias possibilidades, escolha o número do time para consultá-lo.
 
-Elite 4 · Abra Equipe rival para conferir os seis Pokémon, itens e golpes de cada formação. Filtre pelo que apareceu na luta e confira se o item Choice já prende o inicial ao golpe. O Poliwrath de DingXianYou precisa de 5×31, com Ataque Especial livre.
-
-A atualização pelo menu traz as mudanças do guia. O controle de opacidade requer a nova janela de Android, Windows ou Linux." --latest dist/POKEGIO* dist/SHA256SUMS.txt
+Use Atualizar no menu do POKEGIO para receber o guia 1.15.1. Quem já usa a janela 1.15.0 pode manter a instalação atual." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
 gh release view "$tag" --json url,assets --jq '.url, (.assets[] | [.name,.size] | @tsv)'
