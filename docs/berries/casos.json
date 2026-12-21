@@ -1,0 +1,369 @@
+{
+  "version": "1.0.0",
+  "calendarRule": "MEMORIA.md",
+  "defaultPlantedAt": "2026-12-21T12:00:00Z",
+  "timers": [
+    {
+      "id": "cheri-sem-rega",
+      "berryId": "cheri",
+      "now": "2026-12-21T13:00:00Z",
+      "wateredAt": [],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-22T04:00:00Z",
+        "checkAt": "2026-12-21T16:00:00Z",
+        "state": "growing"
+      }
+    },
+    {
+      "id": "leppa-plantada-e-regada",
+      "berryId": "leppa",
+      "now": "2026-12-21T12:00:00Z",
+      "wateredAt": [
+        "2026-12-21T12:00:00Z"
+      ],
+      "observedDrops": 5,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-22T08:00:00Z",
+        "checkAt": "2026-12-21T22:00:00Z",
+        "state": "growing"
+      }
+    },
+    {
+      "id": "leppa-rega-tardia",
+      "berryId": "leppa",
+      "now": "2026-12-21T14:30:00Z",
+      "wateredAt": [
+        "2026-12-21T14:30:00Z"
+      ],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-22T08:00:00Z",
+        "checkAt": "2026-12-22T00:30:00Z",
+        "state": "growing"
+      }
+    },
+    {
+      "id": "leppa-sem-confirmacao",
+      "berryId": "leppa",
+      "now": "2026-12-21T23:00:00Z",
+      "wateredAt": [
+        "2026-12-21T12:00:00Z"
+      ],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-22T08:00:00Z",
+        "checkAt": "2026-12-21T22:00:00Z",
+        "state": "check"
+      }
+    },
+    {
+      "id": "leppa-cheia",
+      "berryId": "leppa",
+      "now": "2026-12-21T23:00:00Z",
+      "wateredAt": [
+        "2026-12-21T12:00:00Z"
+      ],
+      "observedDrops": 5,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-22T08:00:00Z",
+        "checkAt": "2026-12-21T22:00:00Z",
+        "state": "check_full"
+      }
+    },
+    {
+      "id": "leppa-checagem-coincide-com-colheita",
+      "berryId": "leppa",
+      "now": "2026-12-21T22:00:00Z",
+      "wateredAt": [
+        "2026-12-21T12:00:00Z",
+        "2026-12-21T22:00:00Z"
+      ],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-22T08:00:00Z",
+        "checkAt": null,
+        "state": "growing"
+      }
+    },
+    {
+      "id": "leppa-madura",
+      "berryId": "leppa",
+      "now": "2026-12-22T08:00:00Z",
+      "wateredAt": [
+        "2026-12-21T12:00:00Z",
+        "2026-12-21T22:00:00Z"
+      ],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-22T08:00:00Z",
+        "checkAt": null,
+        "state": "ripe"
+      }
+    },
+    {
+      "id": "leppa-pendente",
+      "berryId": "leppa",
+      "now": "2026-12-22T14:00:00Z",
+      "wateredAt": [
+        "2026-12-21T12:00:00Z",
+        "2026-12-21T22:00:00Z"
+      ],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-22T08:00:00Z",
+        "checkAt": null,
+        "state": "harvest_reminder"
+      }
+    },
+    {
+      "id": "leppa-em-risco",
+      "berryId": "leppa",
+      "now": "2026-12-22T15:00:00Z",
+      "wateredAt": [
+        "2026-12-21T12:00:00Z",
+        "2026-12-21T22:00:00Z"
+      ],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-22T08:00:00Z",
+        "checkAt": null,
+        "state": "harvest_risk"
+      }
+    },
+    {
+      "id": "leppa-sem-baixa-automatica",
+      "berryId": "leppa",
+      "now": "2026-12-22T18:00:00Z",
+      "wateredAt": [
+        "2026-12-21T12:00:00Z",
+        "2026-12-21T22:00:00Z"
+      ],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-22T08:00:00Z",
+        "checkAt": null,
+        "state": "harvest_risk"
+      }
+    },
+    {
+      "id": "leppa-colhida",
+      "berryId": "leppa",
+      "now": "2026-12-22T16:00:00Z",
+      "wateredAt": [
+        "2026-12-21T12:00:00Z",
+        "2026-12-21T22:00:00Z"
+      ],
+      "observedDrops": null,
+      "closed": true,
+      "expected": {
+        "readyAt": "2026-12-22T08:00:00Z",
+        "checkAt": null,
+        "state": "closed"
+      }
+    },
+    {
+      "id": "belue-sem-rega",
+      "berryId": "belue",
+      "now": "2026-12-21T17:00:00Z",
+      "wateredAt": [],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-23T06:00:00Z",
+        "checkAt": "2026-12-21T17:00:00Z",
+        "state": "check"
+      }
+    },
+    {
+      "id": "pamtre-intervalo-incerto",
+      "berryId": "pamtre",
+      "now": "2026-12-21T13:00:00Z",
+      "wateredAt": [
+        "2026-12-21T12:00:00Z"
+      ],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-23T06:00:00Z",
+        "checkAt": "2026-12-21T23:00:00Z",
+        "state": "growing"
+      }
+    },
+    {
+      "id": "watmel-inicial",
+      "berryId": "watmel",
+      "now": "2026-12-21T14:00:00Z",
+      "wateredAt": [],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-23T06:00:00Z",
+        "checkAt": "2026-12-21T16:00:00Z",
+        "state": "growing"
+      }
+    },
+    {
+      "id": "sitrus-passou-da-hora",
+      "berryId": "sitrus",
+      "now": "2026-12-23T02:00:00Z",
+      "wateredAt": [
+        "2026-12-21T12:00:00Z",
+        "2026-12-22T00:00:00Z",
+        "2026-12-22T12:00:00Z"
+      ],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-23T08:00:00Z",
+        "checkAt": "2026-12-23T00:00:00Z",
+        "state": "check"
+      }
+    },
+    {
+      "id": "rowap-ultima-rega",
+      "berryId": "rowap",
+      "now": "2026-12-23T00:00:00Z",
+      "wateredAt": [
+        "2026-12-21T12:00:00Z",
+        "2026-12-22T00:00:00Z",
+        "2026-12-22T12:00:00Z",
+        "2026-12-23T00:00:00Z"
+      ],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-23T08:00:00Z",
+        "checkAt": null,
+        "state": "growing"
+      }
+    },
+    {
+      "id": "starf-dois-dias",
+      "berryId": "starf",
+      "now": "2026-12-23T15:00:00Z",
+      "wateredAt": [
+        "2026-12-21T12:00:00Z",
+        "2026-12-22T00:00:00Z",
+        "2026-12-22T12:00:00Z",
+        "2026-12-23T00:00:00Z",
+        "2026-12-23T12:00:00Z"
+      ],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-24T07:00:00Z",
+        "checkAt": "2026-12-24T00:00:00Z",
+        "state": "growing"
+      }
+    },
+    {
+      "id": "lansat-madura",
+      "berryId": "lansat",
+      "now": "2026-12-24T07:00:00Z",
+      "wateredAt": [
+        "2026-12-21T12:00:00Z",
+        "2026-12-22T00:00:00Z",
+        "2026-12-22T12:00:00Z",
+        "2026-12-23T00:00:00Z",
+        "2026-12-23T12:00:00Z",
+        "2026-12-24T00:00:00Z"
+      ],
+      "observedDrops": null,
+      "closed": false,
+      "expected": {
+        "readyAt": "2026-12-24T07:00:00Z",
+        "checkAt": null,
+        "state": "ripe"
+      }
+    }
+  ],
+  "batches": [
+    {
+      "berryId": "leppa",
+      "plots": 50,
+      "recipeIndex": 0,
+      "expected": {
+        "seeds": {
+          "very-spicy-seed": 50,
+          "plain-sweet-seed": 50,
+          "plain-bitter-seed": 50
+        },
+        "nominalYield": [
+          250,
+          350
+        ]
+      }
+    },
+    {
+      "berryId": "cheri",
+      "plots": 10,
+      "recipeIndex": 0,
+      "expected": {
+        "seeds": {
+          "plain-spicy-seed": 30
+        },
+        "nominalYield": [
+          30,
+          60
+        ]
+      }
+    },
+    {
+      "berryId": "cheri",
+      "plots": 10,
+      "recipeIndex": 1,
+      "expected": {
+        "seeds": {
+          "very-spicy-seed": 10,
+          "plain-spicy-seed": 10
+        },
+        "nominalYield": [
+          30,
+          60
+        ]
+      }
+    },
+    {
+      "berryId": "belue",
+      "plots": 1,
+      "recipeIndex": 0,
+      "expected": {
+        "seeds": {
+          "plain-spicy-seed": 1,
+          "very-sour-seed": 2
+        },
+        "nominalYield": [
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "berryId": "nomel",
+      "plots": 1,
+      "recipeIndex": 0,
+      "expected": {
+        "seeds": {
+          "plain-spicy-seed": 1,
+          "very-sour-seed": 1,
+          "plain-sour-seed": 1
+        },
+        "nominalYield": [
+          4,
+          7
+        ]
+      }
+    }
+  ]
+}
