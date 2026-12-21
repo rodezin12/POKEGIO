@@ -1,3 +1,4 @@
+import {checkPalette} from './palette.mjs';
 import {testExtras} from './extras.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -90,6 +91,7 @@ export async function testDamage(browser,overlay){
  assert.equal(await page.evaluate(()=>document.querySelector('#damagePanel').shadowRoot),null);
  const time=Date.now();
  await home.click();await L('output').waitFor();
+ await checkPalette(page,'#pg-calc','#damagePanel','#sheet button,.editStats');
  console.log('Abertura offline até o primeiro cálculo (ms)',Date.now()-time);
  assert(await page.locator('#pg-home').isHidden());
  assert.equal(ctx.pages().length,1);
@@ -114,7 +116,9 @@ export async function testDamage(browser,overlay){
   await pick('a','Kingdra','K');await pick('alvl','67');await pick('aspaev','252');
   await pick('ahpev','6');assert.equal(await L('atotal').textContent(),'EVs · 510 / 510');
   await pick('aspeup','-6');await pick('move','Surf','S');await pick('weather','Chuva');
-  await L('pick-dit').tap();await L('cancel').tap();assert.equal(await L('dit').inputValue(),'Nenhum');
+  await L('pick-dit').tap();
+  await checkPalette(page,'#pg-calc','#damagePanel','#picker button');
+  await L('cancel').tap();assert.equal(await L('dit').inputValue(),'Nenhum');
  }else{
   await L('alvl').fill('67');await L('dlvl').fill('81');await L('alvl').blur();
   await L('a').selectOption('Kingdra');await L('anat').selectOption('Modest');

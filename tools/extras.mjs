@@ -1,3 +1,4 @@
+import {checkPalette} from './palette.mjs';
 import assert from 'node:assert/strict';
 
 export async function testExtras(page,overlay){
@@ -6,11 +7,13 @@ export async function testExtras(page,overlay){
  const read=s=>at(s).textContent();
  await click('#pg-iv');
  await at('#iv-live strong').waitFor();
+ await checkPalette(page,'#pg-iv','#pg-iv-panel');
  assert.match(await read('#iv-live'),/5\/6 IVs garantidos.*Jolly/);
  assert.match(await read('#iv-o3'),/8 · 16 · 24/);
  assert.match(await read('#iv-o5'),/31/);
  if(overlay){
    await at('#iv-a0').tap();
+   await checkPalette(page,'#pg-iv','#iv-picker');
    const key=async name=>page.getByRole('dialog').getByRole('button',{name,exact:true}).tap();
    await key('2');await key('7');await key('OK');
    assert.equal(await at('#iv-a0').inputValue(),'27');
@@ -26,6 +29,7 @@ export async function testExtras(page,overlay){
  assert.equal(await read('#iv-qty'),'32 Pokémon');
  assert.equal(await read('#iv-pairs'),'31 cruzamentos');
  await click('#iv-quick4');
+ await checkPalette(page,'#pg-iv','#pg-iv-panel','#iv-p button');
  assert.equal(await read('#iv-pairs'),'63 cruzamentos');
  await click('#iv-prev');
  assert.equal(await at('#iv-jump').inputValue(),'61');
@@ -43,6 +47,7 @@ export async function testExtras(page,overlay){
  await click('.pg-ivback');
  await click('#pg-elite');
  await at('.dx-team').first().waitFor();
+ await checkPalette(page,'#pg-elite','#pg-elite-info');
  assert.deepEqual(await at('.dx-team').allTextContents(),['DingXianYou','Oni Swamp']);
  assert.equal(await at('.dx-mon,.dx-spec,.dx-start,.dx-region').count(),0);
  const before=page.viewportSize();
@@ -65,16 +70,20 @@ export async function testExtras(page,overlay){
    for(const img of await at('.dx-mon img').all())await img.evaluate(el=>el.decode());
  };
  await prepare(0);
+ await checkPalette(page,'#pg-elite','#pg-elite-info');
  await at('.dx-mon').nth(4).click();
  assert.match(await read('.dx-spec'),/Poliwrath.*5×31 · Ataque Especial livre/);
  assert.doesNotMatch(await read('.dx-spec'),/31 em todos/);
  await at('.dx-mon').nth(2).click();
  assert.match(await read('.dx-spec'),/Politoed · Nv. 25.*Damp Rock/);
  await click('.dx-start');
+ await checkPalette(page,'#pg-elite','#pg-elite-info');
  assert.equal(await at('.dx-mon,.dx-spec').count(),0);
  assert.deepEqual(await at('.dx-region small').allTextContents(),['Gary','Lance','Wallace','Cynthia','Alder']);
  await at('.dx-region').first().click();
+ await checkPalette(page,'#pg-elite','#pg-elite-info');
  await at('.dx-trainer').first().click();
+ await checkPalette(page,'#pg-elite','#pg-elite-info');
  const initial=page.viewportSize();
  for(const [width,height] of [[200,130],[240,180],[318,244],[360,740],[844,390],[1280,800]]){
    await page.setViewportSize({width,height});
@@ -98,6 +107,7 @@ export async function testExtras(page,overlay){
  }
  await page.setViewportSize(initial);
  await at('.dx-lead').filter({hasText:'Bronzong'}).click();
+ await checkPalette(page,'#pg-elite','#pg-elite-info');
  assert.match(await read('.dx-steps'),/Stealth Rock/);
  await at('.dx-choice').first().click();
  assert.match(await read('.dx-back'),/Passo anterior/);

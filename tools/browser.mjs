@@ -1,3 +1,4 @@
+import {checkPalette} from './palette.mjs';
 import {testDamage} from './damage.mjs';
 import {chromium} from '../work/node_modules/playwright-core/index.mjs';
 import fs from 'node:fs';
@@ -64,7 +65,9 @@ async function choose(index){
  });
  await p.goto(target);
  await p.locator('#pg-check').filter({hasText:'Em dia'}).waitFor();
- await p.locator('#pg-gym').click();await p.locator('#pg-dance').click();
+ await p.locator('#pg-gym').click();await p.locator('#pg-dance').waitFor();
+ await checkPalette(p,'#pg-gym','#pg-home','#pg-dance,#pg-homeback');
+ await p.locator('#pg-dance').click();
  async function report(name,sel){
   const result=await p.locator(sel).evaluate(box=>{
    let screen=0,over=0,wide=0;
@@ -82,6 +85,7 @@ async function choose(index){
   if(result[1]>1||result[2]>2)console.log('Revisar',name,JSON.stringify(result));
  }
  await p.locator('#pg-star').waitFor();
+ await checkPalette(p,'#pg-gym','#pg-star');
  await report('Time','.gs-body');
  async function movesBox(selector,book){
   const box=p.locator(selector);
@@ -135,10 +139,12 @@ async function choose(index){
  await p.locator('#pg-star [data-start]').click();
  await p.locator('#pg-guide').waitFor();
  assert.equal(await p.locator('#tabs button').count(),33);
+ await checkPalette(p,'#pg-gym','#pg-guide');
  assert.deepEqual(await p.locator('#dock button').evaluateAll(bs=>bs.map(b=>[b.id,b.textContent.trim()])),[['prev','Anterior'],['mapSwitch',''],['next','Próximo']]);
  assert.equal(await p.locator('#dock button svg').count(),1);
  assert(await p.locator('#prev').isDisabled());
  await p.locator('#mapSwitch').click();
+ await checkPalette(p,'#pg-gym','#routeZoom');
  assert.match(await p.locator('#routeTitle').textContent(),/Mahogany/);
  await p.locator('#closeZoom').click();
  await choose(1);
@@ -152,14 +158,19 @@ async function choose(index){
  assert.equal(await p.locator('#routePos').textContent(),'1 de 33');
  assert(await p.locator('.rngChoices').isVisible());
  await p.locator('#routeMenu').click();await report('Rota','#routeDrawer');
+ await checkPalette(p,'#pg-gym','#pg-guide','#routeDrawer button');
  await p.locator('#routeTools').click();await report('Progresso','#routeDrawer');
  await p.locator('#drawerClose').click();
  await p.locator('#next').click();await p.locator('#pg-return').click();await p.locator('#pg-star [data-back]').click();await p.locator('#pg-homeback').click();
- await p.locator('#pg-red').click();await p.locator('#pg-red-card').click();await p.locator('#pgc').waitFor();await report('Aberturas','.rc-wrap');
+ await p.locator('#pg-red').click();await p.locator('#pg-red-card').waitFor();
+ await checkPalette(p,'#pg-red','#pg-home','#pg-red-card,#pg-homeback');
+ await p.locator('#pg-red-card').click();await p.locator('#pgc').waitFor();await report('Aberturas','.rc-wrap');
+ await checkPalette(p,'#pg-red','#pgc');
  assert.equal(await p.locator('#pgc [data-count]').textContent(),'Aberturas');
  assert(await p.locator('#pgc [data-count]').isVisible());
  assert.equal(await p.locator('[data-lead]').count(),14);
  await p.locator('#pgc [data-team]').click();
+ await checkPalette(p,'#pg-red','#pgc');
  await movesBox('#pgc .rc-moves','#pgc');
  await p.locator('#pgc [data-back]').click();
  await reveal('[data-lead="Pikachu"]','#pgc');await p.locator('[data-lead="Pikachu"]').click();
