@@ -6,7 +6,7 @@ Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 
 
 | Aparelho | Arquivo |
 | --- | --- |
-| Android 8 ou superior, com guia offline | [POKEGIO Janela](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android.apk) · [APK em ZIP](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android.zip) |
+| Android 8 ou superior, com guia offline | [POKEGIO Opacidade](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android.apk) · [APK em ZIP](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android.zip) |
 | Windows x64 | [Baixar ZIP com o executável](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Windows-x64.zip) |
 | Ubuntu, Linux Mint ou Debian x86_64 | [Instalar o DEB](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Linux-x86_64.deb) |
 | Fedora x86_64 | [Instalar o RPM](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Linux-x86_64.rpm) |
@@ -20,11 +20,11 @@ Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 
 - O pacote portátil usa GTK 3 e WebKitGTK 4.1. Extraia a pasta e abra **POKEGIO**. A cópia **POKEGIO.html** funciona no navegador e tem progresso próprio.
 - O programa recebe as atualizações do guia pelo GitHub. Para mudanças na janela nativa, instale o novo pacote da distribuição.
 
-**Windows.** Extraia o ZIP inteiro e abra o POKEGIO.exe. Mantenha o HTML na mesma pasta. O executável usa o Microsoft Edge WebView2 e não tem certificado de editor. Se você já tem a janela 1.5, pode substituir apenas o POKEGIO.html na mesma pasta após guardar a cópia anterior.
+**Windows.** Extraia o ZIP inteiro e abra `POKEGIO.exe`. Mantenha os dois executáveis e o HTML juntos. O botão **◐** acompanha a borda da janela. O controle requer .NET Framework 4.7.2 ou superior e a janela usa Microsoft Edge WebView2. Os executáveis não têm certificado de editor. Para abrir a janela clássica, use `POKEGIO-Janela.exe`.
 
-**Android.** Instale **POKEGIO Janela** para usar os novos controles. Os links padrão e Offline entregam a mesma edição. Se você já tem o aplicativo, abra o menu com internet e toque em **Atualizar**. Confira **1.14.0** no rodapé. O instalador preserva a assinatura da janela e pode abrir com o guia 1.13.0 no primeiro uso. Após a atualização, a nova versão fica disponível offline.
+**Android.** Instale **POKEGIO Opacidade** para ajustar a janela flutuante. Os links padrão e Offline entregam a mesma edição, com o guia 1.15.0 incluído. A edição nova tem progresso próprio. Mantenha a antiga para conservar os dados que já salvou.
 
-Se usa **Flex** ou **Offline**, mantenha a instalação antiga para conservar seu progresso. Use **Atualizar** para receber as duas equipes da Elite 4. Os controles da janela exigem o novo APK, que é instalado ao lado do antigo e tem progresso próprio. Os [instaladores anteriores](https://github.com/rodezin12/POKEGIO/releases/tag/v1.12.0) continuam disponíveis.
+Se usa **Janela**, **Flex** ou **Offline**, mantenha a instalação antiga para conservar seu progresso. Use **Atualizar** para receber as duas equipes da Elite 4. Os controles da janela exigem o novo APK, que é instalado ao lado do antigo e tem progresso próprio. Os [instaladores anteriores](https://github.com/rodezin12/POKEGIO/releases/tag/v1.12.0) continuam disponíveis.
 
 Ao abrir o novo app, permita a sobreposição para usar o guia por cima do jogo.
 
@@ -32,12 +32,29 @@ Ao abrir o novo app, permita a sobreposição para usar o guia por cima do jogo.
 - Toque no quadrado entre **−** e **×** para ocupar a tela disponível. Toque de novo para voltar ao tamanho e à posição anteriores.
 - Use **−** para minimizar. Arraste o ícone para movê-lo ou toque nele para reabrir o guia. Use **×** ou a notificação para fechar.
 
+## Opacidade da janela
+
+Toque em **◐** e arraste a barra de 30% a 100%. Valores menores deixam mais do jogo visível. O controle lembra a escolha. Use **100%** para restaurar a visibilidade e toque no botão do painel para fechar. O ícone minimizado continua opaco.
+
+No Android, use a janela flutuante. No Linux, o efeito depende do compositor gráfico. A página HTML aberta em uma aba comum não controla a transparência da janela do navegador. O botão **Atualizar** traz o guia para as versões anteriores. Para ter a barra de opacidade, instale também a nova janela da sua plataforma.
+
 ## Elite 4
 
 Abra **Elite 4** e escolha **DingXianYou** (Volcarona) ou **Oni Swamp** (Quagsire). Toque em cada Pokémon para conferir nível, item, habilidade, natureza, EVs, IVs e golpes. As fichas aparecem só no preparo. Toque em **Iniciar run** para escolher região, treinador e Pokémon inicial do adversário.
 
-- **DingXianYou** — deixe Politoed no nível 25 e desligue o Exp. Reamplifier. São 622 opções de abertura. Três estão em teste (Lorelei com Dewgong ou Weavile e Alder com Accelgor). Shauntal com Jellicent ou Persian aparece sem rota confirmada.
+- **DingXianYou** — use Poliwrath **5×31** com Ataque Especial livre. Deixe Politoed no nível 25 e desligue o Exp. Reamplifier. São 622 opções de abertura. Três estão em teste (Lorelei com Dewgong ou Weavile e Alder com Accelgor). Shauntal com Jellicent ou Persian aparece sem rota confirmada.
 - **Oni Swamp** — confira os golpes marcados com PP Max e o Egg Move Recover de Quagsire. Das 624 opções, 614 têm sequências sem ressalva inicial e três estão em teste (Lance de Kanto com Hydreigon, Grimsley com Liepard e Caitlin com Altaria). Contra Phoebe, a anotação de Zoroark só menciona Trick. Seis aberturas ainda não têm rota (Lorelei com Dewgong ou Weavile, Shauntal com Cofagrigus, Jellicent ou Persian e Alder com Accelgor).
+
+### Equipe rival por RNG
+
+Selecione o inicial e toque em **Equipe rival**. O guia compara as 204 formações cadastradas para 25 treinadores das cinco regiões. Gary tem 12 formações e cada um dos demais treinadores tem oito. A numeração vale apenas para o treinador selecionado.
+
+- As opções da rota que identificam o primeiro golpe ou uma entrada específica podem reduzir a lista. Informe o golpe do inicial, o item, outros Pokémon vistos ou o número da RNG para refinar a seleção. Toque em qualquer integrante para ver seus golpes.
+- Se houver várias possibilidades, espere uma pista. Contra **Drake**, o **Lucario** com High Jump Kick indica a RNG 7 com **Choice Scarf**. Close Combat indica a RNG 8 com **Life Orb**. Contra **Alder**, High Jump Kick sozinho ainda admite dois itens. Se também aparecer Braviary, resta a formação com Choice Scarf.
+- Choice Scarf, Choice Band e Choice Specs prendem o usuário ao golpe enquanto o item estiver ativo e ele continuar em campo. Encore pode ser necessário contra outro alvo. Sem item Choice, siga as instruções específicas da rota.
+- Se uma pista não combinar com o cadastro, confira o que apareceu em campo. Use **Limpar filtros** ou **Verificar sem a reação**. O POKEGIO funciona offline e usa apenas suas escolhas.
+
+### Sequência de batalha
 
 Cada variação começa no passo 1. Se o adversário mudar a luta antes do fim da lista, toque na opção correspondente assim que isso acontecer. Por exemplo, contra **Johto → Koga → Bisharp** com Oni Swamp, se Yawn acertar Gengar, use Protect com Quagsire e depois Recover até entrar Lapras. Só então troque para Volcarona.
 
@@ -90,6 +107,8 @@ Os golpes de cada Pokémon ficam juntos na ficha do time, com os avisos de PP e 
 [Histórico de versões](https://github.com/rodezin12/POKEGIO/releases) · [Verificações](https://github.com/rodezin12/POKEGIO/actions) · [Manutenção](MANUTENCAO.md)
 
 ## Créditos
+
+- Dados factuais de equipes adversárias do PokeKing, consultados no [catálogo do FarmOracleMMO](https://github.com/atendimentoreload-boop/FarmOracleMMO/blob/ac302c0e58919c75fde364a9b2b1b4148ae3cf60/data/elite4-opponents.json) ([licença da fonte](https://github.com/atendimentoreload-boop/FarmOracleMMO/blob/ac302c0e58919c75fde364a9b2b1b4148ae3cf60/LICENSE)). O item assinalado de Skarmory, Glacia 8, vem de [PokeMMO E4 Rebattles](https://www.scribd.com/document/674246961/PokeMMO-E4-Rebattles). Conferência de Lucario em [Drake](https://pokemmo.shoutwiki.com/wiki/Drake), [Alder](https://pokemmo.shoutwiki.com/wiki/Alder) e [Cynthia](https://pokemmo.shoutwiki.com/wiki/Cynthia).
 
 - Lobos Brancos Guild · POKEGIO.
 - [Pokémon Showdown Damage Calculator](https://github.com/smogon/damage-calc) · Honko e colaboradores. `@smogon/calc` 0.12.0, licença MIT incluída na calculadora.

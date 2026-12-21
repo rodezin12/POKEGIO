@@ -6,7 +6,7 @@ A referência oficial é a branch `main` de [rodezin12/POKEGIO](https://github.c
 - O processo escreve os downloads e o manifesto na branch `stable`. Os campos da raiz de channel.json identificam o guia 1.9.0 que os carregadores antigos instalam automaticamente. Conserve esse commit. O objeto latest aponta para a publicação atual e fornece versão, commit, tamanho e SHA-256. O guia consulta latest, oferece Atualizar ou Depois e guarda a versão verificada no mesmo IndexedDB que o carregador lê na abertura. A versão em latest precisa avançar a cada mudança. Não mova a raiz para outra versão sem uma migração planejada. Os links de Releases permanecem constantes. A segurança depende do controle da conta e das branches do GitHub. Mantenha o acesso de escrita restrito, proteja main e reserve stable para a publicação.
 - Para reverter uma mudança, recupere o guia anterior e publique com uma versão maior. Não reescreva o histórico.
 - O carregador de `shell/loader.html` abre o guia embutido e consulta apenas o repositório definido no código. O app usa HTTPS. O WebView Android não fornece acesso direto a arquivos nem uma ponte Java para o guia.
-- `windows/POKEGIO.exe` é o executável existente da janela 1.5. O ZIP inclui esse arquivo e o novo carregador HTML. O código-fonte da janela nativa não está incluído.
+- O ZIP mantém a janela original 1.5 como `POKEGIO-Janela.exe`. `windows/Opacidade.cs` compila o novo `POKEGIO.exe` para Windows x64. Ele inicia o executável original e só ajusta a opacidade da janela do processo iniciado. A compilação de `tools/check.mjs` requer SDK .NET e acesso ao pacote de referências do .NET Framework 4.7.2.
 - `android/` contém o projeto nativo para Android 8 ou mais recente. Para construir localmente, use JDK 17, SDK Android 35, Node 20 ou superior, zip, Git e Bash. Execute `node tools/check.mjs` e depois `bash tools/android.sh`.
 
 ## Assinatura Android
@@ -15,9 +15,13 @@ O fluxo aceita os secrets de Actions `POKEGIO_KEYSTORE_B64` e `POKEGIO_KEYSTORE_
 
 Sem esses secrets, o primeiro instalador usa uma chave temporária e a compilação preserva o mesmo APK nas publicações seguintes. A chave privada não é publicada nem guardada. O conteúdo é atualizado dentro do carregador. Não remova a branch stable nem descarte a cópia do primeiro APK. Uma nova compilação nativa com assinatura diferente exigirá instalação separada ou reinstalação. Uma chave permanente adicionada depois não reproduz a assinatura antiga.
 
-O POKEGIO Janela usa `br.com.pokegio.janela`, versão nativa 1.13.0, código 11300. A distribuição inclui o guia e usa o mesmo APK nos links padrão e Offline. As edições Flex (`br.com.pokegio.flex`), Offline (`br.com.pokegio.offline`) e 1.7 (`br.com.pokegio.live`) continuam no mesmo canal de conteúdo, com armazenamento independente e controles nativos antigos. Os dois instaladores anteriores permanecem na release v1.12.0.
+A edição Opacidade usa `br.com.pokegio.opacidade`, versão 1.15.0, código 11500. Sua preferência de opacidade é independente da orientação. O APK é instalado em paralelo ao anterior. O POKEGIO Janela usa `br.com.pokegio.janela`, versão nativa 1.13.0, código 11300. A distribuição inclui o guia e usa o mesmo APK nos links padrão e Offline. As edições Flex (`br.com.pokegio.flex`), Offline (`br.com.pokegio.offline`) e 1.7 (`br.com.pokegio.live`) continuam no mesmo canal de conteúdo, com armazenamento independente e controles nativos antigos. Os dois instaladores anteriores permanecem na release v1.12.0.
 
 O script `tools/android.sh` verifica o identificador, a atividade inicial, a assinatura e o alinhamento. Para uma alteração nativa, revise a versão no manifesto e a identidade esperada no script antes de compilar. Se a chave da versão instalada não estiver disponível, preserve a instalação antiga e use outra identidade. O teste `tools/PanelSizeTest.java` cobre os limites do arraste, a tela cheia e a restauração em retrato e paisagem.
+
+## Equipes adversárias
+
+O bloco `e4-rivals` em `app/index.html` contém as formações por região e treinador em ordem numérica. Cada Pokémon tem nome, item e golpes. O nome Blue corresponde a Gary e o nome do treinador sem sufixo é usado dentro de cada região. Conserve a numeração e as seis posições por formação ao revisar. O filtro de golpes usa a primeira reação da rota para evitar atribuir ações posteriores ao inicial. A opção Dark Pulse de Will contra Lucario diverge das fichas e permanece sem combinação automática.
 
 ## Verificação dos pacotes
 

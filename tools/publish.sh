@@ -25,12 +25,10 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Elite 4 · Escolha Oni Swamp ou DingXianYou. Confira os golpes, itens e atributos dos seis Pokémon antes de tocar em Iniciar run. Gary aparece como campeão de Kanto nas duas equipes.
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Opacidade · Instale a nova janela e toque em ◐ para ajustar entre 30% e 100%. No Android, POKEGIO Opacidade funciona em paralelo com a edição anterior, com progresso próprio. Mantenha a instalação antiga para conservar seus dados. No Windows, extraia todos os arquivos juntos.
 
-Oni Swamp · O guia inclui 624 aberturas nas cinco regiões. Três estão em teste, uma está incompleta e seis aguardam uma rota. Confira as marcações de PP Max e o Egg Move de Quagsire no preparo.
+Elite 4 · Abra Equipe rival para conferir os seis Pokémon, itens e golpes de cada formação. Filtre pelo que apareceu na luta e confira se o item Choice já prende o inicial ao golpe. O Poliwrath de DingXianYou precisa de 5×31, com Ataque Especial livre.
 
-Batalhas · Cada variação começa no passo 1. Assim que a luta mudar, escolha a reação correspondente e siga os passos dessa opção. O guia indica o Pokémon em campo nos desvios que poderiam causar confusão.
-
-Android, Windows e Linux · Abra o menu com internet e toque em Atualizar. Confira 1.14.0 no rodapé antes de jogar offline. No Android, mantenha o app instalado para preservar seu progresso. Os links de APK padrão e Offline entregam a mesma janela. Se o instalador abrir com o guia 1.13.0, use Atualizar para receber a 1.14.0." --latest dist/POKEGIO* dist/SHA256SUMS.txt
+A atualização pelo menu traz as mudanças do guia. O controle de opacidade requer a nova janela de Android, Windows ou Linux." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
 gh release view "$tag" --json url,assets --jq '.url, (.assets[] | [.name,.size] | @tsv)'

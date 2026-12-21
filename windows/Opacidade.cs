@@ -16,6 +16,20 @@ sealed class Opacidade : Form
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint id);
     [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)]
+    static extern IntPtr FindWindowEx(IntPtr parent,IntPtr after,string cls,string title);
+
+    // A janela 1.5 pode ter uma proprietária oculta. MainWindowHandle a ignora nesse caso.
+    IntPtr GuideFrame()
+    {
+        IntPtr h=IntPtr.Zero;
+        uint pid;
+        if(owner.Handle!=IntPtr.Zero && GetWindowThreadProcessId(owner.Handle,out pid)!=0 && pid==app.Id)
+            return owner.Handle;
+        while((h=FindWindowEx(IntPtr.Zero,h,"PG15GuideFrame",null))!=IntPtr.Zero)
+            if(GetWindowThreadProcessId(h,out pid)!=0 && pid==app.Id)return h;
+        return IntPtr.Zero;
+    }
     [DllImport("user32.dll",EntryPoint="GetWindowLongW")] static extern int GetStyle(IntPtr h,int index);
     [DllImport("user32.dll",EntryPoint="SetWindowLongW")] static extern int SetStyle(IntPtr h,int index,int value);
     [DllImport("user32.dll")] static extern bool SetLayeredWindowAttributes(IntPtr h, uint color, byte opacity, uint flags);
@@ -122,8 +136,7 @@ sealed class Opacidade : Form
     void Follow()
     {
         if(app.HasExited){tick.Stop();Application.ExitThread();return;}
-        app.Refresh();
-        IntPtr h=app.MainWindowHandle;
+        IntPtr h=GuideFrame();
         Rect r;
         if(h==IntPtr.Zero || !IsWindowVisible(h) || IsIconic(h) || !GetWindowRect(h,out r)){
             if(Visible)Hide();return;

@@ -5,6 +5,22 @@ Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
 public static class WindowProbe {
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint id);
+    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern IntPtr FindWindowEx(IntPtr parent,IntPtr after,string cls,string title);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr h,System.Text.StringBuilder s,int n);
+    public static IntPtr Window(int process, string prefix) {
+        uint id; IntPtr h=IntPtr.Zero;
+        while ((h=FindWindowEx(IntPtr.Zero,h,null,null))!=IntPtr.Zero) {
+            GetWindowThreadProcessId(h,out id);
+            if (id!=process || !IsWindowVisible(h)) continue;
+            var s=new System.Text.StringBuilder(120);
+            GetClassName(h,s,120);
+            if(prefix=="") Console.WriteLine("PID "+id+" classe "+s);
+            else if (s.ToString().StartsWith(prefix)) return h;
+        }
+        return IntPtr.Zero;
+    }
     [DllImport("user32.dll")] public static extern bool GetLayeredWindowAttributes(IntPtr h, out uint color, out byte alpha, out uint flags);
     public static int Alpha(IntPtr h) {
         uint color, flags;
@@ -20,6 +36,7 @@ function Wait-Control($root, $name) {
         if ($null -ne $item) { return $item }
         Start-Sleep -Milliseconds 400
     }
+    $root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition) | ForEach-Object { Write-Output $_.Current.Name | Out-Host }
     throw "Controle ausente $name"
 }
 function Invoke-Control($item) {
@@ -30,11 +47,21 @@ Expand-Archive -Path dist/POKEGIO-Windows-x64.zip -DestinationPath work/extraido
 $dir = (Resolve-Path work/extraido).Path
 $app = Start-Process -FilePath "$dir\POKEGIO.exe" -WorkingDirectory $dir -PassThru
 try {
-    $desktop = [Windows.Automation.AutomationElement]::RootElement
-    $toggle = Wait-Control $desktop "Ajustar opacidade"
+    foreach ($attempt in 1..50) {
+        $form = [WindowProbe]::Window($app.Id, 'WindowsForms10.Window')
+        if ($form -ne [IntPtr]::Zero) { break }
+        Start-Sleep -Milliseconds 400
+    }
+    Get-Process -Name 'POKEGIO*' | ForEach-Object {
+        Write-Output "Processo $($_.Name) $($_.Id) $($_.MainWindowTitle)"
+        $null = [WindowProbe]::Window($_.Id, '')
+    }
     $guide = Get-Process -Name POKEGIO-Janela | Where-Object { $_.Path -eq "$dir\POKEGIO-Janela.exe" } | Select-Object -First 1
-    if (!$guide -or !$guide.MainWindowHandle) { throw "Janela do guia ausente" }
-    $window = $guide.MainWindowHandle
+    $window = [WindowProbe]::Window($guide.Id, 'PG15GuideFrame')
+    if ($window -eq [IntPtr]::Zero) { throw "Janela do guia ausente" }
+    if ($form -eq [IntPtr]::Zero) { throw "Painel de opacidade ausente" }
+    $desktop = [Windows.Automation.AutomationElement]::FromHandle($form)
+    $toggle = Wait-Control $desktop "Ajustar opacidade"
     Invoke-Control $toggle
     $range = Wait-Control $desktop "Opacidade da janela em porcentagem"
     $range.GetCurrentPattern([Windows.Automation.RangeValuePattern]::Pattern).SetValue(60)
