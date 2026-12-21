@@ -157,6 +157,7 @@ export async function testExtras(page,overlay){
  await openLead(2,'Drake','Lucario');
  assert.match(await read(rng),/3 formações/);
  await click(rng);
+ await at('.rng-slot').first().waitFor();
  assert.equal(await at('.rng-slot').count(),18);
  await at('.rng-move').selectOption('High Jump Kick');
  assert.match(await read(rng),/RNG 7.*Choice Scarf.*Dispensa Encore/);
