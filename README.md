@@ -22,9 +22,9 @@ Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 
 
 **Windows.** Extraia o ZIP inteiro e abra o POKEGIO.exe. Mantenha o HTML na mesma pasta. O executável usa o Microsoft Edge WebView2 e não tem certificado de editor. Se você já tem a janela 1.5, pode substituir apenas o POKEGIO.html na mesma pasta após guardar a cópia anterior.
 
-**Android.** Instale **POKEGIO Janela** para usar os novos controles. O guia 1.13.0 já vem no APK e abre sem internet. Os links de APK normal e Offline da versão 1.13.0 entregam a mesma edição. Basta instalar uma vez.
+**Android.** Instale **POKEGIO Janela** para usar os novos controles. Os links padrão e Offline entregam a mesma edição. Se você já tem o aplicativo, abra o menu com internet e toque em **Atualizar**. Confira **1.14.0** no rodapé. O instalador preserva a assinatura da janela e pode abrir com o guia 1.13.0 no primeiro uso. Após a atualização, a nova versão fica disponível offline.
 
-Se usa **Flex** ou **Offline**, mantenha a instalação antiga para conservar seu progresso. O botão **Atualizar** nela traz a nova grade da Elite 4. Os controles da janela exigem o novo APK, que é instalado ao lado do antigo e tem progresso próprio. Os [instaladores anteriores](https://github.com/rodezin12/POKEGIO/releases/tag/v1.12.0) continuam disponíveis.
+Se usa **Flex** ou **Offline**, mantenha a instalação antiga para conservar seu progresso. Use **Atualizar** para receber as duas equipes da Elite 4. Os controles da janela exigem o novo APK, que é instalado ao lado do antigo e tem progresso próprio. Os [instaladores anteriores](https://github.com/rodezin12/POKEGIO/releases/tag/v1.12.0) continuam disponíveis.
 
 Ao abrir o novo app, permita a sobreposição para usar o guia por cima do jogo.
 
@@ -39,9 +39,11 @@ Abra **Elite 4** e escolha **DingXianYou** (Volcarona) ou **Oni Swamp** (Quagsir
 - **DingXianYou** — deixe Politoed no nível 25 e desligue o Exp. Reamplifier. São 622 opções de abertura. Três estão em teste (Lorelei com Dewgong ou Weavile e Alder com Accelgor). Shauntal com Jellicent ou Persian aparece sem rota confirmada.
 - **Oni Swamp** — confira os golpes marcados com PP Max e o Egg Move Recover de Quagsire. Das 624 opções, 614 têm sequências sem ressalva inicial e três estão em teste (Lance de Kanto com Hydreigon, Grimsley com Liepard e Caitlin com Altaria). Contra Phoebe, a anotação de Zoroark só menciona Trick. Seis aberturas ainda não têm rota (Lorelei com Dewgong ou Weavile, Shauntal com Cofagrigus, Jellicent ou Persian e Alder com Accelgor).
 
+Cada variação começa no passo 1. Se o adversário mudar a luta antes do fim da lista, toque na opção correspondente assim que isso acontecer. Por exemplo, contra **Johto → Koga → Bisharp** com Oni Swamp, se Yawn acertar Gengar, use Protect com Quagsire e depois Recover até entrar Lapras. Só então troque para Volcarona.
+
 Comece com Chansey. Para experimentar uma decisão com Oni Swamp, escolha **Kanto → Lorelei → Bronzong**. Use Stealth Rock. Se o adversário usar Zen Headbutt, entre com Quagsire e use Yawn até Vileplume entrar. Siga a opção que corresponder à luta. Algumas variações têm avisos próprios.
 
-Os cinco treinadores aparecem em lista e os iniciais em quadrados arredondados, três por linha. **Passo anterior** desfaz uma decisão. **Trocar inicial** volta à grade. Para trocar de equipe, volte até **Preparo** e depois **Equipes**. Cada equipe mantém suas próprias escolhas durante a sessão.
+O campeão de Kanto aparece como **Gary** nas duas equipes. Os cinco treinadores aparecem em lista e os iniciais em quadrados arredondados, três por linha. **Passo anterior** desfaz uma decisão. **Trocar inicial** volta à grade. Para trocar de equipe, volte até **Preparo** e depois **Equipes**. Cada equipe mantém suas próprias escolhas durante a sessão.
 
 ## Calculadora de IV
 

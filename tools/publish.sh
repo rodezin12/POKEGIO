@@ -25,12 +25,12 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Elite 4 · Escolha o treinador na lista e depois toque no Pokémon inicial. Os ícones e os nomes aparecem em quadrados arredondados, três por linha, sem os contadores.
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Elite 4 · Escolha Oni Swamp ou DingXianYou. Confira os golpes, itens e atributos dos seis Pokémon antes de tocar em Iniciar run. Gary aparece como campeão de Kanto nas duas equipes.
 
-Android · Instale o POKEGIO Janela para usar os novos controles. Arraste os cantos inferiores para mudar a largura e a altura ou puxe o centro da borda para ajustar só a altura. O quadrado entre − e × maximiza a janela sobre o jogo. Toque de novo para restaurar o tamanho e a posição.
+Oni Swamp · O guia inclui 624 aberturas nas cinco regiões. Três estão em teste, uma está incompleta e seis aguardam uma rota. Confira as marcações de PP Max e o Egg Move de Quagsire no preparo.
 
-Os links de APK normal e Offline entregam o mesmo aplicativo com o guia 1.13.0 incluído. Basta instalar um. A nova edição tem progresso próprio. Mantenha o Flex ou Offline antigo para preservar seus dados. Neles, o botão Atualizar traz a grade da Elite 4 e mantém os controles antigos.
+Batalhas · Cada variação começa no passo 1. Assim que a luta mudar, escolha a reação correspondente e siga os passos dessa opção. O guia indica o Pokémon em campo nos desvios que poderiam causar confusão.
 
-Windows e Linux · Use Atualizar no menu para receber o novo guia." --latest dist/POKEGIO* dist/SHA256SUMS.txt
+Android, Windows e Linux · Abra o menu com internet e toque em Atualizar. Confira 1.14.0 no rodapé antes de jogar offline. No Android, mantenha o app instalado para preservar seu progresso. Os links de APK padrão e Offline entregam a mesma janela. Se o instalador abrir com o guia 1.13.0, use Atualizar para receber a 1.14.0." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
 gh release view "$tag" --json url,assets --jq '.url, (.assets[] | [.name,.size] | @tsv)'
