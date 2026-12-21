@@ -1,6 +1,6 @@
 # POKEGIO
 
-Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com a equipe DingXianYou e as calculadoras de **dano** e **IV**.
+Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp e as calculadoras de **dano** e **IV**.
 
 ## Downloads
 
@@ -34,11 +34,14 @@ Ao abrir o novo app, permita a sobreposição para usar o guia por cima do jogo.
 
 ## Elite 4
 
-Abra **Elite 4** e confira os seis Pokémon em **Equipe e preparo**. Mantenha Politoed no nível 25 e desligue o Exp. Reamplifier antes de começar.
+Abra **Elite 4** e escolha **DingXianYou** (Volcarona) ou **Oni Swamp** (Quagsire). Toque em cada Pokémon para conferir nível, item, habilidade, natureza, EVs, IVs e golpes. As fichas aparecem só no preparo. Toque em **Iniciar run** para escolher região, treinador e Pokémon inicial do adversário.
 
-Toque em **DingXianYou** para escolher a região, o treinador e o Pokémon que ele enviou primeiro. Os cinco treinadores aparecem em lista. Na tela seguinte, os Pokémon aparecem em quadrados arredondados, três por linha. A última escolha fica destacada. Para acompanhar uma luta com decisões, abra **Kanto → Lorelei → Bronzong**. Depois de Stealth Rock, escolha a reação do adversário. Use **Passo anterior** para rever uma decisão ou **Trocar inicial** para consultar outra abertura.
+- **DingXianYou** — deixe Politoed no nível 25 e desligue o Exp. Reamplifier. São 622 opções de abertura. Três estão em teste (Lorelei com Dewgong ou Weavile e Alder com Accelgor). Shauntal com Jellicent ou Persian aparece sem rota confirmada.
+- **Oni Swamp** — confira os golpes marcados com PP Max e o Egg Move Recover de Quagsire. Das 624 opções, 614 têm sequências sem ressalva inicial e três estão em teste (Lance de Kanto com Hydreigon, Grimsley com Liepard e Caitlin com Altaria). Contra Phoebe, a anotação de Zoroark só menciona Trick. Seis aberturas ainda não têm rota (Lorelei com Dewgong ou Weavile, Shauntal com Cofagrigus, Jellicent ou Persian e Alder com Accelgor).
 
-Há 622 opções de abertura, com 221 Pokémon e formas nas cinco regiões. Três rotas estão em teste (Lorelei com Dewgong ou Weavile e Alder com Accelgor). Shauntal com Jellicent ou Persian aparece sem rota confirmada.
+Comece com Chansey. Para experimentar uma decisão com Oni Swamp, escolha **Kanto → Lorelei → Bronzong**. Use Stealth Rock. Se o adversário usar Zen Headbutt, entre com Quagsire e use Yawn até Vileplume entrar. Siga a opção que corresponder à luta. Algumas variações têm avisos próprios.
+
+Os cinco treinadores aparecem em lista e os iniciais em quadrados arredondados, três por linha. **Passo anterior** desfaz uma decisão. **Trocar inicial** volta à grade. Para trocar de equipe, volte até **Preparo** e depois **Equipes**. Cada equipe mantém suas próprias escolhas durante a sessão.
 
 ## Calculadora de IV
 
@@ -92,6 +95,7 @@ Os golpes de cada Pokémon ficam juntos na ficha do time, com os avisos de PP e 
 - [Equipe de z彼其娘之](https://pokepast.es/433ccc371e07d52c) e guia Colored de qpsychop. Estratégias complementares do [PokeMMO Guides Hub](https://adefz5ds.github.io/PokeMMO-Guides-Hub/guides/derrotar-red.html).
 - [H4zelcord · breeding-calc.pokemmo](https://github.com/H4zelcord/breeding-calc.pokemmo) · adaptação do simulador e planejador de IV. Licença MIT incluída no painel.
 - [Equipe DingXianYou](https://pokepast.es/e356ee22f26cf6dc) · 616 aberturas do [PokeMMO Compendium](https://github.com/SolaneHub/PokeMMO-Compendium/tree/main/public/data/teams/dingxianyou) e quatro do [WillØwisp](https://github.com/Yulikkkkk/willowisp-APP/tree/main/guide). [FarmOracleMMO](https://github.com/atendimentoreload-boop/FarmOracleMMO/tree/main/data) para equipe e treinadores.
+- [Equipe Oni Swamp](https://pokepast.es/c2239f08e3852618) · ficha e indicações de PP Max e Egg Move conferidas pelo PokéPaste fornecido em imagem. Rotas traduzidas do [PokeMMO Compendium](https://github.com/SolaneHub/PokeMMO-Compendium/tree/5d3ecfdba9076fc30272449c564c65b964d82b35/public/data/teams/oni-swamp) (Unlicense). A identificação pelo código do PokeKing ainda não foi confirmada diretamente.
 - Mapas e imagens do projeto e sprites adicionais da [PokéAPI](https://github.com/PokeAPI/sprites).
 
 Projeto de fãs independente. As marcas e imagens pertencem aos respectivos titulares.
