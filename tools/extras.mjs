@@ -203,15 +203,15 @@ export async function testExtras(page,overlay){
        el.scrollWidth<=el.clientWidth+1&&pane.scrollWidth<=pane.clientWidth+1&&el.clientHeight>35;
    }),'Grade do time em '+width);
    if(width===478&&!overlay){
-     const a=await at('.rng-note').boundingBox(),b=await at(card).boundingBox();
-     console.log('NOTA_E4_IMG '+(await page.screenshot({clip:{x:0,y:Math.max(0,a.y-12),width:478,height:b.height+a.height+25}})).toString('base64'));
+     console.log('NOTA_E4_IMG '+(await page.screenshot()).toString('base64'));
    }
    await dismiss(at(note));
  }
  await page.setViewportSize(initial);
  if(!overlay){
+   await at('.dx-menu').focus();
    await page.keyboard.press('Tab');
-   await at(note).focus();
+   assert.ok(await at(note).evaluate(e=>e===document.activeElement),'Foco na nota');
    await at(card).waitFor({timeout:3000});
    await page.keyboard.press('Escape');
    assert(await at(card).isHidden());

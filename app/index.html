@@ -1261,7 +1261,9 @@ button:enabled:active,.pg-tile:enabled:active{transform:scale(.935);filter:brigh
 #pg-elite-info .rng-note{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;padding:4px 10px;border-radius:9px;background:#132337;color:#e9f2fc;font:550 13px/1.35 system-ui}
 #pg-elite-info .rng-paper{width:17px;height:17px;color:var(--sun);flex:none}
 #pg-elite-info .rng-note button{min-height:32px;border:0;box-shadow:none;padding:3px 4px;background:transparent;font:inherit;text-align:left;justify-content:flex-start;cursor:pointer;color:inherit;touch-action:manipulation;text-underline-offset:3px}
-#pg-elite-info .rng-note .rng-single{flex:1;text-decoration:underline;text-decoration-color:#a8bdce}
+#pg-elite-info .rng-note.rng-confirmed{padding:0}
+#pg-elite-info .rng-note .rng-single{width:100%;min-height:40px;padding:5px 10px;gap:9px;background:transparent;text-decoration:underline;text-decoration-color:#a8bdce}
+#pg-elite-info .rng-single span{min-width:0}
 #pg-elite-info .rng-note .rng-number{font-weight:750;color:var(--sun);justify-content:center;min-width:32px;background:#24374c;border-radius:7px}
 #pg-elite-info .rng-note button:is(:hover,:focus-visible,[aria-expanded=true]){color:var(--sun);text-decoration-color:currentColor}
 #pg-elite-info .rng-note button:focus-visible{outline:2px solid var(--ice);outline-offset:1px}
@@ -2934,13 +2936,18 @@ function showRivals(root,options,icon,items){
   card.append(heading,grid);
   card.className="rng-team";card.style.maxHeight="";card.style.left="";
   card.hidden=false;card.scrollTop=0;
-  if(source==="tap"){
+  position();
+ }
+ function position(){
+  if(!active)return;
+  if(mode==="tap"){
    card.classList.add("rng-inline");
    card.scrollIntoView({block:"nearest"});
   }else{
    // A caixa fica encostada na nota para o mouse poder entrar sem fechá-la.
+   card.style.maxHeight="";
    const area=root.closest("#pg-elite-info").getBoundingClientRect();
-   const row=note.getBoundingClientRect(),anchor=button.getBoundingClientRect();
+   const row=note.getBoundingClientRect(),anchor=active.getBoundingClientRect();
    const above=row.top-area.top-6,below=area.bottom-row.bottom-6;
    const up=below<card.offsetHeight&&above>below;
    card.classList.toggle("rng-above",up);
@@ -2956,9 +2963,15 @@ function showRivals(root,options,icon,items){
   button.className=several?"rng-number":"rng-single";
   button.textContent=several?String(team.id):"Oponente está usando o time "+team.id;
   if(several)button.setAttribute("aria-label","Time "+team.id);
+  else{
+   note.classList.add("rng-confirmed");
+   const label=document.createElement("span");
+   label.textContent=button.textContent;
+   button.replaceChildren(note.firstElementChild,label);
+  }
   button.setAttribute("aria-controls",card.id);button.setAttribute("aria-expanded","false");
   button.onpointerenter=e=>{if(e.pointerType==="mouse")preview(button,team,"mouse")};
-  button.onfocus=()=>{if(button.matches(":focus-visible")&&button!==active)preview(button,team,"keyboard")};
+  button.onfocus=()=>{if(button!==active&&button.matches(":focus-visible"))preview(button,team,"keyboard")};
   button.onclick=e=>{
    if(button===active){
     if(mode!=="mouse"||!e.detail)close();
@@ -2968,11 +2981,11 @@ function showRivals(root,options,icon,items){
  }
  root.onpointerleave=e=>{if(e.pointerType==="mouse"&&mode==="mouse")close()};
  root.onfocusout=e=>{if(mode==="keyboard"&&!root.contains(e.relatedTarget))close()};
- return close;
+ return {close,position};
 }
 function initE4(el,exit){
  const rivals=JSON.parse(document.getElementById("e4-rivals").textContent);
- let dismissTeam;
+ let teamPreview;
  const badges=JSON.parse(document.getElementById("e4-icons").textContent);
  const {guide,mons:leads,portraits:staff,players}=JSON.parse(document.getElementById("elite-data").textContent);
  Object.assign(leads,badges.mons);
@@ -3033,13 +3046,13 @@ function initE4(el,exit){
    trail=[];stage=s;paint()
  }
  function prev(){
-   if(dismissTeam?.())return;
+   if(teamPreview?.close())return;
    if(trail.length){trail.pop();paint();return}
    if(!stage){exit();return}
    go(stage-1)
  }
  function paint(){
-   dismissTeam=undefined;
+   teamPreview=undefined;
    const {name:label,team,guide:data,note}=squads[selected],location=regions[r];
    back.textContent="‹ "+(trail.length?"Passo anterior":["Menu","Equipes","Preparo","Regiões","Treinadores","Iniciais"][stage]);
    let html="",handlers=[],fillRivals;
@@ -3105,7 +3118,7 @@ function initE4(el,exit){
    }
    panel.innerHTML=html;
    panel.querySelectorAll("button").forEach((b,i)=>b.onclick=handlers[i]);
-   if(fillRivals)dismissTeam=fillRivals();
+   if(fillRivals)teamPreview=fillRivals();
    if(stage===1)member(active);
    if(!el.hidden){
      const cursor=stage===0?selected:stage===1?active:stage<5?recent.get(key()):undefined;
@@ -3115,8 +3128,8 @@ function initE4(el,exit){
      if(previous&&previous.getBoundingClientRect().bottom>el.getBoundingClientRect().bottom)previous.scrollIntoView({block:"center"})
    }
  }
- el.addEventListener("pointerdown",e=>{if(!e.target.closest(".dx-opponent"))dismissTeam?.()});
- window.addEventListener("resize",()=>dismissTeam?.());
+ el.addEventListener("pointerdown",e=>{if(!e.target.closest(".dx-opponent"))teamPreview?.close()});
+ window.addEventListener("resize",()=>teamPreview?.position());
  back.onclick=prev;
  find("menu").onclick=exit;
  return {open(){go(0)},back:prev}
