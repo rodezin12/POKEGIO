@@ -1,4 +1,4 @@
-package br.com.pokegio.janela;
+package br.com.pokegio.opacidade;
 
 // Todas as medidas da janela são em pixels, inclusive os limites do display.
 final class PanelSize {

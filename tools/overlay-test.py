@@ -7,7 +7,7 @@ import time
 serial = os.environ["ANDROID_SERIAL"]
 if not serial.startswith("emulator-"):
     raise RuntimeError("Use um emulador de testes")
-package = "br.com.pokegio.janela"
+package = "br.com.pokegio.opacidade"
 
 
 def adb(*args):
@@ -51,6 +51,17 @@ def title(rect, button):
     shell("input", "tap", x + w - (22 + 44 * button) * 2, y + 40)
 
 
+def check_alpha(low, high):
+    time.sleep(.6)
+    for line in shell("dumpsys", "input").splitlines():
+        if package in line and "alpha=" in line:
+            found = re.search(r"\balpha=([0-9.]+)", line)
+            if found and low <= float(found.group(1)) <= high:
+                print("Opacidade da janela", found.group(1), flush=True)
+                return
+    raise AssertionError(("Opacidade fora do intervalo", low, high))
+
+
 def run():
     print(shell("wm", "size"), shell("wm", "density"))
     for key in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
@@ -69,6 +80,21 @@ def run():
     initial = wait_for("Sobreposição inicial", lambda b: b and b[2] >= 400, 35)
     time.sleep(6)
     x, y, w, h = initial
+    title(initial, 3)
+    time.sleep(.5)
+    swipe(x + w - 145, y + 124, -(w - 265) // 2, 0)
+    check_alpha(.40, .85)
+    title(initial, 2)
+    bubble = wait_for("Ícone opaco", lambda b: b and b[2:] == (108, 108))
+    check_alpha(.99, 1)
+    shell("input", "tap", bubble[0] + 54, bubble[1] + 54)
+    wait_for("Reaberta com transparência", lambda b: b == initial)
+    check_alpha(.40, .85)
+    title(initial, 3)
+    time.sleep(.5)
+    shell("input", "tap", x + w - 60, y + 124)
+    check_alpha(.99, 1)
+    title(initial, 3)
     swipe(x + w - 38, y + h - 24, -76, -88)
     right = wait_for("Canto direito", lambda b: b and b[:2] == (x, y) and b[2] < w - 40 and b[3] < h - 45)
     x, y, w, h = right

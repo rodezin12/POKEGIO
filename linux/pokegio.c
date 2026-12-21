@@ -190,6 +190,48 @@ static GtkWidget *make_icon(GtkApplication *app) {
     return win;
 }
 
+static GtkWidget *opacity_scale;
+static void opacity_changed(GtkRange *range, gpointer label) {
+    gint value = CLAMP((gint)gtk_range_get_value(range), 30, 100);
+    gchar caption[32];
+    g_snprintf(caption, sizeof caption, "Opacidade  %d%%", value);
+    gtk_label_set_text(GTK_LABEL(label), caption);
+    gtk_widget_set_opacity(main_window, value / 100.0);
+    g_key_file_set_integer(settings, "janela", "opacidade", value);
+}
+static void opacity_reset(GtkWidget *widget, gpointer data) {
+    gtk_range_set_value(GTK_RANGE(opacity_scale), 100);
+}
+static GtkWidget *make_opacity(void) {
+    GtkWidget *toggle = gtk_menu_button_new();
+    gtk_button_set_label(GTK_BUTTON(toggle), "◐");
+    gtk_widget_set_tooltip_text(toggle, "Ajustar opacidade");
+    atk_object_set_name(gtk_widget_get_accessible(toggle), "Opacidade");
+    gtk_widget_set_name(toggle, "opacity");
+    GtkWidget *popup = gtk_popover_new(toggle);
+    GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
+    gtk_container_set_border_width(GTK_CONTAINER(box), 10);
+    GtkWidget *label = gtk_label_new(NULL);
+    opacity_scale = gtk_scale_new_with_range(GTK_ORIENTATION_HORIZONTAL, 30, 100, 1);
+    gtk_widget_set_size_request(opacity_scale, 160, -1);
+    gtk_scale_set_draw_value(GTK_SCALE(opacity_scale), FALSE);
+    gtk_range_set_round_digits(GTK_RANGE(opacity_scale), 0);
+    atk_object_set_name(gtk_widget_get_accessible(opacity_scale), "Opacidade em porcentagem");
+    gint n = g_key_file_get_integer(settings, "janela", "opacidade", NULL);
+    gtk_range_set_value(GTK_RANGE(opacity_scale), n >= 30 && n <= 100 ? n : 100);
+    g_signal_connect(opacity_scale, "value-changed", G_CALLBACK(opacity_changed), label);
+    opacity_changed(GTK_RANGE(opacity_scale), label);
+    GtkWidget *reset = gtk_button_new_with_label("Restaurar 100%");
+    g_signal_connect(reset, "clicked", G_CALLBACK(opacity_reset), NULL);
+    gtk_container_add(GTK_CONTAINER(box), label);
+    gtk_container_add(GTK_CONTAINER(box), opacity_scale);
+    gtk_container_add(GTK_CONTAINER(box), reset);
+    gtk_container_add(GTK_CONTAINER(popup), box);
+    gtk_widget_show_all(box);
+    gtk_menu_button_set_popover(GTK_MENU_BUTTON(toggle), popup);
+    return toggle;
+}
+
 static GtkWidget *make_bar(void) {
     GtkWidget *bar = gtk_header_bar_new();
     gtk_header_bar_set_show_close_button(GTK_HEADER_BAR(bar), FALSE);
@@ -199,6 +241,7 @@ static GtkWidget *make_bar(void) {
     g_object_unref(small);
     GtkWidget *title = gtk_label_new("POKEGIO");
     gtk_header_bar_pack_start(GTK_HEADER_BAR(bar), title);
+    gtk_header_bar_pack_start(GTK_HEADER_BAR(bar), make_opacity());
     gtk_header_bar_set_custom_title(GTK_HEADER_BAR(bar), gtk_label_new(""));
     GtkWidget *close = gtk_button_new_with_label("×");
     gtk_widget_set_name(close, "fechar");
@@ -239,6 +282,8 @@ static void activate(GtkApplication *app, gpointer data) {
         GTK_STYLE_PROVIDER(style), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
     g_object_unref(style);
     main_window = gtk_application_window_new(app);
+    GdkVisual *rgba = gdk_screen_get_rgba_visual(gtk_widget_get_screen(main_window));
+    if (rgba) gtk_widget_set_visual(main_window, rgba);
     gtk_window_set_title(GTK_WINDOW(main_window), "POKEGIO");
     gtk_window_set_titlebar(GTK_WINDOW(main_window), make_bar());
     gtk_window_set_resizable(GTK_WINDOW(main_window), TRUE);

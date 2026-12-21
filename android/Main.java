@@ -1,4 +1,4 @@
-package br.com.pokegio.janela;
+package br.com.pokegio.opacidade;
 
 import android.app.*;
 import android.content.*;
@@ -10,8 +10,8 @@ import android.os.*;
 import android.provider.Settings;
 import android.util.DisplayMetrics;
 import android.hardware.display.DisplayManager;
-import br.com.pokegio.janela.PanelSize.Box;
-import br.com.pokegio.janela.PanelSize.Handle;
+import br.com.pokegio.opacidade.PanelSize.Box;
+import br.com.pokegio.opacidade.PanelSize.Handle;
 import android.view.*;
 import android.webkit.*;
 import android.widget.*;
@@ -53,6 +53,7 @@ public class Main extends Activity {
   int p=dp(this,18);box.setPadding(p,p,p,p);box.setBackgroundColor(0xff081523);
   box.addView(text(this,"POKEGIO",25));
   TextView tip=text(this,"Para usar o guia sobre o jogo, ative a janela flutuante. Arraste o título para mover e os cantos inferiores para redimensionar. O quadrado entre − e × maximiza ou restaura a janela.",15);
+  tip.append(" Toque em ◐ para ajustar a opacidade da janela de 30% a 100%.");
   tip.setPadding(0,p,0,p);box.addView(tip);
   Button enable=new Button(this);enable.setText("Ativar janela flutuante");box.addView(enable);
   Button skip=new Button(this);skip.setText("Abrir sem sobreposição");box.addView(skip);
@@ -81,6 +82,8 @@ public class Main extends Activity {
   Box window,bubble;
   TextView drag;
   View maximize;
+  int opacity;
+  LinearLayout opacityBar;
   LinearLayout edge;
   GradientDrawable background;
   boolean small,maximized,attached;
@@ -120,6 +123,10 @@ public class Main extends Activity {
    drag=text(this,"⠿  POKEGIO",13);drag.setGravity(Gravity.CENTER_VERTICAL);drag.setPadding(d(10),0,0,0);drag.setSingleLine();
    drag.setOnTouchListener(motion(Handle.MOVE));
    bar.addView(drag,new LinearLayout.LayoutParams(0,-1,1));
+   TextView toggle=text(this,"◐",23);
+   toggle.setTextColor(0xff84e8fa);toggle.setContentDescription("Ajustar opacidade");
+   toggle.setOnClickListener(v->opacityBar.setVisibility(opacityBar.isShown()?View.GONE:View.VISIBLE));
+   bar.addView(toggle,d(40),-1);
    TextView minus=text(this,"−",25),close=text(this,"×",24);
    minus.setContentDescription("Minimizar");minus.setOnClickListener(v->collapse(true));
    close.setContentDescription("Fechar");close.setOnClickListener(v->stopSelf());
@@ -141,6 +148,32 @@ public class Main extends Activity {
    maximize.setOnClickListener(v->{maximized=!maximized;showMode();});
    bar.addView(minus,d(44),-1);bar.addView(maximize,d(44),-1);bar.addView(close,d(44),-1);
    panel.addView(bar,-1,d(PanelSize.BAR_DP));
+   opacity=Math.max(30,Math.min(100,pref.getInt("opacity",100)));
+   opacityBar=new LinearLayout(this);
+   opacityBar.setGravity(Gravity.CENTER_VERTICAL);opacityBar.setBackgroundColor(0xff123249);
+   opacityBar.setPadding(d(8),0,d(8),0);opacityBar.setVisibility(View.GONE);
+   opacityBar.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+   TextView percent=text(this,opacity+"%",13);
+   SeekBar level=new SeekBar(this);
+   level.setContentDescription("Opacidade da janela em porcentagem");
+   level.setMin(30);level.setMax(100);level.setProgress(opacity);
+   android.content.res.ColorStateList ice=android.content.res.ColorStateList.valueOf(0xff84e8fa);
+   level.setProgressTintList(ice);level.setThumbTintList(ice);
+   level.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
+    public void onStartTrackingTouch(SeekBar b){}
+    public void onStopTrackingTouch(SeekBar b){pref.edit().putInt("opacity",opacity).apply();}
+    public void onProgressChanged(SeekBar b,int n,boolean user){
+     opacity=n;percent.setText(n+"%");layout();
+     if(!b.isPressed())pref.edit().putInt("opacity",n).apply();
+    }
+   });
+   TextView reset=text(this,"100%",13);
+   reset.setContentDescription("Restaurar opacidade total");reset.setTextColor(0xff84e8fa);
+   reset.setOnClickListener(v->level.setProgress(100));
+   opacityBar.addView(percent,d(42),-1);
+   opacityBar.addView(level,new LinearLayout.LayoutParams(0,-1,1));
+   opacityBar.addView(reset,d(48),-1);
+   panel.addView(opacityBar,-1,d(44));
    web=browser(this,true);panel.addView(web,new LinearLayout.LayoutParams(-1,0,1));
    // Borda própria para não interceptar rolagem, links nem o botão Próximo.
    edge=new LinearLayout(this);edge.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
@@ -216,7 +249,7 @@ public class Main extends Activity {
   }
   void collapse(boolean now){
    small=now;panel.setVisibility(now?View.GONE:View.VISIBLE);icon.setVisibility(now?View.VISIBLE:View.GONE);
-   if(now)web.onPause();else web.onResume();
+   if(now){opacityBar.setVisibility(View.GONE);web.onPause();}else web.onResume();
    showMode();
   }
   void showMode(){
@@ -229,10 +262,11 @@ public class Main extends Activity {
   void layout(){
    Box box=bounds.visible(window,bubble,small,maximized);
    lp.x=box.x;lp.y=box.y;
+   lp.alpha=small?1.0f:opacity/100f;
    boolean full=maximized&&!small;
    lp.width=full?WindowManager.LayoutParams.MATCH_PARENT:box.w;
    lp.height=full?WindowManager.LayoutParams.MATCH_PARENT:box.h;
-   String title=full?"POKEGIO":box.w<d(242)?"⠿":"⠿  POKEGIO";
+   String title=full?"POKEGIO":box.w<d(282)?"⠿":"⠿  POKEGIO";
    if(!title.contentEquals(drag.getText()))drag.setText(title);
    if(attached)try{wm.updateViewLayout(shell,lp);}catch(RuntimeException e){stopSelf();}
   }
