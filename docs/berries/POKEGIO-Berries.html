@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJFBMVEX///8xMTFa1lJCnEIxc0L/lDHv5mPmczHOSjG1pWP/3jGcUjpF8pr2AAAAAXRSTlMAQObYZgAAAI1JREFUeNq10LENwkAMhWHfBnZIkFLGsADxBCcmSGGxwSkMgERLdxKbZMpccUQv1PB3X2Nbpj8miCByQTZq6LaQwY0pMpw0EnoceGfjIAyOZcGwSUI82Khc2XkbTfUzslums8lV64HBl8mERIir3Qu2ju63/AI//LlzLoH7Oc8Zb0tpfoOpT/fvV9GvWgHfeBfWGGegYQAAAABJRU5ErkJggg==">
 <title>POKEGIO · Plantação de berries</title>
-<!-- Prévia 1.0 · POKEGIO · Catálogo 1.0.0 · 64 berries. Os avisos desta prévia substituem a primeira checagem do catálogo por 8h.
+<!-- Prévia 1.1 · POKEGIO · Catálogo 1.0.0 · 64 berries. As duas primeiras regas programadas usam intervalos de 8 h.
      Ícones das berries: https://github.com/PokeAPI/sprites/tree/master/sprites/items
      Marca: POKEGIO · Lobos Brancos Guild. Pesquisa e referências em FONTES.md. -->
 <style>
@@ -95,7 +95,7 @@ details summary{cursor:pointer;color:#acccdf;font-size:14px}details[open] summar
 <script>
 'use strict';
 function createFarm(db) {
-  const H=3600000, first=8*H, find=id=>db.berries.find(b=>b.id===id);
+  const H=3600000, initialGap=8*H, find=id=>db.berries.find(b=>b.id===id);
   function needs(berry,recipe,plots){
     const seeds={};
     for(const id of berry.recipes[recipe]) seeds[id]=(seeds[id]||0)+plots;
@@ -111,11 +111,20 @@ function createFarm(db) {
   }
   function timeline(lot){
     const events=[{kind:'start',at:lot.start,done:true}];
-    let next=lot.start+first;
-    lot.waters.forEach((at,i)=>{events.push({kind:'water',n:i+1,at,done:true});next=at+lot.interval});
+    lot.waters.forEach((at,i)=>events.push({kind:'water',n:i+1,at,done:true}));
     if(!lot.closed){
-      next=Math.max(next,lot.snooze||0);
-      for(let n=lot.waters.length+1;next<lot.end;n++,next+=lot.interval)events.push({kind:'water',at:next,n,done:false});
+      let n=lot.waters.length+1;
+      let last=lot.waters.length?lot.waters[lot.waters.length-1]:lot.start;
+      let deferred=lot.snooze||0;
+      while(last<lot.end){
+        const gap=n<=2?initialGap:lot.interval;
+        const at=Math.max(last+gap,deferred);
+        if(!(at>last&&at<lot.end))break;
+        events.push({kind:'water',at,n,done:false});
+        last=at;
+        deferred=0;
+        n++;
+      }
     }
     events.push({kind:'harvest',at:lot.closed||lot.end,done:!!lot.closed});
     return events;
@@ -192,7 +201,7 @@ function views(db,art,farm){
    <div class="line"></div><div class="bar wraprow"><b>Sementes necessárias</b>${b.recipes.length>1?`<button class="mini" data-do="recipe">Usar ${b.recipes[1-r].length} por canteiro</button>`:''}</div>
    <div id="needed" aria-live="polite">${seeds(b,r,q)}</div>
    <div class="line"></div><b>Do plantio à colheita</b>${path(b)}
-   <p class="hint"><b>Regue ao plantar.</b> A primeira checagem é em 8 h. ${b.growthHours<=20?'Sem a rega inicial, a terra pode secar antes do aviso.':'Depois, confira a água a cada '+(b.scheduleOverride?11:12)+' h.'} ${b.scheduleOverride?'O intervalo desta berry é uma estimativa.':''}</p>
+   <p class="hint"><b>Regue ao plantar.</b> ${b.growthHours===16?'Confira a água em 8 h e colha em 16 h.':'A primeira rega é em 8 h e a segunda, 8 h após confirmar a primeira.'} ${b.growthHours>20?'Da terceira em diante, confira a cada '+(b.scheduleOverride?11:12)+' h.':''} ${b.scheduleOverride?'O intervalo desta berry é uma estimativa.':''}</p>
    <button class="primary space" id="plant" data-do="plant">${pic('leppa',30)}Plantar ${b.name.replace(' Berry','')}</button>`;
  }
  function lotCard(l,now,sim){
@@ -426,7 +435,7 @@ function initApp(db,art,window,document){
     case 'system':if(system&&a.permission()==='granted'){system=false;persist();prompts()}else a.allow().then(p=>{system=p==='granted';persist();if(el('modal').open)prompts()});break;
     case 'testAlert':a.unlock();if(sounds)a.sound();close();say('Teste · Leppa Berry · Hora de regar');if(system&&!a.show({id:'preview',berryId:'leppa',plots:1},{kind:'water'}))say('Teste na tela ativo. O aviso externo não está disponível.');break;
     case 'close':close();break;
-    case 'help':modal('Como usar a prévia',`<p>Escolha uma berry e indique o número de canteiros. Confira a receita no jogo e use <b>Confirmar plantio</b> depois de plantar.</p><p>Regue ao plantar. O primeiro aviso é fixo em 8 h. Os seguintes usam a última rega confirmada. Ao amadurecer, a colheita tem prioridade.</p><p>Em <b>Simular</b>, plante um lote de teste e use <b>Avançar</b> para passar pelas etapas sem esperar. A simulação é temporária.</p><p>Dados comunitários do PokeMMO. Confira as gotas no jogo. As faixas de produção são estimativas.</p><p><a target="_blank" rel="noopener noreferrer" href="https://github.com/rodezin12/POKEGIO/tree/docs/memoria-berries-pokemmo/docs/berries">Pesquisa e fontes</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/PokeAPI/sprites">Sprites da PokéAPI</a></p>`);break;
+    case 'help':modal('Como usar a prévia',`<p>Escolha uma berry e indique o número de canteiros. Confira a receita no jogo e use <b>Confirmar plantio</b> depois de plantar.</p><p>Regue ao plantar. O primeiro aviso ocorre em 8 h e o segundo, 8 h após confirmar a primeira rega. Ao amadurecer, a colheita tem prioridade.</p><p>Em <b>Simular</b>, plante um lote de teste e use <b>Avançar</b> para passar pelas etapas sem esperar. A simulação é temporária.</p><p>Dados comunitários do PokeMMO. Confira as gotas no jogo. As faixas de produção são estimativas.</p><p><a target="_blank" rel="noopener noreferrer" href="https://github.com/rodezin12/POKEGIO/tree/docs/memoria-berries-pokemmo/docs/berries">Pesquisa e fontes</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/PokeAPI/sprites">Sprites da PokéAPI</a></p>`);break;
    }
  }
  document.addEventListener('click',e=>{const btn=e.target.closest('[data-do]');if(btn&&!btn.disabled)command(btn.dataset.do,btn.dataset.id)});
