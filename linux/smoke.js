@@ -49,7 +49,18 @@ try {
       window.phase=21;
       return 'PASS calculadora WebKit '+(offline?'offline':'online');
     }
-    case 21: return go('#pg-plantation #pg-berries',22);
+    case 21: return go('#pg-eggs',24);
+    case 24: {
+      const ui=q('#pg-eggs-panel')?.shadowRoot;
+      if(!visible('#pg-eggs-panel')||!ui)return 'WAIT Egg Moves';
+      check(ui.querySelectorAll('.formula').length===2,'Cadeia de Water Spout');
+      check(ui.getElementById('result').textContent.includes('Wailmer'),'Doador de Water Spout');
+      ui.getElementById('exit').click();
+      window.phase=25;
+      return 'PASS Egg Moves WebKit';
+    }
+    case 25: return go('#pg-next-menu',26);
+    case 26: return go('#pg-plantation #pg-berries',22);
     case 22: {
       const farm=q('#pg-berries-panel')?.shadowRoot;
       if(!visible('#pg-berries-panel')||!farm)return 'WAIT plantação';
@@ -70,7 +81,8 @@ try {
       window.phase=23;
       return 'PASS Plantação de Berries WebKit '+(offline?'offline':'online');
     }
-    case 23: return go('#pg-gym',1);
+    case 23: return go('#pg-prev-menu',27);
+    case 27: return go('#pg-gym',1);
     case 1: return go('#pg-dance',2);
     case 2:
       if (!visible('#pg-star [data-start]')) return 'WAIT time';

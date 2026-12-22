@@ -1,8 +1,18 @@
 # POKEGIO
 
-Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp, o farm de **Ho-oH**, as calculadoras de **dano** e **IV** e a **Plantação de Berries**.
+Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp, o farm de **Ho-oH**, as calculadoras de **dano**, **IV** e **Egg Moves** e a **Plantação de Berries**.
 
-Na **1.17.0**, abra **PLANTAÇÃO DE BERRIES → Plantação**. Escolha uma das 64 berries na lista paginada. A tela seguinte mostra as sementes e as quantidades por canteiro. A seta volta à lista sem criar o lote. Plante e regue no jogo e toque em **Confirmar Plantação** uma vez para iniciar o temporizador.
+## Egg Moves e menu em duas páginas
+
+Na primeira página da versão 1.18.0, toque em **Cálculo de Egg Moves**, ao lado de IV. Selecione o Pokémon pelo nome ou pelo número e escolha o golpe. As setas alternam os doadores. Toque no contador para escolher um deles na lista. O símbolo ♂ identifica o macho e ♀ a fêmea.
+
+Por exemplo, para ensinar Water Spout a Squirtle, use Wailmer ♂ com o golpe e Remoraid ♀. Escolha Remoraid ♂ e cruze com Squirtle ♀. **O breed consome os dois pais.** Confira espécie, sexo, golpe e itens na prévia de cada ovo. A lista também separa os golpes disponíveis sem breed, como Wish no nível 30 de Eevee.
+
+## Plantação de Berries
+
+Toque na seta à direita do menu, depois em **Plantação**. A seta à esquerda retorna às calculadoras. No teclado, use → e ← para mudar de página. Os lotes e os avisos continuam disponíveis ao trocar de tela.
+
+Com a Plantação aberta, escolha uma das 64 berries na lista paginada. A tela seguinte mostra as sementes e as quantidades por canteiro. A seta volta à lista sem criar o lote. Plante e regue no jogo e toque em **Confirmar Plantação** uma vez para iniciar o temporizador.
 
 - Confira a água em **8 h** e novamente **8 h depois de confirmar a primeira rega**. Se ainda houver cinco gotas, adie a checagem. A partir da terceira rega, siga os intervalos da berry. A colheita tem prioridade e mantém o horário previsto desde o plantio.
 - Em **Meus lotes**, registre as regas e a produção final. **Colheitas** reúne o histórico local. **Simular** permite testar o ciclo sem alterar os lotes reais.
@@ -130,5 +140,8 @@ Os golpes de cada Pokémon ficam juntos na ficha do time, com os avisos de PP e 
 - [Equipe Oni Swamp](https://pokepast.es/c2239f08e3852618) · ficha e indicações de PP Max e Egg Move conferidas pelo PokéPaste fornecido em imagem. Rotas traduzidas do [PokeMMO Compendium](https://github.com/SolaneHub/PokeMMO-Compendium/tree/5d3ecfdba9076fc30272449c564c65b964d82b35/public/data/teams/oni-swamp) (Unlicense). A identificação pelo código do PokeKing ainda não foi confirmada diretamente.
 - [Time de farm de Ho-oH](https://pokepast.es/95c7ab2b67af6a1a) · fichas de Shuckle, Rotom-Heat e Ducklett.
 - Mapas e imagens do projeto e sprites adicionais da [PokéAPI](https://github.com/PokeAPI/sprites), incluindo a [ilustração do Ho-oH](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/other/official-artwork/250.png).
+
+- [PokeMMO Hub e YIBU](https://github.com/PokeMMO-Tools/pokemmo-hub/tree/a174b8d9c25ecc01af88983c128cdc3748fc270c/src/data/pokemmo) · espécies, grupos e aprendizado de golpes. [Índice comunitário de Egg Moves](https://forums.pokemmo.com/index.php?/topic/144310-egg-move-index-pokemmo-version/) e [notas do Ano-Novo Lunar de 2026](https://forums.pokemmo.com/index.php?/topic/196308-changelog-lunar-new-year-2026/). As combinações são calculadas localmente. Confira a Pokédex do jogo após cada atualização.
+- [Ícones do Pokémon Showdown](https://github.com/WHIZENx/PokeGoBreeze/blob/c4bf6c9c6239ab829d05dde80cc27bbbda016eea/src/assets/generated/pokemon-icons/SOURCE.md) · folha de ícones usada em Egg Moves. Os direitos das imagens pertencem aos respectivos titulares.
 
 Projeto de fãs independente. As marcas e imagens pertencem aos respectivos titulares.

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 
 export async function testBerries(page,overlay){
+ await page.locator('#pg-next-menu').click();await page.locator('#pg-prev-menu').waitFor();
  const menu=page.locator('.pg-menu > #pg-plantation');
  assert.equal(await menu.locator('h2').textContent(),'PLANTAÇÃO DE BERRIES');
  assert.equal(await menu.locator('#pg-berries img').evaluate(img=>img.naturalWidth>0),true);
