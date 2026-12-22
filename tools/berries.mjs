@@ -54,7 +54,11 @@ export async function testBerries(page,overlay){
  await advance(8);await click('water');
  assert.equal(await $('.timer').textContent(),'03:00:00');
  await advance(3);await $('[data-do="harvest"]').waitFor();
+ const warning='Colha o mais rápido possível para não ter perda de produção!';
+ assert((await $('#bf-notice').innerText()).includes(warning));
+ assert((await $('.lotbox').innerText()).includes(warning));
  assert.equal((await records())[0].waters.length,2);
  await click('home');await menu.waitFor();
+ assert((await page.locator('#pg-berries-open').innerText()).includes(warning));
  console.log('Plantação offline, regas, colheita, alerta e histórico',overlay?'flutuante':'desktop');
 }

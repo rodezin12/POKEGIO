@@ -49,7 +49,25 @@ try {
       window.phase=21;
       return 'PASS calculadora WebKit '+(offline?'offline':'online');
     }
-    case 21: return go('#pg-gym',1);
+    case 21: return go('#pg-plantation #pg-berries',22);
+    case 22: {
+      const farm=q('#pg-berries-panel')?.shadowRoot;
+      if(!visible('#pg-berries-panel')||!farm)return 'WAIT plantação';
+      const click=action=>farm.querySelector('[data-do="'+action+'"]').click();
+      check(farm.querySelectorAll('.berry').length===64,'Catálogo de berries');
+      check(farm.getElementById('needed').textContent.includes('Very Spicy'),'Receita da Leppa');
+      click('sim');click('plant');click('confirm');
+      for(let n=1;n<=2;n++){
+        check(farm.querySelector('.timer').textContent==='08:00:00','Rega '+n);
+        click('jump');click('water');
+      }
+      click('jump');
+      check(farm.querySelector('.lotbox').textContent.includes('Colha o mais rápido possível para não ter perda de produção!'),'Aviso de colheita');
+      click('sim');click('home');
+      window.phase=23;
+      return 'PASS Plantação de Berries WebKit '+(offline?'offline':'online');
+    }
+    case 23: return go('#pg-gym',1);
     case 1: return go('#pg-dance',2);
     case 2:
       if (!visible('#pg-star [data-start]')) return 'WAIT time';
