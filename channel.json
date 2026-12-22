@@ -6,9 +6,9 @@
   "sha256": "77a02aab683da96cc1276ecd8df9cd6d5ca7de3dc248e5b6352e919bd5001c33",
   "latest": {
     "protocol": 1,
-    "version": "1.18.0",
-    "revision": "06939b5b9e400fb4223ca1d395183067266f7467",
-    "size": 4955035,
-    "sha256": "3ad259d545c683a6ad657978456a7213c77146afcd4a5e563163790d1c8851fd"
+    "version": "1.19.0",
+    "revision": "a6482856382093dcd1aad4b4b3853e93ed0666a9",
+    "size": 4973636,
+    "sha256": "c87150ead4161f1dd8c1430df4422719b84c1bbab4a06bc70d6c200bde9f0fe7"
   }
 }
