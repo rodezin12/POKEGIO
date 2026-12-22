@@ -15,11 +15,11 @@ O jogador registra um lote e recebe sugestões de quando verificar a água e col
 
 ## Decisão para a prévia interativa
 
-A [prévia HTML](POKEGIO-Berries.html) substitui a primeira checagem da pesquisa por **plantio confirmado + 8 h** para todas as berries. A orientação é já regar ao preparar o canteiro no jogo. Sem essa hidratação inicial, 8 h podem exceder a janela de segurança. A primeira rega agendada fica registrada separadamente dessa preparação.
+A [prévia HTML](POKEGIO-Berries.html) agenda a primeira rega para **8 h após o plantio** e a segunda para **8 h após a confirmação da primeira rega**. Em um lote de Leppa regado no horário, os avisos acontecem em +8 h e +16 h, com colheita em +20 h. Nos ciclos de 16 h, a colheita substitui a segunda rega. A orientação é já regar ao preparar o canteiro no jogo. Sem essa hidratação inicial, 8 h podem exceder a janela de segurança. A primeira rega agendada fica registrada separadamente dessa preparação.
 
-- Depois da primeira rega, contar 10 h nos ciclos curtos, 12 h nos longos e 11 h em Pamtre e Watmel desde cada confirmação. Com 5 gotas, oferecer adiamento de 30 minutos. A maturação prevalece sobre todos os avisos de rega.
+- Da terceira rega em diante, contar 12 h desde cada confirmação nos ciclos longos e 11 h em Pamtre e Watmel. Com 5 gotas, oferecer adiamento de 30 minutos. A maturação prevalece sobre todos os avisos de rega.
 - Os dados da prévia usam a chave local `pokegio.berries.previa.v1`. A simulação tem relógio próprio e não altera os lotes reais. O HTML oferece avisos na tela, som, notificações condicionadas à permissão e exportação de uma agenda estática por lote.
-- O catálogo e os casos JSON originais preservam as referências de pesquisa. Para testar a prévia, esperar **+8 h** como primeira rega em qualquer ciclo, em vez de aplicar os prazos iniciais dos exemplos abaixo. O POKEGIO instalado ainda não incorpora a prévia.
+- O catálogo e os casos JSON originais preservam as referências de pesquisa. Para testar a prévia, esperar **8 h de intervalo para a primeira e a segunda regas**, se ainda houver tempo até a maturação, em vez de aplicar os prazos iniciais dos exemplos abaixo. O POKEGIO instalado ainda não incorpora a prévia.
 
 
 ## Regras que afetam o jogador
