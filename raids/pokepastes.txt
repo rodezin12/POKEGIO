@@ -1,2 +1,50 @@
 # Raid HUB — um set por bloco, separado por uma linha vazia. Consulte raids/README.md.
-# Importar: https://pokepast.es/376f96f6be663a70
+# Fonte: https://pokepast.es/376f96f6be663a70
+
+Infernape
+Ability: Blaze
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Close Combat
+
+Charizard
+Ability: Blaze
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+- Blast Burn
+- Flamethrower
+
+Volcarona
+Ability: Flame Body
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+- Flamethrower
+- Bug Buzz
+- Overheat
+
+Hydreigon
+Ability: Levitate
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+IVs: 0 HP / 0 Def / 0 SpA / 0 SpD
+- Assurance
+- Crunch
+
+Raichu
+Ability: Static
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+- Thunder
+
+Politoed
+Ability: Drizzle
+EVs: 252 SpA / 252 Spe
+Timid Nature
+IVs: 25 HP / 0 Atk / 25 Def / 25 SpD
+- Weather Ball
+- Captivate
+- Hydro Pump

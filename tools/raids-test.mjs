@@ -30,12 +30,30 @@ export async function testRaidHub(page,dimensions,overlay){
  assert.equal(await at('[data-type]').count(),18);
  const types=await at('[data-type]').allTextContents();
  assert.deepEqual(types,['Todos','Fogo','Água','Planta','Inseto','Voador','Dragão','Gelo','Lutador','Fantasma','Veneno','Psíquico','Elétrico','Normal','Pedra','Aço','Terra','Sombrio']);
- if(!overlay&&!JSON.parse(actual).length){
-   assert(await at('#empty').isVisible());
+ if(!overlay){
+   const stock=JSON.parse(actual);
+   assert.equal(new Set(stock.map(m=>m.name)).size,stock.length);
+   for(const m of stock)assert(m.types.length&&m.types.every(t=>types.includes(t)));
    for(const type of types){
-     const t=at('[data-type="'+type+'"]');await t.click();assert.equal(await t.getAttribute('aria-pressed'),'true');
-     assert.equal(await at('article').count(),0);
+     const t=at('[data-type="'+type+'"]');await t.click();
+     assert.equal(await t.getAttribute('aria-pressed'),'true');
+     const group=stock.filter(m=>type==='Todos'||m.types.includes(type));
+     assert.deepEqual(await at('article h2').allTextContents(),group.map(m=>m.name),type);
+     assert.equal(await at('#empty').isVisible(),group.length===0);
    }
+   await at('[data-type="Todos"]').click();
+   if(stock.length>0&&stock.length<=6){
+     assert.equal(await at('article:visible').count(),stock.length);
+     assert(await panel.evaluate(el=>el.scrollHeight<=el.clientHeight+1));
+   }
+   for(const [i,mon] of stock.entries()){
+     const card=at('article').nth(i),build=mon.builds[0];
+     assert.deepEqual(await card.locator('.types span').allTextContents(),mon.types);
+     assert.deepEqual(await card.locator('.moves li').allTextContents(),build.moves);
+     assert.deepEqual(await card.locator('.stats div').nth(1).locator('span').allTextContents(),['IVs',...build.ivs.map(String)]);
+     assert.deepEqual(await card.locator('.stats div').nth(2).locator('span').allTextContents(),['EVs',...build.evs.map(String)]);
+   }
+   console.log('Raid HUB · catálogo conferido em Todos e nas 17 tipagens · '+stock.length+' Pokémon');
  }
  if(overlay){
    const visible=at('article:visible');

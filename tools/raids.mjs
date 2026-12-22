@@ -109,7 +109,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  if(pending){
    const sets=await readPokePaste(pending[1]);
    console.log('Prévia de importação · '+sets.length+' configurações');
-   for(const block of sets)console.log('SET DE RAID '+JSON.stringify(block));
+   if(!process.argv.includes('--write'))for(const block of sets)console.log('Configuração para revisão '+JSON.stringify(block));
    list=compileRaids(src,raw+'\n\n'+sets.join('\n\n'));
    console.log('Prévia do catálogo · '+list.map(m=>m.name+' ('+m.types.join('/')+')').join(' · '));
    if(process.argv.includes('--write'))fs.writeFileSync('raids/pokepastes.txt',raw.replace(pending[0],()=> '# Fonte: '+pending[1]).trimEnd()+'\n\n'+sets.join('\n\n')+'\n');

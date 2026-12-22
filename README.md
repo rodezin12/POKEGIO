@@ -10,7 +10,7 @@ Por exemplo, para ensinar Water Spout a Squirtle, use Wailmer ♂ com o golpe e 
 
 ## Raid HUB
 
-Use a seta à direita do menu e toque em **Raid HUB**, abaixo de **Plantação**. Selecione **Todos** ou uma das 17 tipagens. Quando houver opções físicas e especiais, alterne entre elas no mesmo cartão. A lista começa vazia e será preenchida com os Poképastes selecionados pela equipe.
+Use a seta à direita do menu e toque em **Raid HUB**, abaixo de **Plantação**. Selecione **Todos** ou uma das 17 tipagens. Quando houver opções físicas e especiais, alterne entre elas no mesmo cartão. A primeira seleção inclui Infernape, Charizard, Volcarona, Hydreigon, Raichu e Politoed. Pokémon com duas tipagens aparecem em ambos os filtros.
 
 [Como incluir Poképastes](raids/README.md)
 

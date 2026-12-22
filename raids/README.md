@@ -4,7 +4,7 @@
 
 Na segunda página vertical, a Plantação fica acima de RAIDS. A grade de Raids usa duas colunas com o mesmo tamanho dos botões do menu. O Raid HUB ocupa o primeiro quadrado, com o escudo acima do nome. Acrescente os próximos botões ao fim de `#pg-raids-grid` com as classes `pg-tile pg-pair-tile`. A segunda coluna fica livre até a próxima inclusão. Ao voltar, o jogador retorna à segunda página. A primeira tela continua com os quatro guias e, abaixo deles, as três calculadoras.
 
-O catálogo inicial fica vazio por escolha do responsável. Somente os Poképastes enviados para inclusão entram na distribuição. Exemplos de demonstração ficam na prévia. Os dados de teste nunca alimentam a lista publicada.
+O [primeiro Poképaste](https://pokepast.es/376f96f6be663a70) inclui Infernape, Charizard, Volcarona, Hydreigon, Raichu e Politoed. O filtro Todos mostra as seis espécies. Os Pokémon de testes ficam fora do catálogo.
 
 O HUB tem 18 filtros. Todos mostra uma entrada por espécie ou forma. Os outros 17 são Fogo, Água, Planta, Inseto, Voador, Dragão, Gelo, Lutador, Fantasma, Veneno, Psíquico, Elétrico, Normal, Pedra, Aço, Terra e Sombrio. Um Pokémon de dupla tipagem aparece nos dois filtros. A tipagem do Pokémon determina o filtro, independentemente dos golpes.
 
@@ -12,8 +12,8 @@ Cada cartão reúne nome, sprite local, tipagens, categoria de ataque, natureza,
 
 ## Como incorporar os próximos Poképastes
 
-1. Ler o texto do Poképaste recebido. Se for um link público, usar a exportação em texto simples. Preservar os nomes dos golpes e as escolhas do autor. Não enviar o link nem buscar dados na rede em tempo de execução.
-2. Inserir os blocos no fim de [pokepastes.txt](pokepastes.txt), com uma linha vazia entre configurações. As linhas iniciadas com `#` são comentários. Para corrigir um set existente, alterar o bloco correspondente. Conferir a origem antes de remover um set. Não incluir identificadores pessoais.
+1. Ler o texto do Poképaste recebido. Para importar um link público autorizado, acrescentar ao fim de `raids/pokepastes.txt` uma linha com `# Importar: ` seguida da URL. Usar `node tools/raids.mjs --write` e conferir o texto gerado. O comando troca a indicação de importação pela fonte e pelos sets, preservando os zeros explícitos, a ordem e o número de golpes. A consulta ao Poképaste ocorre apenas na importação. O app e as compilações seguintes usam o texto local.
+2. Para incluir texto manualmente, inserir os blocos no fim de [pokepastes.txt](pokepastes.txt), com uma linha vazia entre configurações. As linhas iniciadas com `#` são comentários. Para corrigir um set existente, alterar o bloco correspondente. Conferir a origem antes de remover um set. Não incluir identificadores pessoais.
 3. Manter cada configuração física e especial em um bloco próprio. Usar o nome em inglês reconhecido pelo motor do POKEGIO. O importador aceita apelido, sexo, item, `Ability:`, `Level:`, `EVs:`, `IVs:`, natureza seguida de `Nature` e os golpes iniciados por `- `. Características como Shiny e Happiness não são exibidas.
 4. Na raiz do repositório, executar `node tools/raids.mjs --write`. O comando atualiza apenas o JSON de `pg-raids-data` no HTML. Salvar o texto e o HTML na mesma revisão. A compilação confere se permanecem sincronizados.
 5. Conferir os cartões no filtro Todos e em cada tipagem, a troca de configuração e o retorno ao menu. Rodar `node tools/raids.mjs` e os testes do projeto. Para uma versão distribuída, seguir [MANUTENCAO.md](../MANUTENCAO.md).
