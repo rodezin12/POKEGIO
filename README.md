@@ -81,6 +81,19 @@ Quando houver mais de uma possibilidade, passe o mouse ou toque no número que q
 
 O guia consulta 204 times offline. A numeração vale para cada treinador. O item Leftovers de Skarmory no time 8 de Glacia vem da referência complementar de rebatalhas.
 
+Contra **Lorelei → Lapras → Bronzong**, escolha o golpe de Bronzong. Zen Headbutt, Earthquake ou Explosion identificam o [time 8](https://pokemmo.shoutwiki.com/wiki/Lorelei#Team_8). Nesse time, [Sheer Force](https://www.mmoshowdown.com/dex/pokemon/nidoking/uu/) evita o recuo da Life Orb nos quatro golpes de Nidoking. A falta de recuo, por si só, não revela o item. O time 7 tem Nidoking com Choice Scarf e outro conjunto de golpes em Bronzong.
+
+### Ajustes de campo com DingXianYou
+
+Os turnos entre parênteses contam desde o começo da luta. A numeração à esquerda indica o passo dentro da variação atual.
+
+- **Kanto · Lorelei** — na rota econômica de Lapras → Lucario, use Encore com Gengar no turno 3. Se entrar Mantine ou Lapras e Lucario voltar, use Encore ao voltar com Gengar (turno 8 na sequência observada) e após 2× Nasty Plot (turno 11).
+- **Kanto · Gary** — Skarmory → Brave Bird → Poliwrath identifica o time 11. A sequência relatada em jogo foi Gengar → Encore → Nasty Plot → X Speed → Shadow Ball. [Shadow Ball tem 100% de precisão](https://www.mmoshowdown.com/dex/pokemon/gengar/) em condições normais. [Jolteon](https://www.mmoshowdown.com/dex/pokemon/jolteon/ut/) tem velocidade base 130 e Gengar, 110. X Speed ajuda nesse confronto. Falta um teste comparativo com X Accuracy.
+- **Hoenn · Sidney** — contra Salamence sem Intimidate, escolha o golpe de Poliwrath pelo alvo. Use Drain Punch em Aggron e Ice Punch em Salamence. Sableye recebe pouco dano mesmo após X Attack.
+- **Unova · Shauntal** — contra Chandelure → Lucario, renove Encore depois de 2× Nasty Plot e antes de usar X Speed e X Accuracy.
+- **Johto · Bruno** — contra Slowbro → Heracross, use Encore no turno 4, entre a entrada de Gengar e Nasty Plot.
+- **Sinnoh · Flint** — contra Conkeldurr, use Encore antes do primeiro Nasty Plot. Se Conkeldurr ficar, use Nasty Plot, Encore e X Accuracy.
+
 ### Sequência de batalha
 
 Cada variação começa no passo 1. Se o adversário mudar a luta antes do fim da lista, toque na opção correspondente assim que isso acontecer. Por exemplo, contra **Johto → Koga → Bisharp** com Oni Swamp, se Yawn acertar Gengar, use Protect com Quagsire e depois Recover até entrar Lapras. Só então troque para Volcarona.

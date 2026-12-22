@@ -25,6 +25,6 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Na segunda página, o Raid HUB fica abaixo da Plantação. A tela reúne Todos e 17 filtros de tipagem. Consulte os seis Pokémon da primeira seleção, com os golpes, IVs e EVs de cada um. A edição Android mantém os alarmes e recebe o guia pela atualização interna." --latest dist/POKEGIO* dist/SHA256SUMS.txt
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Elite 4 com os turnos de Encore de Lorelei, Shauntal, Bruno e Flint, uma rota para o time 11 de Gary e orientações para Aggron e Sableye de Sidney. Em Lapras → Bronzong, o golpe observado ajuda a identificar o time de Lorelei." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
 gh release view "$tag" --json url,assets --jq '.url, (.assets[] | [.name,.size] | @tsv)'
