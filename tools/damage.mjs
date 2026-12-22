@@ -1,3 +1,4 @@
+import {testBerries} from './berries.mjs';
 import {checkPalette} from './palette.mjs';
 import {testExtras} from './extras.mjs';
 import assert from 'node:assert/strict';
@@ -80,10 +81,12 @@ export async function testDamage(browser,overlay){
      return t.left>=b.left-1&&t.right<=b.right+1&&t.top>=b.top-1&&t.bottom<=b.bottom+1;
    });
    const distinct=boxes.every((a,j)=>boxes.slice(j+1).every(b=>a.right<=b.left||b.right<=a.left||a.top>=b.bottom||b.top>=a.bottom));
-   const inside=fits&&distinct&&boxes.every(b=>b.left>=-1&&b.top>=-1&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1);
+   const fruit=rect('pg-berries'),heading=rect('pg-plantation-title');
+   const separate=heading.width>0&&heading.bottom<=fruit.top+1&&fruit.top>=i.bottom-1&&fruit.width>60&&fruit.height>=26;
+   const inside=separate&&fits&&distinct&&[...boxes,fruit].every(b=>b.left>=-1&&b.top>=-1&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1);
    const square=boxes.every(b=>b.width>38&&Math.abs(b.width-b.height)<1&&Math.abs(b.width-g.width)<1);
    const layout=r.left>=g.right&&e.top>=g.bottom&&Math.abs(g.left-e.left)<1&&(c.top>=e.bottom||c.left>=r.right);
-   return {title:title.width>0&&title.bottom<=g.top+1&&subtitle.width>0&&subtitle.bottom<=c.top+1,inside,tiles:square&&layout,coords:boxes.map(b=>[b.x,b.y,b.width,b.height]),fits};
+   return {title:title.width>0&&title.bottom<=g.top+1&&subtitle.width>0&&subtitle.bottom<=c.top+1,inside,tiles:square&&layout,coords:[...boxes,fruit].map(b=>[b.x,b.y,b.width,b.height]),fits};
   });
   if(!bounds.title||!bounds.inside||!bounds.tiles)problems.push([width,height,'menu',bounds]);
  }
@@ -193,6 +196,7 @@ export async function testDamage(browser,overlay){
  await home.click();await L('back').waitFor();assert.equal(await L('move').inputValue(),'Earthquake');
  await page.goBack();await home.waitFor();
  await testExtras(page,overlay);
+ await testBerries(page,overlay);
  assert.deepEqual(await page.evaluate(()=>['pg-current','pmmodone','pg-star-idioma'].map(k=>localStorage.getItem(k))),['9','{"2":true}','pt']);
  assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);assert.deepEqual(problems,[]);
  await ctx.close();
