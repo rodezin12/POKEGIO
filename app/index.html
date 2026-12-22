@@ -1594,7 +1594,7 @@ button:enabled:active,.pg-tile:enabled:active{transform:scale(.935);filter:brigh
 #pg-next-menu{right:2px}
 #pg-prev-menu{left:2px}
 #pg-prev-menu:before{transform:translateX(18%) rotate(-135deg)}
-.pg-slide:active{transform:translateY(-50%) scale(.95)}
+.pg-slide:enabled:active{transform:translateY(-50%) scale(.95)}
 .pg-slide:is(:hover,:focus-visible){color:#fff;border-color:#78ffdd;box-shadow:0 0 12px #20d8f568}
 #pg-home:has(#pg-berries.pending) #pg-next-menu:after{content:"";position:absolute;right:1px;top:1px;border:2px solid var(--bg);background:#ffd477;border-radius:50%;width:8px;height:8px}
 #pg-home.starting .pg-slide,#pg-home:not(.pg-grid) .pg-slide{display:none}
@@ -1638,6 +1638,7 @@ button:enabled:active,.pg-tile:enabled:active{transform:scale(.935);filter:brigh
  #pg-home.pg-grid{--card:min(calc((var(--wide) - 3 * var(--gap))/4),max(22px,calc((var(--room) - 13px)/2)))}
  #pg-home.pg-grid #pg-main{grid-template-columns:auto;gap:3px}
  #pg-home.pg-grid #pg-choices{grid-template-columns:repeat(4,max-content)}
+ #pg-home.pg-grid #pg-choices button{grid-area:auto}
  #pg-home.pg-grid .pg-menu h2{font-size:8px}
 }
 #pg-eggs,#pg-eggs-panel{
