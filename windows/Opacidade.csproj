@@ -5,11 +5,12 @@
     <AssemblyName>POKEGIO</AssemblyName>
     <ApplicationIcon>../work/pokegio.ico</ApplicationIcon>
     <PlatformTarget>x64</PlatformTarget>
-    <Version>1.15.0</Version>
+    <Version>1.21.2</Version>
     <DebugType>none</DebugType>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../work/res/drawable/icon.png" LogicalName="POKEGIO.icon.png" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />

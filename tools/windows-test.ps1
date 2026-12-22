@@ -21,6 +21,30 @@ public static class WindowProbe {
         return IntPtr.Zero;
     }
     [DllImport("user32.dll")] public static extern bool GetLayeredWindowAttributes(IntPtr h, out uint color, out byte alpha, out uint flags);
+    [StructLayout(LayoutKind.Sequential)]
+    public struct Rect { public int Left, Top, Right, Bottom; }
+    [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out Rect r);
+    [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
+    [DllImport("user32.dll")] static extern int GetWindowRgnBox(IntPtr h, out Rect r);
+    [DllImport("user32.dll", EntryPoint="GetWindowLongW")] static extern int GetStyle(IntPtr h,int index);
+    [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h,IntPtr after,int x,int y,int w,int height,uint flags);
+    public static Rect Bounds(IntPtr h) {
+        Rect r; if(!GetWindowRect(h,out r))throw new Exception("Janela ausente");
+        return r;
+    }
+    public static bool Smooth(IntPtr h) {
+        Rect r;
+        return (GetStyle(h,-20)&0x80000)!=0 && GetWindowRgnBox(h,out r)==0;
+    }
+    public static void Move(IntPtr h,int x,int y) {
+        if(!SetWindowPos(h,IntPtr.Zero,x,y,0,0,0x15))throw new Exception("Falha ao mover");
+    }
+    public static void Click(IntPtr h,int x,int y) {
+        var pt=new IntPtr((y<<16)|x);
+        PostMessage(h,0x0200,IntPtr.Zero,pt);
+        PostMessage(h,0x0201,new IntPtr(1),pt);
+        PostMessage(h,0x0202,IntPtr.Zero,pt);
+    }
     public static object Controller(System.Reflection.ConstructorInfo ctor, int pid) {
         return ctor.Invoke(new object[] { System.Diagnostics.Process.GetProcessById(pid) });
     }
@@ -76,6 +100,52 @@ try {
     $toggle.PerformClick()
     if ($range.Visible) { throw "O painel permaneceu aberto" }
     Write-Output "OK 100% na janela do Windows"
+    # Verifica o mesmo recurso e o mesmo renderizador usados pelo botão flutuante.
+    $render = $assembly.GetType("IconeMini", $true).GetMethod("Render", [Reflection.BindingFlags]'NonPublic,Static')
+    foreach ($side in 62, 78, 93, 124) {
+        $bitmap = $render.Invoke($null, [object[]]@($side))
+        try {
+            $stream = [IO.MemoryStream]::new()
+            $bitmap.Save($stream, [Drawing.Imaging.ImageFormat]::Png)
+            $data = [Convert]::ToBase64String($stream.ToArray())
+            foreach ($part in [regex]::Matches($data,'.{1,3200}')) { Write-Output "ICON-$side $($part.Value)" }
+            $stream.Dispose()
+            $partial = 0
+            $white = 0
+            for ($y = 0; $y -lt $side; $y++) {
+                for ($x = 0; $x -lt $side; $x++) {
+                    $pixel = $bitmap.GetPixel($x, $y)
+                    if ($pixel.A -gt 0 -and $pixel.A -lt 255) { $partial++ }
+                    if ($pixel.R -gt 200 -and $pixel.G -gt 200 -and $pixel.B -gt 200) { $white++ }
+                }
+            }
+            Write-Output "Mini $side px, borda suave $partial, logo $white"
+            if ($bitmap.GetPixel(0,0).A -ne 0 -or $bitmap.GetPixel($side/2,$side/2).A -ne 255 -or
+                $partial -lt $side/2 -or $white -lt 0.04*$side*$side) { throw "Erro no icone de $side px" }
+        } finally { $bitmap.Dispose() }
+    }
+    foreach ($pass in 1, 2) {
+        $frame = [WindowProbe]::Bounds($window)
+        $width = $frame.Right - $frame.Left
+        Write-Output "Recolher guia $width x $($frame.Bottom-$frame.Top)"
+        [WindowProbe]::Click($window, $width-73, 19)
+        Wait-Events 700
+        $mini = [WindowProbe]::Window($guide.Id,'PG15WolfButton')
+        if ($mini -eq [IntPtr]::Zero) { throw "Botao minimizado ausente" }
+        $box = [WindowProbe]::Bounds($mini)
+        $side = $box.Right-$box.Left
+        Write-Output "Botao $side x $($box.Bottom-$box.Top), alfa $([WindowProbe]::Smooth($mini))"
+        if ($controller.Visible -or ![WindowProbe]::Smooth($mini)) { throw "Recorte antigo no botao minimizado" }
+        [WindowProbe]::Move($mini, 155, 155)
+        Wait-Events 250
+        if ([WindowProbe]::Bounds($mini).Left -ne 155 -or ![WindowProbe]::Smooth($mini)) { throw "Falha ao mover o botao" }
+        [WindowProbe]::Click($mini, $side/2, $side/2)
+        Wait-Events 650
+        if (!$controller.Visible -or [WindowProbe]::Window($guide.Id,'PG15WolfButton') -ne [IntPtr]::Zero) {
+            throw "Guia nao restaurado"
+        }
+        Write-Output "OK recolher, mover e restaurar $pass"
+    }
 } finally {
     if ($controller) { $controller.Dispose() }
     if (!$guide.HasExited) {
