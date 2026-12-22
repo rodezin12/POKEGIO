@@ -67,8 +67,8 @@ export async function testDamage(browser,overlay){
  const home=page.locator('#pg-home:not(.starting) #pg-calc:enabled');
  await home.waitFor();
  assert.equal(await home.textContent(),'Calculadora de dano');
- const dimensions=[[200,130],[224,214],[267,402],[280,214],[318,244],[320,450],[360,740],[390,844],[412,915],[464,915],[844,390],[640,320],[900,365],[900,480],[960,540],[1280,800],[768,1024],[1366,768],[478,921],[478,520],[520,520],[864,764],[1024,764],[1024,1024],[1280,720],[1920,1080],[2560,1440],[3840,2160]];
- const problems=[],metrics=new Map();
+ const dimensions=[[200,130],[224,214],[267,402],[280,214],[318,244],[320,450],[360,740],[390,844],[412,915],[464,915],[844,390],[640,320],[900,365],[900,480],[960,540],[1280,800],[768,1024],[1366,768],[478,921],[478,366],[844,366],[768,480],[478,520],[520,520],[864,764],[1024,764],[1024,1024],[1280,720],[1920,1080],[2560,1440],[3840,2160]];
+ const problems=[],metrics=new Map(),innerSizes=new Map();
  for(const [width,height] of dimensions){
   await page.setViewportSize({width,height});
   const bounds=await page.evaluate(mobile=>{
@@ -84,7 +84,7 @@ export async function testDamage(browser,overlay){
    const distinct=all.every((a,j)=>all.slice(j+1).every(b=>a.right<=b.left||b.right<=a.left||a.top>=b.bottom||b.top>=a.bottom));
    const inside=fits&&distinct&&all.every(b=>b.width>0&&b.left>=-1&&b.top>=-1&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1)
      &&document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1;
-   const desktop=!mobile&&innerWidth>=478&&innerHeight>=520;
+   const desktop=!mobile&&innerWidth>=478&&innerHeight>=366;
    const uniform=boxes.every((b,j)=>b.height>=26&&Math.abs(b.height-(j<4?g:c).height)<1&&Math.abs(b.width-(j<4?g:c).width)<1
      &&(desktop?b.width+1>=b.height:Math.abs(b.width-b.height)<1));
    const home=rect('pg-home');
@@ -104,7 +104,7 @@ export async function testDamage(browser,overlay){
  }
  console.log("Menu",JSON.stringify(problems));
  if(!overlay){
-  for(const [width,height] of [[864,764],[478,921],[1366,768]]){
+  for(const [width,height] of [[864,764],[478,921],[1366,768],[844,390],[768,1024]]){
    await page.setViewportSize({width,height});
    const jpg=await page.screenshot({type:'jpeg',quality:82,animations:'disabled'});
    for(const piece of jpg.toString('base64').match(/.{1,3500}/g))console.log('DESKTOP-'+width+' '+piece);
@@ -194,8 +194,13 @@ export async function testDamage(browser,overlay){
    return bad;
   });
   if(bad.length)problems.push([width,height,'painel',bad]);
+  if(!overlay&&(width===1920||width===3840)){
+   const label=await L('back').boundingBox();
+   innerSizes.set(width,label.height);
+  }
  }
  await page.setViewportSize(initial);
+ if(!overlay)assert(Math.abs(innerSizes.get(3840)-2*innerSizes.get(1920))<2,'Controle da calculadora em escala');
  console.log('Dimensões',dimensions.length,overlay?'overlay':'desktop e celular',JSON.stringify(problems));
  const results=await page.locator('#damagePanel').evaluate((host,cases)=>{
   const root=host.shadowRoot,q=id=>root.getElementById(id),set=(id,v)=>{q(id).value=v;if(q(id).value!==String(v))throw Error('Opção ausente '+id+' '+v)};
