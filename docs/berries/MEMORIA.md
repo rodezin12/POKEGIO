@@ -13,6 +13,15 @@ O jogador registra um lote e recebe sugestões de quando verificar a água e col
 
 **Estado do trabalho.** Pesquisa e especificação para o guia 1.15.8. O aplicativo ainda não lê estes arquivos. Esta memória fica versionada junto do projeto e pode ser consultada em sessões futuras. Para retomar o trabalho, abrir primeiro este arquivo e carregar o catálogo da mesma versão.
 
+## Decisão para a prévia interativa
+
+A [prévia HTML](POKEGIO-Berries.html) substitui a primeira checagem da pesquisa por **plantio confirmado + 8 h** para todas as berries. A orientação é já regar ao preparar o canteiro no jogo. Sem essa hidratação inicial, 8 h podem exceder a janela de segurança. A primeira rega agendada fica registrada separadamente dessa preparação.
+
+- Depois da primeira rega, contar 10 h nos ciclos curtos, 12 h nos longos e 11 h em Pamtre e Watmel desde cada confirmação. Com 5 gotas, oferecer adiamento de 30 minutos. A maturação prevalece sobre todos os avisos de rega.
+- Os dados da prévia usam a chave local `pokegio.berries.previa.v1`. A simulação tem relógio próprio e não altera os lotes reais. O HTML oferece avisos na tela, som, notificações condicionadas à permissão e exportação de uma agenda estática por lote.
+- O catálogo e os casos JSON originais preservam as referências de pesquisa. Para testar a prévia, esperar **+8 h** como primeira rega em qualquer ciclo, em vez de aplicar os prazos iniciais dos exemplos abaixo. O POKEGIO instalado ainda não incorpora a prévia.
+
+
 ## Regras que afetam o jogador
 
 1. Uma Plain vale 1 ponto e uma Very vale 2 **do mesmo sabor**. Cabem até três sementes físicas por canteiro. Os cinco sabores são independentes. Selecionar uma única receita por plantio.
