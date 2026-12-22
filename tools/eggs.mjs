@@ -3,12 +3,22 @@ import assert from 'node:assert/strict';
 
 export async function testHomePages(page,dimensions,overlay){
  const next=page.locator('#pg-next-menu'),prev=page.locator('#pg-prev-menu');
+ if(!overlay)await page.setViewportSize({width:478,height:921});
  await next.click();
  await prev.waitFor();
  await page.locator('#pg-berries').waitFor();
  await page.evaluate(()=>Promise.all(document.querySelector('.pg-menu').getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{}))));
  for(const [width,height] of dimensions){
    await page.setViewportSize({width,height});
+   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+   if(!overlay&&width>=540&&height>=480){
+     assert(await page.locator('#pg-choices #pg-berries').isVisible());
+     assert(await page.locator('#pg-choices #pg-raids').isVisible());
+     assert(await page.locator('#pg-main').evaluate(n=>!n.inert));
+     assert(await prev.isHidden()&&await next.isHidden());
+     assert.equal(await page.evaluate(()=>location.hash),'#plantation');
+     continue;
+   }
    const valid=await page.evaluate(()=>{
      const b=id=>document.getElementById(id).getBoundingClientRect();
      const title=b('pg-plantation-title'),fruit=b('pg-berries'),left=b('pg-prev-menu');
@@ -28,7 +38,25 @@ export async function testHomePages(page,dimensions,overlay){
    assert(valid,'Plantação ou Raid HUB fora da segunda página em '+width+' × '+height);
  }
  await testRaidHub(page,dimensions,overlay);
+ if(!overlay)await page.setViewportSize({width:478,height:921});
  await prev.click();await next.waitFor();
+ if(!overlay){
+   await page.setViewportSize({width:864,height:764});
+   const raid=page.locator('#pg-choices #pg-raids');
+   await raid.waitFor();
+   const home=await page.evaluate(()=>location.hash);
+   await page.keyboard.press('ArrowRight');
+   assert.equal(await page.evaluate(()=>location.hash),home);
+   await raid.click();
+   await page.locator('#pg-raids-panel').waitFor();
+   await page.keyboard.press('Escape');
+   await raid.waitFor();
+   assert.equal(await page.evaluate(()=>location.hash),home);
+   assert(await raid.evaluate(el=>document.activeElement===el));
+   await page.setViewportSize({width:478,height:921});
+   await next.waitFor();
+   assert(await next.evaluate(el=>document.activeElement===el));
+ }
  await page.locator('#pg-eggs').waitFor();
 }
 
