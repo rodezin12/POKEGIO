@@ -135,20 +135,23 @@ sealed class Opacidade : Form
     }
     IntPtr mini;
     int miniSize;
-    void RefreshMini()
+    void RefreshMini(bool preload=false)
     {
         IntPtr h=IntPtr.Zero;
         uint pid;
         Rect r;
         while((h=FindWindowEx(IntPtr.Zero,h,"PG15WolfButton",null))!=IntPtr.Zero){
-            if(GetWindowThreadProcessId(h,out pid)==0 || pid!=app.Id || !IsWindowVisible(h) ||
+            if(GetWindowThreadProcessId(h,out pid)==0 || pid!=app.Id || (!preload && !IsWindowVisible(h)) ||
                !GetWindowRect(h,out r))continue;
             int side=r.Right-r.Left;
             if(side<16 || side>512 || r.Bottom-r.Top!=side)continue;
             if(mini==h && miniSize==side)return;
             mini=h;miniSize=side;
-            try { IconeMini.Apply(h,side); }
-            catch(ExternalException){} // O botão clássico continua disponível se o GDI falhar.
+            // Em caso de falha, mantenha o botão clássico até o próximo recolhimento.
+            try {
+                if(!IconeMini.Apply(h,side))Debug.WriteLine("Não foi possível atualizar o ícone.");
+            }
+            catch(ExternalException ex){Debug.WriteLine(ex.Message);}
             return;
         }
         mini=IntPtr.Zero;
@@ -162,7 +165,12 @@ sealed class Opacidade : Form
             if(Visible)Hide();
             RefreshMini();return;
         }
-        if(h!=owner.Handle){if(Visible)Hide();owner.Handle=h;applied=-1;}
+        if(h!=owner.Handle){
+            if(Visible)Hide();
+            owner.Handle=h;applied=-1;
+            // Prepare a janela oculta para o primeiro quadro já aparecer suave.
+            RefreshMini(true);
+        }
         if(r.Right-r.Left<4*size || r.Bottom-r.Top<3*size){
             if(Visible)Hide();
             if(applied<100 && applied>=0){

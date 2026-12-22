@@ -68,7 +68,7 @@ static class IconeMini
                 var blend=new Blend {Opacity=255,Format=1};
                 int style=GetStyle(h,ExStyle);
                 bool add=(style&Layered)==0;
-                if(add)SetStyle(h,ExStyle,style|Layered);
+                if(add && SetStyle(h,ExStyle,style|Layered)==0 && Marshal.GetLastWin32Error()!=0)return false;
                 // Retire a máscara elíptica só depois de obter a imagem com alfa.
                 if(UpdateLayeredWindow(h,IntPtr.Zero,IntPtr.Zero,ref size,dc,ref point,0,ref blend,UlwAlpha)
                     && SetWindowRgn(h,IntPtr.Zero,true)!=0)return true;

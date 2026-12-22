@@ -27,7 +27,6 @@ public static class WindowProbe {
     [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
     [DllImport("user32.dll")] static extern int GetWindowRgnBox(IntPtr h, out Rect r);
     [DllImport("user32.dll", EntryPoint="GetWindowLongW")] static extern int GetStyle(IntPtr h,int index);
-    [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h,IntPtr after,int x,int y,int w,int height,uint flags);
     public static Rect Bounds(IntPtr h) {
         Rect r; if(!GetWindowRect(h,out r))throw new Exception("Janela ausente");
         return r;
@@ -36,39 +35,28 @@ public static class WindowProbe {
         Rect r;
         return (GetStyle(h,-20)&0x80000)!=0 && GetWindowRgnBox(h,out r)==0;
     }
-    public static void Move(IntPtr h,int x,int y) {
-        if(!SetWindowPos(h,IntPtr.Zero,x,y,0,0,0x15))throw new Exception("Falha ao mover");
+    [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+    public static void PointAt(IntPtr h,int x,int y) {
+        var r=Bounds(h);
+        SetForegroundWindow(h);
+        if (!SetCursorPos(r.Left+x,r.Top+y))throw new Exception("Sem ponteiro na area de teste");
+    }
+    public static void Drag(IntPtr h,int x,int y) {
+        var pt=new IntPtr((y<<16)|x);
+        PostMessage(h,0x0201,new IntPtr(1),pt);
+        System.Threading.Thread.Sleep(120);
+        var r=Bounds(h);
+        SetCursorPos(r.Left+x-40,r.Top+y+48);
+        PostMessage(h,0x0200,new IntPtr(1),new IntPtr(((y+48)<<16)|((x-40)&0xffff)));
+        System.Threading.Thread.Sleep(120);
+        PostMessage(h,0x0202,IntPtr.Zero,pt);
     }
     public static void Click(IntPtr h,int x,int y) {
         var pt=new IntPtr((y<<16)|x);
         PostMessage(h,0x0200,IntPtr.Zero,pt);
         PostMessage(h,0x0201,new IntPtr(1),pt);
         PostMessage(h,0x0202,IntPtr.Zero,pt);
-    }
-    [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
-    [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
-    [DllImport("user32.dll")] static extern bool IsIconic(IntPtr h);
-    [DllImport("user32.dll")] static extern bool ShowWindowAsync(IntPtr h, int cmd);
-    public static void PointAt(IntPtr h,int x,int y) {
-        var r=Bounds(h);
-        SetForegroundWindow(h);
-        Console.WriteLine("Probe cursor " + SetCursorPos(r.Left+x,r.Top+y));
-    }
-    public static void Snapshot(int process) {
-        uint id; IntPtr h=IntPtr.Zero; var s=new System.Text.StringBuilder(100);
-        while((h=FindWindowEx(IntPtr.Zero,h,null,null))!=IntPtr.Zero) {
-            GetWindowThreadProcessId(h,out id);
-            if(id!=process)continue;
-            GetClassName(h,s,100);
-            if(!s.ToString().StartsWith("PG"))continue;
-            Rect r;
-            if(GetWindowRect(h,out r))Console.WriteLine("Probe "+s+" visible="+IsWindowVisible(h)+" iconic="+IsIconic(h)+" "+r.Left+","+r.Top+" "+(r.Right-r.Left)+"x"+(r.Bottom-r.Top)+" ex="+GetStyle(h,-20).ToString("x"));
-        }
-    }
-    public static void Minimize(IntPtr h,int what){
-        if(what==0)PostMessage(h,0x112,new IntPtr(0xf020),IntPtr.Zero);
-        if(what==1)ShowWindowAsync(h,6);
-        if(what==2)PostMessage(h,5,new IntPtr(1),IntPtr.Zero);
     }
     public static object Controller(System.Reflection.ConstructorInfo ctor, int pid) {
         return ctor.Invoke(new object[] { System.Diagnostics.Process.GetProcessById(pid) });
@@ -95,6 +83,7 @@ $dir = (Resolve-Path work/extraido).Path
 $assembly = [Reflection.Assembly]::LoadFrom("$dir\POKEGIO.exe")
 $type = $assembly.GetType("Opacidade", $true)
 $ctor = $type.GetConstructors([Reflection.BindingFlags]'NonPublic,Instance') | Select-Object -First 1
+$previousCursor = [Windows.Forms.Cursor]::Position
 $guide = Start-Process -FilePath "$dir\POKEGIO-Janela.exe" -WorkingDirectory $dir -PassThru
 try {
     $controller = [WindowProbe]::Controller($ctor, $guide.Id)
@@ -148,34 +137,47 @@ try {
         $frame = [WindowProbe]::Bounds($window)
         $width = $frame.Right - $frame.Left
         Write-Output "Recolher guia $width x $($frame.Bottom-$frame.Top)"
-        [WindowProbe]::Snapshot($guide.Id)
         [WindowProbe]::PointAt($window, $width-73, 19)
         Wait-Events 250
         [WindowProbe]::Click($window, $width-73, 19)
         Wait-Events 700
         $mini = [WindowProbe]::Window($guide.Id,'PG15WolfButton')
-        [WindowProbe]::Snapshot($guide.Id)
-        foreach ($method in 0,1,2) {
-            if ($mini -ne [IntPtr]::Zero) { break }
-            Write-Output "Probe WM $method"
-            [WindowProbe]::Minimize($window,$method)
-            Wait-Events 450
-            [WindowProbe]::Snapshot($guide.Id)
-            $mini = [WindowProbe]::Window($guide.Id,'PG15WolfButton')
-        }
         if ($mini -eq [IntPtr]::Zero) { throw "Botao minimizado ausente" }
         $box = [WindowProbe]::Bounds($mini)
         $side = $box.Right-$box.Left
         Write-Output "Botao $side x $($box.Bottom-$box.Top), alfa $([WindowProbe]::Smooth($mini))"
         if ($controller.Visible -or ![WindowProbe]::Smooth($mini)) { throw "Recorte antigo no botao minimizado" }
-        [WindowProbe]::Move($mini, 155, 155)
-        Wait-Events 250
-        if ([WindowProbe]::Bounds($mini).Left -ne 155 -or ![WindowProbe]::Smooth($mini)) { throw "Falha ao mover o botao" }
         [WindowProbe]::PointAt($mini,$side/2,$side/2)
-        Wait-Events 200
+        Wait-Events 180
+        [WindowProbe]::Drag($mini,$side/2,$side/2)
+        Wait-Events 350
+        $moved = [WindowProbe]::Bounds($mini)
+        Write-Output "OK movimento $($moved.Left-$box.Left),$($moved.Top-$box.Top)"
+        if ($moved.Left -eq $box.Left -or ![WindowProbe]::Smooth($mini)) { throw "Falha ao arrastar o botao" }
+        # Compare somente a parte opaca do botão com o PNG renderizado.
+        $expected = $render.Invoke($null,[object[]]@($side))
+        $seen = [Drawing.Bitmap]::new($side,$side)
+        $draw = [Drawing.Graphics]::FromImage($seen)
+        try {
+            $pos = [WindowProbe]::Bounds($mini)
+            $draw.CopyFromScreen($pos.Left,$pos.Top,0,0,$seen.Size)
+            $total = 0
+            $same = 0
+            for ($y = 0; $y -lt $side; $y++) {
+                for ($x = 0; $x -lt $side; $x++) {
+                    $wanted = $expected.GetPixel($x,$y)
+                    if ($wanted.A -ne 255) { continue }
+                    $total++
+                    $pixel = $seen.GetPixel($x,$y)
+                    if ($pixel.R -eq $wanted.R -and $pixel.G -eq $wanted.G -and $pixel.B -eq $wanted.B) { $same++ }
+                }
+            }
+            Write-Output "OK pixels da janela $same de $total"
+            if ($same -lt 0.95*$total) { throw "A janela nao mostra o logo esperado" }
+        } finally { $draw.Dispose(); $seen.Dispose(); $expected.Dispose() }
+        [WindowProbe]::PointAt($mini,$side/2,$side/2)
+        Wait-Events 160
         [WindowProbe]::Click($mini, $side/2, $side/2)
-        Wait-Events 400
-        [WindowProbe]::Snapshot($guide.Id)
         Wait-Events 650
         if (!$controller.Visible -or [WindowProbe]::Window($guide.Id,'PG15WolfButton') -ne [IntPtr]::Zero) {
             throw "Guia nao restaurado"
@@ -183,6 +185,7 @@ try {
         Write-Output "OK recolher, mover e restaurar $pass"
     }
 } finally {
+    [Windows.Forms.Cursor]::Position = $previousCursor
     if ($controller) { $controller.Dispose() }
     if (!$guide.HasExited) {
         $null = $guide.CloseMainWindow()

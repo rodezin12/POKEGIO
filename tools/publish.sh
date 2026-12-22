@@ -25,6 +25,6 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Ícone minimizado do PC com o mesmo lobo e os cantos arredondados do Android. No Windows, extraia o novo ZIP e abra POKEGIO.exe para ver a mudança." --latest dist/POKEGIO* dist/SHA256SUMS.txt
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Ícone minimizado do PC com o mesmo lobo e os cantos arredondados do Android. Para ver a mudança, instale o novo pacote Linux ou extraia o ZIP atualizado do Windows e abra POKEGIO.exe." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
 gh release view "$tag" --json url,assets --jq '.url, (.assets[] | [.name,.size] | @tsv)'
