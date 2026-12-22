@@ -58,6 +58,12 @@ Ao abrir o novo app, permita a sobreposição para usar o guia por cima do jogo.
 - Toque no quadrado entre **−** e **×** para ocupar a tela disponível. Toque de novo para voltar ao tamanho e à posição anteriores.
 - Use **−** para minimizar. Arraste o ícone para movê-lo ou toque nele para reabrir o guia. Use **×** ou a notificação para fechar.
 
+## Tamanho da janela no PC
+
+No Windows e no Linux, arraste a borda da janela para ajustar o tamanho do guia. O menu mantém os quatro atalhos acima das três calculadoras. Se a janela ficar larga, os nomes aparecem ao lado dos ícones. Em telas grandes, as fontes e os controles crescem juntos. Ao dobrar a largura e a altura de Full HD para 4K, o texto do menu também dobra de tamanho.
+
+[Janela de 864 × 764](docs/menu-pc.jpg) · [Janela vertical](docs/menu-pc-vertical.jpg) · [Janela de 1366 × 768](docs/menu-pc-largo.jpg)
+
 ## Opacidade da janela
 
 Toque em **◐** e arraste a barra de 30% a 100%. Valores menores deixam mais do jogo visível. O controle lembra a escolha. Use **100%** para restaurar a visibilidade e toque no botão do painel para fechar. O ícone minimizado continua opaco.

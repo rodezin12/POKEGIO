@@ -79,8 +79,9 @@ async function testHooh(page){
    const box=button.getBoundingClientRect(),caption=button.querySelector('span').getBoundingClientRect();
    return pic.naturalWidth===736&&pic.naturalHeight===1308&&
      frame.width>0&&frame.height>0&&frame.left>=box.left&&frame.right<=box.right&&
-     frame.top>=box.top&&frame.bottom<=caption.top+1&&caption.bottom<=box.bottom+1;
- }),'Cynthia deve carregar offline e caber acima da legenda da Elite 4');
+     frame.top>=box.top&&frame.bottom<=box.bottom+1&&caption.bottom<=box.bottom+1&&
+     (frame.bottom<=caption.top+1||frame.right<=caption.left+1);
+ }),'Cynthia deve carregar offline e caber sem cobrir a legenda da Elite 4');
  assert(await at('#pg-hooh img').evaluate(async img=>{
    await img.decode();
    const canvas=document.createElement('canvas');

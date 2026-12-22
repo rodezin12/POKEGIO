@@ -16,7 +16,7 @@ export async function testHomePages(page,dimensions,overlay){
      const grid=b('pg-raids-grid'),guide=b('pg-gym');
      const icon=document.querySelector('#pg-raids .raid-badge').getBoundingClientRect();
      const label=document.querySelector('#pg-raids > span').getBoundingClientRect();
-     const square=Math.abs(raid.width-raid.height)<1&&Math.abs(raid.width-guide.width)<1;
+     const square=Math.abs(raid.width-raid.height)<1&&Math.abs(raid.height-guide.height)<1;
      const space=Math.abs(grid.left-raid.left)<1&&grid.right-raid.right>=raid.width;
      const stacked=icon.height>0&&icon.bottom<=label.top+1&&label.bottom<=raid.bottom+1;
      return square&&space&&stacked&&document.getElementById('pg-main').inert&&!document.getElementById('pg-plantation').inert
