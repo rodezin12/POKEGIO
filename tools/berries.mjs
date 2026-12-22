@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 export async function testBerries(page,overlay){
  await page.locator('#pg-next-menu').click();await page.locator('#pg-prev-menu').waitFor();
  const menu=page.locator('.pg-menu > #pg-plantation');
- assert.equal(await menu.locator('h2').textContent(),'PLANTAÇÃO DE BERRIES');
+ assert.equal(await menu.locator('#pg-plantation-title').textContent(),'PLANTAÇÃO DE BERRIES');
  assert.equal(await menu.locator('#pg-berries img').evaluate(img=>img.naturalWidth>0),true);
  const panel=page.locator('#pg-berries-panel');
  const $=sel=>panel.locator(sel),click=action=>$('[data-do="'+action+'"]').click();
@@ -29,7 +29,8 @@ export async function testBerries(page,overlay){
      return JSON.stringify({allowed:true,exact:true,sound:true,vibrate:true,test:command.op==='test'?Date.now()+30000:0});
    };
  });
- await menu.locator('button').click();
+ assert.equal(await menu.locator('#pg-raids-title').textContent(),'RAIDS:');
+ await menu.locator('#pg-berries').click();
  await $('#grid').waitFor();
  assert.equal(await $('#recipe').count(),0);
  assert.equal(await $('#needed').count(),0);

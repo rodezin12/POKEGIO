@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+execFileSync(process.execPath,['tools/raids.mjs'],{stdio:'inherit'});
 const src=fs.readFileSync('app/index.html','utf8');
 const version=src.match(/<meta name="pokegio-version" content="([0-9]+\.[0-9]+\.[0-9]+)">/)?.[1];
 assert(version&&version.split('.').every(x=>String(Number(x))===x&&x.length<=4),'Defina a versão X.Y.Z');

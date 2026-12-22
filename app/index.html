@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
 <title>POKEGIO</title>
-<meta name="pokegio-version" content="1.18.0">
+<meta name="pokegio-version" content="1.19.0">
 <style>
 :root{
  --bg:#05070d;--panel:#0a1220;--panel2:#101d31;--line:#24445c;--text:#f2f6ff;
@@ -1095,7 +1095,7 @@ button:enabled:active,.pg-tile:enabled:active{transform:scale(.935);filter:brigh
  --pg-fill:var(--shine);--pg-depth:#0b1f3a;
  --pg-edge:linear-gradient(135deg,#37b4ff,var(--rim) 39%,var(--rim) 72%,#37b4ff);
 }
-#pg-home :is(#pg-gym,#pg-dance,#pg-red,#pg-red-card,#pg-elite,#pg-hooh,#pg-iv,#pg-eggs){
+#pg-home :is(#pg-gym,#pg-dance,#pg-red,#pg-red-card,#pg-elite,#pg-hooh,#pg-iv,#pg-eggs,#pg-raids){
  border-color:transparent;
  background:radial-gradient(ellipse at 50% 36%,var(--pg-fill),transparent 69%) padding-box,
             linear-gradient(150deg,var(--pg-depth),#0b1f3a 52%,#05070d 94%) padding-box,
@@ -1104,7 +1104,7 @@ button:enabled:active,.pg-tile:enabled:active{transform:scale(.935);filter:brigh
             -2px 0 6px -2px var(--pg-left),2px 0 6px -2px var(--pg-right),
             -5px 0 23px -8px var(--pg-left),5px 0 23px -8px var(--pg-right),0 9px 25px #0005;
 }
-#pg-home :is(#pg-elite,#pg-hooh,#pg-iv,#pg-eggs){
+#pg-home :is(#pg-elite,#pg-hooh,#pg-iv,#pg-eggs,#pg-raids){
  box-shadow:inset 0 0 0 .6px var(--rim),inset 0 0 9px var(--pg-left),
             0 0 4px -1px var(--pg-halo),-3px 0 12px -3px var(--pg-left),
             3px 0 19px -5px var(--pg-right),0 8px 23px #0006;
@@ -1623,6 +1623,33 @@ button:enabled:active,.pg-tile:enabled:active{transform:scale(.935);filter:brigh
  #pg-home.pg-grid .iv-tools button>span:last-child{font-size:0}
  #pg-home.pg-grid .iv-tools button>span:last-child:after{content:attr(data-short);font-size:clamp(7px,calc(var(--side)*.133),13px)}
 }
+/* Segunda página do menu */
+#pg-home.pg-grid #pg-plantation{gap:clamp(5px,1.15vh,11px)}
+#pg-home.pg-grid .pg-menu #pg-raids-title{
+ color:#ffc46d;margin-top:clamp(9px,2.5vh,26px);font-size:clamp(11px,3.6vw,16px)
+}
+#pg-home.pg-grid .pg-menu #pg-raids-title:before,#pg-home.pg-grid .pg-menu #pg-raids-title:after{background:linear-gradient(90deg,transparent,#ffb454)}
+#pg-raids-grid{
+ display:grid;grid-template-columns:repeat(2,var(--card));gap:var(--space) var(--gap)
+}
+#pg-raids{
+ --rim:#ffbc63;--shine:#ff99545c;
+ --pg-halo:#ff8140;--pg-left:#ffd56966;--pg-right:#ff616650;
+ --pg-fill:#ff814043;--pg-depth:#412031;
+ --pg-edge:linear-gradient(135deg,#fff098,#ffa342 48%,#ff6574)
+}
+#pg-raids .raid-badge{width:100%;height:100%;min-width:0;min-height:0;filter:drop-shadow(0 3px 4px #0009)}
+#pg-raids-panel{max-width:478px;margin:auto;overflow:auto;overscroll-behavior:contain;height:calc(100vh - var(--notice,0px));height:calc(100dvh - var(--notice,0px));background:var(--pg-sky);color-scheme:dark}
+@media(max-height:365px){
+ #pg-home.pg-grid #pg-plantation{gap:4px}
+ #pg-home.pg-grid .pg-menu :is(#pg-raids-title,#pg-plantation-title){font-size:10px;letter-spacing:.04em}
+ #pg-home.pg-grid .pg-menu #pg-raids-title{margin-top:5px}
+}
+@media(max-height:218px){
+ #pg-home.pg-grid #pg-plantation{gap:2px}
+ #pg-home.pg-grid .pg-menu :is(#pg-raids-title,#pg-plantation-title){font-size:9px}
+ #pg-home.pg-grid #pg-berries{height:clamp(30px,26vh,42px);font-size:12px;border-width:1px}
+}
 #pg-eggs,#pg-eggs-panel{
  --rim:#d6a7ff;--shine:#c88aff4d;--pg-halo:#985bff;--pg-left:#a05aff61;--pg-right:#e686ff55;
  --pg-fill:#ae61fa40;--pg-depth:#281947;
@@ -1663,18 +1690,164 @@ button:enabled:active,.pg-tile:enabled:active{transform:scale(.935);filter:brigh
 </div>
 </section>
 </div>
-<section id="pg-plantation" aria-hidden="true" inert class="pg-plantation" aria-labelledby="pg-plantation-title">
+<section id="pg-plantation" aria-hidden="true" inert class="pg-plantation" aria-labelledby="pg-plantation-title pg-raids-title">
 <h2 id="pg-plantation-title">PLANTAÇÃO DE BERRIES</h2>
 <button type="button" id="pg-berries" aria-controls="pg-berries-panel" disabled><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJFBMVEX///8xMTFa1lJCnEIxc0L/lDHv5mPmczHOSjG1pWP/3jGcUjpF8pr2AAAAAXRSTlMAQObYZgAAAI1JREFUeNq10LENwkAMhWHfBnZIkFLGsADxBCcmSGGxwSkMgERLdxKbZMpccUQv1PB3X2Nbpj8miCByQTZq6LaQwY0pMpw0EnoceGfjIAyOZcGwSUI82Khc2XkbTfUzslums8lV64HBl8mERIir3Qu2ju63/AI//LlzLoH7Oc8Zb0tpfoOpT/fvV9GvWgHfeBfWGGegYQAAAABJRU5ErkJggg==" alt=""><span>Plantação</span></button>
+<h2 id="pg-raids-title">RAIDS:</h2>
+<div id="pg-raids-grid" role="group" aria-labelledby="pg-raids-title">
+<button type="button" id="pg-raids" class="pg-tile pg-pair-tile" aria-controls="pg-raids-panel" disabled>
+<svg class="raid-badge" aria-hidden="true" viewBox="0 0 72 72" fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <linearGradient id="rhSteel" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#8bceff"/></linearGradient>
+  <linearGradient id="rhGold" x2=".4" y2="1"><stop stop-color="#fff8ae"/><stop offset=".55" stop-color="#ffba50"/><stop offset="1" stop-color="#fc6f35"/></linearGradient>
+  <linearGradient id="rhCore" x2=".7" y2="1"><stop stop-color="#c94147"/><stop offset="1" stop-color="#581839"/></linearGradient>
+  <g id="rhBlade" stroke="#1a1930" stroke-width="2">
+   <path d="M7 6l12 3 39 40-9 9L9 18Z" fill="url(#rhSteel)"/><path d="m13 13 37 37" stroke="#6f9bbd"/>
+   <path d="m50 54 10 11 5-5-11-10z" fill="#b76d46"/><path d="m42 57 15-15 4 4-15 15z" fill="url(#rhGold)"/><path d="m58 64 6-6 5 5-6 6Z" fill="#ffc864"/>
+  </g>
+ </defs>
+ <use href="#rhBlade"/><use href="#rhBlade" transform="translate(72 0) scale(-1 1)"/>
+ <path d="M36 10Q25 18 13 19c0 24 7 35 23 43C52 54 59 43 59 19 47 18 36 10 36 10Z" fill="url(#rhGold)" stroke="#261934" stroke-width="2"/>
+ <path d="M36 17Q27 23 19 24c1 17 5 24 17 31 12-7 16-14 17-31Q44 23 36 17Z" fill="url(#rhCore)" stroke="#692f31"/>
+ <path d="m36 22 4.3 8.6L49 32l-6.4 6.6L44 47l-8-4.2-8 4.2 1.4-8.4L23 32l8.7-1.4Z" fill="url(#rhGold)"/>
+ <path d="m36 23 0 13-12-4 8-1z" fill="#fff9ce"/>
+</svg><span>Raid HUB</span>
+</button>
+</div>
 </section>
 <button type="button" id="pg-red-card" class="pg-tile pg-pair-tile" aria-label="Colored, time com Blissey, Honchkrow, Gliscor, Lapras, Golduck e Breloom" hidden><span class="rc-roster" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAJFBMVEUAAAAQEBBqamqLOUG0tLTFWmLVSmLeg6Te1dX/rMX/xc3///+QyUFmAAAAAXRSTlMAQObYZgAAAq5JREFUWMPtls1u00AUhe34BTKUyEHdpKESqbIpssANrMoKqRtQZYX0DVgaK7rt0i6LK2WVhipMWFYIZboqASloXo47U5e4FZ5J9j6yoizON/fc+bHHcSpVqlSpKC/Y0H8iAlbfAOgJIcJ4A2IwE+IKYieK3ql41nwe57M5h2FfiB+R90qI5zagMeCcX55QMDFX8YQlnXtGfq794juneGJsBnzln2q/oH8zMR/vG4FQ+fm33K/pLWMi4AE/42NxPed3wJN9I5AAFZnwsTYnPc5hYMwUAui2J7fDTzhAPzY2DbCyB3xKA0BsbiJRudmWxkLwbYDDemrslx/zPD4MwdhDraWBRDUyAQUkYFzr7QVfyYcYIDQn2j4vADGjApbD0ekVgCnZfbPfxSJATQNYgGIiAtrPLJPqBveAXZlagCC575c3ZsC73Ui5LqSUvrkJH4o9H1GBdtsEeHALXLQ1QAXeyqVpXl2IFXBxJN+o47mYEYLGhdCblHfJt0dAj18v0TJNT/Ne5U99KE4x841ATW29Lwr4pYDpacbMK9f9nSeSyz0ecmiiilTeRE3KeQGAGBEP4VPWKgNoZf/kAO5NfVWAeviKaWkiOTqa89caoPEZ7DDlRywJVRstu115dakSHSegpeydshIupgQs+GUQ9EEBZ6iVlWZij2QmF/lZw1wdxJ16+TRlIznQR+0D4mf9ENAqP9FLbGKoj+aBinL3lAJNTGt4rppVidKRTDvypmMAHmPdRXwBMDxQ8bsy7cobFw/L9zdTVTAItB+35S5VcJjtTfNPmWxmMrN+qZsrgmHablkBt7MicK0rQSEUW+/6wDb0Ox7TfaTr+oMoes9Ijf01xweIomPHI2w9wO3DkNaqEcFwzWsTpaHfhvXb8LBQw/Km/8/GqjuVKlWq9FB/AbzHyqAFznSXAAAAAElFTkSuQmCC" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAMFBMVEUAAAAQEBApIDkxMTk5OVo5WpxKICBSUlJaWjmLMTmkpLSslDneUlru7vb23jn///9rAZVDAAAAAXRSTlMAQObYZgAAAp5JREFUWMPtlr9r20AUx+9ScDLqOUpdi4bGQvkDTAbPJ57+ABXf7skQ6CI8CAKl7dbJ0MVg6FJjKD0wXUu7GwpeWgoFw+2lgyCQqYt7J8tOMpx1Glv8NcbL+/j7fffjSYTstdde/7t89amiA+7zsyrAOY/400pAl1cCDpQBX2cCKwA5LwBgli0odUNCoes7pQvqtwBUoi4CnHB0S4ADX6fnDABc9YusLJLPUSlvQXlg6LbK0uM91bGsBXofwLC0Z1BV4G3rW+VLCghfpnizrg8ci02A7PP08RpAm207Gma/b1Y4zettDIZZ9mklhCoPrOqPsl+vhx9XcPoT7Y7R8NWjLMtASrXZNgYEXlKAhpSojohVJEJnMpHyR3441qH6pLe7/ttzKaP1cdIWtXl/XjMjp1Kebgw4j7XB4tn8cm6qP5RyKW+B6IzUFm8XXxdGQKXROikOeNdRgFbPDuARIzVYwGLcNyfSWm4dYkLZGzYemYgC+F4AUYSOz1w2Ho9HO4FJvHFAx2XYhObY0MThLAfO482lxnrghoDNkQkQeQsFoE94KwxYwIyRyJUiZmLCTwoDNWfQRd2EwcITYrlcihxY37kgRPQuL03rSoWYzcQ5j4t6ZPorPoyIGVCa8Hg7N/QUgYdGgHhXQrxTw9i9HU0QIOvtBHQD8Z3pt2uc0fdCJPkK1e9kqpvvT+NKJFGxZVuPXU8hdaHzaan/2t30QGzmq97k3IPVbUZH/ueBWk/LWaOS+UHebmj9eFextA8j1lJhqBs69gC9cAhtV6hvJKQKAI1O4pAHtgCFdJAO2uTYFvBeJI207UHnwjbQ9ZOO2rNBeuHYRlq1CU07iS2gCIc0BmmSVtgH4h3/gUEVgMI1XFd7FwXLF7i99trr39ZfvgkmW+1ZlyQAAAAASUVORK5CYII=" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAMFBMVEUAAAAQEBApMWJBQVJaYqRqantzCABze8Wci+6sIDGslAC0pP/FUpTeOWr/3gD////jwsq3AAAAAXRSTlMAQObYZgAAA+NJREFUWMPtlkFrG0cUx3c3gl41npWlxBgSdanWKTlMpyJX7/bRXRC0GKMP4GJMDA1UYmEFOWlZ2Ac+6WLwobeeDQmGCPbgLxDIxRh60MXHHHvNpW9mrbTIu7J8bNE7CEm837z/ezPz3hjG2ta2tv+jwQP9a/j0oUCy3MFfBE6m4Ow+QEF4+RnDVBNf/baKAgWkmKpleu//IWpwGzVcBNyTKWKoiW/zi7k26OXjObCgyUVUgFpnI59Gt8vneTYoyGkVQH+bOeIuaamF5O/UdYlI8AJgKSAtAILTXn4RYo7tQwVYTgVQaDIPEd/kOYnA9qmnw+sMy4C0SAIxz3PtrwFLa13cCJ1EgqpOmyRG+SfHZ1qRm2A1kEVPDdvFN+/px87pTAEmlgLWSAGJA3XD/AVHI0wd//RaKTIBlH+2CEBMgOPDs7p57uIofX7jnx2pI9fSGeBg8bQ4EMcx+PC1YOd/hPj80w3sHLbacyDzFgELlPk+4/LJDcInAr7xlXJbpZdFdwAKoYBOi7EW5fPTOUVrIvosoF9xBHcBqyCQC49EpNB2vADRExCQVID63TNvdiKKEP8gvL/C1G9feg4dX8agsBLAMBnrxDGXzc3Ljx8//GwDFZeLwt9jrPQq2vFgIppR+9cPwEAp4tIpACnLYlCQx6fbB3HMlBTK1ptIWwOMi9IIphTHrydOHMW+qk76eCLGyn9QEYAAuXnE3ZjqROUPmThmSNoGXIqKfsKlZALTUF8OT4rfrzBjtJkVAXQIKaaMtixJcSzl9gGqwlUDKoRgUriYiNFb+v6aCqcWMZYAygRjk+8JkNt/KkFLAK2J8WfHZwdSe7JigWqg2xUBJpvXR1e3wbTVq4H9/WaO7o+z2dVY9lcAjIZw8wRfzGavkPf7+/cDfIsOKb64BgTW/UJUAzXRa2Uu7rzCdJQ2+gUhWDWwlWICBIR6qwmgPMQSQXSNIPGaGCG+pJvf1yGW+RuP6DhzQfc+toNIA/3KPaipQcKFTZelRffeBruhgdIANTWsLuiDbgqX3wWpA573lumsS1fv7RoQ5Lod0lnonOAQvK1pOCZgrxxIIU+mxeQzuUtjizVaUcC7VRFC7H1+Nx+V1ijHqNFvQsgZ65bXqENTJJv3dCvADHh/D1RvMcsBK/rXEIA2tUAC2JLyW77u0Y561QCqGsm9pftltKmrZODSyKrRmfB9vnx/SSr13MgPERzVwIZ1U9z3AlIdzh9h4qbUkYaGUb8PMJ1g4AQ4RISSeVPeVzf0gKDjDf5q7zKrAIYQ1FcDjDYE9iirmgXlI0XNggc9FzdW1/MlyPoVv7a1/Xftb52KlpeJmnxeAAAAAElFTkSuQmCC" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAALVBMVEUAAAAAAAAYQVI5e6RBpOZSUmpaSkFqUhhzxfaLpJSklJTVzcXexYP23qz27uZtpKn+AAAAAXRSTlMAQObYZgAAAu5JREFUWMPtlzFr21AQx61Adr3IgSC7IZEydMjydB6a0egNGdtBSwweM2XpRwh00O61iwYvz1MGLXpQCIaC4XVqx2gIJXQo5DP03pPcBuJIp6FDqQ9sYbgfd/93p3fnXm9rW/tv7Jh1898RwsUHI2MnIubon8ZU4iQG3nPS9EPs0jKKgTHWP09HQASApUL0xdjDQARz9jhmI06Ex2nAwfjAAGIMQAP6AlJMyQIkDY6ojJOB0cj4x+ABrQ4OCPHmeg8FMGqdRZwePlITqoDrH48QdQLef4codKmtKgRDCUAEHDwj9IYhVYMD1rie8V4X4FQvyUCI/kyTgZ4H0TH6X81cKhCdaq0vNbUMPcfF9+1S0wELab3668ASgd2ECgy1rdvhT7cb4MsOgLkABh0BRxUZ/th9SzukCsDXdPpABXwl55LtF+3S7anCvlJSToqFaleCEpYRDBJVLG4GSNGAcKAmSh3eq2L+jlKGKPRVrtQ0U6o1J5SgZxBGGCIvJIYpMpe1AfjWRRxDSIkRiiT75LYDEA7ySnb+OCnumyVYAHwje3qj5upBZhSAI5DLm2KisguXBCzyham2LLJ5I1CWFQCDXKr5hZT4aUjJ+VKWdwCBEVGgd2UtQDmDAC80X5IA9C+XFuBGgJwn+NWg2gJfnwATlchEtgKRrQTmlGC5E5m1ACV6Ywwf81EF86X0eAsQYzOFITe9lGFqLGJuM/CtqgSTi8zDBzSM4Rqwg2sUM+bB2lgTUJpRV8+7FiJ4VYewG0QQmPNtIoL0CRBjjDgK4Hdaz5XvpDVQVkuNWYXigK+s+5l+DrxOxbhcyxbi3C5bcTDEq+1M6+cpBWa1qgBsQBhVgIBj85Js2GT3RrgoQZXTHV4dAOepXZ4ih21afKup/vHWNLi2Nlsf7dFLQxr9MXblrT9f6VV9PNFmwmHoj7HXxK3+Q7zQGHWqbGj9XUPWyFHLfYmkaVBDrpoibCIxypJ1GduMsY5/Qba2tX/XfgGknrzogjUwBgAAAABJRU5ErkJggg==" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAALVBMVEUAAAAQEBAxUmpzahB7e7SLAACLrNWkpDmkxf/V1WrV1dXeGBj2amr//6T///8I49iXAAAAAXRSTlMAQObYZgAAAqNJREFUWMPtlr1q3EAQx1frewCtEVcYArJYCxO4kPjcuDiI9gbhvED6E2K4kMrkFYxZSOe4UemUCaROlTIP4BQhhYqDVA74GbKzdzIq7qS5KgRuUHGg/+/mY2dnJMTOdraz/8/ktkAaCpGw1aEH5IwdTiYkhiLdEpDIByBMkR4uoCFLMcFtAHtV4DaAtdbpZyJhFvZ4CRRJmW0FIAIvqMDpr0jPdRDY91+9nulABMNvr3E2RGA6EMHHt99nBym0HMTdwB/EZ190y4EsuoGjsfn80HbQBchEBNP69Ei3gbToaovkcPLzA0A75Q5AlgDj+qwan5ooZgAyxXJa13VVvQMwTStJLDbFn7oOmpD+InJBISbaYfFGIKWOiyfVSp8uGwqLdAMA1ECxOLtQivRm7juqRNwADOi9e6NCoTUB6D3kBKw96XOrcF6scgefQpkk6UZAPqhqaOMmGwfkmFCFsMjLtcBiUl/bcFVHJKIApYYOALO2gw6m9V0LICLzVdLrAfH05bgBBv7CQRblVFWA9d0dCHGyaArm/zqCE90B+DzawOx+Wl9TSKZzbPsiLYHFk5omYBfQ6hF3ClF2h6bSJmYCrkz7MKrZAB22+T2qTwxjuNJQ8sD9SB0sevUDWKptqRYKsn7g/NIDx/Zqtu8OoXf+DWwDWNwHxsQ/t9YDcwI4G8IBennjXEwM/cBN+yKiVuUDiIeRA5wLzgAfXNImCejuWGCtCJdAFvo9AaA5gKQmouoEhueBAHNLvyLN20JUVOUBYAFJoxcBB0iS/HEdHkJ/EntV/qbKVyqdY+83kISqgtVniaQpk/e4CD6NI1TNIinz8qYvC6VuVQPjqxs0vfcneIwhgPoXGPZXkwMWPyaMG90Gnu+92AbwgzAUO9vZzv6h/QUBxPX04qW1ywAAAABJRU5ErkJggg==" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAJ1BMVEUAAAAAAAAgUjFiSjlilFKDIDmDtHO0nHu9MUrevYv2Ymr23qz///86411PAAAAAXRSTlMAQObYZgAAAuBJREFUWMPtlj2L20AQhvWBe60lorOvsRXha3MoIEzSSLfn+gxxOK5zENsrLhaTypADcZ1IYRZXFzAYdUcqsX8us/IqpXYFKT0Gq5lHM7MzO68M42IXu9j/tCAI+rhbASEkmOj7z8CfZOlk9aAHhKQB8H111AuAFwLAePz76kEPwAh5GOOr1ytHB/Aw2tB8CEBR6AEJpTHdoDApdokWcEPpBn55iDwtwHwf05yC3UIdOjmZN5t4xEQUTw8whjTnHAiaY5zoASPO32JKI08PMG+uOf/sQojvZ8BSTeL0wDlCe5FTItxDohhEk3N+67I8omFi2B/TBVFkZgPwZ85yKMIxPm0SlKmBaMuYTykAfu3hUAkgBoBL8ynkVy6yVHVYaM4YK2kcABCmhKTK/tkjxtAwmDqGtUgXmUY3TFYaJoIXW+SbVr8FcL5OC+xhtwdghHiK6AeVfwQ1uJHRzkWsKNqO4JDYnkbti/2823/OBPHLpxtJ2N3AnLm8FgSiG1kR7czJvuW8PtSi1y2w7S7imtcu5zE022nPzFFMd34HA+6z9mxtBfAj9+4O/C3xmSx2XncCK+SF+Jq/3S+R9PvUCQxOP+GOjXi5KpbtuO+7gKeXI0z0mg2rx2dHAmVXRo/VcQjrHq2r43MiMyo7M6pQI0Hr8fF52gwWr7s6PXhZ4gYg42oJV82OYA12HhKyyBlIxkvsRvGB1/vuRksgm63fZaAVW87K7umekUYWRWICoIw5KiDF4J+SFihVEpSlICUNgDFss61qyYCMChGFdmcNgJQLAPaKCBGKPz9H6pWBQKklkCA90cITkHZRiZYCiSoS2HsIQkz0AfEINQFrJtevpQesZiRzJJDq+FeISEG3iAYweFlVngT+heqyp2NV7M7NWpG1pwQG1VNR7OTd+zp+VVZtolMhuzs4fRlrfGJBw9rkil0lg+kZAKeeAKTn9AAekdkPQILp+dHe1/9iF7uY0v4CSUT/jvoSLS0AAAAASUVORK5CYII=" alt=""></span><span>Colored</span></button>
 <button type="button" id="pg-dance" class="pg-tile" hidden><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAMFBMVEUAAAAQEBAxxaRBOTFBi3tKczFaUlJiWlJ7tFqDc2qUe1q0UmLFtJTN9pzee4v///ZrX+yeAAAAAXRSTlMAQObYZgAAAlVJREFUWMPtlr9r20AUx08cboIniVKMwdDFeyRMUTyEQvGQIcbKYPByQ5euiTFFeGvBIRp6BOPBHHQrdAgB/wGdQpv0B4ZQsOEo3F/QoZTIJYSQ1ye5NKOeyaovCC3vg+773vcdYixXrly57if+7yGrbi8fsspDxtWqwHglQNn+y07UDuiA+0QYY+ZUgqt9YaK2MHMiYI17+g3AlZBUI/7WUQu+nSz0d+onNuPqCQB0qGfyfnyqwqUzoZ6Jj45gB7ZaH6+owLAGcL0RXy7kAc3zMN5AYHa9GNBcl7pxDPCsCl8aZGCWAmKbBvAuNgniFghJ66sVPt3BKcBCyleM11zCmSpw+wvgTJuA19Uoq7zG1ryL258wPdODoKwyAa7cHitPP0y/Ct3YVSpzlbjysaT29vNDIZt1NXYyLatu+vKYkIdDz8m27LhsrYYJRKD/iHrRKJt3meh7OiDu6Nj2VKi8yATEDwxZqec52hDjWh65zHdZwUhJOxP2taBTQLdfkzz4+wWDwxDzjqEtHQ83D7GwI/BMxITXFYa0gPV6Tp1Ekjkxi4yk2C6+W4Z0fdaUBBPF4wn0VXomEoDlcIMAFmJjo2YWULwAOJ3UVRLadW0GmYA1ff+iAr4aIyC0nmV3qXJuwY0fht101IQ5WNPHcFoKQ8zHgaE0iT2HP7aVAEJHHUqWLLDxblpaMJR8P/id3pepBdIG7d0BUlPCumen96WNwIAOMM9BoEEBUguJENimrMN/IOkSCbDvALRN/uNI1iFp03wFIJ2cXAVIJpH/0ubKleue+gunXBIyTif/GQAAAABJRU5ErkJggg==" alt=""><span>Delibird's<br> Starry Dance</span></button>
 </div>
-<button type="button" id="pg-next-menu" class="pg-slide" aria-label="Ir para Plantação de Berries" aria-controls="pg-plantation"></button>
+<button type="button" id="pg-next-menu" class="pg-slide" aria-label="Ir para Plantação de Berries e Raids" aria-controls="pg-plantation"></button>
 <button type="button" id="pg-prev-menu" class="pg-slide" aria-label="Voltar ao menu e calculadoras" aria-controls="pg-main" hidden></button>
-<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.18.0</div>
+<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.19.0</div>
 <div class="intro-cover" aria-label="Pular abertura"><canvas class="intro-motion" width="1" height="1"></canvas></div>
 </section>
+<section id="pg-raids-panel" aria-label="Raid HUB" hidden></section>
+<template id="pg-raids-template">
+<style>*{box-sizing:border-box}
+:host{display:block;color:#eef5ff;font:13px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;background:#050914;--mint:#7af3d0;--line:#273f5d;--muted:#a7bdd5;--warm:#ffd68a}
+[hidden]{display:none!important}
+main{container-type:inline-size;min-height:100%;padding:9px;background:radial-gradient(ellipse at 46% 0,#11253f77,transparent 55%);--gap:8px;--cols:1}
+button{color:inherit;font:inherit;font-weight:700;border:1px solid var(--line);background:#0e1c30;border-radius:9px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid white;outline-offset:1px}
+button:hover{border-color:#7cdbee}
+button:active{filter:brightness(1.16)}
+h1,h2,h3,p,dl,dd{margin:0}
+header,#summary,.actions,.heading,.bar,.types,.modes,.rows,.stats div{display:flex;align-items:center}
+header,#summary,.heading,.bar{justify-content:space-between}
+header{gap:7px;min-height:34px;margin-bottom:9px}
+header h1{font-size:19px;letter-spacing:-.45px;flex:1}
+header h1 b{color:var(--warm)}
+header small{color:#ffda96;font-size:11px;background:#382817;border:1px solid #7e512a;padding:4px 7px;border-radius:8px}
+#back{display:grid;place-items:center;width:34px;height:34px}
+#back:before{content:"";width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateX(2px) rotate(45deg)}
+#filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#filters button{min-width:0;height:29px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0;font-size:11px;color:#ceddee;background:#0b1626}
+#filters button:before,.types span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--t);flex:none}
+#filters button:is([aria-pressed=true],:hover){border-color:var(--t);color:#fff;background:#193648;background:color-mix(in srgb,var(--t) 19%,#071124)}
+#filters button[aria-pressed=true]{box-shadow:inset 0 -2px var(--t)}
+#summary{gap:5px;min-height:41px;font-size:12px}
+#filterToggle{display:flex;align-items:center;gap:6px;padding:3px 2px;min-height:28px;background:none;border:0;text-align:left;font-size:13px}
+#filterToggle:after{content:"";border-left:1.5px solid;border-top:1.5px solid;transform:translateY(2px) rotate(45deg);width:6px;height:6px}
+#filterToggle[aria-expanded=false]:after{transform:translateY(-2px) rotate(225deg)}
+#count{flex:1;text-align:right;font-size:11px;font-weight:650;color:var(--mint)}
+.actions{gap:5px;font-size:11px;font-variant-numeric:tabular-nums}
+.actions button{width:29px;height:28px;font:700 19px/1 system-ui}
+#cards{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);align-items:stretch}
+article{padding:9px;border:1px solid #294865;border-radius:14px;background:linear-gradient(140deg,#101f33,#0a1322 67%);box-shadow:0 3px 9px #0002;display:flex;flex-direction:column;gap:5px;min-width:0}
+.heading{justify-content:flex-start;gap:7px}
+.sprite{width:41px;height:35px;flex:none;background:#172d40;border:1px solid #35516a;border-radius:10px;display:grid;place-content:center}
+.sprite span{width:40px;height:30px;display:block;background-image:var(--raid-atlas);background-repeat:no-repeat;image-rendering:pixelated;transform:scale(1.13);filter:drop-shadow(0 2px 2px #0007)}
+h2{font-size:14px;letter-spacing:-.2px;font-weight:800;line-height:1.12;overflow-wrap:anywhere}
+.types{gap:5px;flex-wrap:wrap;margin-top:3px;font-size:10.5px;color:#d5e3ef;line-height:1.1}
+.types span{display:inline-flex;align-items:center;gap:3px}
+.modes{gap:4px;flex-wrap:wrap;min-height:21px;font-size:10.5px;font-weight:800}
+.modes>*{flex:1;text-align:center;line-height:1.2;white-space:nowrap;padding:3px 4px;border-radius:6px}
+.modes span,.modes [aria-pressed=true]{color:#9edcff;background:#153553;border:1px solid #2e5876}
+.modes .physical:is(span,[aria-pressed=true]){color:#ffb7a3;background:#40262a;border-color:#74403b}
+.modes button[aria-pressed=false]{color:#c2cde1;background:#0b1420}
+.bar{font-size:11px;gap:3px}
+.bar b{color:var(--mint)}
+.bar span{color:var(--muted)}
+dl{font-size:11px}
+.rows{justify-content:space-between;gap:4px;line-height:1.3}
+dt{color:var(--muted)}dd{font-weight:650;overflow-wrap:anywhere;text-align:right}
+.stats{border:1px solid var(--line);border-radius:7px;background:#0a1525;padding:3px 2px;font-size:10px;line-height:1.22;font-weight:680;font-variant-numeric:tabular-nums}
+.stats span{flex:1;text-align:center}
+.stats span:first-child{flex:0 0 21px}
+.stats div:first-child{color:#aec2db;font-size:9px}
+.stats div:last-child{color:#84deff}
+.moves{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.moves li{list-style:none;color:#ffdd9f;background:#2f2419;border:1px solid #634624;font-weight:680;font-size:10px;border-radius:6px;text-align:center;padding:3px 1px;min-width:0;display:grid;place-items:center;overflow-wrap:anywhere}
+ul{padding:0;margin:0}
+#empty{padding:clamp(12px,7vh,65px) 8px;border:1px dashed #2a4561;border-radius:15px;background:#0b182780;text-align:center}
+#empty svg{width:52px;height:52px;margin-bottom:6px}
+#empty h2{font-size:15px}#empty p{color:var(--muted);margin:6px auto 0;max-width:30ch;font-size:12px}
+#all{margin-top:12px;padding:7px 12px;color:var(--mint)}
+@container(max-width:424px){
+ #filters{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #filters button{font-size:10.5px}
+ article{padding:7px;gap:4px}
+ .moves li{font-size:9.5px}
+ h2{font-size:13px}
+ .bar,dl,.types{font-size:10px}
+ .sprite{width:35px}
+ .types{gap:3px}
+ .heading{gap:5px}
+}
+@container(max-width:370px){
+ #filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #count{font-size:10px}
+ .moves li{font-size:9px}
+ #filterToggle{font-size:12px}
+}
+@container(max-width:332px){
+ #cards{max-width:257px;margin:auto}
+ .moves li{font-size:10px}
+}
+@container(max-width:270px){
+ #filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #filters button{font-size:10px;gap:2px}
+ #filters button:before{width:4px;height:4px}
+ #summary{flex-wrap:wrap;padding:4px 0}
+ #count{font-size:10px}
+ #pager:not([hidden]){margin-left:auto}
+ header small{font-size:9px;padding:3px}
+ header h1{font-size:14px}
+}
+@media(max-height:540px){
+ main{padding-block:5px;--gap:5px}
+ #filters button{height:23px}
+ header{min-height:27px;margin-bottom:4px}
+ #back{width:28px;height:27px}
+ #summary{min-height:34px}
+ article{gap:3px;padding:6px}
+ #empty{padding:12px 5px}
+ #empty svg{display:none}
+}
+@media(max-width:365px){main{padding-inline:5px;--gap:5px}}
+</style>
+<main>
+ <header><button type="button" id="back" aria-label="Voltar a Plantação e Raids"></button><h1>Raid <b>HUB</b></h1></header>
+ <nav id="filters" aria-label="Filtrar por tipagem"></nav>
+ <div id="summary">
+  <button type="button" id="filterToggle" aria-controls="filters" aria-expanded="true" title="Mostrar ou ocultar tipos">Todos</button>
+  <span role="status" id="count"></span>
+  <div class="actions" id="pager" hidden>
+   <button type="button" id="previous" aria-label="Página anterior">‹</button>
+   <span id="page" aria-live="polite"></span>
+   <button type="button" id="next" aria-label="Próxima página">›</button>
+  </div>
+ </div>
+ <div id="cards"></div>
+ <div id="empty" hidden>
+  <h2 id="emptyTitle"></h2><p id="message"></p>
+  <button id="all" hidden>Ver todos</button>
+ </div>
+</main>
+</template>
+<script type="application/json" id="pg-raids-data">[{"id":392,"name":"Infernape","types":["Fogo","Lutador"],"builds":[{"role":"Físico","nature":"Adamant","ability":"Blaze","item":"","level":100,"ivs":[31,31,31,31,31,31],"evs":[0,252,0,0,0,252],"moves":["Flare Blitz","Close Combat"]}]},{"id":6,"name":"Charizard","types":["Fogo","Voador"],"builds":[{"role":"Especial","nature":"Modest","ability":"Blaze","item":"","level":100,"ivs":[0,0,0,31,0,31],"evs":[0,0,0,252,0,252],"moves":["Blast Burn","Flamethrower"]}]},{"id":637,"name":"Volcarona","types":["Inseto","Fogo"],"builds":[{"role":"Especial","nature":"Modest","ability":"Flame Body","item":"","level":100,"ivs":[0,0,0,31,0,31],"evs":[0,0,0,252,0,252],"moves":["Flamethrower","Bug Buzz","Overheat"]}]},{"id":635,"name":"Hydreigon","types":["Sombrio","Dragão"],"builds":[{"role":"Físico","nature":"Adamant","ability":"Levitate","item":"","level":100,"ivs":[0,31,0,0,0,31],"evs":[0,252,0,0,0,252],"moves":["Assurance","Crunch"]}]},{"id":26,"name":"Raichu","types":["Elétrico"],"builds":[{"role":"Especial","nature":"Modest","ability":"Static","item":"","level":100,"ivs":[0,0,0,31,0,31],"evs":[0,0,0,252,0,252],"moves":["Thunder"]}]},{"id":186,"name":"Politoed","types":["Água"],"builds":[{"role":"Especial","nature":"Timid","ability":"Drizzle","item":"","level":100,"ivs":[25,0,25,31,25,31],"evs":[0,0,0,252,0,252],"moves":["Weather Ball","Captivate","Hydro Pump"]}]}]</script>
 <section id="pg-eggs-panel" aria-label="Calculadora de Egg Moves" hidden></section>
 <template id="pg-eggs-template">
 <style>
@@ -3783,7 +3956,7 @@ function runInventory(team){
  let ivReady=false,ivPicker,eliteUI,extraFromMenu=false;
  function leaveExtra(){
    if(extraFromMenu&&window.history.length>1)window.history.back();
-   else loc.replace('#home');
+   else loc.replace(loc.hash==='#raids'?'#plantation':'#home');
  }
  function initHooh(root,exit){
    const sprite=JSON.parse(document.getElementById('hooh-data').textContent);
@@ -4425,6 +4598,106 @@ function initApp(db,art,window,document){
 return initApp({"version":"1.0.0","asOf":"2026-12-21","game":"PokeMMO","scope":"community-reference","evidenceFile":"FONTES.md","seedSlots":3,"flavorLabelsPtBR":{"spicy":"Picante","dry":"Seca","sweet":"Doce","bitter":"Amarga","sour":"Azeda"},"seeds":[{"id":"plain-sour-seed","hubItemId":701,"flavor":"sour","points":1,"name":"Plain Sour Seed"},{"id":"plain-sweet-seed","hubItemId":702,"flavor":"sweet","points":1,"name":"Plain Sweet Seed"},{"id":"plain-bitter-seed","hubItemId":703,"flavor":"bitter","points":1,"name":"Plain Bitter Seed"},{"id":"plain-spicy-seed","hubItemId":704,"flavor":"spicy","points":1,"name":"Plain Spicy Seed"},{"id":"plain-dry-seed","hubItemId":705,"flavor":"dry","points":1,"name":"Plain Dry Seed"},{"id":"very-sour-seed","hubItemId":706,"flavor":"sour","points":2,"name":"Very Sour Seed"},{"id":"very-sweet-seed","hubItemId":707,"flavor":"sweet","points":2,"name":"Very Sweet Seed"},{"id":"very-bitter-seed","hubItemId":708,"flavor":"bitter","points":2,"name":"Very Bitter Seed"},{"id":"very-spicy-seed","hubItemId":709,"flavor":"spicy","points":2,"name":"Very Spicy Seed"},{"id":"very-dry-seed","hubItemId":710,"flavor":"dry","points":2,"name":"Very Dry Seed"}],"extractionEstimate":{"seedsPerBerry":1,"toolsPerBerry":1,"flavorWeight":"flavorPoints","veryChanceAtOnePoint":0,"veryChanceAtTwoOrMorePoints":0.3},"water":{"initialDrops":2,"fullDrops":5,"maxDropsBeforeWatering":4,"profiles":{"short":{"firstReferenceHours":7,"repeatReferenceHours":12,"firstCheckHours":4,"repeatCheckHours":10,"hubOtherWaterTimeHours":2},"long":{"firstReferenceHours":8,"repeatReferenceHours":15,"firstCheckHours":5,"repeatCheckHours":12,"hubOtherWaterTimeHours":3},"check42":{"firstReferenceHours":null,"repeatReferenceHours":null,"firstCheckHours":4,"repeatCheckHours":11,"hubOtherWaterTimeHours":2.5,"uncertain":true}},"schedules":{"16":{"profile":"short","exampleWaterHoursFromPlanting":[0,8],"minimumReportedWaterings":1},"20":{"profile":"short","exampleWaterHoursFromPlanting":[0,10],"minimumReportedWaterings":2},"42":{"profile":"long","exampleWaterHoursFromPlanting":[0,12,24,36],"minimumReportedWaterings":3},"44":{"profile":"long","exampleWaterHoursFromPlanting":[0,12,24,36],"minimumReportedWaterings":3},"67":{"profile":"long","exampleWaterHoursFromPlanting":[0,12,24,36,48,60],"minimumReportedWaterings":4},"check42":{"profile":"check42","exampleWaterHoursFromPlanting":[0,11,22,33],"minimumReportedWaterings":null}},"hubFirstWaterTimeHours":3},"harvest":{"remindAtMaturity":true,"followUpHours":6,"riskAfterHours":7,"alternativeReportHours":8,"deathAfterHours":null},"berries":[{"id":"cheri","name":"Cheri Berry","hubItemId":600,"growthHours":16,"yieldPerPlot":[3,6],"flavorPoints":{"spicy":3},"recipes":[["plain-spicy-seed","plain-spicy-seed","plain-spicy-seed"],["very-spicy-seed","plain-spicy-seed"]]},{"id":"chesto","name":"Chesto Berry","hubItemId":601,"growthHours":16,"yieldPerPlot":[3,6],"flavorPoints":{"dry":3},"recipes":[["plain-dry-seed","plain-dry-seed","plain-dry-seed"],["very-dry-seed","plain-dry-seed"]]},{"id":"pecha","name":"Pecha Berry","hubItemId":602,"growthHours":16,"yieldPerPlot":[3,6],"flavorPoints":{"sweet":3},"recipes":[["plain-sweet-seed","plain-sweet-seed","plain-sweet-seed"],["very-sweet-seed","plain-sweet-seed"]]},{"id":"aspear","name":"Aspear Berry","hubItemId":603,"growthHours":16,"yieldPerPlot":[3,6],"flavorPoints":{"sour":3},"recipes":[["plain-sour-seed","plain-sour-seed","plain-sour-seed"],["very-sour-seed","plain-sour-seed"]]},{"id":"rawst","name":"Rawst Berry","hubItemId":604,"growthHours":16,"yieldPerPlot":[3,6],"flavorPoints":{"bitter":3},"recipes":[["plain-bitter-seed","plain-bitter-seed","plain-bitter-seed"],["very-bitter-seed","plain-bitter-seed"]]},{"id":"persim","name":"Persim Berry","hubItemId":605,"growthHours":16,"yieldPerPlot":[3,6],"flavorPoints":{"spicy":1,"dry":1,"sweet":1},"recipes":[["plain-spicy-seed","plain-dry-seed","plain-sweet-seed"]]},{"id":"oran","name":"Oran Berry","hubItemId":606,"growthHours":16,"yieldPerPlot":[3,6],"flavorPoints":{"dry":1,"bitter":1,"sour":1},"recipes":[["plain-dry-seed","plain-bitter-seed","plain-sour-seed"]]},{"id":"razz","name":"Razz Berry","hubItemId":607,"growthHours":16,"yieldPerPlot":[3,6],"flavorPoints":{"spicy":1,"dry":2},"recipes":[["plain-spicy-seed","plain-dry-seed","plain-dry-seed"],["plain-spicy-seed","very-dry-seed"]],"review":"Razz"},{"id":"bluk","name":"Bluk Berry","hubItemId":608,"growthHours":16,"yieldPerPlot":[3,6],"flavorPoints":{"dry":1,"sweet":2},"recipes":[["plain-dry-seed","plain-sweet-seed","plain-sweet-seed"],["plain-dry-seed","very-sweet-seed"]]},{"id":"nanab","name":"Nanab Berry","hubItemId":609,"growthHours":16,"yieldPerPlot":[3,6],"flavorPoints":{"sweet":2,"bitter":1},"recipes":[["plain-sweet-seed","plain-sweet-seed","plain-bitter-seed"],["very-sweet-seed","plain-bitter-seed"]]},{"id":"wepear","name":"Wepear Berry","hubItemId":610,"growthHours":16,"yieldPerPlot":[3,6],"flavorPoints":{"bitter":1,"sour":2},"recipes":[["plain-bitter-seed","plain-sour-seed","plain-sour-seed"],["plain-bitter-seed","very-sour-seed"]],"review":"Wepear"},{"id":"pinap","name":"Pinap Berry","hubItemId":611,"growthHours":16,"yieldPerPlot":[3,6],"flavorPoints":{"spicy":1,"sour":2},"recipes":[["plain-spicy-seed","plain-sour-seed","plain-sour-seed"],["plain-spicy-seed","very-sour-seed"]]},{"id":"leppa","name":"Leppa Berry","hubItemId":612,"growthHours":20,"yieldPerPlot":[5,7],"flavorPoints":{"spicy":2,"sweet":1,"bitter":1},"recipes":[["very-spicy-seed","plain-sweet-seed","plain-bitter-seed"]]},{"id":"figy","name":"Figy Berry","hubItemId":613,"growthHours":20,"yieldPerPlot":[4,7],"flavorPoints":{"spicy":4},"recipes":[["very-spicy-seed","plain-spicy-seed","plain-spicy-seed"],["very-spicy-seed","very-spicy-seed"]]},{"id":"wiki","name":"Wiki Berry","hubItemId":614,"growthHours":20,"yieldPerPlot":[4,7],"flavorPoints":{"dry":4},"recipes":[["very-dry-seed","plain-dry-seed","plain-dry-seed"],["very-dry-seed","very-dry-seed"]]},{"id":"mago","name":"Mago Berry","hubItemId":615,"growthHours":20,"yieldPerPlot":[4,7],"flavorPoints":{"sweet":4},"recipes":[["very-sweet-seed","plain-sweet-seed","plain-sweet-seed"],["very-sweet-seed","very-sweet-seed"]]},{"id":"aguav","name":"Aguav Berry","hubItemId":616,"growthHours":20,"yieldPerPlot":[4,7],"flavorPoints":{"bitter":4},"recipes":[["very-bitter-seed","plain-bitter-seed","plain-bitter-seed"],["very-bitter-seed","very-bitter-seed"]]},{"id":"iapapa","name":"Iapapa Berry","hubItemId":617,"growthHours":20,"yieldPerPlot":[4,7],"flavorPoints":{"sour":4},"recipes":[["very-sour-seed","plain-sour-seed","plain-sour-seed"],["very-sour-seed","very-sour-seed"]]},{"id":"cornn","name":"Cornn Berry","hubItemId":618,"growthHours":20,"yieldPerPlot":[4,7],"flavorPoints":{"dry":3,"sweet":1},"recipes":[["very-dry-seed","plain-dry-seed","plain-sweet-seed"]]},{"id":"magost","name":"Magost Berry","hubItemId":619,"growthHours":20,"yieldPerPlot":[4,7],"flavorPoints":{"sweet":3,"bitter":1},"recipes":[["very-sweet-seed","plain-sweet-seed","plain-bitter-seed"]]},{"id":"rabuta","name":"Rabuta Berry","hubItemId":620,"growthHours":20,"yieldPerPlot":[4,7],"flavorPoints":{"bitter":3,"sour":1},"recipes":[["very-bitter-seed","plain-bitter-seed","plain-sour-seed"]]},{"id":"nomel","name":"Nomel Berry","hubItemId":621,"growthHours":20,"yieldPerPlot":[4,7],"flavorPoints":{"spicy":1,"sour":3},"recipes":[["plain-spicy-seed","very-sour-seed","plain-sour-seed"]]},{"id":"spelon","name":"Spelon Berry","hubItemId":622,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"spicy":4,"dry":1},"recipes":[["very-spicy-seed","very-spicy-seed","plain-dry-seed"]]},{"id":"pamtre","name":"Pamtre Berry","hubItemId":623,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"dry":4,"sweet":1},"recipes":[["very-dry-seed","very-dry-seed","plain-sweet-seed"]],"review":"Pamtre e Watmel","scheduleOverride":"check42"},{"id":"watmel","name":"Watmel Berry","hubItemId":624,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"sweet":4,"bitter":1},"recipes":[["very-sweet-seed","very-sweet-seed","plain-bitter-seed"]],"review":"Pamtre e Watmel","scheduleOverride":"check42"},{"id":"durin","name":"Durin Berry","hubItemId":625,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"bitter":4,"sour":1},"recipes":[["very-bitter-seed","very-bitter-seed","plain-sour-seed"]]},{"id":"belue","name":"Belue Berry","hubItemId":626,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"spicy":1,"sour":4},"recipes":[["plain-spicy-seed","very-sour-seed","very-sour-seed"]],"review":"Belue"},{"id":"occa","name":"Occa Berry","hubItemId":627,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"spicy":3,"sweet":2},"recipes":[["very-spicy-seed","plain-spicy-seed","very-sweet-seed"]]},{"id":"passho","name":"Passho Berry","hubItemId":628,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"dry":3,"bitter":2},"recipes":[["very-dry-seed","plain-dry-seed","very-bitter-seed"]]},{"id":"wacan","name":"Wacan Berry","hubItemId":629,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"sweet":3,"sour":2},"recipes":[["very-sweet-seed","plain-sweet-seed","very-sour-seed"]]},{"id":"rindo","name":"Rindo Berry","hubItemId":630,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"spicy":2,"bitter":3},"recipes":[["very-spicy-seed","very-bitter-seed","plain-bitter-seed"]]},{"id":"yache","name":"Yache Berry","hubItemId":631,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"dry":2,"sour":3},"recipes":[["very-dry-seed","very-sour-seed","plain-sour-seed"]]},{"id":"chople","name":"Chople Berry","hubItemId":632,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"spicy":3,"bitter":2},"recipes":[["very-spicy-seed","plain-spicy-seed","very-bitter-seed"]]},{"id":"kebia","name":"Kebia Berry","hubItemId":633,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"dry":3,"sour":2},"recipes":[["very-dry-seed","plain-dry-seed","very-sour-seed"]]},{"id":"shuca","name":"Shuca Berry","hubItemId":634,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"spicy":2,"sweet":3},"recipes":[["very-spicy-seed","very-sweet-seed","plain-sweet-seed"]]},{"id":"coba","name":"Coba Berry","hubItemId":635,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"dry":2,"bitter":3},"recipes":[["very-dry-seed","very-bitter-seed","plain-bitter-seed"]]},{"id":"payapa","name":"Payapa Berry","hubItemId":636,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"sweet":2,"sour":3},"recipes":[["very-sweet-seed","very-sour-seed","plain-sour-seed"]]},{"id":"tanga","name":"Tanga Berry","hubItemId":637,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"spicy":3,"sour":2},"recipes":[["very-spicy-seed","plain-spicy-seed","very-sour-seed"]]},{"id":"charti","name":"Charti Berry","hubItemId":638,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"spicy":2,"dry":3},"recipes":[["very-spicy-seed","very-dry-seed","plain-dry-seed"]]},{"id":"kasib","name":"Kasib Berry","hubItemId":639,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"dry":2,"sweet":3},"recipes":[["very-dry-seed","very-sweet-seed","plain-sweet-seed"]]},{"id":"haban","name":"Haban Berry","hubItemId":640,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"sweet":2,"bitter":3},"recipes":[["very-sweet-seed","very-bitter-seed","plain-bitter-seed"]]},{"id":"colbur","name":"Colbur Berry","hubItemId":641,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"spicy":2,"sour":3},"recipes":[["very-spicy-seed","very-sour-seed","plain-sour-seed"]],"review":"Colbur"},{"id":"babiri","name":"Babiri Berry","hubItemId":642,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"spicy":3,"dry":2},"recipes":[["very-spicy-seed","plain-spicy-seed","very-dry-seed"]]},{"id":"chilan","name":"Chilan Berry","hubItemId":643,"growthHours":42,"yieldPerPlot":[7,9],"flavorPoints":{"dry":3,"sweet":2},"recipes":[["very-dry-seed","plain-dry-seed","very-sweet-seed"]]},{"id":"enigma","name":"Enigma Berry","hubItemId":644,"growthHours":42,"yieldPerPlot":[7,10],"flavorPoints":{"spicy":4,"dry":2},"recipes":[["very-spicy-seed","very-spicy-seed","very-dry-seed"]],"review":"Enigma"},{"id":"pomeg","name":"Pomeg Berry","hubItemId":645,"growthHours":44,"yieldPerPlot":[7,9],"flavorPoints":{"spicy":3,"bitter":1},"recipes":[["very-spicy-seed","plain-spicy-seed","plain-bitter-seed"]]},{"id":"kelpsy","name":"Kelpsy Berry","hubItemId":646,"growthHours":44,"yieldPerPlot":[7,9],"flavorPoints":{"dry":3,"sour":1},"recipes":[["very-dry-seed","plain-dry-seed","plain-sour-seed"]]},{"id":"qualot","name":"Qualot Berry","hubItemId":647,"growthHours":44,"yieldPerPlot":[7,9],"flavorPoints":{"spicy":1,"sweet":3},"recipes":[["plain-spicy-seed","very-sweet-seed","plain-sweet-seed"]]},{"id":"hondew","name":"Hondew Berry","hubItemId":648,"growthHours":44,"yieldPerPlot":[7,9],"flavorPoints":{"dry":1,"bitter":3},"recipes":[["plain-dry-seed","very-bitter-seed","plain-bitter-seed"]]},{"id":"grepa","name":"Grepa Berry","hubItemId":649,"growthHours":44,"yieldPerPlot":[7,9],"flavorPoints":{"sweet":1,"sour":3},"recipes":[["plain-sweet-seed","very-sour-seed","plain-sour-seed"]]},{"id":"tamato","name":"Tamato Berry","hubItemId":650,"growthHours":44,"yieldPerPlot":[7,9],"flavorPoints":{"spicy":3,"dry":1},"recipes":[["very-spicy-seed","plain-spicy-seed","plain-dry-seed"]]},{"id":"micle","name":"Micle Berry","hubItemId":651,"growthHours":44,"yieldPerPlot":[7,10],"flavorPoints":{"dry":4,"sweet":2},"recipes":[["very-dry-seed","very-dry-seed","very-sweet-seed"]]},{"id":"custap","name":"Custap Berry","hubItemId":652,"growthHours":44,"yieldPerPlot":[7,10],"flavorPoints":{"sweet":4,"bitter":2},"recipes":[["very-sweet-seed","very-sweet-seed","very-bitter-seed"]]},{"id":"jaboca","name":"Jaboca Berry","hubItemId":653,"growthHours":44,"yieldPerPlot":[7,10],"flavorPoints":{"bitter":4,"sour":2},"recipes":[["very-bitter-seed","very-bitter-seed","very-sour-seed"]]},{"id":"rowap","name":"Rowap Berry","hubItemId":654,"growthHours":44,"yieldPerPlot":[7,10],"flavorPoints":{"spicy":2,"sour":4},"recipes":[["very-spicy-seed","very-sour-seed","very-sour-seed"]],"review":"Rowap"},{"id":"lum","name":"Lum Berry","hubItemId":655,"growthHours":44,"yieldPerPlot":[7,10],"flavorPoints":{"spicy":2,"dry":2,"sweet":2},"recipes":[["very-spicy-seed","very-dry-seed","very-sweet-seed"]]},{"id":"sitrus","name":"Sitrus Berry","hubItemId":656,"growthHours":44,"yieldPerPlot":[7,10],"flavorPoints":{"sweet":2,"bitter":2,"sour":2},"recipes":[["very-sweet-seed","very-bitter-seed","very-sour-seed"]]},{"id":"liechi","name":"Liechi Berry","hubItemId":657,"growthHours":67,"yieldPerPlot":[10,13],"flavorPoints":{"spicy":2,"dry":1,"sweet":2},"recipes":[["very-spicy-seed","plain-dry-seed","very-sweet-seed"]]},{"id":"ganlon","name":"Ganlon Berry","hubItemId":658,"growthHours":67,"yieldPerPlot":[10,13],"flavorPoints":{"dry":2,"sweet":1,"bitter":2},"recipes":[["very-dry-seed","plain-sweet-seed","very-bitter-seed"]]},{"id":"salac","name":"Salac Berry","hubItemId":659,"growthHours":67,"yieldPerPlot":[10,13],"flavorPoints":{"sweet":2,"bitter":1,"sour":2},"recipes":[["very-sweet-seed","plain-bitter-seed","very-sour-seed"]]},{"id":"petaya","name":"Petaya Berry","hubItemId":660,"growthHours":67,"yieldPerPlot":[10,13],"flavorPoints":{"spicy":2,"bitter":2,"sour":1},"recipes":[["very-spicy-seed","very-bitter-seed","plain-sour-seed"]]},{"id":"apicot","name":"Apicot Berry","hubItemId":661,"growthHours":67,"yieldPerPlot":[10,13],"flavorPoints":{"spicy":1,"dry":2,"sour":2},"recipes":[["plain-spicy-seed","very-dry-seed","very-sour-seed"]]},{"id":"starf","name":"Starf Berry","hubItemId":662,"growthHours":67,"yieldPerPlot":[11,13],"flavorPoints":{"dry":2,"sweet":2,"bitter":2},"recipes":[["very-dry-seed","very-sweet-seed","very-bitter-seed"]]},{"id":"lansat","name":"Lansat Berry","hubItemId":663,"growthHours":67,"yieldPerPlot":[11,13],"flavorPoints":{"spicy":2,"sweet":2,"sour":2},"recipes":[["very-spicy-seed","very-sweet-seed","very-sour-seed"]]}]},{"cheri":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJ1BMVEX///8pawjW93ul5nN7vUoxMTGEQjHOWkLvY1L/nIz/3r3ea1K9SjG4vlwkAAAAAXRSTlMAQObYZgAAAL1JREFUGNNjYKACYBQUReELKZkEIEsrGxu7IkubhAYhKxByBSpB5YMxTj5QM5gvADPfUVTIVYCBURWmwNhFyNVQAKaHLTRUUDnE2TQYakd4R6OSSWiIswqEz9o5sxHoPtYQKD991soOYUcGuHGRq1Z2NAI9yGgK48/o2H6UAW585MyOjvKjjIpBUOMjOjq6y4+yGsO8lL6ju7zmGEOoMZTPWl5efgbIDoGaxxBz5sxRkLhLANy9CSA6lApRAwDkky6ojWSXKAAAAABJRU5ErkJggg==","chesto":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTHOlP+Uc+Z7Wkrv1ms6QntjWq2EWs7FtWutrWsxIshiAAAAAXRSTlMAQObYZgAAAJhJREFUeNq90CEOwzAMBdD1BonU9gAOGI+lpXRgZLygZUskB08DPkJvMFBWKRrIKRfSJD3A9tnTlyzbp/9FHiWVKGokXlAUOg2GRGavQSFn9wYAixsHWuHAz902tWiyWwvn2p1V6HEp9qkl5sfuN9FrIMqeY3CGy/x5nPxS+TauH+ayXzfFQETZ7RruMW7VtYlXcfiGTPxBvvETKCH75nO8AAAAAElFTkSuQmCC","pecha":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTH/xZz/5pzvlHP/tXNjzlKtWkIxc0JavUI+qcfLAAAAAXRSTlMAQObYZgAAAIpJREFUGNNjYKANYBQUROYKChkrCSBxlZSNjRQRipWUlIyVEHygYhCAaWAEKlY2QucrGzlC+SJKIPXIfDBQdYFqEAkC80PgfFeINJTPmO7iAubC+IkuJS5gAFUvJgjhw8yXyBQE8wsRfgUJCCI8KCnRKCg4QwApNDpmzpwpgBwgnTNRAogBNbyoBgAOZRwUFboypQAAAABJRU5ErkJggg==","aspear":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTH35lL//2uEc0LOtUqtxbW13s7m1lqElIRsW6RjAAAAAXRSTlMAQObYZgAAAKdJREFUeNq10EEKwjAQBdDmBk1RwaU/OLhuhK4VPEChA2ZpFjmBxb1Q6AWyyG2NMG31AP279/mbmWKlaF3+EdffQht7q9qZyjRPrsI8qMzr3C1WsE2vQY/FOcBBvAvG2josJm9rgj+WMg+gQN4Pk4FAuWTxG/AEnKL4DpAHBhZzHmQmcbGP4zgyp262y4o8HaQynIt8KSTbGF3itpysNomFUujvv9bIB6mfKBdDaRC5AAAAAElFTkSuQmCC","rawst":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTFa1lJCnEIxa0KElK1jWnuU1taU5uaMtdYOPb1dAAAAAXRSTlMAQObYZgAAAKZJREFUeNq1z8ENgzAMBdBkAzsRba8NE6BkASoW4GDUK0IMwKFyJ2joAIiOWyolIR2Af3v298HikCD+05T5QBrTlAjJqmyMuV2za7W5hlgHqYxrbBxIUQwOtXVVPDgPBaF1Nhbuw8VPmZ+v2fe2tlXye9uDTv7MrF3yiWfPGlsZXDA/JqReQvDKzAu1UgSPKy8dAUTTL+3+L3VEPeweiTAwPIzioHwB8xskJcOD4QAAAAAASUVORK5CYII=","persim":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTFz3lJKrUIxY0L/zpz/76Vja0LmnHP/vYS9c1IBcm6GAAAAAXRSTlMAQObYZgAAAJ9JREFUeNq1kDEOwjAMRckNMFI7MLa9AA0Sc4ErmDbs8Y7aqqwMICsHQVFPSRac9AD19qz/v+y/WWcULHlXbJdcNpBulD5eDqm9P1cNCGftUBdXyVA32+qqLoWJ7NTr059zIsJpEH+Ogc0rxnUfwo7lgP2XrHEJhzwfWb3J3tmJXyEGtRfO0LBnL/LRsGMHImfmmSE+9+T5kfYDELpYaX6i4CjO73RvXAAAAABJRU5ErkJggg==","oran":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTFSUoTm7/9ra71Spfda1v+cpb29xf9Se87riGYFAAAAAXRSTlMAQObYZgAAAJRJREFUeNq9z0EKwkAMBdDODTLFXmCooEvpCSzBvWX+QLdCcwBX3aoL3Sr2vo4yYewF+ncvnxBSLBVLM5bN7k/Gnm8NZVbddXPProKMzl2UxoucxseW1EFkcG56Jq+ChAHAUddxEGDtQalHCmkPeAB97jvEvJPNhB9rNb+Annlf6EH+JtvUzC23lJ8v48DOHraRC+QDsO0jsl0rIfMAAAAASUVORK5CYII=","razz":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTH/rSneWjGE70IpWjpCrUL3jCn/5kKcQinlJ+niAAAAAXRSTlMAQObYZgAAAK1JREFUeNq10L0KgzAQB/DmDeIHtF0jRdd4SLjdPkGr0LFDfAAzhKx2cZVMvm0tXGxewCPLj/zv4O50WCU8AktY+46YFvm9S3ZfPpDr4clDazXJoe9aMitE2ehuH5DOyjR60Hy3qedePyT5LMw4317KUCCzZhRuDWY11MriCkCeXFWgt576mXCidGBxISvc4gAY5l+9h98LZgAr4AI8Nsj/ehlucR5fg37jYx1TX+DNKNYtoevGAAAAAElFTkSuQmCC","bluk":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTF7zkK1c+9zUr06QnuEWs7mlP9CnEJCc0I6QmPlW7c1AAAAAXRSTlMAQObYZgAAALNJREFUeNq10bEKwjAQgGHzBona0tVunS/iLLlD6BbIdXATaQbXDp27de3oKPigFuzVumu2j8AfLrf621H62+vd4s5os3QCdcy6mSaF2vdGqFqKWdGlEty0e58XQ7xM3gL5vO8+RuKsHyovdQzo72ld6XfO8akhvkZxaw+N5bgwgOXq9pieB3KAfH4epU8BKZQO9dRnRnYlihUSM2IgscUwKvEyTxgD7I2e5zUJiuSDfrSFF4sNKQdMbHgwAAAAAElFTkSuQmCC","nanab":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTH/74TWxVr/tYR7WkKlnEr/3oTOa2vvlGuOaPAeAAAAAXRSTlMAQObYZgAAAKVJREFUeNqt0EEKwjAQBdDmBglW7dYE3DdCTjBqu68HaCs9gZB1oKXxBh7XRDJJ61aHbB78zzDJ/jZsTcLZlzld5+VhKZZtJE3kginVxnInZF/u0CQfOn5sCQ3caxgULzGda/2ATiiKvnqrE8bPswtc7j260eACEA3V7G1CvZgazzq6AajcQ29HsCOAxXXE3hzr5OlDk457wsuaxW8UNhAbjCF/nTemHSjobXDwbwAAAABJRU5ErkJggg==","wepear":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAFVBMVEX///8xMTG192NKY0qU3kpapUpzxUonfR5QAAAAAXRSTlMAQObYZgAAAIhJREFUeNqtz8ENwjAMQNFkA1tVGMBKB0CFARqZ3qvW3EGQ/UegbhUHhNRT/+3ZF9sdGP7SE+zYY9N/M/BlrMRTameoJE5RHsZEzHEo9jNRZM7F4anOeSxO2x42emEiXjIr/n0zv1b3rviuHOzcIML8FnMja2C+Kidz6HRwrr9LJxOCs3DJHdMHLE4g7c0K7PkAAAAASUVORK5CYII=","pinap":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJFBMVEX///8xMTFSvVpKa0J73lqUjFr35krOtVK9tWP/95TezlJra0INnLHDAAAAAXRSTlMAQObYZgAAAMJJREFUeNqt0D0OgkAQBWD3BqyJaIucQJYbrBcgZiHUhhHtKDZTUEP0AoQ5gbZUXs9NnPWn1um+vJlXzOxfIwL55flmLb+cxHHw3pZaqbdFuNdpoiLPFXTxVqkNOyypUjrVkuNjTsPOLURsunXUJSrjvgXRWIIxzexlukB9wmcuDueSeoCDN1BHFcDVuz+OgzsvLDuHGlzccp8wufMJ24n7lwbyKyIG3hatMWi9hUU394zpFgrn6eMbC4MNk98jmb/OA7XOOPTpObScAAAAAElFTkSuQmCC","leppa":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJFBMVEX///8xMTFa1lJCnEIxc0L/lDHv5mPmczHOSjG1pWP/3jGcUjpF8pr2AAAAAXRSTlMAQObYZgAAAI1JREFUeNq10LENwkAMhWHfBnZIkFLGsADxBCcmSGGxwSkMgERLdxKbZMpccUQv1PB3X2Nbpj8miCByQTZq6LaQwY0pMpw0EnoceGfjIAyOZcGwSUI82Khc2XkbTfUzslums8lV64HBl8mERIir3Qu2ju63/AI//LlzLoH7Oc8Zb0tpfoOpT/fvV9GvWgHfeBfWGGegYQAAAABJRU5ErkJggg==","figy":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTHW5nuMlEr374ycezrvlDG9a0L//9bm1pTOvXsmgmY7AAAAAXRSTlMAQObYZgAAAJ5JREFUeNqt0D0KwkAQBeDdG+xIBEmnnkCv4JJgmcYThCnSCSEPtg6yZ0iXQhbmlGKR/enzuo/Hm2LUftGm9OFc1veLKfy4Fq6WW1HPYnKePl8TQVR5XjfSsfd+Hrqtff3ZDGYz9362jURPbJveJju2bJ8unq8nZttmDjy2rWTGiCVZBwDiumQB4FaVDQLkHa1rCUCy0gRB8Q0iUnvkB90ILQ97T6WjAAAAAElFTkSuQmCC","wiki":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTGUc+Y6QntjWq3Opf9CnEJa1lJKY0KEWs7VDCU8AAAAAXRSTlMAQObYZgAAAKtJREFUeNqtkDESgkAMReUGLOABzIaC0t1Va8i3sMXZE3gHLmDjATywMGZBxpbMpHhJ5iWT3UZh8hVmdFhzEPNDpiDrl8Ke63gejrOi4Bgvr8esqK5rLuoY78OT87SMEMm7hbnviOitXBLTxKJcgTBi41rt9464axASk6OThW/zr876GzkrfFS9AJAgSPeWgMeYiTMIB2Cy6UJBwGRLA5WHqE0fYkL799At4gNPjB7UTD0ISgAAAABJRU5ErkJggg==","mago":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTH/96Xe1nOtWkL/vZz/5pzme3P/lITFrWOl0cbVAAAAAXRSTlMAQObYZgAAAI5JREFUeNq90DEOwjAMBVBygwSK2OkJkJFQ9lTiAmm5QLNXApmegBll8m1xB/LTA8DfnvxlS978JU5T0bShH52Fz31K44TCPqkHu3YsNg/txzgVP6OyMt+VNzgsHnCgCeoXfOi0zrC5Kis3zJwZ93fzZaZsC4V89qfveHtsfSayMBGJw3YRebv1e7T8k3wASmMlzC6kRh8AAAAASUVORK5CYII=","aguav":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTFz1kpSlEKM70q91lLm72tKY0prvUqRU4s4AAAAAXRSTlMAQObYZgAAAKxJREFUeNqt0LEKgzAQBmB9A2ModD5L6GpDbOdy0LmEE2crR1eF4gNIi4/dJRd1bv/tu59/ueSPUVummK2lNlZ5kReL1QFPQ7mwYhzOfdxW3OFoY6+ZEW9jv9SAiNciC65bMB0CBOsaDAOYY/COgBmMeYibD7fAxot9xa3htzj1xDM/3T2J9pY8iRNNk6OJSrFy1tGFMvF+tOSdj9bzq7G2XP1GaVuGWk7C3/IFb8MlUI5UPPUAAAAASUVORK5CYII=","iapapa":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTFzezH/73vvzpTvlDHOc0KtczHWtXvVSlWUAAAAAXRSTlMAQObYZgAAAK5JREFUeNqt0EEOgjAQBVB6A0qka8OicavTBVuhMexJDwDGHy7gARTSzLHFpK241tm9/zOZZLL/TS7yLcVx9+WiMVvLU9ucI4SUCx3oEbuSGNe62of23tMFRHXYL52jeiGi5J4sJ4ubc5W1M3XBcBVZ23YcPcxkrOXkoiUD5incV2oxjCcjefITfywUAB6Zg7O3vWYfLVZDe+TRGhiA5ExiVGu0+YbUGEIdk8Df5gXjCDEoQScUlwAAAABJRU5ErkJggg==","cornn":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJ1BMVEX///8xMTGclGOcc1J71lJjtVLmpea9jNZjUoRSQmt7a6UxlFIxY1Kra+pqAAAAAXRSTlMAQObYZgAAAMNJREFUeNq1zzsSgjAQBuBwgyw+0AmN5AR4gzA5ghewAVsbHiWNprVBsLNRobOwig21HkpGSHy0jn+13/7bLPpL4JPG5MsUAwKsbVLw4TDXteNafhxq9+kwjsR6qWqPWrEIRKrN8tUiygLcnXNWhIHIAgDlMoqKPO65Tw84q7aJn2ymbU8aF4Wf7B3c+sJHu/J4MjsbUo6rCoBPkHYKnHus803WhDdRD5FrLWdvNu5ENguGVGxbSnnG2qQGgBeRoebf8wBwvzbuPbONkgAAAABJRU5ErkJggg==","magost":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTFjzlLmhGP/vZz/5pwxnFIxY1L/pYytWkJZBvotAAAAAXRSTlMAQObYZgAAAIJJREFUGNNjYKAbEETlMSoJIHEZy8SR+IyCQorihQiuSKiYkrggXF7ENTSwvEg8ESbtEhoa6iKkWIjCF1OEqRd2cQ0NcXEURvDBwBnObwHzmw1hfAsQ18MYzjcGCjQbw/mMxhAwEY0Pd58wmGsJ5zNORlYO8jxQYCKy9wUFBQVoEugAC0EccHd4IjYAAAAASUVORK5CYII=","rabuta":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///9SUiExMTH3787FvYSUjFIxYxmM1nNCjClzvVqt74x+yxWsAAAAAXRSTlMAQObYZgAAAMJJREFUeNqtyjEOgjAUxvFHTyAU91IgOgPhAIDsgCSukoCuToTRQVJOAD0Biae0ClQOwH/7ve/BBmmAAIy/TWJSxaHSyMHYDB1pxcNh6BGQYRxG+dqCVSGpYje+s1Y+ZLp34ZwtVmzD7/gwFHS6IP8h5o5ds8lmXHdc7OVJ+5nexrrhXXsOYOrwrnsxuxGZfBybZii9KN3Nrnv+ylx3JiDGGXuqOZEWtaW6GOiX+xRktCr1hMI/W08CWGVZxFgbIdimD60sMflA/34bAAAAAElFTkSuQmCC","nomel":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAGFBMVEX///8xMTH392NjYxDm5kqlpQj///fFxSnVkHa4AAAAAXRSTlMAQObYZgAAAHxJREFUeNq1zz0KgDAMBlCLF2h6hBA6+3cCKXQWB3cH9w4l17dFSCrOZsojHyHpfiwzvAiLfdnt2vcAMyWlw7gfoFG8KM9C40/EuImnC5Eau7M6ybYaD2rj8WMKvKnrmK24MHAW92tJc2quK8xWXQlCQ3GEQjE/0N+7/+oGxGEYW/8MpzwAAAAASUVORK5CYII=","spelon":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///+EQjoxMTH/xXPOWlL3e3P/5pytWkr/va3ma2O+/hteAAAAAXRSTlMAQObYZgAAAJ5JREFUGNNjYKAGYFRA5TMZoUoLO6HwlV1dhJSQpE0iWo2TEHwh146p4QgTmZJNO5NdkGxQd400KSlCsk0ltLwE2QZ1l8iZLkJICkI8Z4YCrYSZwaToEmYSaZwCN5PJZLJLx1SEEUwl4SUdLQJI/FBjjxAkJ6h4mrm6I/GVXdxckF0gFu6CzGc0dSovd0XyUrqCkFIxEh8UGkIKDNQHAK+eHhUEZi5gAAAAAElFTkSuQmCC","pamtre":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAALVBMVEX///8xMTGc1oxza0rv3rUxczHOvZSMe721peZSSilaSoxzY6VztWOllGtCMXO3RJk2AAAAAXRSTlMAQObYZgAAALhJREFUGNNjYKAaYDQQQOU7onJFRQyQuIJCqoEI9YyCSkpnkLji5aExhxB88Y72rWdi4HzGio6O0lA4n9G8oqO9fDecLzK9vL28fPtWOH9WeXl1dfUuKJ/RbbKx+fbtu+H8NDOX2dXVu9fB+ddyZ+3evWshzPi0tFxjY6tVD2HWi6VddnGZtQ7uHNm7l9Ny58GlgfxruZeNLRG+uXv3rlnuRThf7CJQ4CLCN7kCgoKCSGEnSL04YQAA6cQ6h0ZqCX0AAAAASUVORK5CYII=","watmel":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTGc1lpzrTH/xa2174SMxUr3rZT/3s5alDrelHuQofBqAAAAAXRSTlMAQObYZgAAAM9JREFUeNqt0L8KwjAQBvD2DYwKgmMC2fWKWkcbUNdKfYNG62YHQ3wA6SpCJaOL0jylgRz+m/223/FxBxf8J4SQL9JIkE9ma4DXIKRMrikft9AdmJwo5dc9uruoKoCROWNdVHwrRC2LljdU+UrMdI1us1PGBFU6vnnzPGVz5Xz2pilQY64aBt5DlnApC228O0mUSOdj493XYmlMHduLd6jKjVKX2ALefyh12L0d9ErFrbM75xeUG9sAmBs6bIq7s6tjiL1PDf4DB9aS33/+JU+nfz4TiaPfjgAAAABJRU5ErkJggg==","durin":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTHF95xztUKl5mM6cxBKnDExWhn3zpTFrVqMaym8JU8BAAAAAXRSTlMAQObYZgAAAMxJREFUeNqtj7GOAiEURZ0/gNGdxFZX+9kH2su+bI3A2DvA1MYg2+5v2Fnsf+4mgGOvLyHh5J4beJPXDRmv9P9UP3eslrQi37eR8VjLKxmZWTV/iN/YgNeaFq7V2uPvEkqhQREx9Ciz/hUOZhNWbEESG6G52wstElNlGOA7x1PyZ1sfNgou/UfKpzxCd4loIPc7DRbtojtnZoe4QwDdlu243+NnsCLnoPkQB+dt8YX2qnOUFn/KjTNOjgs2bS/za+kLsmmTnRukSvj0/AHuHSv8x4OafgAAAABJRU5ErkJggg==","belue":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJFBMVEX///8xMTExcyFSnDGc3nNSOpyce+bOrf97WsWtnGu9tXvv5q0GXEDnAAAAAXRSTlMAQObYZgAAALlJREFUeNq10MENgjAUBmDqBC2gUW8VHADKAigLcDEuYO0E9Oyh5OkGMoAxesfELmdNaMsA+t++/u+lyQt+kwkhGGHviLE89qas2NDSGbGiWtcscz0JV7tDyvwCmnKIt7nr5wAQVpmllBz2NC2H4aOxUAkZPJOy4VwlmFobcojwMM6/EYI4A3DeArZ/i+ujNb3z+an7cX95NVoI52DZC93CKbBZ3JUGqJ1Rp9+gRtch3U0RT/NADP+SD/IeMvT2xpAdAAAAAElFTkSuQmCC","occa":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTHvczG9YyH/lGPee0L/vZR71pwxa0o6pWODVbXPAAAAAXRSTlMAQObYZgAAAH1JREFUeNrFz7ENw0AIBdDcBnd2kdofLwCXCSzY4JQJLM+QNVJm26AU4CyQUPH0v5C4/G/aeW+1PGpyNb6+wuVmY+NnxLPed+1Zn+zYDVnHOHSAw6Rqmp7cY6MlLKvHZ0MA4TQBlPfnT0xpj7ufDwt1LDVcuoDr17fN+ZN5A45CE8GhjORzAAAAAElFTkSuQmCC","passho":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTExY6XOpTrv5mspa9ZChO97rf+Ec0KC0+6lAAAAAXRSTlMAQObYZgAAAJRJREFUeNq90EEKgzAQBVC9QdIiuLZJ9zJduI35QtaBeACh4w10XdKDt4sYcwL/7jF8mJnqmkgpStYPGFGw4Q796du6LbAij5/7rkrzur07yoWGmReF0zOzQnatw8y+8BT+UbaXyaP2wTsaSCRPKijEePg1QgNDHA4Do4ORqV/dLeC+Jq/fEiz1p+uW6CPKe9M7LsgPbp4e2HYpp1wAAAAASUVORK5CYII=","wacan":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTH/9zHWzhCU94w6c0pS3ntCrWP///+3Ze6sAAAAAXRSTlMAQObYZgAAAI9JREFUeNq1z8sJwzAMBmBrAysO+O5M0IhsoHSB4vhcaNJzoY1WyNg1oZbb3vMfBB96gMxhAfx109k/nyoQDDTVMLbWAOlCe2ZE/DKzX2c13OU2LstFLTFxnB56LtLw5FQMLhBNnMq4C6GjNL8+hn7breNh92rVIe8nuRb3mYOg9inHS/3WESH4akDMRX1o3j80GeCsCM9IAAAAAElFTkSuQmCC","rindo":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTH/9zEhrTFS3mM6c0p7czHWzhC9/6XCE9nbAAAAAXRSTlMAQObYZgAAAHhJREFUGNNjYKAZEETlMioJoMgKKaLIugQVoupOEkFRz1gm7IjCL2REsUA0ENU2F2e4dhBDpMPFECZliMY3BhokGuoM55sYCwK1ByP4Ji5A5aYCcL5HiytCO4TvguAzCLu4uLo4o/ANjY0RvmEEcgSRHS8oSLNIAACbLxMqZX125QAAAABJRU5ErkJggg==","yache":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTEh3lI6rVopWjF73uYhpcUZhK1Cxd7F9/+/4xWpAAAAAXRSTlMAQObYZgAAAJxJREFUeNq10DEOwjAMBdDmBvWAutMToPYEpVdwVMYO/GRlqU9ACAfo0NsSIeKoAxPC25O//+DqX0N7mpbqvYfTdxuivu1J2cCN7XDMDYfIVsau+9jwc2WRM+X1dNms4FaV+BZ8mHMb4p0RH07PpxiSRc0B8MUpfWXr1IhgZqf9zZI8YVYLAEGdbcSn9hQvB/HdpoEFQrvnkfLHeQElty0Ruo6ZYQAAAABJRU5ErkJggg==","chople":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTGtMTHeQkL/UlL/vaX/jHu9eyHvrTr33lJJzFdpAAAAAXRSTlMAQObYZgAAAJZJREFUeNq1kLEZwiAQhZMNAim0xXMBeUzgnRv4uYHprYJtKjNBZFux4EgGyHU//4P7Hs1OY7otklsftCRwK7QysK8BS7cHo6vp8/POcMoIgwD6omWRzFQC/VWE4XFRDn+NsqH3QNaCwifKOijbT6SsufBhfk8E0fvHNH4JgGuKX0aC18rtnBI5U+vFNG3qm/hS1N/aZ34OOh8EuZYTwQAAAABJRU5ErkJggg==","kebia":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJFBMVEX///8xMTEpnCkxxTpS72MpaymErTG195yUxTqEc2NrWlLW/8VaRG+cAAAAAXRSTlMAQObYZgAAAKFJREFUeNq9z7ENwjAQBdB4A9uZIDFSavtA1IFbALECckOXApPUKYyYICwQ45oBQZbOYQH43bvvO8nFnyIEF/yLCvVRL1wh4iabKbT2tD+QJVjvR+S5NtdbGFGToeljuL9aem5cnMI5u9z2MXrEltabYZoviBWtu0d0Cuk+M+45d7DeLf7UALrIdh0AVOQ6EfL3yhpSTZGJPJtJIg2ESPxB3qYyKOUcXYuHAAAAAElFTkSuQmCC","shuca":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTGt72Pe97VjvSHexRn/72MpYymljCH///9SjCFJwExPAAAAAXRSTlMAQObYZgAAAI1JREFUGNNjYKAVEBRA4TIqG6LynVSQFTAKurg4IvGF1JcsQfAFBUuUykvgfMGw1HYnJZWFML1tmdNSS1xcYOYxps2cmRbu4gXji4L4EVUw5QxiaZnT0kIb4crb0oAgNBDulDA0fiiQm4rMByoIDW2E81tDQQDhG1EQNwLBZwRxBZE8J4HKBXpekFaxAAB3nyUl/7jt/AAAAABJRU5ErkJggg==","coba":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAGFBMVEX///8xMTExWnsxc60pzt6E9/9SpdZzve8S3wowAAAAAXRSTlMAQObYZgAAAIVJREFUeNq90NENwjAMBFCyQVImiDoBOYsFfExA3QlougGsT/pRewLw35Psk+3Lv6qUkkOpzEANThDqzT2BtsKdBq2/3Fd5WO/L6TSP7s8WFto+XM804bq/7ZnPcfLeN9OwotvSsscBYow4BUitYQiJ7D6osS0w2HJYiFbi2ON0p7/mN/UFGf8eV8l+ctcAAAAASUVORK5CYII=","payapa":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJFBMVEX///8xMTG172tzrSFKYymMKXPFKZz3Qt5jY2P/hOb/re97OmspJ+zHAAAAAXRSTlMAQObYZgAAAJtJREFUeNqtj70NwjAQheMNbJDTUHkEwBOwAUUQbYq8K9L7RMkUiBVoYUAuwhc7tPC6T34/5+ZfMnbJq/DF0dmFPx5qx3Xz2lVsOoyx8ntiPLdWX13LnMZ9yOgBEl6H2cxg9Pkkc+I7J+Coabo8bgyctfvDg7a3JH6GawqLYGeGYCrsQVzi0o9JvaLsA3ldA1C73j/kNf2f4s96A4t2LD7tJAliAAAAAElFTkSuQmCC","tanga":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTExjDE6rTpKe0L37zrFtSk6UjFCzkKM74ytpSFA07ywAAAAAXRSTlMAQObYZgAAALFJREFUeNq10bEKwjAQBuDkDXoVO3TzOvQBLpCuUsHZIRXcXBScbAr2AbLkEdqxg/qaptAL+AC96b7jPzgSsV5BElsJIMCcIlNSYEzDgcDD0VyzxbJQtXevJJrqahx0dKrIj4OD2+KNJu+920+83s2mnk0dVd6RfS7WBc1lEzbOVMgu+xDAsuTz8sYiot3x+dnljthjy96+z4ExLmTzDYSJLSANzD/w9x4ye/AGD1f4hB/R8iZCUmTs4gAAAABJRU5ErkJggg==","charti":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAFVBMVEX///8xMTGtnDHWvQjOrSH/7yn//714WiYlAAAAAXRSTlMAQObYZgAAAHpJREFUeNrFz9ENwzAIBNB4g9hRB4jJAuXUCVovEPmyQbz/CHE/Cp6g4e8hccB0V8UYZ1eIeYM7pI18uxPbh9UccLSz7OaUSzure2EtVP05CFmJ1cbzq6cPRm+IOxECxRDXpTqs+/pp1z12gejshiBH47RAVqO9/p+6AO+1FTFqcFZlAAAAAElFTkSuQmCC","kasib":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTHmQr3/a861MZT//72tezH/peZrOmPnmMGZAAAAAXRSTlMAQObYZgAAAKtJREFUeNqtkD0OwjAMRtMbJOFHXXE9ZLaROrf1kLVHYIALdGCPItRjEwkTygzeXt7n2LL5YzX2mw/zRzlnmutc0fPZHW817/uF5HGpuruTcNhoxo7BVr3A1FNlz4TlAxyUdwTTnQFPGgeM3UIwKntc175oUG5XSUyQYNC8xDIsAFj1EgsmQOX9kCjk8R03zvqQ80vrS5asWlviuNGmyRGc2bC0uouy01P+Xk+VVh77qjEV1wAAAABJRU5ErkJggg==","haban":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTHvQkL/e3v/nJzWISGlKSljMTFSMUprOmP++lWeAAAAAXRSTlMAQObYZgAAAKRJREFUeNq1kEEKwjAQRc0NJhG7zxSj646Ie3MBCyndGugFLOIBRCQ3aG5rKk4C7vtX83gfZpjVchESypjmtQVGRaQlStaK7Jm0zu36YC01wLypZ99cch0pBTXXW48JcQs/NrNNYR7pROSLp3140q3wI8Tp6NAxDzHGt3Md8P7w5by/6mN8De7KLLCf2ruDcp/xaJJm1lWHO8gsQUil/56V9BL5AIsAIT1/K5hJAAAAAElFTkSuQmCC","colbur":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAElBMVEX///8xMTH/vff3a+bFKbX/lO+OXoeZAAAAAXRSTlMAQObYZgAAAItJREFUeNq1ztsNgzAMBdBkAzuFAQplAOTLAE3iAarU+69SpEISBuD+Hfnp7gk7R70D+fXidchMzSMkTZ0HTVtp9hoheFc/NBbkdDQwZy3S6uFlm5mAzmlTMTS7AYssST91HSbEpOcD/os5ITMfDpYhUq/7RfJepmpmw39ZPbiOz94z+Yt3cG9yd+UHXlMWUtaJJDAAAAAASUVORK5CYII=","babiri":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTFrrTGl5krO95xaezpCUilKaymlhDHv1nsQF4vaAAAAAXRSTlMAQObYZgAAAJ1JREFUeNq90LEKAjEMBuC7N0gFwdWc4nyk0FkacJajtyvc7bZD8BEc3Xxc69DUewDN1C+0f5s2/6jWLL2yxkAL1TtP/eZZ3Z1E7g8oxwUTk3sVr0kSe7o1aofM6nYaHFr2CdQUO2b1GCii/TYeEClp/jxHQWHQwHAlifZYjNk5oi/eh3yFw60+aJzC4AzU+XPj/FnVHRdY/lDmL+oN6N8h799Yue0AAAAASUVORK5CYII=","chilan":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTGl5krWrUL/77WtjELv1ntaezprrTGSntoWAAAAAXRSTlMAQObYZgAAAItJREFUeNq1zTsOwjAQBNDkBhs+Ci1HiFb2DUhvmT1B8PSpqOk4Nh7ExuIAme55ZuVuv/Ty78O1VYPQG8+YpLu83EcAqX+vXscZZuNT3A+Y6rhu87moahL3CVn54PM7HRHkZ3AOLG6ex+rkzqxRpuZYHZpZL9nvb99rC81k+79EhEpxm1kmPQND7pAPaOclqfzT0BAAAAAASUVORK5CYII=","enigma":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///9KSkoxMTH39+bm3sXOvaWEhIS1tbW1pYxvC87eAAAAAXRSTlMAQObYZgAAAKFJREFUeNq1zzsOgzAMBuCmJ6iR0hmF0gvYOQCCZOdVdaUipSeAnYljNwxxuADevvyOZV9OKqHUkdes6tODMyqpOcT4GtHGBqmXEYsPO9eLwzrh4VM/tzTALXyfZocGIA3+OqRC1sF3hz7uTPCzJTNI8w7OSwsggRd6+Nn+YeVt7U5uF93gtSlu19BvK1No+m0qjcdRl/gwumr2MFbieVb9AaxWHN5Ml5QhAAAAAElFTkSuQmCC","pomeg":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTFatVL/lDH/3lLOSjHmczExY1KEOjG/SWI1AAAAAXRSTlMAQObYZgAAAIVJREFUeNq10EEKAjEMBdDmBs1IYbae4Y/1APYCRTLMVsTZ6w1czL0thUmIa/27Rz4hJPwxFD0H7+Hopvx6mpgTztE4lbxCTSjlku/qA6YCrOYmIO+mazeqGt7zl6XzpE698FBvMjfKvj/JJi1qYlkaq50vvEiN6pFvwsZA4ztF/zkOv8kHGb8cAas3L7oAAAAASUVORK5CYII=","kelpsy":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAGFBMVEX///8xMTFzY+aM1v9aUmNjUpxzrf/FxXuWhs/6AAAAAXRSTlMAQObYZgAAAJRJREFUeNqt0DEOwjAMBdDmBjFVxdygcoEvMUNEwgxK2Cmtd6RKXJ8w4JgZ/vYs2fpy88eQhiFyVnmFMCgbICTtO1K0ld2VmW/iDtgqG+A9OIs3YJ57K9sXZh73H7aAK7b1GDCx1GkxRew8SdXJJ+ZDLRNccV/thxy1c85xtGI65uRIaJZnoELJenk0Oif6tpFP/p4XaqwdqNOggAwAAAAASUVORK5CYII=","qualot":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTHe1nPv93u9tWP/1oT/94ScjErvnHP3vXs9rGHoAAAAAXRSTlMAQObYZgAAAJlJREFUeNq90DEOwjAMBdDmBkmgYsatlL3mApQglR0jZqRmbxdYmcgBGDgurhQ3vQD87fnLHlz8KcrowmQai3uDeiYB4ghidQkVImylLkO4ITbDXLNTL+6hAdkv2UQ+m0JPdK7r5DVNufoueXWc/IlR7D07xme6vznsuM5W1endxYVH3z7YWuxaYL/Ehb07tlk8wzqhTJi/yBd31Cj/vW4/8gAAAABJRU5ErkJggg==","hondew":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTHF/0pzxUr/70pSnEqU3kpKY0rOxUqMFHUUAAAAAXRSTlMAQObYZgAAAKNJREFUeNq10MEKwjAMBuD1DSwong1M7xt9gwa8Ope6B7DZeUiNLzC2x1bQdvYs5vaRn8Cf4l+jcypY5a52WVpLpb+I3N9qncIWQfq6jic2toEgYj5WjgAO936IceSygb2P8TVyi0Am2XmLpaV0jr11PlmdvSP2x+TxisyGTkV0i2y6MVm6iWgeU8GthJdl8RxIZFi6z+HyXse64THp/B2Rv84TtKwoNGxjoJIAAAAASUVORK5CYII=","grepa":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTFapSGM1iHvxUr/5jrevUr//3OcjEoxY1KqCddwAAAAAXRSTlMAQObYZgAAAIlJREFUGNNjYKAdEETlMhoimIKCggxCAnCuaGhohKCyIUxANLS8vNlSURiqgTE0HMg3EmSEyouA+JVKmgjlQH75zClQPmNqKFB/aWhoIoIPBmj8EBi/BcIPg/IZxFzB0mlwfporiAvnS6RBAMx+RnR+G5ibCPeeSxuyNDBgBCXSMlBCBxggtIkDAOsQK/o2BpB3AAAAAElFTkSuQmCC","tamato":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTH/lDGEOjExY1Jz3lIxpVLOSjHmczH/1jFHMYBAAAAAAXRSTlMAQObYZgAAAKtJREFUeNq10DEOgzAMBdDmBnFUoLMzQEfSoSfoAZDgAEi0e8jgHQaYWSpuW1rZQOeqf3vKl6348KdopXcCVcSwUdlj8Yj05jQqm/vO7eJqNRiMmlspVv48xVDVHsTz00NtXMYNM89oE3S9+DwhpmhzHnDCT1LPTjpqFw+rAxJiFqQPAS0O5LzYYSAKndXcN/118TiyFdA7OWz/T4g8v3LlItNlqf823+/XvAB0wiSyuj3HSgAAAABJRU5ErkJggg==","micle":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAElBMVEX///8xMTFKe0I6rTpCzkKM74wWxZvaAAAAAXRSTlMAQObYZgAAAGdJREFUeNq90NENwCAIBNC6gdoJjC6gdAPPDcr+qzQ0KeACvb+X0xA4/kpKaWOlER0bMIsyNPCNrs5gsdWLGbNbvRjOJyRU9LlwUvx8CW1+JiHZd3pTdo+o1trst8lCt22oSrvFT3kA0NcWpZyylbgAAAAASUVORK5CYII=","custap":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTH31mulhDHFQkLvUkLWezH3rXP/xaX/e3P/3s47F1G6AAAAAXRSTlMAQObYZgAAAKVJREFUeNq10NENAiEMBmDYAHKnA7ABuQkuQVzAhvBogriATUdQBzA5bgLdUmKA4ADXt6/906Rlm5WU/1RKdORKTbrLykFL3YhAs+CTKNljNsxsKB7hme7uJniJ7/z6XnKgkB/8+kkI5+qLX1JCF0XxFR7pRWTbeiIAwuaIBI6MqQ7gkGxoc2PRnWys+9kYTTTWNu+DCbkjqvnPsvtFnha2+9k29QWXxCrj49GvbgAAAABJRU5ErkJggg==","jaboca":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTH372t7ezHOvSn//9alhDFjYymlnDHzzYdhAAAAAXRSTlMAQObYZgAAAJ9JREFUeNq1kDEOwjAMRckNEoQqZjdcIEmlrJAvtXOkHIClzAWGrhWV6LHJkKjpwlZvT/5+ln3Yr8QWGfG/XPUFM8H6e9E8UvUYCrWi9in5qnJOk7xmPl1k41XB0I13mHJcu1DjuwxZHkyA1Ro82YIBXuTmxDc5dloRbOK5dR9fA3n+/IYhaTqe/ZGBMa7LAVh0gq/XLdMybV7FY3eX+gE2aB3XWPUxWQAAAABJRU5ErkJggg==","rowap":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTHe1oS1nEIprbU63uacezHOnDoQlJwpWmMxc3vmNcqMAAAAAXRSTlMAQObYZgAAAMtJREFUeNq1zrEOAUEQBuDbN9gVEXRWI8rTaCVzydl6J6EUCd5AjSNDKUeWTje5pyTMegExze6Xf2Z2kz+U0u/DmOiOet3Veq3FaR1BN5bRSa2b+VFj9u0/pHvvFjFNmle79+PKRNenAYEhj+tKRO/Qw0biAJAzThYj8Z2ouuBhsNKfdcfqditxx0PxHdCVsCt64kAZMmytuB2OnLkit9KvwrlfOAKS95LW3DIw0UOs0pSLB590tD0zafP9f61F9A6ljGrH2ThhJP65nh09OKOt+LFkAAAAAElFTkSuQmCC","lum":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAFVBMVEX///8xMTFSpUqU3kql/0pKY0pzxUoKzJbwAAAAAXRSTlMAQObYZgAAAH1JREFUeNrFz9ENgzAMBFDYIKZiAB9igRxlAbIAQTAA7L9DTaXETNBa+Xmxz5Kb/5RIkCcJTaGyJRjpfsUpEeLtISVSq629cF9LoIvTwvcwV2fSItTijbQR92Emz+p8cZuBtezPgD0E9wi3Bb7Wwqa/rY97+j3f9A8R4y/qAyy9FO3FeN8jAAAAAElFTkSuQmCC","sitrus":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTFr1lpShEr/72vmtUKMczrWtUrv1lqtczGIbhkpAAAAAXRSTlMAQObYZgAAAJNJREFUeNq1zrENwjAUBFB7AzuBUCMmACaIdJYzgD0ATVIjIU70kVKnQtmW3+Q7DJD71dOdZJvdYt0/6+uWvrpd3IZo63uxRUZ1LmzErVc3EZK30zVeSKA6JACd+iCOiLo/AgGxHx5rD+QETE/dI8txLr0sOq69HSGZiocxCL/6/xPJhfKeDvhZ6I2aPYUlXmJ2yQ/3HCWdbKPR7QAAAABJRU5ErkJggg==","liechi":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAHlBMVEX///8xMTHWzpT378X///elnIStUhD/rUrWczH/5qUsLaAFAAAAAXRSTlMAQObYZgAAAK9JREFUeNq90D0SgjAQBWC5Afg31ET3AFmgFzI5QNAcQDDBksKQlsbhBDreVgsSuYBu9yUvmTe7+MsEURTNuSSsnB2sK8YbFvprrE7a7A7Oq/zG+EUULrDRzbGke+hcXDFeI8phcpal3CBCGzrXhSL02k2ucpNSkWj7NSIoOU5WqGuE1939Z4g+Izyta7wlIBLoR99HUDhL6x1IBY82/jz3hVVvh9A7iMfYp/1+fjJvij0oKgfPQ4gAAAAASUVORK5CYII=","ganlon":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTGclM7Fvffe1oSllFpKQnPW1q1za6XBhbqFAAAAAXRSTlMAQObYZgAAAKpJREFUeNq1kDEOgkAQReUG7GIMrYPFtuw01mhBbRwOgGHDAYjYAnGdY4txF/YC/O79/yf5md02EkLEIQJiHhgSNUC+xjUoHhJfiLKnqVHLwTP2NCFMnmWGLwT1ODreX3T5YxX/6/dOlRp4YezHa802WfhTvCvT3M6OtS2AiCoOGMBS6wYdzImYuRF+bzoSGW7meDGAWl45Sg2Zee5qsCUXuwt2sS/M/9pCX+jQJ/dcXJGyAAAAAElFTkSuQmCC","salac":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAG1BMVEX///8xMTExcyml1oTW97V7vXNKjErO3mvm93sibU4JAAAAAXRSTlMAQObYZgAAAK1JREFUeNqtz7ETgiAYBXBpaAY63cFkN8Ldk9wVP3e9pNamWvvP80rgcvZtP7438KItgtDqAa/u5b/T2YyE0qHD9HUfgjV52uHtvVel1bW/E2Jq3RUP55izq66CKUDamZszAoBWygQ7GwUw9dAQtPgCkhM4V9j1WxDMGEW+PiqwcxLZLL9TprB2xG4Am0yd9bz1ay0XWZHl3iPnQoS5OypMTqMQRuKTx6+Co43yASF+ISFfZc/JAAAAAElFTkSuQmCC","petaya":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJFBMVEX///8xMTGMSjHWvZSljGNjMRDFe1L3pXv/1sXF74yEvWtrpVIqxpeOAAAAAXRSTlMAQObYZgAAAMRJREFUeNq1z7EOgjAQBmBq4t4KwTjSirpTElYIFUcF0VmG4ioOdRdjn8HZzcnZl9PhBN31tu/+f7gz/jUIkS/3sgh/pnzJWmPTjChvjByTMT92YEE6wqJHEXlgyxTcLUXGwTYTNV9XNAajmV/UKROhAQ5Oo4r5YgMea00DTxQU+n2t9bFOJ17rvdptz+++fVBK2VJi8KpMlKpo8193cH0VvOZ+dLknSk7jEDy49aayyHPcxAvpDl8p+IGNBSFk/jYxfjdPAFQqqve9uEUAAAAASUVORK5CYII=","apicot":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAKlBMVEX///8xMTHv73vOzmNrhL06SoSUrebF1u97Yxm93muMtUpahCFznDFSa6XuEOpEAAAAAXRSTlMAQObYZgAAAI1JREFUGNNjYKAHYBQUQOELKRuiCIiGBmkIIilPK0817kSoECsvSwnuXAiXFgfyI1ZOhPPTy9OA/FkwDSJpQL7rzjUIflpKiusuBN/Nzc0FmZ+SkuLiehrOZ3QBAtfTZ1D4vtFwPoOIi6/vXSQ+o+yVK3evHkTywN27d69uRPKg4N27gSg+FhQUpEvIAwCEYy0r5KezOgAAAABJRU5ErkJggg==","starf":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJFBMVEX///8xMTGl5mt7vUK975xSlDrvWkLW/8VCayljlNberTrv3kL7Kd4tAAAAAXRSTlMAQObYZgAAAJ9JREFUGNNjYKAdEETlMhqi8oVQ+IyCyqoCSDwhJSQ+o5CSi4sRgg/iOqvD+YxGQK55uSmML2qk4mJUXh4M44sFuTiXlxch+KFA1eWqxlA+h1hqsDpQGqZfuC1j92alUGOo+xhnzujevTQ02DgQql1iVuuK1mBjY7j13YsjgFy49Ry7hZRbjeHKGRh3CSq3hgYifLOQQUJQEMmzArSLAwD5OCI8hjlSBwAAAABJRU5ErkJggg==","lansat":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAIVBMVEX///8xMTGl5r2MzqWEOiH3xa33vaXejGsxc0pjpXvFa0o0DOPRAAAAAXRSTlMAQObYZgAAAK5JREFUGNNjYKAGYETjCwmg8oXR+Ypo+ieJsDgKwhU5Skgat4alQ/ksgmGVE5VnpFdB+Yyh6UubjC3bF8KUi5WHNltaTodrF68KbZ48c8YSuHFLQzNnzpwBV+++LCwDmS9WlpbWORNhnvjy9LSMjnI4X2R5WVlZefkqB5hrq8rT08urVsEsZCxfVQ6UroJpcC9fCJQVWQXjiy8RFC8vZHAUhPIFHYBa0EJEkIE2AADqgjLNs9ZTfgAAAABJRU5ErkJggg=="},window,root);
  }
 // Egg Moves. O painel só cria o índice e carrega os ícones ao abrir pela primeira vez.
+function mountRaids(host,exit){
+ const root=host.attachShadow({mode:'open'});
+ root.appendChild(by('pg-raids-template').content.cloneNode(true));
+ const get=k=>root.getElementById(k),main=root.querySelector('main');
+ const mons=JSON.parse(by('pg-raids-data').textContent);
+ const palette={'Todos':'#70f6cd','Fogo':'#ff8850','Água':'#58bfff','Planta':'#61e394','Inseto':'#b4d64a','Voador':'#abbafe','Dragão':'#a88bff','Gelo':'#7af2ff','Lutador':'#fb6559','Fantasma':'#b993f3','Veneno':'#d787f8','Psíquico':'#fa89b4','Elétrico':'#ffe25e','Normal':'#d5d9df','Pedra':'#dbb585','Aço':'#97b9cd','Terra':'#eea260','Sombrio':'#b49fa4'};
+ const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const types=Object.keys(palette),cards=get('cards'),filters=get('filters');
+ const selected=new Map();
+ let filter='Todos',list=[],page=0,per=1,expanded=true,width=0,height=0;
+ if(mons.length){
+   const sheet=by('pg-eggs-template').content.querySelector('style').textContent.match(/--icons:(url\([^)]+\))/);
+   if(sheet)main.style.setProperty('--raid-atlas',sheet[1]);
+ }
+ get('empty').prepend(by('pg-raids').querySelector('svg').cloneNode(true));
+ filters.innerHTML=types.map(t=>'<button type="button" data-type="'+t+'" style="--t:'+palette[t]+'">'+t+'</button>').join('');
+ function card(m,n){
+   const k=selected.get(m.name)||0,b=m.builds[k];
+   const modes=m.builds.map((v,j)=>{
+     const cls=v.role==='Físico'?'physical':'special';
+     const roles=m.builds.slice(0,j+1).filter(x=>x.role===v.role).length;
+     const title=esc(v.role)+(roles>1?' '+roles:'');
+     if(m.builds.length===1)return '<span class="'+cls+'">'+title+'</span>';
+     return '<button type="button" class="'+cls+'" data-pick="'+j+'" data-n="'+n+'" aria-label="'+esc(m.name)+' · '+title+'" aria-pressed="'+(j===k)+'">'+title+'</button>';
+   }).join('');
+   const row=a=>'<div>'+a.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>';
+   const types=m.types.map(t=>'<span style="--t:'+palette[t]+'">'+esc(t)+'</span>').join('');
+   const fact=(label,value)=>'<div class="rows"><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>';
+   return '<article aria-label="'+esc(m.name)+'"><div class="heading"><div class="sprite" aria-hidden="true"><span style="background-position:-'+(m.id%12)*40+'px -'+Math.floor(m.id/12)*30+'px"></span></div>'+
+    '<div><h2>'+esc(m.name)+'</h2><div class="types">'+types+'</div></div></div>'+
+    '<div class="modes">'+modes+'</div>'+
+    '<div class="bar"><span>Natureza</span><b>'+esc(b.nature)+'</b><span>Nv. '+esc(b.level)+'</span></div>'+
+    '<dl>'+fact('Habilidade',b.ability)+fact('Item',b.item||'—')+'</dl>'+
+    '<div class="stats">'+row(['','HP','Atk','Def','SpA','SpD','Spe'])+row(['IVs',...b.ivs])+row(['EVs',...b.evs])+'</div>'+
+    '<ul class="moves" aria-label="Golpes">'+b.moves.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></article>';
+ }
+ function pageView(){
+   const pages=Math.max(1,Math.ceil(list.length/per));
+   page=(page+pages)%pages;
+   Array.from(cards.children).forEach((el,n)=>el.hidden=n<page*per||n>=(page+1)*per);
+   get('pager').hidden=pages<=1;
+   get('page').textContent=(page+1)+' / '+pages;
+   get('count').textContent=list.length+' Pokémon';
+ }
+ function layout(anchor=page*per){
+   if(host.hidden)return;
+   width=host.clientWidth;height=host.clientHeight;
+   const cols=main.clientWidth-parseFloat(getComputedStyle(main).paddingLeft)*2>=334?2:1;
+   main.style.setProperty('--cols',cols);
+   const tiles=Array.from(cards.children);
+   tiles.forEach(el=>el.hidden=false);
+   get('pager').hidden=list.length<=cols;
+   const gap=parseFloat(getComputedStyle(cards).rowGap)||0;
+   const h=Math.max(1,...tiles.map(el=>el.getBoundingClientRect().height));
+   const top=cards.getBoundingClientRect().top-host.getBoundingClientRect().top+host.scrollTop;
+   const room=height-top-parseFloat(getComputedStyle(main).paddingBottom);
+   per=cols*Math.max(1,Math.floor((room+gap)/(h+gap)));
+   page=Math.floor(anchor/per);
+   pageView();
+ }
+ function render(anchor=0){
+   list=mons.filter(m=>filter==='Todos'||m.types.includes(filter));
+   for(const el of filters.children)el.setAttribute('aria-pressed',String(el.dataset.type===filter));
+   get('filterToggle').textContent=filter;
+   get('filterToggle').setAttribute('aria-expanded',String(expanded));
+   filters.hidden=!expanded;
+   cards.innerHTML=list.map(card).join('');
+   get('empty').hidden=!!list.length;
+   get('emptyTitle').textContent=mons.length?'Nenhum Pokémon de '+filter:'Nenhum Pokémon cadastrado';
+   get('message').textContent=mons.length?'Escolha outro tipo para ver as opções.':'Os primeiros Pokémon de Raid aparecerão aqui.';
+   get('all').hidden=filter==='Todos'||!mons.length;
+   host.scrollTop=0;
+   layout(anchor);
+ }
+ function pick(t){
+   filter=t;expanded=host.clientHeight>=425;
+   render();
+   if(!expanded)get('filterToggle').focus({preventScroll:true});
+ }
+ root.addEventListener('click',ev=>{
+   const btn=ev.target.closest('button');if(!btn)return;
+   if(btn.id==='back'){exit();return}
+   if(btn.dataset.type){pick(btn.dataset.type);return}
+   if(btn.id==='all'){pick('Todos');if(expanded)filters.firstElementChild.focus({preventScroll:true});return}
+   if(btn.id==='filterToggle'){expanded=!expanded;render(page*per);return}
+   if(btn.id==='next'||btn.id==='previous'){
+     page+=btn.id==='next'?1:-1;pageView();host.scrollTop=0;return;
+   }
+   if(btn.dataset.pick!==undefined){
+     const i=Number(btn.dataset.n),k=Number(btn.dataset.pick);
+     selected.set(list[i].name,k);render(i);
+     cards.children[i].querySelector('[data-pick="'+k+'"]').focus({preventScroll:true});
+   }
+ });
+ const resize=()=>{if(!host.hidden&&(width!==host.clientWidth||height!==host.clientHeight))layout()};
+ if(window.ResizeObserver)new ResizeObserver(resize).observe(host);
+ else window.addEventListener('resize',resize);
+ return {open(){expanded=true;render(page*per);get('back').focus({preventScroll:true})}};
+}
+
 function mountEggMoves(host,exit){
 
 function engine(data) {
@@ -4670,6 +4943,9 @@ function connect(root,data){
  const berryButton=id('berries'),berriesPanel=id('berries-panel'),plantation=id('plantation');
  const alertBox=id('berries-alert'),openAlert=id('berries-open'),hideAlert=id('berries-hide');
  const mainMenu=id('main'),toGarden=id('next-menu'),toMain=id('prev-menu');
+ const raidButton=id('raids'),raidPanel=id('raids-panel');
+ let raidsUI;
+ raidButton.onclick=()=>follow(()=>{extraFromMenu=true;loc.hash='raids'},raidButton);
  const eggButton=id('eggs'),eggPanel=id('eggs-panel');
  let eggUI,gardenFromMain=false;
  eggButton.onclick=()=>follow(()=>{extraFromMenu=true;loc.hash='eggs'},eggButton);
@@ -4703,7 +4979,7 @@ function connect(root,data){
      node.setAttribute('aria-hidden',String(off));
    }
    if(!tools.hidden){
-     if(second) (old==='#berries'?berryButton:toMain).focus({preventScroll:true});
+     if(second) (old==='#raids'?raidButton:old==='#berries'?berryButton:toMain).focus({preventScroll:true});
      else if(old==='#plantation'||old==='#berries')toGarden.focus({preventScroll:true});
      if(!second)gardenFromMain=false;
    }
@@ -4721,7 +4997,8 @@ function connect(root,data){
  hoohUI=initHooh(hoohPanel,leaveExtra);
  document.addEventListener('keydown',e=>{
    if(e.key!=='Escape'||e.defaultPrevented||ivPicker?.open)return;
-   if(!eggPanel.hidden){e.preventDefault();if(!eggUI.back())leaveExtra()}
+   if(!raidPanel.hidden){e.preventDefault();leaveExtra()}
+   else if(!eggPanel.hidden){e.preventDefault();if(!eggUI.back())leaveExtra()}
    else if(!berriesPanel.hidden){if(!berriesUI.dialogOpen()){e.preventDefault();if(!berriesUI.back())leaveExtra()}}
    else if(!ivPanel.hidden){e.preventDefault();leaveExtra()}
    else if(!elitePanel.hidden){e.preventDefault();eliteUI.back()}
@@ -4733,7 +5010,7 @@ function connect(root,data){
   else loc.replace('#home');
  }
  let last='',busy=false,opening=true;
- const rank=page=>page==='#dance'?3:page==='#squad'||page==='#colored'?2:(page==='#gym'||page==='#red'||page==='#calc'||page==='#eggs'||page==='#iv'||page==='#elite'||page==='#hooh'||page==='#berries')?1:0;
+ const rank=page=>page==='#dance'?3:page==='#squad'||page==='#colored'?2:(page==='#gym'||page==='#red'||page==='#calc'||page==='#raids'||page==='#eggs'||page==='#iv'||page==='#elite'||page==='#hooh'||page==='#berries')?1:0;
  function display(){
  if(opening)return;
  const page=loc.hash,run=page==='#gym',view=page==='#dance',old=last;
@@ -4746,8 +5023,8 @@ function connect(root,data){
  if(view&&old!=='#dance')guideFromTeam=old==='#squad';
  star.hidden=!isTeam;
  if(isTeam){starUI.refresh();if(old!=='#dance')star.querySelector('.gs-body').scrollTop=0}
- const isEgg=page==='#eggs',isBerries=page==='#berries',isIV=page==='#iv',isElite=page==='#elite',isHooh=page==='#hooh';
- rc.hidden=!isColored;home.hidden=isEgg||isBerries||isIV||isElite||isHooh||view||isColored||isTeam||page==='#calc';guide.hidden=!view;const redPage=page==='#red';back.hidden=!(run||redPage);pair.hidden=run||redPage||view;detail.hidden=!redPage;dance.hidden=!run;
+ const isRaid=page==='#raids',isEgg=page==='#eggs',isBerries=page==='#berries',isIV=page==='#iv',isElite=page==='#elite',isHooh=page==='#hooh';
+ rc.hidden=!isColored;home.hidden=isRaid||isEgg||isBerries||isIV||isElite||isHooh||view||isColored||isTeam||page==='#calc';guide.hidden=!view;const redPage=page==='#red';back.hidden=!(run||redPage);pair.hidden=run||redPage||view;detail.hidden=!redPage;dance.hidden=!run;
  const isDamage=page==='#calc';
  damage.hidden=!isDamage;
  calcButton.hidden=pair.hidden||home.hidden;
@@ -4759,6 +5036,11 @@ function connect(root,data){
  }
  home.classList.toggle('pg-grid',!tools.hidden);
  updateMenu(page,old);
+ raidPanel.hidden=!isRaid;
+ if(isRaid&&old!==page){
+   if(!raidsUI)raidsUI=mountRaids(raidPanel,leaveExtra);
+   raidsUI.open();
+ }else if(old==='#raids')extraFromMenu=false;
  eggPanel.hidden=!isEgg;
  if(isEgg&&old!==page){
    if(!eggUI)eggUI=mountEggMoves(eggPanel,leaveExtra);
@@ -4796,11 +5078,11 @@ function connect(root,data){
   if(!calcButton.hidden)calcButton.focus({preventScroll:true});
  }
  id('title').textContent=redPage?'Red':run?'Gym Rerun':'MENU:';
- document.title=isEgg?'Egg Moves · POKEGIO':page==='#plantation'?'Plantação · POKEGIO':isBerries?'Plantação de Berries · POKEGIO':isIV?'Calculadora de IV · POKEGIO':isElite?'Elite 4 · POKEGIO':isHooh?'Ho-oH · POKEGIO':isDamage?'Calculadora de dano · POKEGIO':isTeam?"Time · Delibird's Starry Dance · POKEGIO":isColored?"Colored · Red · POKEGIO":redPage?"Red · POKEGIO":view?"Delibird's Starry Dance · POKEGIO":run?'Gym Rerun · POKEGIO':'POKEGIO';
+ document.title=isRaid?'Raid HUB · POKEGIO':isEgg?'Egg Moves · POKEGIO':page==='#plantation'?'Plantação e Raids · POKEGIO':isBerries?'Plantação de Berries · POKEGIO':isIV?'Calculadora de IV · POKEGIO':isElite?'Elite 4 · POKEGIO':isHooh?'Ho-oH · POKEGIO':isDamage?'Calculadora de dano · POKEGIO':isTeam?"Time · Delibird's Starry Dance · POKEGIO":isColored?"Colored · Red · POKEGIO":redPage?"Red · POKEGIO":view?"Delibird's Starry Dance · POKEGIO":run?'Gym Rerun · POKEGIO':'POKEGIO';
  if(!view){let dialog=document.getElementById('routeZoom');if(dialog.open)dialog.close()}
  writeData('pg-last',page);if(view){showDrawer(false);centerTab()}layoutNow(true)
  window.scrollTo(0,0);
- if(dir!==0)pgMotion(isEgg?eggPanel:isBerries?berriesPanel:isIV?ivPanel:isElite?elitePanel:isHooh?hoohPanel:isDamage?damage:isTeam?star:isColored?rc:view?guide:(old==='#dance'||old==='#colored'?home:home.querySelector('.pg-menu')),dir>0?20:-20,4,320);
+ if(dir!==0)pgMotion(isRaid?raidPanel:isEgg?eggPanel:isBerries?berriesPanel:isIV?ivPanel:isElite?elitePanel:isHooh?hoohPanel:isDamage?damage:isTeam?star:isColored?rc:view?guide:(old==='#dance'||old==='#colored'?home:home.querySelector('.pg-menu')),dir>0?20:-20,4,320);
  busy=false
  }
  function follow(fn,button){
@@ -4831,13 +5113,13 @@ function connect(root,data){
  if(!opening)return;
  if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage("pg-ready");
  opening=false;home.classList.remove('starting');home.querySelector('.intro-cover').hidden=true;
- eggButton.disabled=berryButton.disabled=ivButton.disabled=eliteButton.disabled=hoohButton.disabled=calcButton.disabled=red.disabled=gym.disabled=dance.disabled=false;
+ raidButton.disabled=eggButton.disabled=berryButton.disabled=ivButton.disabled=eliteButton.disabled=hoohButton.disabled=calcButton.disabled=red.disabled=gym.disabled=dance.disabled=false;
  if(fromOverlay&&!loc.hash){window.history.replaceState(null,'','#red');loc.hash='colored'}
  if(storedStar&&!loc.hash){window.history.replaceState(null,'','#gym');loc.hash='squad'}
  if(resume&&!loc.hash){window.history.replaceState(null,'','#squad');loc.hash='dance'}
  display();
  };
- eggButton.disabled=berryButton.disabled=ivButton.disabled=eliteButton.disabled=hoohButton.disabled=calcButton.disabled=red.disabled=gym.disabled=dance.disabled=true;
+ raidButton.disabled=eggButton.disabled=berryButton.disabled=ivButton.disabled=eliteButton.disabled=hoohButton.disabled=calcButton.disabled=red.disabled=gym.disabled=dance.disabled=true;
  try{
  const input=document.getElementById('clip-data'),values=JSON.parse(input.textContent);
  const a=Uint8Array.from(atob(values.file),z=>z.charCodeAt(0));

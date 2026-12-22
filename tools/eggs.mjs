@@ -1,6 +1,7 @@
+import {testRaidHub} from './raids-test.mjs';
 import assert from 'node:assert/strict';
 
-export async function testHomePages(page,dimensions){
+export async function testHomePages(page,dimensions,overlay){
  const next=page.locator('#pg-next-menu'),prev=page.locator('#pg-prev-menu');
  await next.click();
  await prev.waitFor();
@@ -11,13 +12,22 @@ export async function testHomePages(page,dimensions){
    const valid=await page.evaluate(()=>{
      const b=id=>document.getElementById(id).getBoundingClientRect();
      const title=b('pg-plantation-title'),fruit=b('pg-berries'),left=b('pg-prev-menu');
-     return document.getElementById('pg-main').inert&&!document.getElementById('pg-plantation').inert
+     const heading=b('pg-raids-title'),raid=b('pg-raids');
+     const grid=b('pg-raids-grid'),guide=b('pg-gym');
+     const icon=document.querySelector('#pg-raids .raid-badge').getBoundingClientRect();
+     const label=document.querySelector('#pg-raids > span').getBoundingClientRect();
+     const square=Math.abs(raid.width-raid.height)<1&&Math.abs(raid.width-guide.width)<1;
+     const space=Math.abs(grid.left-raid.left)<1&&grid.right-raid.right>=raid.width;
+     const stacked=icon.height>0&&icon.bottom<=label.top+1&&label.bottom<=raid.bottom+1;
+     return square&&space&&stacked&&document.getElementById('pg-main').inert&&!document.getElementById('pg-plantation').inert
        &&title.bottom<=fruit.top+1&&fruit.height>=30&&fruit.width>=60&&left.right<=fruit.left+1
-       &&[title,fruit,left].every(r=>r.top>=-1&&r.left>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1)
+       &&fruit.bottom<=heading.top+1&&heading.bottom<=raid.top+1&&raid.height>=30&&left.right<=raid.left+1
+       &&[title,fruit,left,heading,grid,raid].every(r=>r.top>=-1&&r.left>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1)
        &&document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1;
    });
-   assert(valid,'Plantação fora da segunda página em '+width+' × '+height);
+   assert(valid,'Plantação ou Raid HUB fora da segunda página em '+width+' × '+height);
  }
+ await testRaidHub(page,dimensions,overlay);
  await prev.click();await next.waitFor();
  await page.locator('#pg-eggs').waitFor();
 }

@@ -39,3 +39,6 @@ O guia mantém os dois arquivos originais de `@smogon/calc` 0.12.0 dentro de `lo
 
 O comando `node tools/browser.mjs` após a preparação habitual chama `tools/damage.mjs`. Apenas o ambiente de testes usa npm para comparar os arquivos e as saídas com uma instalação separada. O navegador roda os testes da calculadora sem rede, inclusive nos tamanhos mínimos do Flex.
 
+## Raid HUB
+
+A fonte do catálogo é [raids/pokepastes.txt](raids/pokepastes.txt). Ao receber Poképastes para o Raid HUB, siga o [guia de inclusão](raids/README.md) e gere o catálogo offline com `node tools/raids.mjs --write`. O comando `node tools/check.mjs` confere a sincronização antes de empacotar o guia.

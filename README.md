@@ -1,12 +1,18 @@
 # POKEGIO
 
-Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp, o farm de **Ho-oH**, as calculadoras de **dano**, **IV** e **Egg Moves** e a **Plantação de Berries**.
+Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp, o farm de **Ho-oH**, as calculadoras de **dano**, **IV** e **Egg Moves**, a **Plantação de Berries** e o **Raid HUB**.
 
 ## Egg Moves e menu em duas páginas
 
-Na primeira página da versão 1.18.0, toque em **Cálculo de Egg Moves**, ao lado de IV. Selecione o Pokémon pelo nome ou pelo número e escolha o golpe. As setas alternam os doadores. Toque no contador para escolher um deles na lista. O símbolo ♂ identifica o macho e ♀ a fêmea.
+Na primeira página, toque em **Cálculo de Egg Moves**, ao lado de IV. Selecione o Pokémon pelo nome ou pelo número e escolha o golpe. As setas alternam os doadores. Toque no contador para escolher um deles na lista. O símbolo ♂ identifica o macho e ♀ a fêmea.
 
 Por exemplo, para ensinar Water Spout a Squirtle, use Wailmer ♂ com o golpe e Remoraid ♀. Escolha Remoraid ♂ e cruze com Squirtle ♀. **O breed consome os dois pais.** Confira espécie, sexo, golpe e itens na prévia de cada ovo. A lista também separa os golpes disponíveis sem breed, como Wish no nível 30 de Eevee.
+
+## Raid HUB
+
+Use a seta à direita do menu e toque em **Raid HUB**, abaixo de **Plantação**. Selecione **Todos** ou uma das 17 tipagens. Quando houver opções físicas e especiais, alterne entre elas no mesmo cartão. A primeira seleção inclui Infernape, Charizard, Volcarona, Hydreigon, Raichu e Politoed. Pokémon com duas tipagens aparecem em ambos os filtros.
+
+[Como incluir Poképastes](raids/README.md)
 
 ## Plantação de Berries
 
