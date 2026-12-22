@@ -72,9 +72,49 @@ export function compileRaids(src,raw){
  return parseRaids(src,raw,calc);
 }
 
+
+// Entrada pública opcional. O app distribuído sempre usa o catálogo local.
+export async function readPokePaste(url){
+ const match=/^https:\/\/pokepast\.es\/([a-f0-9]{16})\/?(?:raw|json)?$/i.exec(url);
+ if(!match)throw Error('Use o link de um Poképaste em https://pokepast.es/');
+ const base='https://pokepast.es/'+match[1].toLowerCase();
+ const errors=[];
+ for(const endpoint of ['raw','json']){
+   try{
+     const response=await fetch(base+'/'+endpoint,{signal:AbortSignal.timeout(15000),redirect:'error',headers:{accept:endpoint==='raw'?'text/plain':'application/json'}});
+     if(!response.ok)throw Error('HTTP '+response.status);
+     const data=endpoint==='raw'?await response.text():(await response.json()).paste;
+     if(typeof data!=='string'||data.length>128000||!data.trim()||/^\s*</.test(data))throw Error('exportação inválida');
+     const blocks=data.replace(/^\uFEFF/,'').replace(/\r/g,'').trim().split(/\n\s*\n/);
+     const sets=[];
+     for(const block of blocks){
+       const [head,...body]=block.split('\n').map(l=>l.trim());
+       const attrs=body.filter(l=>/^(?:(?:Ability|Level|EVs|IVs|Role)\s*:|\w+\s+Nature$|[-~]\s+)/i.test(l));
+       if(!attrs.length)continue;
+       const first=head.replace(/\s+\([MF]\)(?=\s+@|$)/i,'').replace(/^.*\(([^()]+)\)(?=\s+@|$)/,'$1');
+       sets.push([first,...attrs].join('\n'));
+     }
+     if(!sets.length)throw Error('nenhuma configuração de batalha');
+     return sets;
+   }catch(err){errors.push(endpoint+': '+err.message)}
+ }
+ throw Error('Falha ao ler o Poképaste. '+errors.join(' / '));
+}
+
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const path='app/index.html',src=fs.readFileSync(path,'utf8');
- const list=compileRaids(src,fs.readFileSync('raids/pokepastes.txt','utf8'));
+ const raw=fs.readFileSync('raids/pokepastes.txt','utf8');
+ const pending=raw.match(/^# Importar: (\S+)\s*$/m);
+ let list;
+ if(pending){
+   const sets=await readPokePaste(pending[1]);
+   console.log('Prévia de importação · '+sets.length+' configurações');
+   for(const block of sets)console.log('SET DE RAID '+JSON.stringify(block));
+   list=compileRaids(src,raw+'\n\n'+sets.join('\n\n'));
+   console.log('Prévia do catálogo · '+list.map(m=>m.name+' ('+m.types.join('/')+')').join(' · '));
+   if(process.argv.includes('--write'))fs.writeFileSync('raids/pokepastes.txt',raw.replace(pending[0],()=> '# Fonte: '+pending[1]).trimEnd()+'\n\n'+sets.join('\n\n')+'\n');
+ }
+ else list=compileRaids(src,raw);
  const data=JSON.stringify(list).replaceAll('<','\\u003c');
  const tag=/<script type="application\/json" id="pg-raids-data">[^<]*<\/script>/g;
  if(src.match(tag)?.length!==1)throw Error('O bloco pg-raids-data precisa ser único');

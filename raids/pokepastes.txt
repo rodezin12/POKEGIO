@@ -1,1 +1,2 @@
 # Raid HUB — um set por bloco, separado por uma linha vazia. Consulte raids/README.md.
+# Importar: https://pokepast.es/376f96f6be663a70
