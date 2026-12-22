@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJFBMVEX///8xMTFa1lJCnEIxc0L/lDHv5mPmczHOSjG1pWP/3jGcUjpF8pr2AAAAAXRSTlMAQObYZgAAAI1JREFUeNq10LENwkAMhWHfBnZIkFLGsADxBCcmSGGxwSkMgERLdxKbZMpccUQv1PB3X2Nbpj8miCByQTZq6LaQwY0pMpw0EnoceGfjIAyOZcGwSUI82Khc2XkbTfUzslums8lV64HBl8mERIir3Qu2ju63/AI//LlzLoH7Oc8Zb0tpfoOpT/fvV9GvWgHfeBfWGGegYQAAAABJRU5ErkJggg==">
 <title>POKEGIO · Plantação de berries</title>
-<!-- Prévia 1.1.1 · POKEGIO · Catálogo 1.0.0 · 64 berries. As duas primeiras regas programadas usam intervalos de 8 h.
+<!-- Prévia 1.2 · POKEGIO · Catálogo 1.0.0 · 64 berries. As duas primeiras regas programadas usam intervalos de 8 h.
      Ícones das berries: https://github.com/PokeAPI/sprites/tree/master/sprites/items
      Marca: POKEGIO · Lobos Brancos Guild. Pesquisa e referências em FONTES.md. -->
 <style>
@@ -49,6 +49,114 @@ details summary{cursor:pointer;color:#acccdf;font-size:14px}details[open] summar
 @media(max-width:334px){.phase{min-width:39px}.lotname h2{font-size:16px}.btitle{gap:7px}.timeline li{gap:5px}}
 @media(prefers-reduced-motion:reduce){button:active:not(:disabled){transform:none}}
 
+
+/* Seleção paginada e confirmação. Só o conteúdo intermediário rola em alturas extremas. */
+html.choosing .banner,html.planning .wrap>:not(#content),html.choosing footer{display:none}
+html.choosing .wrap{max-width:890px;padding-bottom:4px}
+html.choosing .nav{margin:0 0 10px}
+html.choosing .top{padding:10px 0}
+.picker .catalog{max-height:none;overflow:visible;gap:5px;padding:0}
+.picker .berry{height:87px;min-height:0;gap:1px;padding:2px;min-width:0;font-size:12px;line-height:1.2}
+.picker .berry small{font-size:11px}
+.picker .berry img{width:42px;height:42px}
+.picker .panel{padding:12px}
+.picker .filters{margin-bottom:9px}
+#paging{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:7px}
+#paging button{min-width:48px;padding:0 12px;font-size:24px;line-height:30px;color:var(--aqua)}
+#pageLabel{font-weight:700;font-variant-numeric:tabular-nums}
+#alarm-info{display:block;margin:8px 0;text-align:left;font-size:13px;padding:9px 12px;width:100%;color:var(--gold)}
+html.planning .wrap{padding:0;max-width:550px}
+#recipe{display:flex;flex-direction:column;max-height:calc(100vh - var(--notice,0px));max-height:calc(100dvh - var(--notice,0px));margin:0 auto;overflow:hidden}
+.seedHead{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.seedHead button{color:var(--mint);padding:10px}
+.seedHead h2{font-size:20px}
+.seedHead small{display:block;margin-top:2px}
+.seedHead img{height:50px;width:50px}
+.planBody{min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:0 2px}
+.planMore{display:flex;align-items:center;gap:9px;margin:10px 0}
+.planMore input{width:100%;min-width:0;border:1px solid #284d61;border-radius:8px;background:#051220;padding:8px 10px;font-size:14px}
+.seedAction .hint{text-align:center;margin:8px 0}
+.seedAction .primary{font-size:16px;padding:8px 4px}
+#recipe .seed{min-width:0;overflow-wrap:anywhere}
+#recipe .journey{margin:6px 0}
+html.planning #toast{bottom:auto;top:4px}
+@media(max-width:339px){
+ .picker .berry{height:73px;font-size:11px}.picker .berry img{width:34px;height:34px}
+ .picker .panel{padding:7px}
+ #recipe .stats{font-size:12px}
+}
+@media(max-height:560px){
+ #recipe{padding:9px}.seedHead{padding-bottom:5px}.seedHead img{width:35px;height:35px}.seedHead button{padding:6px}
+ .seedHead h2{font-size:16px}.seedHead small{font-size:11px}
+ #recipe .split{margin:6px 0}
+ #recipe .stepper button{height:30px}
+ #recipe .seeds{margin:6px 0}
+ #recipe .seed{padding:4px 2px}
+ #recipe .seed .q{font-size:15px;margin:0}
+ #recipe .seed svg{width:22px;height:22px}
+ .seedAction .hint{margin:4px 0;font-size:11px}
+ .seedAction .primary{padding:5px 3px}
+ .planMore{margin:6px 0}
+ #recipe .journey summary{margin:0}
+}
+@media(max-height:420px){
+ html.choosing .top{padding:3px 0}
+ html.choosing .nav{margin:1px 0 3px}
+ html.choosing .nav button{min-height:28px;padding:3px;font-size:11px;flex-direction:row}
+ html.choosing .nav .sprite,html.choosing .nav .ico,html.choosing .nav .num,html.choosing .picker .panel>.bar{display:none}
+ .picker .panel{padding:5px;border-radius:10px}
+ .picker .search{padding:2px 6px;margin:0 0 4px;min-height:25px;height:28px}
+ .picker .search input{font-size:12px;height:24px;padding:1px}
+ .picker .filters{margin:0 0 4px;grid-template-columns:1.2fr repeat(5,1fr);gap:3px}
+ .picker .filters button{padding:3px 0;font-size:10px}
+ html.choosing #demo small{display:none}
+ html.choosing #demo .flag{padding:3px;margin:0;font-size:11px}
+ #paging{margin-top:3px;font-size:11px}
+ #paging button{line-height:22px;font-size:19px}
+}
+@media(max-height:369px){
+ html.choosing .top button{padding:4px 7px;font-size:11px}
+ .picker .berry{height:58px;font-size:11px}.picker .berry img{height:32px;width:32px}
+ .picker .berry small{display:none}
+ .seedHead{padding:0;border:0}.seedHead h2{font-size:14px}.seedHead img{width:31px;height:31px}
+ #recipe{padding:5px;border-radius:10px;font-size:12px}
+ #recipe .split{margin:3px 0;gap:4px}
+ #recipe .stepper button{height:25px;padding:2px 9px}
+ #recipe .stepper input{font-size:13px}
+ #recipe .bar{gap:3px;font-size:11px}
+ #recipe .mini{font-size:10px;padding:3px;min-height:22px}
+ #recipe .stats{font-size:11px}
+ #recipe .seeds{margin:3px 0;gap:3px}
+ #recipe .seed b{font-size:10px}
+ #recipe .seed{padding:2px 0}
+ #recipe .seed .q{font-size:12px}
+ #recipe .seed svg{width:17px;height:17px}
+ #recipe .planMore{margin:4px 0}
+ #recipe .planMore input{font-size:11px;padding:3px 5px}
+ #recipe .journey summary{font-size:11px}
+ #recipe .journey{margin:3px 0}
+ .seedAction .primary{font-size:13px;padding:3px;gap:3px}
+ .seedAction .primary img{width:23px;height:23px}
+ .seedAction .hint{font-size:10px;margin:2px}
+}
+@media(max-height:270px){
+ #recipe .stats,.seedAction .hint{display:none}
+ .picker .filters{display:none}
+ html.choosing #demo{display:none}
+}
+@media(max-height:202px){
+ .seedHead img,.seedHead small{display:none}
+ #recipe .seedHead button{padding:2px 6px}
+ #recipe .seedHead h2{font-size:12px}
+ html.choosing .nav{display:none}
+ #recipe .stepper{width:auto}
+ .picker .berry{height:39px}
+ .picker .berry img{width:20px;height:20px}
+ html.choosing .top{padding:0}
+ .picker .panel{padding:3px}
+ #paging button{line-height:18px}
+ .picker .search{height:22px;min-height:21px;margin:0}
+}
 </style>
 </head>
 <body>
@@ -196,14 +304,22 @@ function views(db,art,farm){
      .sort((a,b)=>(a.id==='leppa'?-1:b.id==='leppa'?1:a.name.localeCompare(b.name)))
      .map(b=>`<button class="berry ${selected===b.id?'picked':''}" aria-pressed="${selected===b.id}" data-do="pick" data-id="${b.id}" title="${b.name}">${pic(b.id,48)}${b.name.split(' ')[0]}<small>${b.growthHours} h</small></button>`).join('')||'<p class="none">Nenhuma berry encontrada. <button class="link blue" data-do="reset">Limpar filtros</button></p>';
  }
- function details(b,r,q){
-   return `<div class="btitle">${pic(b.id,56)}<div><h2>${b.name}</h2><p>${b.growthHours} h até a colheita · ${b.yieldPerPlot.join('–')} por canteiro</p></div></div>
+ function details(b,r,q,place,demo){
+   return `<div class="seedHead">
+    <button id="backList" data-do="previous" aria-label="Voltar à seleção de berries" title="Voltar">${icon('back')}</button>
+    ${pic(b.id,48)}<div><h2>${b.name}</h2><small>${demo?'Simulação · ':''}Colheita em ${b.growthHours} h</small></div>
+   </div>
+   <div class="planBody">
    <div class="split"><label for="plots"><b>Canteiros</b></label><div class="stepper"><button data-do="minus" aria-label="Diminuir canteiros">−</button><input id="plots" type="number" inputmode="numeric" min="1" max="999" value="${q}"><button data-do="plus" aria-label="Aumentar canteiros">+</button></div></div>
-   <div class="line"></div><div class="bar wraprow"><b>Sementes necessárias</b>${b.recipes.length>1?`<button class="mini" data-do="recipe">Usar ${b.recipes[1-r].length} por canteiro</button>`:''}</div>
+   <div class="bar wraprow"><b>Sementes necessárias</b>${b.recipes.length>1?`<button class="mini" data-do="recipe">Usar ${b.recipes[1-r].length} por canteiro</button>`:''}</div>
    <div id="needed" aria-live="polite">${seeds(b,r,q)}</div>
-   <div class="line"></div><b>Do plantio à colheita</b>${path(b)}
-   <p class="hint"><b>Regue ao plantar.</b> ${b.growthHours===16?'Confira a água em 8 h e colha em 16 h.':'A primeira rega é em 8 h e a segunda, 8 h após confirmar a primeira.'} ${b.growthHours>20?'Da terceira em diante, confira a cada '+(b.scheduleOverride?11:12)+' h.':''} ${b.scheduleOverride?'O intervalo desta berry é uma estimativa.':''}</p>
-   <button class="primary space" id="plant" data-do="plant">${pic('leppa',30)}Plantar ${b.name.replace(' Berry','')}</button>`;
+   <div class="planMore"><label for="place">Lote</label><input id="place" maxlength="36" value="${esc(place)}" placeholder="Nome ou local (opcional)" autocomplete="off"></div>
+   <details class="journey"><summary>Do plantio à colheita</summary>${path(b)}
+    <p class="hint">Primeira rega em 8 h.${b.growthHours>16?' A segunda vem 8 h depois de confirmar a primeira.':''}${b.growthHours>20?' Depois, confira a cada '+(b.scheduleOverride?11:12)+' h.':''} A colheita tem prioridade.</p>
+   </details>
+   </div>
+   <div class="seedAction"><p class="hint">${demo?'Relógio de teste. Nenhum alarme será agendado.':'Plante e regue no jogo antes de confirmar.'}</p>
+   <button class="primary" id="plant" data-do="confirm">${pic('leppa',28)}${demo?'Confirmar simulação':'Confirmar Plantação'}</button></div>`;
  }
  function lotCard(l,now,sim){
    const b=farm.find(l.berryId),s=farm.status(l,now),done=!!l.closed,water=s.kind==='water',key=l.id;
@@ -322,18 +438,54 @@ function initApp(db,art,window,document){
    el('bells').innerHTML=icon('bell')+'<span class="lab">Alertas</span>';
    el('demo').innerHTML=demo?`<div class="flag"><div><b>Simulação · ${dt(n)}</b><br><small>O relógio de teste só avança pelo botão.</small></div>${!count?'':due?'<small>Confirme a ação do lote.</small>':`<button data-do="jump">${icon('test')}Avançar até ${farm.status(active().sort((x,y)=>nextTime(x,n)-nextTime(y,n))[0],n).kind==='water'?'a rega':'a colheita'}</button>`}</div>`:'';
  }
+ const host=document.documentElement;
+ let pIndex=0;
+ function fitGrid(){
+   const grid=el('grid');
+   if(!grid||page!=='plant'||host.hidden)return;
+   const buttons=Array.from(grid.querySelectorAll('.berry'));
+   const compact=host.clientHeight<370, narrow=host.clientWidth<340;
+   const w=grid.clientWidth||host.clientWidth;
+   const cols=Math.max(2,Math.min(9,Math.floor((w+6)/(compact?59:narrow?65:78))));
+   const room=host.clientHeight-(grid.getBoundingClientRect().top-0+window.scrollY)- (compact?39:56);
+   const size=compact?58:narrow?73:87;
+   const rows=Math.max(1,Math.min(7,Math.floor(room/(size+5))));
+   const per=rows*cols, pages=Math.max(1,Math.ceil(buttons.length/per));
+   pIndex=Math.max(0,Math.min(pIndex,pages-1));
+   grid.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';
+   buttons.forEach((b,i)=>b.hidden=(Math.floor(i/per)!==pIndex));
+   el('pageLabel').textContent=(pIndex+1)+' / '+pages;
+   el('prevPage').disabled=!pIndex;
+   el('nextPage').disabled=pIndex===pages-1;
+   el('paging').hidden=pages===1;
+ }
+ function backToList(){
+   if(page!=='seeds')return false;
+   go('plant');
+   el('grid').querySelector('[data-id="'+choice+'"]')?.focus({preventScroll:true});
+   return true;
+ }
+ window.addEventListener('resize',fitGrid);
+ if(window.ResizeObserver)new window.ResizeObserver(fitGrid).observe(host);
  function catalogue(){
    el('grid').innerHTML=v.catalogue(query,filter,choice);
    el('nresults').textContent=el('grid').querySelectorAll('.berry').length+' de 64';
    el('filters').innerHTML=[0,16,20,42,44,67].map(t=>`<button data-do="filter" class="${filter===t?'selected':''}" aria-pressed="${filter===t}" data-id="${t}">${t?t+'h':'Todas'}</button>`).join('');
+   fitGrid();
  }
- function updateDetails(){el('recipe').innerHTML=v.details(farm.find(choice),recipe,qty)}
+ function updateDetails(){el('recipe').innerHTML=v.details(farm.find(choice),recipe,qty,place,demo)}
  function render(){
    menu();
+   host.classList.toggle('choosing',page==='plant');
+   host.classList.toggle('planning',page==='seeds');
    const main=el('content');
    if(page==='plant'){
-     main.innerHTML=`<div class="columns"><section class="panel"><div class="bar"><h2>Escolha uma berry</h2><small id="nresults"></small></div><label class="search">${icon('search')}<input id="query" type="search" value="${esc(query)}" autocomplete="off" aria-label="Buscar uma berry" placeholder="Buscar pelo nome"></label><div class="filters" id="filters" aria-label="Duração"></div><div class="catalog" id="grid"></div></section><section class="panel" id="recipe" aria-label="Plano de plantio"></section></div>`;
-     catalogue();updateDetails();
+     main.innerHTML=`<div class="picker"><section class="panel"><div class="bar"><h2>Escolha uma berry</h2><small id="nresults"></small></div><label class="search">${icon('search')}<input id="query" type="search" value="${esc(query)}" autocomplete="off" aria-label="Buscar uma berry" placeholder="Buscar pelo nome"></label><div class="filters" id="filters" aria-label="Duração"></div><div class="catalog" id="grid"></div><div id="paging"><button id="prevPage" data-do="prevPage" aria-label="Página anterior">‹</button><span id="pageLabel" aria-live="polite"></span><button id="nextPage" data-do="nextPage" aria-label="Próxima página">›</button></div></section></div>`;
+     catalogue();
+   }else if(page==='seeds'){
+     main.innerHTML='<section class="panel" id="recipe" aria-label="Confirmar plantação"></section>';
+     updateDetails();
+     el('backList').focus({preventScroll:true});
    }else{
      const n=clock(),history=page==='history',list=history?here().filter(l=>l.closed).sort((x,y)=>y.closed-x.closed):active().sort((x,y)=>nextTime(x,n)-nextTime(y,n));
      const message=history?'Suas colheitas concluídas ficarão registradas aqui.':'Selecione uma berry e confirme o plantio para iniciar o temporizador.';
@@ -371,17 +523,7 @@ function initApp(db,art,window,document){
      document.querySelectorAll('[data-bar]').forEach(x=>{const l=here().find(l=>l.id===x.dataset.bar);if(l)x.style.width=Math.max(0,Math.min(100,100*(now-l.start)/(l.end-l.start)))+'%'});
    }
  }
- function prepare(){
-   const b=farm.find(choice),info=farm.needs(b,recipe,qty);
-   modal(demo?'Simular plantio':'Confirmar plantio',`<div class="btitle space">${pic(choice,50)}<div><h3>${b.name}</h3><small>${qty} ${qty===1?'canteiro':'canteiros'} · ${info.range.join('–')} frutos previstos</small></div></div>
-   <p>${Object.entries(info.seeds).map(([id,n])=>n+'× '+v.seedName(id)).join(' + ')}</p>
-   <label for="place">Nome do lote ou local (opcional)</label><input id="place" maxlength="36" autocomplete="off" placeholder="Ex. Mistralton" value="${esc(place)}">
-   <div class="line"></div>
-   <div class="bar"><b class="blue">1ª rega em 8 h</b><b class="gold">Colheita em ${b.growthHours} h</b></div>
-   <p>Plante e regue agora no jogo. A contagem começa ao confirmar. Se o canteiro já estiver com 5 gotas, evite regá-lo novamente.</p>
-   <p class="hint">${demo?'Os horários simulados não alteram os lotes reais.':'O aviso na tela é automático. Mantenha a página aberta ou salve a agenda do lote. '+(a.permission()==='default'?'Você poderá permitir notificações do navegador.':'')}</p>
-   <button class="primary space" data-do="confirm">${icon('yes')}${demo?'Iniciar simulação':'Confirmar plantio'}</button>`);
- }
+
  function saveLot(){
    const now=clock(),l=farm.create(useId(),choice,qty,recipe,el('place').value.trim(),now);
    here().push(l);place='';a.unlock();
@@ -408,20 +550,20 @@ function initApp(db,art,window,document){
      demo=!demo;if(demo&&!virtual)virtual=Date.now();
      go(demo&&sandbox.some(l=>!l.closed)?'lots':'plant');say(demo?'Simulação ligada · nenhum lote real será alterado.':'Você voltou ao tempo real.');break;
     case 'jump':if(demo&&active().length){virtual=Math.max(virtual,Math.min(...active().map(l=>nextTime(l,virtual))));go('lots')}break;
-    case 'pick':
-     choice=id;recipe=0;el('grid').querySelectorAll('button.berry').forEach(x=>{x.classList.toggle('picked',x.dataset.id===id);x.setAttribute('aria-pressed',String(x.dataset.id===id))});updateDetails();
-     if(window.innerWidth<711)el('recipe').scrollIntoView({block:'nearest'});break;
-    case 'reset':query='';el('query').value='';filter=0;catalogue();break;
-    case 'filter':filter=+id;catalogue();el('grid').scrollTop=0;break;
+    case 'prevPage':pIndex--;fitGrid();break;
+    case 'nextPage':pIndex++;fitGrid();break;
+    case 'previous':backToList();break;
+    case 'pick':if(page==='plant'&&farm.find(id)){choice=id;recipe=0;go('seeds')}break;
+    case 'reset':pIndex=0;query='';el('query').value='';filter=0;catalogue();break;
+    case 'filter':pIndex=0;filter=+id;catalogue();el('grid').scrollTop=0;break;
     case 'recipe':recipe=1-recipe;updateDetails();break;
     case 'plus':case 'minus':qty=Math.max(1,Math.min(999,qty+(action==='plus'?1:-1)));updateDetails();break;
-    case 'plant':prepare();break;
-    case 'confirm':if(el('modal').open&&el('place'))saveLot();break;
+    case 'confirm':if(page==='seeds'&&el('plots').reportValidity()&&!el('plant').disabled)saveLot();break;
     case 'water':if(lot&&farm.water(lot,clock())){a.dismiss(id);persist();render();say('Rega registrada. A hora da colheita foi mantida.')}break;
     case 'snooze':if(lot&&farm.water(lot,clock(),true)){a.dismiss(id);persist();render();say('Checagem adiada por até 30 minutos.')}break;
     case 'harvest':if(lot)modal('Registrar colheita',`<p>${v.title(lot)} · ${lot.plots} canteiro(s)</p><label for="picked">Quantos frutos você colheu?</label><input id="picked" type="number" min="0" max="999999" inputmode="numeric" required placeholder="Quantidade real"><p class="hint">A estimativa era de ${farm.needs(farm.find(lot.berryId),lot.recipe,lot.plots).range.join(' a ')} frutos. Registre 0 se perdeu a plantação.</p><button data-do="finish" data-id="${id}" class="primary space">Confirmar colheita</button>`);break;
     case 'finish':if(lot&&el('picked').reportValidity()&&farm.harvest(lot,clock(),Number(el('picked').value))){a.dismiss(id);persist();go('history');say('Colheita registrada e avisos encerrados.')}break;
-    case 'repeat':if(lot){choice=lot.berryId;qty=lot.plots;recipe=lot.recipe;place=lot.place;filter=0;query='';go('plant');prepare()}break;
+    case 'repeat':if(lot){choice=lot.berryId;qty=lot.plots;recipe=lot.recipe;place=lot.place;filter=0;query='';pIndex=0;go('seeds')}break;
     case 'cancel':if(lot)modal('Cancelar este lote?',`<p>O registro de ${v.title(lot)} e os seus avisos serão removidos da prévia. O plantio no jogo continua.</p><div class="actions"><button data-do="close">Manter</button><button class="bad" data-do="remove" data-id="${id}">Cancelar lote</button></div>`);break;
     case 'remove':if(lot){a.dismiss(id);here().splice(here().indexOf(lot),1);persist();go('lots')}break;
     case 'ics':if(lot&&!demo){
@@ -436,13 +578,14 @@ function initApp(db,art,window,document){
     case 'system':if(system&&a.permission()==='granted'){system=false;persist();prompts()}else a.allow().then(p=>{system=p==='granted';persist();if(el('modal').open)prompts()});break;
     case 'testAlert':a.unlock();if(sounds)a.sound();close();say('Teste · Leppa Berry · Hora de regar');if(system&&!a.show({id:'preview',berryId:'leppa',plots:1},{kind:'water'}))say('Teste na tela ativo. O aviso externo não está disponível.');break;
     case 'close':close();break;
-    case 'help':modal('Como usar a prévia',`<p>Escolha uma berry e indique o número de canteiros. Confira a receita no jogo e use <b>Confirmar plantio</b> depois de plantar.</p><p>Regue ao plantar. O primeiro aviso ocorre em 8 h e o segundo, 8 h após confirmar a primeira rega. Ao amadurecer, a colheita tem prioridade.</p><p>Em <b>Simular</b>, plante um lote de teste e use <b>Avançar</b> para passar pelas etapas sem esperar. A simulação é temporária.</p><p>Dados comunitários do PokeMMO. Confira as gotas no jogo. As faixas de produção são estimativas.</p><p><a target="_blank" rel="noopener noreferrer" href="https://github.com/rodezin12/POKEGIO/tree/docs/memoria-berries-pokemmo/docs/berries">Pesquisa e fontes</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/PokeAPI/sprites">Sprites da PokéAPI</a></p>`);break;
+    case 'help':modal('Como usar a prévia',`<p>Escolha uma berry e indique o número de canteiros. Confira a receita no jogo e use <b>Confirmar Plantação</b> depois de plantar.</p><p>Regue ao plantar. O primeiro aviso ocorre em 8 h e o segundo, 8 h após confirmar a primeira rega. Ao amadurecer, a colheita tem prioridade.</p><p>Em <b>Simular</b>, plante um lote de teste e use <b>Avançar</b> para passar pelas etapas sem esperar. A simulação é temporária.</p><p>Dados comunitários do PokeMMO. Confira as gotas no jogo. As faixas de produção são estimativas.</p><p><a target="_blank" rel="noopener noreferrer" href="https://github.com/rodezin12/POKEGIO/tree/docs/memoria-berries-pokemmo/docs/berries">Pesquisa e fontes</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/PokeAPI/sprites">Sprites da PokéAPI</a></p>`);break;
    }
  }
  document.addEventListener('click',e=>{const btn=e.target.closest('[data-do]');if(btn&&!btn.disabled)command(btn.dataset.do,btn.dataset.id)});
  document.addEventListener('input',e=>{
    const target=e.target;
-   if(target.id==='query'){query=target.value;catalogue();el('grid').scrollTop=0}
+   if(target.id==='place')place=target.value;
+   if(target.id==='query'){pIndex=0;query=target.value;catalogue();el('grid').scrollTop=0}
    if(target.id==='plots'){
      const n=+target.value,valid=Number.isInteger(n)&&n>0&&n<=999;el('plant').disabled=!valid;
      if(valid){qty=n;el('needed').innerHTML=v.needs(farm.find(choice),recipe,qty)}
