@@ -166,6 +166,36 @@ static gboolean remember_icon(GtkWidget *widget, GdkEventConfigure *e, gpointer 
     return FALSE;
 }
 
+// O mesmo recorte de 16/54 do Android. O Cairo usa a escala física da tela.
+static void paint_icon(cairo_t *cr, double side, gboolean transparent) {
+    const double radius = side * 16.0 / 54.0;
+    cairo_save(cr);
+    cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+    if (transparent) cairo_set_source_rgba(cr, 0, 0, 0, 0);
+    else cairo_set_source_rgb(cr, 7.0/255, 18.0/255, 32.0/255);
+    cairo_paint(cr);
+    cairo_new_path(cr);
+    cairo_arc(cr, side-radius, radius, radius, -G_PI_2, 0);
+    cairo_arc(cr, side-radius, side-radius, radius, 0, G_PI_2);
+    cairo_arc(cr, radius, side-radius, radius, G_PI_2, G_PI);
+    cairo_arc(cr, radius, radius, radius, G_PI, G_PI+G_PI_2);
+    cairo_close_path(cr);
+    cairo_scale(cr, side/gdk_pixbuf_get_width(logo), side/gdk_pixbuf_get_height(logo));
+    gdk_cairo_set_source_pixbuf(cr, logo, 0, 0);
+    cairo_pattern_set_extend(cairo_get_source(cr), CAIRO_EXTEND_PAD);
+    cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_BEST);
+    cairo_fill(cr);
+    cairo_restore(cr);
+}
+
+static gboolean draw_icon(GtkWidget *area, cairo_t *cr, gpointer data) {
+    GdkScreen *screen = gtk_widget_get_screen(area);
+    gboolean alpha = gdk_screen_is_composited(screen) &&
+                     gtk_widget_get_visual(bubble) == gdk_screen_get_rgba_visual(screen);
+    paint_icon(cr, MIN(gtk_widget_get_allocated_width(area), gtk_widget_get_allocated_height(area)), alpha);
+    return TRUE;
+}
+
 static GtkWidget *make_icon(GtkApplication *app) {
     GtkWidget *win = gtk_application_window_new(app);
     gtk_window_set_title(GTK_WINDOW(win), "POKEGIO Mini");
@@ -174,13 +204,15 @@ static GtkWidget *make_icon(GtkApplication *app) {
     gtk_window_set_keep_above(GTK_WINDOW(win), TRUE);
     gtk_window_set_default_size(GTK_WINDOW(win), 56, 56);
     gtk_widget_set_name(win, "mini");
+    GdkVisual *rgba = gdk_screen_get_rgba_visual(gtk_widget_get_screen(win));
+    if (rgba) gtk_widget_set_visual(win, rgba);
+    gtk_widget_set_app_paintable(win, TRUE);
     gtk_widget_set_tooltip_text(win, "Restaurar POKEGIO");
     GtkWidget *area = gtk_event_box_new();
     gtk_event_box_set_visible_window(GTK_EVENT_BOX(area), FALSE);
     gtk_widget_add_events(area, GDK_BUTTON_PRESS_MASK | GDK_BUTTON_RELEASE_MASK | GDK_POINTER_MOTION_MASK);
-    GdkPixbuf *small = gdk_pixbuf_scale_simple(logo, 46, 46, GDK_INTERP_BILINEAR);
-    gtk_container_add(GTK_CONTAINER(area), gtk_image_new_from_pixbuf(small));
-    g_object_unref(small);
+    gtk_widget_set_size_request(area, 56, 56);
+    g_signal_connect(area, "draw", G_CALLBACK(draw_icon), NULL);
     gtk_container_add(GTK_CONTAINER(win), area);
     g_signal_connect(area, "button-press-event", G_CALLBACK(icon_press), NULL);
     g_signal_connect(area, "motion-notify-event", G_CALLBACK(icon_move), NULL);

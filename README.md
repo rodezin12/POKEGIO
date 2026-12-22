@@ -48,6 +48,10 @@ Abra **Ho-oH** e toque em **Time de farm**. Selecione **Shuckle**, **Rotom-Heat*
 
 **Windows.** Extraia o ZIP inteiro e abra `POKEGIO.exe`. Mantenha os dois executáveis e o HTML juntos. O botão **◐** acompanha a borda da janela. O controle requer .NET Framework 4.7.2 ou superior e a janela usa Microsoft Edge WebView2. Os executáveis não têm certificado de editor. Para abrir a janela clássica, use `POKEGIO-Janela.exe`.
 
+**Ícone minimizado no PC.** Use **−** para recolher o guia, arraste o lobo para movê-lo e clique para reabrir. O desenho segue o formato do Android. Para receber o novo ícone, instale o pacote Linux atualizado ou extraia o novo ZIP do Windows e abra `POKEGIO.exe`. A janela clássica do Windows mantém o ícone antigo. A atualização automática do guia não substitui os executáveis.
+
+[Ver o ícone a 100%](docs/icone-mini-62.png) · [Ver o ícone a 200%](docs/icone-mini-124.png)
+
 **Android.** Para os alarmes nativos, baixe e instale **POKEGIO.apk**. A edição 1.17.0 inclui a janela flutuante e o ajuste de opacidade. Ela instala ao lado de Opacidade e das edições anteriores, com armazenamento próprio. Mantenha a instalação anterior para acessar lotes e progresso existentes. Comece os próximos plantios no novo aplicativo. O botão **Atualizar** das edições anteriores recebe as telas do guia, sem instalar componentes nativos.
 
 Se usa **Janela**, **Flex** ou **Offline**, mantenha a instalação antiga para conservar seu progresso. Use **Atualizar** para receber as duas equipes da Elite 4. Os controles da janela exigem o novo APK, que é instalado ao lado do antigo e tem progresso próprio. Os [instaladores anteriores](https://github.com/rodezin12/POKEGIO/releases/tag/v1.12.0) continuam disponíveis.

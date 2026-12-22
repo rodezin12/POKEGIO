@@ -133,22 +133,52 @@ sealed class Opacidade : Form
         if(SetLayeredWindowAttributes(h,0,(byte)Math.Round(255*n/100.0),Alpha))applied=n;
         else label.Text="Opacidade indisponível";
     }
+    IntPtr mini;
+    int miniSize;
+    void RefreshMini(bool preload=false)
+    {
+        IntPtr h=IntPtr.Zero;
+        uint pid;
+        Rect r;
+        while((h=FindWindowEx(IntPtr.Zero,h,"PG15WolfButton",null))!=IntPtr.Zero){
+            if(GetWindowThreadProcessId(h,out pid)==0 || pid!=app.Id || (!preload && !IsWindowVisible(h)) ||
+               !GetWindowRect(h,out r))continue;
+            int side=r.Right-r.Left;
+            if(side<16 || side>512 || r.Bottom-r.Top!=side)continue;
+            if(mini==h && miniSize==side)return;
+            mini=h;miniSize=side;
+            // Em caso de falha, mantenha o botão clássico até o próximo recolhimento.
+            try {
+                if(!IconeMini.Apply(h,side))Debug.WriteLine("Não foi possível atualizar o ícone.");
+            }
+            catch(ExternalException ex){Debug.WriteLine(ex.Message);}
+            return;
+        }
+        mini=IntPtr.Zero;
+    }
     void Follow()
     {
         if(app.HasExited){tick.Stop();Application.ExitThread();return;}
         IntPtr h=GuideFrame();
         Rect r;
         if(h==IntPtr.Zero || !IsWindowVisible(h) || IsIconic(h) || !GetWindowRect(h,out r)){
-            if(Visible)Hide();return;
+            if(Visible)Hide();
+            RefreshMini();return;
         }
-        if(h!=owner.Handle){if(Visible)Hide();owner.Handle=h;applied=-1;}
+        if(h!=owner.Handle){
+            if(Visible)Hide();
+            owner.Handle=h;applied=-1;
+            // Prepare a janela oculta para o primeiro quadro já aparecer suave.
+            RefreshMini(true);
+        }
         if(r.Right-r.Left<4*size || r.Bottom-r.Top<3*size){
             if(Visible)Hide();
             if(applied<100 && applied>=0){
                 SetLayeredWindowAttributes(h,0,255,Alpha);applied=-1;
             }
-            return;
+            RefreshMini();return;
         }
+        mini=IntPtr.Zero;
         if(applied!=slider.Value)UpdateOpacity();
         Rectangle work=Screen.FromHandle(h).WorkingArea;
         // A aba fica na borda livre e o painel abre sobre o próprio guia.
