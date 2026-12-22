@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeBAMAAADJHrORAAAAA3NCSVQFBQUYJt5DAAAAJFBMVEX///8xMTFa1lJCnEIxc0L/lDHv5mPmczHOSjG1pWP/3jGcUjpF8pr2AAAAAXRSTlMAQObYZgAAAI1JREFUeNq10LENwkAMhWHfBnZIkFLGsADxBCcmSGGxwSkMgERLdxKbZMpccUQv1PB3X2Nbpj8miCByQTZq6LaQwY0pMpw0EnoceGfjIAyOZcGwSUI82Khc2XkbTfUzslums8lV64HBl8mERIir3Qu2ju63/AI//LlzLoH7Oc8Zb0tpfoOpT/fvV9GvWgHfeBfWGGegYQAAAABJRU5ErkJggg==">
 <title>POKEGIO · Plantação de berries</title>
-<!-- Prévia 1.1 · POKEGIO · Catálogo 1.0.0 · 64 berries. As duas primeiras regas programadas usam intervalos de 8 h.
+<!-- Prévia 1.1.1 · POKEGIO · Catálogo 1.0.0 · 64 berries. As duas primeiras regas programadas usam intervalos de 8 h.
      Ícones das berries: https://github.com/PokeAPI/sprites/tree/master/sprites/items
      Marca: POKEGIO · Lobos Brancos Guild. Pesquisa e referências em FONTES.md. -->
 <style>
@@ -62,9 +62,9 @@ details summary{cursor:pointer;color:#acccdf;font-size:14px}details[open] summar
 <defs>
  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#256baf"/><stop offset=".66" stop-color="#8edeed"/><stop offset="1" stop-color="#fee097"/></linearGradient>
  <g id="tree"><path fill="#244c50" d="M-2 0v-9h4v9M-4-5v-2h-4v-8h2v-4h3v-3h5v2h3v4h2v3h2v6H5v2z"/><path fill="#258469" d="M-7-8v-7h2v-4h3v-2h4v2h2v4h2v6H3v2h-7v-1z"/><path fill="#62b948" d="M-7-11v-4h2v-4h3v-2h4v3h2v3H0v2h-4v2z"/><path fill="#a8d951" d="M-5-16v-3h3v-2h3v3h-4v2z"/></g>
- <g id="plant"><path fill="#43323c" d="M-7-3H8v2H-7z"/><path fill="#1b503f" d="M-8-6h3v-4h4v3h2v-4h3v4h4v4H5v1h-9v-1h-4z"/><path fill="#72bb37" d="M-7-6h5v3h-3v-1h-2M1-4v-3h6v2H4v1M1-8v-4h2v4"/><path fill="#c7e852" d="M-5-11h3v4h-2v-2h-1M-8-7h4v1h-4M3-8h4v2H3z"/><path fill="#a9273c" d="M-4-6h4v4h-4M1-9h4v5H1z"/><path fill="#ff6137" d="M-4-6h3v3h-3M1-9h4v3H1z"/><path fill="#ffe580" d="M-4-6h2v1h-2M2-9h2v1H2z"/></g>
+ <g id="crop-sprout"><path fill="#43323c" d="M-7-3H8v2H-7z"/><path fill="#1b503f" d="M-8-6h3v-4h4v3h2v-4h3v4h4v4H5v1h-9v-1h-4z"/><path fill="#72bb37" d="M-7-6h5v3h-3v-1h-2M1-4v-3h6v2H4v1M1-8v-4h2v4"/><path fill="#c7e852" d="M-5-11h3v4h-2v-2h-1M-8-7h4v1h-4M3-8h4v2H3z"/><path fill="#a9273c" d="M-4-6h4v4h-4M1-9h4v5H1z"/><path fill="#ff6137" d="M-4-6h3v3h-3M1-9h4v3H1z"/><path fill="#ffe580" d="M-4-6h2v1h-2M2-9h2v1H2z"/></g>
  <pattern id="soil" width="30" height="12" patternUnits="userSpaceOnUse" patternTransform="skewX(-15)"><path fill="#523433" d="M0 0h30v12H0z"/><path fill="#a75938" d="M0 1h30v9H0z"/><path fill="#db884a" d="M0 1h30v2H0zM3 5h3v1H3M23 7h3v1h-3"/><path fill="#783e33" d="M1 8h5v2H1M15 5h6v1h-6M25 3h3v1h-3"/></pattern>
- <g id="row"><use href="#plant" x="0"/><use href="#plant" x="21"/><use href="#plant" x="42"/><use href="#plant" x="63"/><use href="#plant" x="84"/><use href="#plant" x="105"/><use href="#plant" x="126"/><use href="#plant" x="147"/><use href="#plant" x="168"/><use href="#plant" x="189"/></g>
+ <g id="row"><use href="#crop-sprout" x="0"/><use href="#crop-sprout" x="21"/><use href="#crop-sprout" x="42"/><use href="#crop-sprout" x="63"/><use href="#crop-sprout" x="84"/><use href="#crop-sprout" x="105"/><use href="#crop-sprout" x="126"/><use href="#crop-sprout" x="147"/><use href="#crop-sprout" x="168"/><use href="#crop-sprout" x="189"/></g>
 </defs>
 <path fill="url(#sky)" d="M0 0h330v82H0z"/><path d="M139 13h13v-3h6V7h11v3h4v4h10v2h-44M229 9h8V6h5V4h10v3h5v3h7v2h-35M288 16h7v-3h8v-3h13v4h7v2h7v3h-42" fill="#c6f3f4"/>
 <path fill="#437fa5" d="M76 42l50-25 35 21 30-25 19 15 12-8 19 13 29-20 40 24 20-8v30H76z"/><path fill="#85bad3" d="M175 26l16-13 13 11-9-3-4 3-4-4zM255 24l15-11 16 12-14-5-4 2-4-2z"/>
@@ -94,6 +94,7 @@ details summary{cursor:pointer;color:#acccdf;font-size:14px}details[open] summar
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
+const HARVEST_WARNING='Colha o mais rápido possível para não ter perda de produção!';
 function createFarm(db) {
   const H=3600000, initialGap=8*H, find=id=>db.berries.find(b=>b.id===id);
   function needs(berry,recipe,plots){
@@ -211,7 +212,7 @@ function views(db,art,farm){
    const progress=Math.min(100,Math.max(0,100*(now-l.start)/(l.end-l.start)));
    let plan=`<ol class="timeline">${steps.map(e=>`<li class="${e.done?'done':e===live?'next':''}">${icon(e.done?'yes':what(e))}${label(e)}${!e.done&&e.at<now&&s.kind==='harvest'&&e.kind==='water'?' · sem registro':''}<span class="stamp">${dt(e.at)}</span></li>`).join('')}</ol>`;
    if(done)return `<article class="panel">${top}<div class="line"></div><div class="bar wraprow"><strong class="light">${l.actual} frutos colhidos</strong><small>${dt(l.closed)}</small></div><details class="space"><summary>Ver registros</summary>${plan}</details><button class="space smallbtn" data-do="repeat" data-id="${key}">${icon('leaf')}Plantar de novo</button></article>`;
-   let sub=s.due?(water?'Confira as gotas no jogo. Com 5 gotas, aguarde antes de regar.':s.stage==='risk'?'Há risco de perda de frutos. Confira o canteiro.':'Os frutos estão maduros. Colha assim que possível.'):'Previsto para '+dt(s.at);
+   let sub=s.due?(water?'Confira as gotas no jogo. Com 5 gotas, aguarde antes de regar.':HARVEST_WARNING):'Previsto para '+dt(s.at);
    let act=s.due?water?`<div class="actions"><button class="primary" data-do="water" data-id="${key}">${icon('drop')}Confirmar rega</button><button data-do="snooze" data-id="${key}">Ainda cheio · +30 min</button></div>`:`<button class="primary space" data-do="harvest" data-id="${key}">${icon('box')}Registrar colheita</button>`:'';
    return `<article class="panel ${s.due?'due':''}" data-lot="${key}">${top}
    <div class="lotbox"><div class="label ${s.due?'gold':'blue'}">${label(s)} ${s.due?'pendente':'em'}</div><div class="timer" data-clock="${s.at}">${s.due?(water?'Hora de regar':'Hora de colher'):duration(s.at-now)}</div><p class="sub">${sub}</p>${act}</div>
@@ -254,9 +255,9 @@ function createAlerts(farm,view,art,window){
    if(permission()!=='granted')return false;
    try{
      dismiss(l.id);
-     const msg=s.kind==='water'?'Confira a água antes de regar. Até 4 gotas, regue.':'Confira os frutos e registre a colheita.';
+     const msg=s.kind==='water'?'Confira a água antes de regar. Até 4 gotas, regue.':HARVEST_WARNING;
      const notice=new window.Notification('POKEGIO · '+(s.kind==='water'?'Hora de regar':'Hora de colher'),{
-       body:farm.find(l.berryId).name+(l.place?' · '+l.place:'')+' · '+l.plots+' canteiro(s). '+msg,icon:art[l.berryId],tag:'pg-'+l.id
+       body:msg+' '+farm.find(l.berryId).name+(l.place?' · '+l.place:'')+' · '+l.plots+' canteiro(s).',icon:art[l.berryId],tag:'pg-'+l.id
      });
      notice.onclick=()=>{window.focus();window.dispatchEvent(new Event('pg-alert'));notice.close()};
      active.set(l.id,notice);return true;
@@ -269,7 +270,7 @@ function createAlerts(farm,view,art,window){
    for(const e of farm.timeline(lot)){
      if(e.done||e.at<=now)continue;
      let title=e.kind==='water'?'Checar a rega':'Colher';
-     rows.push('BEGIN:VEVENT','UID:'+lot.id+'-'+e.kind+(e.n||0)+'@pokegio.local','DTSTAMP:'+stamp(now),'DTSTART:'+stamp(e.at),'DTEND:'+stamp(e.at+600000),'SUMMARY:POKEGIO - '+title+' - '+name,'DESCRIPTION:Confira o lote de '+lot.plots+' canteiro(s) no POKEGIO.','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0S','DESCRIPTION:'+title+' - '+name,'END:VALARM','END:VEVENT');
+     rows.push('BEGIN:VEVENT','UID:'+lot.id+'-'+e.kind+(e.n||0)+'@pokegio.local','DTSTAMP:'+stamp(now),'DTSTART:'+stamp(e.at),'DTEND:'+stamp(e.at+600000),'SUMMARY:POKEGIO - '+title+' - '+name,'DESCRIPTION:'+(e.kind==='harvest'?HARVEST_WARNING:'Confira o lote de '+lot.plots+' canteiro(s) no POKEGIO.'),'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0S','DESCRIPTION:'+(e.kind==='harvest'?HARVEST_WARNING:title+' - '+name),'END:VALARM','END:VEVENT');
    }
    return rows.length>4?rows.concat('END:VCALENDAR','').join('\r\n'):'';
  }
@@ -358,10 +359,10 @@ function initApp(db,art,window,document){
    if(refresh){render();return}
    const realDue=real.filter(l=>!l.closed&&farm.status(l,t).due);
    const pending=demo&&!realDue.length?sandbox.filter(l=>!l.closed&&farm.status(l,now).due):realDue;
-   const first=pending[0],isReal=realDue.length>0,al=first?farm.status(first,isReal?t:now):null;
+   const isReal=realDue.length>0,first=pending.find(l=>l.end<=(isReal?t:now))||pending[0],al=first?farm.status(first,isReal?t:now):null;
    const banner=first?`${isReal&&demo?'Lote real · ':''}${al.kind==='water'?'Hora de regar':'Hora de colher'} · ${v.title(first)}${pending.length>1?' (+'+(pending.length-1)+')':''}`:'';
    if(previous!==banner||!banner&&el('notice').innerHTML){
-     el('notice').innerHTML=banner?`<div class="flag"><b>${banner}</b><button data-do="${isReal?'realLots':'page'}" data-id="lots">Ver lote</button></div>`:'';
+     el('notice').innerHTML=banner?`<div class="flag"><b>${banner}${al.kind==='harvest'?'<br>'+HARVEST_WARNING:''}</b><button data-do="${isReal?'realLots':'page'}" data-id="lots">Ver lote</button></div>`:'';
      previous=banner;
    }
    document.title=banner?'⏰ '+(al.kind==='water'?'Hora de regar':'Hora de colher')+' | POKEGIO':'POKEGIO · Plantação de berries';
