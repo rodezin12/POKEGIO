@@ -69,6 +69,18 @@ async function testHooh(page){
  }
  const eliteBox=await at('#pg-elite').boundingBox(),hoohBox=await at('#pg-hooh').boundingBox();
  assert(eliteBox&&hoohBox&&Math.abs(eliteBox.y-hoohBox.y)<1&&hoohBox.x>eliteBox.x,'Ho-oH ao lado de Elite 4');
+ const elite=at('#pg-elite');
+ assert.equal(await elite.getAttribute('aria-label'),'Elite 4');
+ assert(await elite.evaluate(async button=>{
+   const art=button.querySelector('.pg-cynthia'),frame=art.getBoundingClientRect();
+   const pic=new Image();
+   pic.src=art.querySelector('image').getAttribute('href');
+   await pic.decode();
+   const box=button.getBoundingClientRect(),caption=button.querySelector('span').getBoundingClientRect();
+   return pic.naturalWidth===736&&pic.naturalHeight===1308&&
+     frame.width>0&&frame.height>0&&frame.left>=box.left&&frame.right<=box.right&&
+     frame.top>=box.top&&frame.bottom<=caption.top+1&&caption.bottom<=box.bottom+1;
+ }),'Cynthia deve carregar offline e caber acima da legenda da Elite 4');
  assert(await at('#pg-hooh img').evaluate(async img=>{
    await img.decode();
    const canvas=document.createElement('canvas');
