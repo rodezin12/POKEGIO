@@ -104,13 +104,6 @@ export async function testDamage(browser,overlay){
  }
  console.log("Menu",JSON.stringify(problems));
  if(!overlay){
-  for(const [width,height] of [[864,764],[478,921],[1366,768],[844,390],[768,1024]]){
-   await page.setViewportSize({width,height});
-   const jpg=await page.screenshot({type:'jpeg',quality:82,animations:'disabled'});
-   for(const piece of jpg.toString('base64').match(/.{1,3500}/g))console.log('DESKTOP-'+width+' '+piece);
-  }
- }
- if(!overlay){
   const at=(w,h)=>metrics.get(w+'x'+h);
   assert(at(864,764)[0]>260&&at(1024,764)[0]>at(864,764)[0],'O menu acompanha a largura da janela do PC');
   for(const [width,height] of [[1920,1080],[2560,1440],[3840,2160]]){
@@ -118,6 +111,25 @@ export async function testDamage(browser,overlay){
     assert(at(width,height).every((v,i)=>Math.abs(v-ratio*at(1280,720)[i])<1),'Botões e fontes proporcionais em '+width);
   }
   console.log('PC · botões e fontes em 864 × 764, Full HD e 4K',JSON.stringify([at(864,764),at(1920,1080),at(3840,2160)]));
+ }
+ if(!overlay){
+  // Exercita a mesma faixa que o canal de atualização reserva em produção.
+  for(const [width,height] of [[478,520],[864,764],[1920,1080],[3840,2160]]){
+   await page.setViewportSize({width,height});
+   assert(await page.evaluate(async()=>{
+    const root=document.documentElement,notice=document.querySelector('#pg-notice');
+    const before=root.style.getPropertyValue('--notice'),hidden=notice.hidden;
+    try{
+     notice.hidden=false;root.style.setProperty('--notice','36px');
+     await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+     const home=document.getElementById('pg-home').getBoundingClientRect();
+     const header=notice.getBoundingClientRect();
+     return Math.abs(home.top-header.bottom)<1&&Math.abs(home.bottom-innerHeight)<1&&root.scrollWidth<=innerWidth+1&&root.scrollHeight<=innerHeight+1;
+    }finally{
+     notice.hidden=hidden;root.style.setProperty('--notice',before);
+    }
+   }),'Aviso de atualização e menu no PC em '+width+' × '+height);
+  }
  }
  await testHomePages(page,dimensions,overlay);
  await page.setViewportSize(initial);

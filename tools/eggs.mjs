@@ -25,10 +25,6 @@ export async function testHomePages(page,dimensions,overlay){
        &&[title,fruit,left,heading,grid,raid].every(r=>r.top>=-1&&r.left>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1)
        &&document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1;
    });
-   if(!overlay&&width===864){
-    const jpg=await page.screenshot({type:'jpeg',quality:82,animations:'disabled'});
-    for(const piece of jpg.toString('base64').match(/.{1,3500}/g))console.log('DESKTOP-865 '+piece);
-   }
    assert(valid,'Plantação ou Raid HUB fora da segunda página em '+width+' × '+height);
  }
  await testRaidHub(page,dimensions,overlay);
