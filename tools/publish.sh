@@ -25,7 +25,7 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "No guia de Ho-Oh, o cartão da equipe e a tela de preparo agora mostram “Time de farm”. Os Pokémon, os golpes e a estratégia das duas fases continuam iguais.
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "A grade Plantação de Berries traz 64 berries, receitas por canteiro, temporizadores, alertas e histórico de colheitas. A primeira rega é em 8 h e a segunda, 8 h após a confirmação da primeira. Se a berry já amadureceu, vale a colheita. Mantenha o guia aberto para receber avisos.
 
 Quem já usa o POKEGIO pode abrir o menu e selecionar Atualizar para receber o guia $version. No Android, o APK mantém a janela assinada da versão 1.15.0. Após instalar, toque em Atualizar com acesso à internet." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
