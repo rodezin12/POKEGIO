@@ -85,6 +85,14 @@ async function testHooh(page){
  const menuShot=await at(initial.width>365?'#pg-choices':'#pg-elite').screenshot({type:'jpeg',quality:94,animations:'disabled'});
  const menuLabel=initial.width>365?'menu':'compacto';
  for(const block of menuShot.toString('base64').match(/.{1,3000}/g))console.log('POKEGIO-VISTA-'+menuLabel+' '+block);
+ if(initial.width>365){
+   await page.setViewportSize({width:1600,height:1820});
+   await elite.evaluate(el=>{el.style.zoom='3'});
+   const portraitShot=await elite.screenshot({type:'jpeg',quality:93,animations:'disabled'});
+   for(const block of portraitShot.toString('base64').match(/.{1,3000}/g))console.log('POKEGIO-VISTA-ampliado '+block);
+   await elite.evaluate(el=>el.style.removeProperty('zoom'));
+   await page.setViewportSize(initial);
+ }
  assert(await at('#pg-hooh img').evaluate(async img=>{
    await img.decode();
    const canvas=document.createElement('canvas');
