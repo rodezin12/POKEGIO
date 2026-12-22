@@ -91,7 +91,7 @@ Depois de escolher o Pokémon inicial ou uma variação, confira a anotação lo
 
 A nota **Oponente está usando o time 4** indica qual time combina com a batalha. No PC, passe o mouse sobre a nota. No celular, toque nela. Você verá os seis Pokémon e os itens em duas fileiras de três. Para fechar, retire o mouse, toque de novo ou pressione Esc.
 
-[Ver a nota do time 4 da Lorelei no PC](docs/elite4-time-4.png)
+[Time 4 da Lorelei no PC](docs/elite4-time-4.png) · [Sidney na janela flutuante](docs/elite4-sidney-flutuante.jpg) · [Drake na janela flutuante](docs/elite4-drake-flutuante.jpg) · [Rota de Sidney no PC](docs/elite4-sidney-pc.jpg)
 
 Quando houver mais de uma possibilidade, passe o mouse ou toque no número que quiser conferir. As escolhas da rota ajudam a identificar a equipe. Por exemplo, contra Drake, Lucario com High Jump Kick indica o time 7, com Choice Scarf. Close Combat indica o time 8, com Life Orb. Se a reação não corresponder aos registros, aparece **Time não identificado**.
 

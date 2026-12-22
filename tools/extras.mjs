@@ -438,11 +438,6 @@ async function testElite(page,overlay){
    for(const [width,height] of overlay?[[218,304],[318,244]]:[[478,750],[864,764]]){
      await page.setViewportSize({width,height});
      await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
-     if((expected.startsWith('Quando')||expected.startsWith('Não use Encore. Para poupar'))&&width!==864){
-       const jpg=await page.screenshot({type:'jpeg',quality:90,animations:'disabled'});
-       const id=width-(expected.startsWith('Quando')?1:0);
-       for(const piece of jpg.toString('base64').match(/.{1,3500}/g))console.log('RNG-SHOT-'+id+' '+piece);
-     }
      const bounds=await tip.evaluate(n=>{
        const panel=n.closest('#pg-elite-info'),box=n.getBoundingClientRect(),limit=panel.getBoundingClientRect();
        return [box.top>=limit.top,box.bottom<=limit.bottom+1,box.right<=limit.right+1,n.scrollWidth<=n.clientWidth+1,
@@ -570,6 +565,11 @@ async function testElite(page,overlay){
  await openLead(1,'Will','Absol');
  await checkTip('Não use Encore.');
  await steps(['Soft-Boiled enquanto aguarda Close Combat',gengar,'2× Nasty Plot']);
+ await regions();
+ await openLead(1,'Karen','Houndoom');
+ await choose('Entra Gallade');
+ assert.equal(await read('.dx-rng-tip strong'),'Não use Encore quando Gengar voltar contra Vileplume');
+ await steps([gengar,'Encore','Shadow Ball até entrar Rhyperior','Troque para Quagsire','Yawn até entrar Vileplume',gengar,'2× Nasty Plot']);
  await regions();
  const oni=await inspect();
  assert.deepEqual(oni,[624,222,23,3,6,1]);
