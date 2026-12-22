@@ -354,12 +354,12 @@ async function testElite(page,overlay){
    else await page.mouse.move(1,1);
    await at(card).waitFor({state:'hidden',timeout:3000});
  };
- const checkTeam=async (id,item)=>{
+ const checkTeam=async (id,item,mon='Lucario')=>{
    assert.equal(await read(note),'Oponente está usando o time '+id);
    await reveal(at(note));
    assert.equal(await read(card+' h4'),'Time '+id);
    assert.equal(await at('.rng-slot').count(),6);
-   assert.equal(await at('.rng-slot').filter({hasText:'Lucario'}).locator('small').textContent(),item);
+   assert.equal(await at('.rng-slot').filter({hasText:mon}).locator('small').textContent(),item);
    await dismiss(at(note));
  };
  await openLead(0,'Lorelei','Articuno');
@@ -403,6 +403,51 @@ async function testElite(page,overlay){
  await checkTeam(8,'Life Orb');
  assert.equal(await at('.dx-steps li span').first().textContent(),'Encore');
  await regions();
+ const choose=label=>at('.dx-choice').filter({hasText:label}).click();
+ const steps=async expected=>assert.deepEqual(await at('.dx-steps li span').allTextContents(),expected);
+ const possible=async ids=>assert.deepEqual(await at('.rng-number').allTextContents(),ids.map(String));
+ const gengar='Troque para Gengar';
+ await openLead(0,'Lorelei','Lapras');
+ await choose('Entra Lucario');
+ await choose('Rota econômica');
+ await steps([gengar,'Encore (turno 3)','Nasty Plot']);
+ await choose('Entra Mantine ou Lapras');
+ await steps(['Troque para Chansey','Soft-Boiled até entrar Lucario',gengar,'Encore (turno 8)','2× Nasty Plot','Encore (turno 11)','Use X Speed']);
+ await click('.dx-restart');
+ await choose('Entra Bronzong');
+ await choose('Após Explosion, entra Nidoking');
+ await choose('Fica');
+ assert.match(await read(note),/time 8$/);
+ await regions();
+ await openLead(0,'Gary','Skarmory');
+ await choose('Brave Bird');
+ await possible([3,5,9,11]);
+ await choose('Entra Poliwrath');
+ await checkTeam(11,'Focus Sash','Poliwrath');
+ await steps([gengar,'Encore','Nasty Plot','Use X Speed','Finalize com Shadow Ball']);
+ assert.equal(await read('.dx-small'),'Relato em jogo');
+ assert.match(await read('.dx-tip'),/Jolteon.*100%/);
+ await regions();
+ await openLead(2,'Sidney','Salamence');
+ await choose('Sem Intimidate');
+ assert.equal(await at('.dx-steps li span').last().textContent(),'Drain Punch em Aggron ou Ice Punch em Salamence');
+ assert.match(await read('.dx-tip'),/Time 1.*Sableye.*pouco dano.*X Attack/);
+ await regions();
+ await openLead(4,'Shauntal','Chandelure');
+ await choose('Entra Lucario');
+ await possible([2,4,8]);
+ await steps([gengar,'Encore','2× Nasty Plot','Encore','Use X Speed','Use X Accuracy']);
+ await regions();
+ await openLead(1,'Bruno','Slowbro');
+ await choose('Entra Heracross');
+ assert.match(await read(note),/time 5$/);
+ await steps(['Soft-Boiled ou Teleport',gengar,'Encore (turno 4)','Nasty Plot','Use X Accuracy']);
+ await regions();
+ await openLead(3,'Flint','Conkeldurr');
+ await steps(['Stealth Rock',gengar,'Encore','Nasty Plot']);
+ await choose('Fica');
+ await steps(['Nasty Plot','Encore','Use X Accuracy']);
+ await regions();
  const ding=await inspect();
  assert.deepEqual(ding,[622,221,23,3,2,0]);
  await click('.dx-back');
@@ -445,6 +490,21 @@ async function testElite(page,overlay){
  await at('.dx-choice').filter({hasText:'Latias'}).click();
  await checkTeam(4,'Life Orb');
  await regions();
+ await openLead(0,'Lorelei','Lapras');
+ await choose('Bronzong');
+ for(const reaction of ['Zen Headbutt','Earthquake','Após Explosion, entra Vileplume','Nidoking (teste 1)','Nidoking (teste 2)']){
+   await possible([2,5,6,7,8]);
+   await choose(reaction);
+   assert.match(await read(note),/time 8$/);
+   if(reaction.includes('Nidoking')){
+     await checkTeam(8,'Life Orb','Nidoking');
+     assert.match(await read('.dx-tip:not(.dx-alert)'),/Sheer Force.*Life Orb/);
+   }
+   await click('.dx-back');
+ }
+ await possible([2,5,6,7,8]);
+ await regions();
+ console.log('Elite 4 · Encore, Gary, Sidney e identificação de Bronzong conferidos');
  const oni=await inspect();
  assert.deepEqual(oni,[624,222,23,3,6,1]);
  await at('.dx-region').nth(1).click();
