@@ -45,6 +45,31 @@ public static class WindowProbe {
         PostMessage(h,0x0201,new IntPtr(1),pt);
         PostMessage(h,0x0202,IntPtr.Zero,pt);
     }
+    [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+    [DllImport("user32.dll")] static extern bool IsIconic(IntPtr h);
+    [DllImport("user32.dll")] static extern bool ShowWindowAsync(IntPtr h, int cmd);
+    public static void PointAt(IntPtr h,int x,int y) {
+        var r=Bounds(h);
+        SetForegroundWindow(h);
+        Console.WriteLine("Probe cursor " + SetCursorPos(r.Left+x,r.Top+y));
+    }
+    public static void Snapshot(int process) {
+        uint id; IntPtr h=IntPtr.Zero; var s=new System.Text.StringBuilder(100);
+        while((h=FindWindowEx(IntPtr.Zero,h,null,null))!=IntPtr.Zero) {
+            GetWindowThreadProcessId(h,out id);
+            if(id!=process)continue;
+            GetClassName(h,s,100);
+            if(!s.ToString().StartsWith("PG"))continue;
+            Rect r;
+            if(GetWindowRect(h,out r))Console.WriteLine("Probe "+s+" visible="+IsWindowVisible(h)+" iconic="+IsIconic(h)+" "+r.Left+","+r.Top+" "+(r.Right-r.Left)+"x"+(r.Bottom-r.Top)+" ex="+GetStyle(h,-20).ToString("x"));
+        }
+    }
+    public static void Minimize(IntPtr h,int what){
+        if(what==0)PostMessage(h,0x112,new IntPtr(0xf020),IntPtr.Zero);
+        if(what==1)ShowWindowAsync(h,6);
+        if(what==2)PostMessage(h,5,new IntPtr(1),IntPtr.Zero);
+    }
     public static object Controller(System.Reflection.ConstructorInfo ctor, int pid) {
         return ctor.Invoke(new object[] { System.Diagnostics.Process.GetProcessById(pid) });
     }
@@ -105,11 +130,6 @@ try {
     foreach ($side in 62, 78, 93, 124) {
         $bitmap = $render.Invoke($null, [object[]]@($side))
         try {
-            $stream = [IO.MemoryStream]::new()
-            $bitmap.Save($stream, [Drawing.Imaging.ImageFormat]::Png)
-            $data = [Convert]::ToBase64String($stream.ToArray())
-            foreach ($part in [regex]::Matches($data,'.{1,3200}')) { Write-Output "ICON-$side $($part.Value)" }
-            $stream.Dispose()
             $partial = 0
             $white = 0
             for ($y = 0; $y -lt $side; $y++) {
@@ -128,9 +148,21 @@ try {
         $frame = [WindowProbe]::Bounds($window)
         $width = $frame.Right - $frame.Left
         Write-Output "Recolher guia $width x $($frame.Bottom-$frame.Top)"
+        [WindowProbe]::Snapshot($guide.Id)
+        [WindowProbe]::PointAt($window, $width-73, 19)
+        Wait-Events 250
         [WindowProbe]::Click($window, $width-73, 19)
         Wait-Events 700
         $mini = [WindowProbe]::Window($guide.Id,'PG15WolfButton')
+        [WindowProbe]::Snapshot($guide.Id)
+        foreach ($method in 0,1,2) {
+            if ($mini -ne [IntPtr]::Zero) { break }
+            Write-Output "Probe WM $method"
+            [WindowProbe]::Minimize($window,$method)
+            Wait-Events 450
+            [WindowProbe]::Snapshot($guide.Id)
+            $mini = [WindowProbe]::Window($guide.Id,'PG15WolfButton')
+        }
         if ($mini -eq [IntPtr]::Zero) { throw "Botao minimizado ausente" }
         $box = [WindowProbe]::Bounds($mini)
         $side = $box.Right-$box.Left
@@ -139,7 +171,11 @@ try {
         [WindowProbe]::Move($mini, 155, 155)
         Wait-Events 250
         if ([WindowProbe]::Bounds($mini).Left -ne 155 -or ![WindowProbe]::Smooth($mini)) { throw "Falha ao mover o botao" }
+        [WindowProbe]::PointAt($mini,$side/2,$side/2)
+        Wait-Events 200
         [WindowProbe]::Click($mini, $side/2, $side/2)
+        Wait-Events 400
+        [WindowProbe]::Snapshot($guide.Id)
         Wait-Events 650
         if (!$controller.Visible -or [WindowProbe]::Window($guide.Id,'PG15WolfButton') -ne [IntPtr]::Zero) {
             throw "Guia nao restaurado"
