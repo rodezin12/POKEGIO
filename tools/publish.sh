@@ -25,6 +25,6 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "No PC, o menu acompanha a janela e as fontes crescem com o espaço disponível. As calculadoras seguem abaixo dos atalhos. A janela flutuante do Android mantém o formato compacto." --latest dist/POKEGIO* dist/SHA256SUMS.txt
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "No PC, janelas amplas mostram os nove atalhos juntos. Na janela padrão e no Android, o menu mantém as duas páginas." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
 gh release view "$tag" --json url,assets --jq '.url, (.assets[] | [.name,.size] | @tsv)'

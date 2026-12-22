@@ -67,20 +67,22 @@ export async function testDamage(browser,overlay){
  const home=page.locator('#pg-home:not(.starting) #pg-calc:enabled');
  await home.waitFor();
  assert.equal(await home.textContent(),'Calculadora de dano');
- const dimensions=[[200,130],[224,214],[267,402],[280,214],[318,244],[320,450],[360,740],[390,844],[412,915],[464,915],[844,390],[640,320],[900,365],[900,480],[960,540],[1280,800],[768,1024],[1366,768],[478,921],[478,366],[844,366],[768,480],[478,520],[520,520],[864,764],[1024,764],[1024,1024],[1280,720],[1920,1080],[2560,1440],[3840,2160]];
+ const dimensions=[[200,130],[224,214],[267,402],[280,214],[318,244],[320,450],[360,740],[390,844],[412,915],[464,915],[844,390],[640,320],[900,365],[900,480],[960,540],[1280,800],[768,1024],[1366,768],[478,921],[478,366],[844,366],[768,480],[478,520],[520,520],[539,921],[540,921],[540,479],[540,480],[864,479],[864,480],[864,764],[1024,764],[1024,1024],[1280,720],[1920,1080],[2560,1440],[3840,2160]];
  const problems=[],metrics=new Map(),innerSizes=new Map();
  for(const [width,height] of dimensions){
   await page.setViewportSize({width,height});
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
   const bounds=await page.evaluate(mobile=>{
+   const joined=!mobile&&innerWidth>=540&&innerHeight>=480;
    const rect=id=>document.getElementById(id).getBoundingClientRect();
-   const ids=['pg-gym','pg-red','pg-elite','pg-hooh','pg-calc','pg-iv','pg-eggs'];
-   const boxes=ids.map(rect),[g,r,e,h,c,i,m]=boxes;
+   const ids=['pg-gym','pg-red','pg-elite','pg-hooh','pg-calc','pg-iv','pg-eggs',...(joined?['pg-berries','pg-raids']:[])];
+   const boxes=ids.map(rect),[g,r,e,h,c,i,m,fruit,raid]=boxes;
    const title=rect('pg-title'),subtitle=document.querySelector('.pg-calculators-title').getBoundingClientRect();
    const fits=ids.every((id,n)=>{
      const b=boxes[n],t=document.querySelector('#'+id+' > span:last-child').getBoundingClientRect();
      return t.left>=b.left-1&&t.right<=b.right+1&&t.top>=b.top-1&&t.bottom<=b.bottom+1;
    });
-   const next=rect('pg-next-menu'),all=[...boxes,next];
+   const next=rect('pg-next-menu'),all=joined?boxes:[...boxes,next];
    const distinct=all.every((a,j)=>all.slice(j+1).every(b=>a.right<=b.left||b.right<=a.left||a.top>=b.bottom||b.top>=a.bottom));
    const inside=fits&&distinct&&all.every(b=>b.width>0&&b.left>=-1&&b.top>=-1&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1)
      &&document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1;
@@ -91,9 +93,14 @@ export async function testDamage(browser,overlay){
    const guides=r.left>=g.right&&Math.abs(g.top-r.top)<1&&Math.abs(e.top-h.top)<1
      &&Math.abs(g.left-e.left)<1&&Math.abs(r.left-h.left)<1&&e.top>=g.bottom;
    const calculators=subtitle.top>=Math.max(e.bottom,h.bottom)-1&&i.left>=c.right&&m.left>=i.right
-     &&Math.abs(i.top-c.top)<1&&Math.abs(m.top-i.top)<1&&Math.abs((c.left+m.right)-(g.left+r.right))<2;
+     &&Math.abs(i.top-c.top)<1&&Math.abs(m.top-i.top)<1&&Math.abs((c.left+m.right)-(g.left+(joined?fruit:r).right))<2;
    const fluid=mobile?home.width<=478.5:Math.abs(home.width-innerWidth)<1;
-   const layout=guides&&calculators&&fluid&&Math.abs(home.left+home.right-innerWidth)<2
+   const matrix=joined?next.width===0&&rect('pg-prev-menu').width===0
+     &&Math.abs(fruit.top-g.top)<1&&Math.abs(raid.top-e.top)<1&&Math.abs(raid.left-fruit.left)<1
+     &&Math.abs(fruit.left-m.left)<1&&Math.abs(g.left-c.left)<1&&Math.abs(r.left-i.left)<1
+     &&boxes.every(b=>Math.abs(b.width-g.width)<1&&Math.abs(b.height-g.height)<1)
+     :next.width>0&&rect('pg-prev-menu').width===0;
+   const layout=matrix&&!document.getElementById('pg-main').inert&&guides&&calculators&&fluid&&Math.abs(home.left+home.right-innerWidth)<2
      &&document.getElementById('pg-plantation').inert;
    return {title:title.width>0&&title.bottom<=g.top+1&&subtitle.width>0&&subtitle.bottom<=c.top+1,inside,tiles:uniform&&layout,
      size:[g.width,g.height,c.width,c.height,...['.pg-word','#pg-title','#pg-elite > span','#pg-iv > span:last-child'].map(sel=>parseFloat(getComputedStyle(document.querySelector(sel)).fontSize))],
@@ -101,6 +108,14 @@ export async function testDamage(browser,overlay){
   },overlay);
   metrics.set(width+'x'+height,bounds.size);
   if(!bounds.title||!bounds.inside||!bounds.tiles)problems.push([width,height,'menu',bounds]);
+ }
+ if(!overlay){
+  for(const [width,height] of [[864,764],[478,921],[1366,768],[540,921],[768,1024]]){
+   await page.setViewportSize({width,height});
+   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+   const jpg=await page.screenshot({type:'jpeg',quality:82,animations:'disabled'});
+   for(const piece of jpg.toString('base64').match(/.{1,3500}/g))console.log('DESKTOP-'+width+' '+piece);
+  }
  }
  console.log("Menu",JSON.stringify(problems));
  if(!overlay){
@@ -114,7 +129,7 @@ export async function testDamage(browser,overlay){
  }
  if(!overlay){
   // Exercita a mesma faixa que o canal de atualização reserva em produção.
-  for(const [width,height] of [[478,520],[864,764],[1920,1080],[3840,2160]]){
+  for(const [width,height] of [[478,520],[540,480],[864,764],[1920,1080],[3840,2160]]){
    await page.setViewportSize({width,height});
    assert(await page.evaluate(async()=>{
     const root=document.documentElement,notice=document.querySelector('#pg-notice');

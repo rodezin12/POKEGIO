@@ -1,15 +1,17 @@
 import assert from 'node:assert/strict';
 
 export async function testBerries(page,overlay){
- await page.locator('#pg-next-menu').click();await page.locator('#pg-prev-menu').waitFor();
- const menu=page.locator('.pg-menu > #pg-plantation');
- assert.equal(await menu.locator('#pg-plantation-title').textContent(),'PLANTAÇÃO DE BERRIES');
+ await page.setViewportSize(overlay?{width:318,height:244}:{width:1280,height:800});
+ if(overlay){
+   await page.locator('#pg-next-menu').click();await page.locator('#pg-prev-menu').waitFor();
+ }
+ const menu=page.locator(overlay?'.pg-menu > #pg-plantation':'#pg-choices');
+ assert.equal(await page.locator('#pg-plantation-title').textContent(),'PLANTAÇÃO DE BERRIES');
  assert.equal(await menu.locator('#pg-berries img').evaluate(img=>img.naturalWidth>0),true);
  const panel=page.locator('#pg-berries-panel');
  const $=sel=>panel.locator(sel),click=action=>$('[data-do="'+action+'"]').click();
  const key='pokegio.berries.v1';
  const records=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)).lots,key);
- await page.setViewportSize(overlay?{width:318,height:244}:{width:1280,height:800});
  await page.evaluate(()=>{
    Object.defineProperty(window,'Notification',{value:undefined,configurable:true});
    const start=Date.now();window.testHours=0;
@@ -29,7 +31,7 @@ export async function testBerries(page,overlay){
      return JSON.stringify({allowed:true,exact:true,sound:true,vibrate:true,test:command.op==='test'?Date.now()+30000:0});
    };
  });
- assert.equal(await menu.locator('#pg-raids-title').textContent(),'RAIDS:');
+ assert.equal(await page.locator('#pg-raids-title').textContent(),'RAIDS:');
  await menu.locator('#pg-berries').click();
  await $('#grid').waitFor();
  assert.equal(await $('#recipe').count(),0);
