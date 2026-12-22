@@ -1,3 +1,4 @@
+import {testHomePages,testEggMoves} from './eggs.mjs';
 import {testBerries} from './berries.mjs';
 import {checkPalette} from './palette.mjs';
 import {testExtras} from './extras.mjs';
@@ -66,30 +67,33 @@ export async function testDamage(browser,overlay){
  const home=page.locator('#pg-home:not(.starting) #pg-calc:enabled');
  await home.waitFor();
  assert.equal(await home.textContent(),'Calculadora de dano');
- const dimensions=[[200,130],[224,214],[267,402],[280,214],[318,244],[320,450],[360,740],[390,844],[412,915],[844,390],[640,320],[768,1024],[1366,768],[1920,1080]];
+ const dimensions=[[200,130],[224,214],[267,402],[280,214],[318,244],[320,450],[360,740],[390,844],[412,915],[464,915],[844,390],[640,320],[768,1024],[1366,768],[1920,1080]];
  const problems=[];
  for(const [width,height] of dimensions){
   await page.setViewportSize({width,height});
   const bounds=await page.evaluate(()=>{
    const rect=id=>document.getElementById(id).getBoundingClientRect();
-   const ids=['pg-gym','pg-red','pg-elite','pg-calc','pg-iv'];
-   const [g,r,e,c,i]=ids.map(rect);
-   const boxes=[g,r,e,c,i];
+   const ids=['pg-gym','pg-red','pg-elite','pg-hooh','pg-calc','pg-iv','pg-eggs'];
+   const boxes=ids.map(rect),[g,r,e,h,c,i,m]=boxes;
    const title=rect('pg-title'),subtitle=document.querySelector('.pg-calculators-title').getBoundingClientRect();
    const fits=ids.every((id,n)=>{
-     const b=boxes[n],t=document.querySelector('#'+id+' span:last-child').getBoundingClientRect();
+     const b=boxes[n],t=document.querySelector('#'+id+' > span:last-child').getBoundingClientRect();
      return t.left>=b.left-1&&t.right<=b.right+1&&t.top>=b.top-1&&t.bottom<=b.bottom+1;
    });
-   const distinct=boxes.every((a,j)=>boxes.slice(j+1).every(b=>a.right<=b.left||b.right<=a.left||a.top>=b.bottom||b.top>=a.bottom));
-   const fruit=rect('pg-berries'),heading=rect('pg-plantation-title');
-   const separate=heading.width>0&&heading.bottom<=fruit.top+1&&fruit.top>=i.bottom-1&&fruit.width>60&&fruit.height>=26;
-   const inside=separate&&fits&&distinct&&[...boxes,fruit].every(b=>b.left>=-1&&b.top>=-1&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1);
-   const square=boxes.every(b=>b.width>38&&Math.abs(b.width-b.height)<1&&Math.abs(b.width-g.width)<1);
-   const layout=r.left>=g.right&&e.top>=g.bottom&&Math.abs(g.left-e.left)<1&&(c.top>=e.bottom||c.left>=r.right);
-   return {title:title.width>0&&title.bottom<=g.top+1&&subtitle.width>0&&subtitle.bottom<=c.top+1,inside,tiles:square&&layout,coords:[...boxes,fruit].map(b=>[b.x,b.y,b.width,b.height]),fits};
+   const next=rect('pg-next-menu'),all=[...boxes,next];
+   const distinct=all.every((a,j)=>all.slice(j+1).every(b=>a.right<=b.left||b.right<=a.left||a.top>=b.bottom||b.top>=a.bottom));
+   const inside=fits&&distinct&&all.every(b=>b.width>0&&b.left>=-1&&b.top>=-1&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1)
+     &&document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1;
+   const square=boxes.every((b,j)=>b.width>=26&&Math.abs(b.width-b.height)<1&&Math.abs(b.width-(j<4?g:c).width)<1);
+   const layout=r.left>=g.right&&h.left>=e.right&&i.left>=c.right&&m.left>=i.right&&Math.abs(i.top-c.top)<1&&Math.abs(m.top-i.top)<1
+     &&(c.top>=h.bottom||c.left>=h.right)&&document.getElementById('pg-plantation').inert;
+   return {title:title.width>0&&title.bottom<=g.top+1&&subtitle.width>0&&subtitle.bottom<=c.top+1,inside,tiles:square&&layout,
+     coords:all.map(b=>[b.x,b.y,b.width,b.height]),fits,layout,distinct,scroll:[document.documentElement.scrollWidth,document.documentElement.scrollHeight]};
   });
   if(!bounds.title||!bounds.inside||!bounds.tiles)problems.push([width,height,'menu',bounds]);
  }
+ console.log("Menu",JSON.stringify(problems));
+ await testHomePages(page,dimensions);
  await page.setViewportSize(initial);
  assert.equal(await page.evaluate(()=>document.querySelector('#damagePanel').shadowRoot),null);
  const time=Date.now();
@@ -196,6 +200,7 @@ export async function testDamage(browser,overlay){
  await home.click();await L('back').waitFor();assert.equal(await L('move').inputValue(),'Earthquake');
  await page.goBack();await home.waitFor();
  await testExtras(page,overlay);
+ await testEggMoves(page,overlay);
  await testBerries(page,overlay);
  assert.deepEqual(await page.evaluate(()=>['pg-current','pmmodone','pg-star-idioma'].map(k=>localStorage.getItem(k))),['9','{"2":true}','pt']);
  assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);assert.deepEqual(problems,[]);

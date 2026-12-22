@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+
+export async function testHomePages(page,dimensions){
+ const next=page.locator('#pg-next-menu'),prev=page.locator('#pg-prev-menu');
+ await next.click();
+ await prev.waitFor();
+ await page.locator('#pg-berries').waitFor();
+ await page.evaluate(()=>Promise.all(document.querySelector('.pg-menu').getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{}))));
+ for(const [width,height] of dimensions){
+   await page.setViewportSize({width,height});
+   const valid=await page.evaluate(()=>{
+     const b=id=>document.getElementById(id).getBoundingClientRect();
+     const title=b('pg-plantation-title'),fruit=b('pg-berries'),left=b('pg-prev-menu');
+     return document.getElementById('pg-main').inert&&!document.getElementById('pg-plantation').inert
+       &&title.bottom<=fruit.top+1&&fruit.height>=30&&fruit.width>=60&&left.right<=fruit.left+1
+       &&[title,fruit,left].every(r=>r.top>=-1&&r.left>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1)
+       &&document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1;
+   });
+   assert(valid,'Plantação fora da segunda página em '+width+' × '+height);
+ }
+ await prev.click();await next.waitFor();
+ await page.locator('#pg-eggs').waitFor();
+}
+
+export async function testEggMoves(page,overlay){
+ const eggs=page.locator('#pg-eggs'),ui=page.locator('#pg-eggs-panel');
+ const at=s=>ui.locator(s);
+ const read=()=>at('#result').innerText();
+ const choose=async(name,id)=>{
+   await at('#pk').click();await at('#search').fill(name);
+   await at('#items [data-val="'+id+'"]').click();
+   assert.equal(await at('#pk strong').textContent(),name);
+ };
+ await eggs.click();await at('#pk').waitFor();
+ assert(await page.locator('#pg-home').isHidden());
+ assert.equal(await at('#mv strong').textContent(),'Water Spout');
+ assert.equal(await at('.formula').count(),2);
+ assert.match(await read(),/Wailmer/);assert.match(await read(),/48/);
+ assert.match(await at('.child .name').first().innerText(),/Remoraid\s*♂/);
+ await at('[data-swap="1"]').click();assert.match(await read(),/Wailord/);
+ await at('[data-open="donors"]').click();await at('[data-val="0"]').click();
+ assert.match(await read(),/Wailmer/);
+ await choose('Timburr',532);assert.match(await read(),/Hitmonchan/);
+ await at('#mv').click();await at('[data-val="4"]').click();assert.match(await read(),/Por TM/);
+ await choose('Blastoise',9);assert.match(await read(),/Wartortle/);
+ await choose('Pichu',172);assert.match(await read(),/Light Ball/);
+ await choose('Exeggcute',102);assert.equal(await at('#mv strong').textContent(),'Growth');
+ assert.equal(await at('.formula').count(),1);
+ await choose('Murkrow',198);assert.match(await read(),/Sem combinação confirmada/);
+ await choose('Ditto',132);assert(await at('#mv').isDisabled());
+ await choose('Bulbasaur',1);assert.match(await read(),/Por TM/);
+ await choose('Dratini',147);assert.match(await read(),/Nível 50/);
+ await choose('Eevee',133);assert.match(await read(),/Nível 30/);
+ assert.equal(await at('.formula').count(),0);
+ await at('#mv').click();await page.keyboard.press('Escape');assert(await at('#result').isVisible());
+ await choose('Squirtle',7);
+ for(const [width,height] of [[200,130],[318,244],[360,740],[464,915],[844,390],[1280,800]]){
+   await page.setViewportSize({width,height});
+   assert(await ui.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Largura de Egg Moves em '+width);
+ }
+ await page.setViewportSize(overlay?{width:318,height:244}:{width:1280,height:800});
+ await at('#exit').click();await eggs.waitFor();
+ await eggs.click();await at('#pk').waitFor();await page.goBack();await eggs.waitFor();
+ console.log('Menu em duas páginas e Egg Moves offline',overlay?'flutuante':'desktop');
+}

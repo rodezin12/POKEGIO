@@ -25,8 +25,6 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Instale POKEGIO.apk para receber avisos de rega e colheita com som e vibração, inclusive com o guia fechado ou a tela bloqueada. A instalação é separada e mantém o aplicativo anterior com seus dados. Permita notificações e alarmes exatos no Android. Use Alertas para testar em 30 segundos.
-
-Em todas as plataformas, selecione a berry antes de consultar as sementes. Use a seta para voltar ou toque em Confirmar Plantação depois de plantar e regar. O botão Atualizar das edições antigas recebe apenas o guia $version." --latest dist/POKEGIO* dist/SHA256SUMS.txt
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "A calculadora de Egg Moves mostra os pais, o sexo do filhote e as alternativas por nível ou TM. Abra a seta à direita no menu para acessar a Plantação de Berries e a seta à esquerda para voltar. O guia $version mantém os lotes e os avisos. A edição Android com alarmes locais continua usando o mesmo pacote." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
 gh release view "$tag" --json url,assets --jq '.url, (.assets[] | [.name,.size] | @tsv)'
