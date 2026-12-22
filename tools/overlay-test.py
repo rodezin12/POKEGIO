@@ -10,7 +10,7 @@ import time
 serial = os.environ["ANDROID_SERIAL"]
 if not serial.startswith("emulator-"):
     raise RuntimeError("Use um emulador de testes")
-package = "br.com.pokegio.opacidade"
+package = "br.com.pokegio.berries"
 
 
 def adb(*args):
@@ -77,12 +77,14 @@ def install_probe():
         (dest / "tools").mkdir()
         (dest / "dist").mkdir()
         shutil.copy("dist/POKEGIO.html", dest / "dist")
-        for name in ("android/AndroidManifest.xml", "android/Main.java", "android/PanelSize.java",
-                     "tools/PanelSizeTest.java", "tools/OverlayProbe.java", "tools/android.sh"):
+        for name in ("android/AndroidManifest.xml", "android/Main.java", "android/PanelSize.java", "android/BerryPlan.java", "android/BerryAlarm.java", "tools/BerryPlanTest.java",
+                     "tools/PanelSizeTest.java", "tools/OverlayProbe.java", "tools/AlarmProbe.java", "tools/android.sh"):
             code = Path(name).read_text().replace(package, probe)
             code = code.replace(package.replace(".", "/"), probe.replace(".", "/"))
             code = code.replace(".Main$Overlay", ".OverlayProbe").replace("Overlay.class", "OverlayProbe.class")
-            code = code.replace("android/Main.java ", "android/Main.java tools/OverlayProbe.java ")
+            code = code.replace("android/Main.java ", "android/Main.java tools/OverlayProbe.java tools/AlarmProbe.java ")
+            if name == "android/AndroidManifest.xml":
+                code = code.replace("</application>", '<activity android:name=".AlarmProbe" android:exported="true"/></application>')
             (dest / name).write_text(code)
         subprocess.run(["bash", "tools/android.sh"], cwd=dest, check=True)
         print(adb("install", dest / "dist/POKEGIO-Android.apk"))
@@ -90,9 +92,40 @@ def install_probe():
     return probe
 
 
+def check_alarms(probe):
+    # No emulador, uma WebView real agenda ambos os avisos e encerra a atividade.
+    shell("pm", "grant", probe, "android.permission.POST_NOTIFICATIONS")
+    shell("appops", "set", probe, "SCHEDULE_EXACT_ALARM", "allow")
+    adb("logcat", "-c")
+    shell("am", "start", "-W", "-n", probe + "/.AlarmProbe")
+    for _ in range(50):
+        if "Agenda salva" in adb("logcat", "-d", "-s", "AlarmProbe:I"):
+            break
+        time.sleep(.6)
+    else:
+        raise AssertionError("A WebView não salvou os alarmes")
+    time.sleep(.8)
+    shell("am", "kill", probe)
+    shell("input", "keyevent", "KEYCODE_SLEEP")
+    try:
+        for _ in range(30):
+            data = shell("dumpsys", "notification", "--noredact")
+            if "Hora de regar" in data and "Hora de colher" in data and "Colha o mais rápido" in data:
+                print("Regas e colheitas entregues pelo Android com atividade fechada e tela apagada", flush=True)
+                break
+            time.sleep(1)
+        else:
+            raise AssertionError("Notificações Android não encontradas após fechar")
+    finally:
+        shell("input", "keyevent", "KEYCODE_WAKEUP")
+        shell("wm", "dismiss-keyguard")
+        shell("am", "force-stop", probe)
+
+
 def check_recovery():
     global package
     package = install_probe()
+    check_alarms(package)
     def logs():
         return adb("logcat", "-d", "-s", "OverlayProbe:I")
 

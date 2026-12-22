@@ -55,8 +55,11 @@ try {
       if(!visible('#pg-berries-panel')||!farm)return 'WAIT plantação';
       const click=action=>farm.querySelector('[data-do="'+action+'"]').click();
       check(farm.querySelectorAll('.berry').length===64,'Catálogo de berries');
+      check(!farm.getElementById('needed'),'Sementes ocultas antes da seleção');
+      const choose=()=>farm.querySelector('.berry[data-id="leppa"]').click();
+      choose();
       check(farm.getElementById('needed').textContent.includes('Very Spicy'),'Receita da Leppa');
-      click('sim');click('plant');click('confirm');
+      click('previous');click('sim');choose();click('confirm');
       for(let n=1;n<=2;n++){
         check(farm.querySelector('.timer').textContent==='08:00:00','Rega '+n);
         click('jump');click('water');
