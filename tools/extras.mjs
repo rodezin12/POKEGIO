@@ -291,6 +291,9 @@ async function testElite(page,overlay){
  await click('.dx-back');await click('.dx-other');
  assert.equal(await read('.dx-lead[aria-current=true]'),'Bronzong');
  await click('.dx-back');await click('.dx-back');
+ for(const selector of ['#elite-data','#oni-data']){
+   assert.doesNotMatch(await page.locator(selector).textContent(),/\bpul(?:e|ar)\s+(?:o\s+)?Encore\b/i);
+ }
  const inspect=()=>page.evaluate(async()=>{
    const root=document.getElementById('pg-elite-info');
    const list=s=>Array.from(root.querySelectorAll(s)),go=(s,i=0)=>list(s)[i].click();
@@ -318,6 +321,8 @@ async function testElite(page,overlay){
        for(const img of list('.dx-lead img'))icons.add(await check(img));
        for(let l=0;l<leads.length;l++){
          go('.dx-lead',l);count++;
+         const tips=list('.dx-body .dx-tip');
+         if(tips.some(t=>!(t.compareDocumentPosition(list('.dx-opponent')[0])&Node.DOCUMENT_POSITION_FOLLOWING)))throw Error('Nota fora do início da RNG');
          const notes=list('.rng-note button');
          if(!notes.length||list('.dx-opponent select,.dx-opponent details').length)throw Error('Nota inválida '+[r,c,l]);
          const trainer=list('.dx-foe h3')[0].textContent;
@@ -420,6 +425,50 @@ async function testElite(page,overlay){
  const steps=async expected=>assert.deepEqual(await at('.dx-steps li span').allTextContents(),expected);
  const possible=async ids=>assert.deepEqual(await at('.rng-number').allTextContents(),ids.map(String));
  const gengar='Troque para Gengar';
+ const checkTip=async expected=>{
+   const tip=at('.dx-rng-tip');
+   assert.equal(await tip.count(),1);
+   assert.equal(await tip.textContent(),expected);
+   assert.equal(await at('.dx-picked').count(),1);
+   assert(await tip.evaluate(n=>n.previousElementSibling.matches('.dx-row')&&n.nextElementSibling.matches('.dx-opponent')
+     &&['.dx-path','.dx-steps'].every(s=>{
+       const after=n.parentNode.querySelector(s);
+       return !after||!!(n.compareDocumentPosition(after)&Node.DOCUMENT_POSITION_FOLLOWING);
+     })), 'Anotação da RNG antes do time, da variação e dos turnos');
+   for(const [width,height] of overlay?[[218,304],[318,244]]:[[478,750],[864,764]]){
+     await page.setViewportSize({width,height});
+     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+     if((expected.startsWith('Quando')||expected.startsWith('Não use Encore. Para poupar'))&&width!==864){
+       const jpg=await page.screenshot({type:'jpeg',quality:90,animations:'disabled'});
+       const id=width-(expected.startsWith('Quando')?1:0);
+       for(const piece of jpg.toString('base64').match(/.{1,3500}/g))console.log('RNG-SHOT-'+id+' '+piece);
+     }
+     const bounds=await tip.evaluate(n=>{
+       const panel=n.closest('#pg-elite-info'),box=n.getBoundingClientRect(),limit=panel.getBoundingClientRect();
+       return [box.top>=limit.top,box.bottom<=limit.bottom+1,box.right<=limit.right+1,n.scrollWidth<=n.clientWidth+1,
+         box.bottom<=n.nextElementSibling.getBoundingClientRect().top+1];
+     });
+     assert.deepEqual(bounds,[true,true,true,true,true],'Anotação visível em '+width+' × '+height+' · '+expected);
+   }
+   await page.setViewportSize(initial);
+ };
+ await openLead(2,'Drake','Altaria');
+ await checkTip('Quando Lucario entrar, troque para Gengar e repita Shadow Ball.');
+ await steps(['Stealth Rock',gengar,'Encore','Nasty Plot','Nasty Plot']);
+ await regions();
+ await openLead(2,'Sidney','Absol');
+ await choose('Sem Life Orb');
+ await choose('Entra Magnezone');
+ await choose('Entra Darmanitan');
+ await checkTip('Não use Encore. Para poupar X Accuracy, use 3× Nasty Plot.');
+ assert.equal(await read('.dx-rng-tip strong'),'Não use Encore');
+ await steps([gengar,'Nasty Plot','Use X Accuracy']);
+ assert.equal(await read(note),'Oponente está usando o time 3');
+ await reveal(at(note));await dismiss(at(note));
+ await click('.dx-back');
+ assert.doesNotMatch(await read('.dx-body'),/Para poupar X Accuracy, use 3× Nasty Plot/);
+ await regions();
+ console.log('Elite 4 · Anotações de Drake e Sidney no início da tela',overlay?'flutuante':'PC');
  await openLead(0,'Lorelei','Lapras');
  await choose('Entra Lucario');
  await choose('Rota econômica');
@@ -518,6 +567,10 @@ async function testElite(page,overlay){
  await possible([2,5,6,7,8]);
  await regions();
  console.log('Elite 4 · Encore, Gary, Sidney e identificação de Bronzong conferidos');
+ await openLead(1,'Will','Absol');
+ await checkTip('Não use Encore.');
+ await steps(['Soft-Boiled enquanto aguarda Close Combat',gengar,'2× Nasty Plot']);
+ await regions();
  const oni=await inspect();
  assert.deepEqual(oni,[624,222,23,3,6,1]);
  await at('.dx-region').nth(1).click();

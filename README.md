@@ -85,7 +85,9 @@ Abra **Elite 4** e escolha **DingXianYou** (Volcarona) ou **Oni Swamp** (Quagsir
 - **DingXianYou** — use Poliwrath **5×31** com Ataque Especial livre. Deixe Politoed no nível 25 e desligue o Exp. Reamplifier. São 622 opções de abertura. Três estão em teste (Lorelei com Dewgong ou Weavile e Alder com Accelgor). Shauntal com Jellicent ou Persian aparece sem rota confirmada.
 - **Oni Swamp** — confira os golpes marcados com PP Max e o Egg Move Recover de Quagsire. Das 624 opções, 614 têm sequências sem ressalva inicial e três estão em teste (Lance de Kanto com Hydreigon, Grimsley com Liepard e Caitlin com Altaria). Contra Phoebe, a anotação de Zoroark só menciona Trick. Seis aberturas ainda não têm rota (Lorelei com Dewgong ou Weavile, Shauntal com Cofagrigus, Jellicent ou Persian e Alder com Accelgor).
 
-### Time do oponente
+### Anotações das RNGs e time do oponente
+
+Depois de escolher o Pokémon inicial ou uma variação, confira a anotação logo acima do time adversário. O destaque **Não use Encore** se aplica à situação descrita. Ao mudar de opção, leia a nova anotação antes de seguir os turnos.
 
 A nota **Oponente está usando o time 4** indica qual time combina com a batalha. No PC, passe o mouse sobre a nota. No celular, toque nela. Você verá os seis Pokémon e os itens em duas fileiras de três. Para fechar, retire o mouse, toque de novo ou pressione Esc.
 
