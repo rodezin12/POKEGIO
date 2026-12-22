@@ -1,4 +1,4 @@
-package br.com.pokegio.opacidade;
+package br.com.pokegio.berries;
 
 import android.app.*;
 import android.content.*;
@@ -11,8 +11,8 @@ import android.provider.Settings;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.hardware.display.DisplayManager;
-import br.com.pokegio.opacidade.PanelSize.Box;
-import br.com.pokegio.opacidade.PanelSize.Handle;
+import br.com.pokegio.berries.PanelSize.Box;
+import br.com.pokegio.berries.PanelSize.Handle;
 import android.view.*;
 import android.webkit.*;
 import android.widget.*;
@@ -43,6 +43,8 @@ public class Main extends Activity {
   WebSettings s=w.getSettings();s.setAllowFileAccess(false);s.setAllowContentAccess(false);
   s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setGeolocationEnabled(false);
   s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+  s.setUserAgentString(s.getUserAgentString()+" POKEGIO-Alarms/1");
+  w.setWebChromeClient(BerryAlarm.client());
   w.setWebViewClient(new WebViewClient(){
    @Override public boolean onRenderProcessGone(WebView view,RenderProcessGoneDetail detail){
     Log.w(TAG,"Renderizador do guia encerrado. Falha interna="+detail.didCrash());
@@ -62,7 +64,18 @@ public class Main extends Activity {
     return new WebResourceResponse("text/plain","utf-8",new ByteArrayInputStream(new byte[0]));
    }
   });
-  w.loadUrl(LOCAL+(floating?"?floating=1":""));return w;
+  boolean plant=floating?((Overlay)c).wantLots:BerryAlarm.OPEN.equals(((Main)c).getIntent().getAction());
+  w.loadUrl(LOCAL+(floating?"?floating=1":"")+(plant?"#berries":""));return w;
+ }
+ static void openLots(WebView view){
+  if(view!=null)view.evaluateJavascript("window.dispatchEvent(new Event('pg-alert'));location.hash='berries';",null);
+ }
+ @Override protected void onNewIntent(Intent i){
+  super.onNewIntent(i);setIntent(i);
+  if(BerryAlarm.OPEN.equals(i.getAction())){
+   if(standalone!=null)openLots(standalone);
+   else if(!Settings.canDrawOverlays(this))regular();
+  }
  }
  boolean normal=false;
  WebView standalone;
@@ -82,6 +95,7 @@ public class Main extends Activity {
   });
   skip.setOnClickListener(v->regular());
   ScrollView intro=new ScrollView(this);intro.addView(box);setContentView(intro);
+  if(BerryAlarm.OPEN.equals(getIntent().getAction())&&!Settings.canDrawOverlays(this))regular();
  }
  void regular(){
   normal=true;
@@ -95,7 +109,7 @@ public class Main extends Activity {
  @Override public void onResume(){
   super.onResume();
   if(!normal&&Settings.canDrawOverlays(this)){
-   try{startForegroundService(new Intent(this,Overlay.class));finish();}
+   try{startForegroundService(new Intent(this,Overlay.class).setAction(BerryAlarm.OPEN.equals(getIntent().getAction())?BerryAlarm.OPEN:null));finish();}
    catch(RuntimeException e){regular();}
   }
  }
@@ -113,7 +127,7 @@ public class Main extends Activity {
   LinearLayout opacityBar;
   LinearLayout edge;
   GradientDrawable background;
-  boolean small,maximized,attached;
+  boolean small,maximized,attached,wantLots;
   SharedPreferences pref;
   int d(int n){return dp(this,n);}
   @Override public IBinder onBind(Intent i){return null;}
@@ -136,9 +150,10 @@ public class Main extends Activity {
   }
   @Override public int onStartCommand(Intent it,int flags,int startId){
    if(!Settings.canDrawOverlays(this)||it==null||"close".equals(it.getAction())){stopSelf();return START_NOT_STICKY;}
+   wantLots=BerryAlarm.OPEN.equals(it.getAction());
    if(!attached){
     try{setup();}catch(RuntimeException e){Log.e(TAG,"Falha ao abrir a sobreposição",e);stopSelf();}
-   }else if(small)collapse(false);
+   }else{if(small)collapse(false);if(wantLots)openLots(web);}
    return START_NOT_STICKY;
   }
   void setup(){

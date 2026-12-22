@@ -1,7 +1,7 @@
-package br.com.pokegio.opacidade;
+package br.com.pokegio.berries;
 
-import br.com.pokegio.opacidade.PanelSize.Box;
-import br.com.pokegio.opacidade.PanelSize.Handle;
+import br.com.pokegio.berries.PanelSize.Box;
+import br.com.pokegio.berries.PanelSize.Handle;
 
 public class PanelSizeTest {
  public static void main(String[] args){

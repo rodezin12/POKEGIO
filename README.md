@@ -2,11 +2,12 @@
 
 Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp, o farm de **Ho-oH**, as calculadoras de **dano** e **IV** e a **Plantação de Berries**.
 
-Na **1.16.0**, abra **PLANTAÇÃO DE BERRIES → Plantação** pelo botão da Leppa Berry. A grade é independente dos farms e das calculadoras. Escolha entre 64 berries, confira as sementes e informe quantos canteiros pretende usar. Plante e regue no PokeMMO. Toque em **Confirmar plantio** para iniciar o relógio de cada lote.
+Na **1.17.0**, abra **PLANTAÇÃO DE BERRIES → Plantação**. Escolha uma das 64 berries na lista paginada. A tela seguinte mostra as sementes e as quantidades por canteiro. A seta volta à lista sem criar o lote. Plante e regue no jogo e toque em **Confirmar Plantação** uma vez para iniciar o temporizador.
 
 - Confira a água em **8 h** e novamente **8 h depois de confirmar a primeira rega**. Se ainda houver cinco gotas, adie a checagem. A partir da terceira rega, siga os intervalos da berry. A colheita tem prioridade e mantém o horário previsto desde o plantio.
 - Em **Meus lotes**, registre as regas e a produção final. **Colheitas** reúne o histórico local. **Simular** permite testar o ciclo sem alterar os lotes reais.
-- Mantenha o guia aberto para receber avisos. Se o sistema suspender ou fechar o aplicativo, abra-o para conferir pendências. O som e as notificações externas dependem do dispositivo e das permissões. Em navegadores com suporte a downloads, use **Salvar agenda** e importe o arquivo no calendário. Refaça a exportação se os horários mudarem.
+- No **novo APK 1.17.0**, abra **Alertas**, permita notificações e, se solicitado, habilite **Alarmes e lembretes**. Em **Som e vibração**, confira o canal **Regas e colheitas**. Use **Testar em 30 segundos**, feche o guia e bloqueie a tela. Os alarmes são locais e funcionam sem rede. Se recusar o horário exato, o aviso pode atrasar. O volume de alarmes, o modo Não perturbe e as configurações da tela de bloqueio dependem do Android. Depois de forçar a parada nas configurações, reabra o app para restaurar a agenda.
+- Nas edições antigas do Android, no computador e no navegador, mantenha o guia aberto. Para usar um calendário externo onde houver suporte, abra **Salvar agenda** e importe o arquivo novamente caso a previsão mude.
 - Os lotes ficam no armazenamento local de cada instalação ou navegador. O guia não lê o jogo nem sincroniza dispositivos. Consulte a [pesquisa de berries e as fontes](https://github.com/rodezin12/POKEGIO/tree/docs/memoria-berries-pokemmo/docs/berries). Os ícones de berries vêm do [repositório de sprites da PokéAPI](https://github.com/PokeAPI/sprites).
 
 Abra **Ho-oH** e toque em **Time de farm**. Selecione **Shuckle**, **Rotom-Heat** ou **Ducklett** para consultar a ficha e os golpes. Toque em **Iniciar run** para seguir os turnos das duas fases. O botão **Preparo** volta à ficha selecionada e o logotipo do POKEGIO leva ao menu.
@@ -15,7 +16,7 @@ Abra **Ho-oH** e toque em **Time de farm**. Selecione **Shuckle**, **Rotom-Heat*
 
 | Aparelho | Arquivo |
 | --- | --- |
-| Android 8 ou superior, com guia offline | [POKEGIO Opacidade](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android.apk) · [APK em ZIP](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android.zip) |
+| Android 8 ou superior, com guia offline | [POKEGIO.apk](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO.apk) · [APK em ZIP](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android.zip) |
 | Windows x64 | [Baixar ZIP com o executável](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Windows-x64.zip) |
 | Ubuntu, Linux Mint ou Debian x86_64 | [Instalar o DEB](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Linux-x86_64.deb) |
 | Fedora x86_64 | [Instalar o RPM](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Linux-x86_64.rpm) |
@@ -31,7 +32,7 @@ Abra **Ho-oH** e toque em **Time de farm**. Selecione **Shuckle**, **Rotom-Heat*
 
 **Windows.** Extraia o ZIP inteiro e abra `POKEGIO.exe`. Mantenha os dois executáveis e o HTML juntos. O botão **◐** acompanha a borda da janela. O controle requer .NET Framework 4.7.2 ou superior e a janela usa Microsoft Edge WebView2. Os executáveis não têm certificado de editor. Para abrir a janela clássica, use `POKEGIO-Janela.exe`.
 
-**Android.** Instale **POKEGIO Opacidade** para ajustar a janela flutuante. Os links padrão e Offline entregam a mesma edição, com o guia 1.15.0 incluído e atualização pelo menu para 1.16.0. A edição nova tem progresso próprio. Mantenha a antiga para conservar os dados que já salvou.
+**Android.** Para os alarmes nativos, baixe e instale **POKEGIO.apk**. A edição 1.17.0 inclui a janela flutuante e o ajuste de opacidade. Ela instala ao lado de Opacidade e das edições anteriores, com armazenamento próprio. Mantenha a instalação anterior para acessar lotes e progresso existentes. Comece os próximos plantios no novo aplicativo. O botão **Atualizar** das edições anteriores recebe as telas do guia, sem instalar componentes nativos.
 
 Se usa **Janela**, **Flex** ou **Offline**, mantenha a instalação antiga para conservar seu progresso. Use **Atualizar** para receber as duas equipes da Elite 4. Os controles da janela exigem o novo APK, que é instalado ao lado do antigo e tem progresso próprio. Os [instaladores anteriores](https://github.com/rodezin12/POKEGIO/releases/tag/v1.12.0) continuam disponíveis.
 

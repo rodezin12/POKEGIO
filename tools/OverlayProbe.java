@@ -1,4 +1,4 @@
-package br.com.pokegio.opacidade;
+package br.com.pokegio.berries;
 
 import android.util.Log;
 import android.webkit.WebView;
