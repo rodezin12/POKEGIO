@@ -67,7 +67,7 @@ export async function testDamage(browser,overlay){
  const home=page.locator('#pg-home:not(.starting) #pg-calc:enabled');
  await home.waitFor();
  assert.equal(await home.textContent(),'Calculadora de dano');
- const dimensions=[[200,130],[224,214],[267,402],[280,214],[318,244],[320,450],[360,740],[390,844],[412,915],[464,915],[844,390],[640,320],[768,1024],[1366,768],[1920,1080]];
+ const dimensions=[[200,130],[224,214],[267,402],[280,214],[318,244],[320,450],[360,740],[390,844],[412,915],[464,915],[844,390],[640,320],[900,365],[900,480],[960,540],[1280,800],[768,1024],[1366,768],[1920,1080]];
  const problems=[];
  for(const [width,height] of dimensions){
   await page.setViewportSize({width,height});
@@ -85,8 +85,13 @@ export async function testDamage(browser,overlay){
    const inside=fits&&distinct&&all.every(b=>b.width>0&&b.left>=-1&&b.top>=-1&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1)
      &&document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1;
    const square=boxes.every((b,j)=>b.width>=26&&Math.abs(b.width-b.height)<1&&Math.abs(b.width-(j<4?g:c).width)<1);
-   const layout=r.left>=g.right&&h.left>=e.right&&i.left>=c.right&&m.left>=i.right&&Math.abs(i.top-c.top)<1&&Math.abs(m.top-i.top)<1
-     &&(c.top>=h.bottom||c.left>=h.right)&&document.getElementById('pg-plantation').inert;
+   const home=rect('pg-home');
+   const guides=r.left>=g.right&&Math.abs(g.top-r.top)<1&&Math.abs(e.top-h.top)<1
+     &&Math.abs(g.left-e.left)<1&&Math.abs(r.left-h.left)<1&&e.top>=g.bottom;
+   const calculators=subtitle.top>=Math.max(e.bottom,h.bottom)-1&&i.left>=c.right&&m.left>=i.right
+     &&Math.abs(i.top-c.top)<1&&Math.abs(m.top-i.top)<1&&Math.abs((c.left+m.right)-(g.left+r.right))<2;
+   const layout=guides&&calculators&&home.width<=478.5&&Math.abs(home.left+home.right-innerWidth)<2
+     &&document.getElementById('pg-plantation').inert;
    return {title:title.width>0&&title.bottom<=g.top+1&&subtitle.width>0&&subtitle.bottom<=c.top+1,inside,tiles:square&&layout,
      coords:all.map(b=>[b.x,b.y,b.width,b.height]),fits,layout,distinct,scroll:[document.documentElement.scrollWidth,document.documentElement.scrollHeight]};
   });
