@@ -68,6 +68,7 @@ test "$(identity dist/POKEGIO-Android.apk)" = "$target"
 "$bt/zipalign" -c -p 4 dist/POKEGIO-Android.apk
 "$bt/aapt" dump badging dist/POKEGIO-Android.apk > work/android-badging.txt
 grep -F "launchable-activity: name='br.com.pokegio.berries.Main'" work/android-badging.txt
+grep -Fx "application-label:'POKEGIO'" work/android-badging.txt
 rm -f dist/*.idsig
 "$bt/aapt" dump permissions dist/POKEGIO-Android.apk > work/permissions.txt
 for permission in SCHEDULE_EXACT_ALARM POST_NOTIFICATIONS VIBRATE RECEIVE_BOOT_COMPLETED; do

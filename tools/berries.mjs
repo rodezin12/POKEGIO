@@ -81,7 +81,7 @@ export async function testBerries(page,overlay){
    assert.equal(pending.length,1);
    assert.equal(pending[0].water,lot.start+8*3600000);
    assert.equal(pending[0].end,lot.end);
-   await click('alerts');await click('nativeTest');
+   await $('#bells').click();await click('nativeTest');
    assert(await page.evaluate(()=>window.sent.some(c=>c.op==='test')));
  }
  assert.equal(lot.end-lot.start,20*3600000);
