@@ -19,10 +19,12 @@ jobs:
         run: |
           set -euo pipefail
           url='https://github.com/rodezin12/POKEGIO/releases/latest/download'
-          for file in POKEGIO-Android-Offline.apk POKEGIO-Android.apk POKEGIO-Android.zip POKEGIO-Windows-x64.zip POKEGIO.html SHA256SUMS.txt; do
+          for file in POKEGIO.apk POKEGIO-Android-Offline.apk POKEGIO-Android.apk POKEGIO-Android.zip POKEGIO-Windows-x64.zip POKEGIO.html SHA256SUMS.txt; do
             curl -fsSL --retry 3 --retry-all-errors --retry-delay 4 --max-time 60 "$url/$file" -o "$file"
           done
           sha256sum -c SHA256SUMS.txt
+          cmp POKEGIO.apk POKEGIO-Android.apk
+          cmp POKEGIO.apk POKEGIO-Android-Offline.apk
           unzip -p POKEGIO-Android.zip POKEGIO-Android.apk | cmp - POKEGIO-Android.apk
           unzip -p POKEGIO-Windows-x64.zip POKEGIO.html | cmp - POKEGIO.html
           unzip -p POKEGIO-Android.apk assets/index.html > mobile.html
