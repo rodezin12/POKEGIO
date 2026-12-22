@@ -91,6 +91,14 @@ export async function testBerries(page,overlay){
  assert.equal(lot.end-lot.start,20*3600000);
  await click('home');await menu.waitFor();
  await advance(9);
+ if(!overlay){
+   const alert='#pg-berries.pending';
+   await page.locator('#pg-choices '+alert).waitFor();
+   await page.setViewportSize({width:478,height:921});
+   await page.locator('#pg-plantation '+alert).waitFor({state:'attached'});
+   await page.setViewportSize({width:1280,height:800});
+   await page.locator('#pg-choices '+alert).waitFor();
+ }
  await page.locator('#pg-berries-open').click();
  await click('water');
  assert.equal(await $('.timer').textContent(),'08:00:00');

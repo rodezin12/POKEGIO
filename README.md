@@ -2,7 +2,7 @@
 
 Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp, o farm de **Ho-oH**, as calculadoras de **dano**, **IV** e **Egg Moves**, a **Plantação de Berries** e o **Raid HUB**.
 
-## Egg Moves e menu em duas páginas
+## Egg Moves
 
 Na primeira página, toque em **Cálculo de Egg Moves**, ao lado de IV. Selecione o Pokémon pelo nome ou pelo número e escolha o golpe. As setas alternam os doadores. Toque no contador para escolher um deles na lista. O símbolo ♂ identifica o macho e ♀ a fêmea.
 
@@ -10,13 +10,13 @@ Por exemplo, para ensinar Water Spout a Squirtle, use Wailmer ♂ com o golpe e 
 
 ## Raid HUB
 
-Use a seta à direita do menu e toque em **Raid HUB**, abaixo de **Plantação**. Selecione **Todos** ou uma das 17 tipagens. Quando houver opções físicas e especiais, alterne entre elas no mesmo cartão. A primeira seleção inclui Infernape, Charizard, Volcarona, Hydreigon, Raichu e Politoed. Pokémon com duas tipagens aparecem em ambos os filtros.
+Toque em **Raid HUB**, abaixo de **Plantação**. Se o menu tiver duas páginas, use a seta à direita para chegar à segunda. Selecione **Todos** ou uma das 17 tipagens. Quando houver opções físicas e especiais, alterne entre elas no mesmo cartão. A primeira seleção inclui Infernape, Charizard, Volcarona, Hydreigon, Raichu e Politoed. Pokémon com duas tipagens aparecem em ambos os filtros.
 
 [Como incluir Poképastes](raids/README.md)
 
 ## Plantação de Berries
 
-Toque na seta à direita do menu, depois em **Plantação**. A seta à esquerda retorna às calculadoras. No teclado, use → e ← para mudar de página. Os lotes e os avisos continuam disponíveis ao trocar de tela.
+Em uma janela ampla no PC, toque em **Plantação** ao lado de **Red**. No menu de duas páginas, toque na seta à direita e depois em **Plantação**. A seta à esquerda retorna às calculadoras. No teclado, use → e ← para mudar de página. Os lotes e os avisos continuam disponíveis ao trocar de tela.
 
 Com a Plantação aberta, escolha uma das 64 berries na lista paginada. A tela seguinte mostra as sementes e as quantidades por canteiro. A seta volta à lista sem criar o lote. Plante e regue no jogo e toque em **Confirmar Plantação** uma vez para iniciar o temporizador.
 
@@ -60,9 +60,17 @@ Ao abrir o novo app, permita a sobreposição para usar o guia por cima do jogo.
 
 ## Tamanho da janela no PC
 
-No Windows e no Linux, arraste a borda da janela para ajustar o tamanho do guia. O menu mantém os quatro atalhos acima das três calculadoras. Se a janela ficar larga, os nomes aparecem ao lado dos ícones. Em telas grandes, as fontes e os controles crescem juntos. Ao dobrar a largura e a altura de Full HD para 4K, o texto do menu também dobra de tamanho.
+No Windows e no Linux, arraste a borda da janela para ajustar o tamanho do guia. Na janela padrão e no Android, o menu tem duas páginas. Ao atingir pelo menos **540 pixels de largura e 480 de altura** na área interna da janela do PC, o menu reúne os nove botões em três linhas.
 
-[Janela de 864 × 764](docs/menu-pc.jpg) · [Janela vertical](docs/menu-pc-vertical.jpg) · [Janela de 1366 × 768](docs/menu-pc-largo.jpg)
+| | | |
+| --- | --- | --- |
+| Gym Rerun | Red | Plantação |
+| Elite 4 | Ho-oH | Raid HUB |
+| Calculadora de dano | Calculadora de IV | Cálculo de Egg Moves |
+
+Os botões e as fontes crescem com a janela. Em formato horizontal, os nomes aparecem ao lado dos ícones. Ao reduzir a janela, você volta à página em que estava. O aviso de rega continua visível no botão de Plantação ou na seta que leva até ele.
+
+[Janela padrão](docs/menu-pc-vertical.jpg) · [Janela de 540 × 921](docs/menu-pc-540.jpg) · [Janela de 864 × 764](docs/menu-pc.jpg) · [Janela de 1366 × 768](docs/menu-pc-largo.jpg)
 
 ## Opacidade da janela
 

@@ -1763,7 +1763,7 @@ html.pg-pc body{background:var(--pg-sky)}
  --pg-halo:#66ffcc;--pg-left:#4decab6b;--pg-right:#46dcff55
 }
 #pg-home.pg-unified #pg-berries img{height:88%;image-rendering:pixelated}
-#pg-home.pg-unified #pg-berries.pending:after{
+#pg-home.pg-grid.pg-unified #pg-main #pg-berries.pending:after{
  inset:6% 5% auto auto;transform:none;z-index:1;box-shadow:none;
  width:1.5em;height:1.5em;display:grid;place-items:center;padding:0;
  font-size:max(12px,calc(14 * var(--u)));background:#ffd477
@@ -1775,6 +1775,11 @@ html.pg-pc body{background:var(--pg-sky)}
  }
  .pg-pc #pg-home.pg-grid.pg-unified .pg-menu #pg-main .iv-tools .pg-pair-tile{
   font-size:max(12px,min(calc(20 * var(--u)),calc(.019 * var(--row))))
+ }
+}
+@media(min-aspect-ratio:1/1) and (max-width:640px){
+ .pg-pc #pg-home.pg-grid.pg-unified .pg-menu #pg-main .pg-pair-tile{
+  padding-inline:calc(.06 * var(--side));grid-template-columns:minmax(0,40fr) minmax(0,60fr)
  }
 }
 @media(orientation:portrait){
@@ -5177,6 +5182,8 @@ function connect(root,data){
    if(tools.hidden)return;
    if(page!=='#plantation')gardenFromMain=false;
    if(resizing){
+     // O gesto de trocar de página é que deve animar a saída do menu.
+     if(second)for(const a of mainMenu.getAnimations())if(a.transitionProperty)a.finish();
      if(focused===toGarden||focused===toMain)berryButton.focus({preventScroll:true});
      else if(focused===berryButton||focused===raidButton||mainMenu.contains(focused)){
        const target=focused.closest('[inert]')?(second?toMain:toGarden):focused;
