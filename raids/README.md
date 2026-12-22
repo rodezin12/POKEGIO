@@ -2,7 +2,7 @@
 
 ## O que fica no aplicativo
 
-Na segunda página vertical, a Plantação fica acima de RAIDS. O botão Raid HUB usa um escudo com espadas cruzadas. Ao voltar, o jogador retorna à segunda página. A primeira tela continua com os quatro guias e, abaixo deles, as três calculadoras.
+Na segunda página vertical, a Plantação fica acima de RAIDS. A grade de Raids usa duas colunas com o mesmo tamanho dos botões do menu. O Raid HUB ocupa o primeiro quadrado, com o escudo acima do nome. Acrescente os próximos botões ao fim de `#pg-raids-grid` com as classes `pg-tile pg-pair-tile`. A segunda coluna fica livre até a próxima inclusão. Ao voltar, o jogador retorna à segunda página. A primeira tela continua com os quatro guias e, abaixo deles, as três calculadoras.
 
 O catálogo inicial fica vazio por escolha do responsável. Somente os Poképastes enviados para inclusão entram na distribuição. Exemplos de demonstração ficam na prévia. Os dados de teste nunca alimentam a lista publicada.
 
