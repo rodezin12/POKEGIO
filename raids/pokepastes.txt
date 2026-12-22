@@ -1,0 +1,1 @@
+# Raid HUB — um set por bloco, separado por uma linha vazia. Consulte raids/README.md.

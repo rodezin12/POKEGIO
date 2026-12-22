@@ -98,7 +98,7 @@ export async function testDamage(browser,overlay){
   if(!bounds.title||!bounds.inside||!bounds.tiles)problems.push([width,height,'menu',bounds]);
  }
  console.log("Menu",JSON.stringify(problems));
- await testHomePages(page,dimensions);
+ await testHomePages(page,dimensions,overlay);
  await page.setViewportSize(initial);
  assert.equal(await page.evaluate(()=>document.querySelector('#damagePanel').shadowRoot),null);
  const time=Date.now();
