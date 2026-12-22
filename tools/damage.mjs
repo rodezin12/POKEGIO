@@ -67,11 +67,11 @@ export async function testDamage(browser,overlay){
  const home=page.locator('#pg-home:not(.starting) #pg-calc:enabled');
  await home.waitFor();
  assert.equal(await home.textContent(),'Calculadora de dano');
- const dimensions=[[200,130],[224,214],[267,402],[280,214],[318,244],[320,450],[360,740],[390,844],[412,915],[464,915],[844,390],[640,320],[900,365],[900,480],[960,540],[1280,800],[768,1024],[1366,768],[1920,1080]];
- const problems=[];
+ const dimensions=[[200,130],[224,214],[267,402],[280,214],[318,244],[320,450],[360,740],[390,844],[412,915],[464,915],[844,390],[640,320],[900,365],[900,480],[960,540],[1280,800],[768,1024],[1366,768],[478,921],[478,520],[520,520],[864,764],[1024,764],[1024,1024],[1280,720],[1920,1080],[2560,1440],[3840,2160]];
+ const problems=[],metrics=new Map();
  for(const [width,height] of dimensions){
   await page.setViewportSize({width,height});
-  const bounds=await page.evaluate(()=>{
+  const bounds=await page.evaluate(mobile=>{
    const rect=id=>document.getElementById(id).getBoundingClientRect();
    const ids=['pg-gym','pg-red','pg-elite','pg-hooh','pg-calc','pg-iv','pg-eggs'];
    const boxes=ids.map(rect),[g,r,e,h,c,i,m]=boxes;
@@ -84,20 +84,41 @@ export async function testDamage(browser,overlay){
    const distinct=all.every((a,j)=>all.slice(j+1).every(b=>a.right<=b.left||b.right<=a.left||a.top>=b.bottom||b.top>=a.bottom));
    const inside=fits&&distinct&&all.every(b=>b.width>0&&b.left>=-1&&b.top>=-1&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1)
      &&document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1;
-   const square=boxes.every((b,j)=>b.width>=26&&Math.abs(b.width-b.height)<1&&Math.abs(b.width-(j<4?g:c).width)<1);
+   const desktop=!mobile&&innerWidth>=478&&innerHeight>=520;
+   const uniform=boxes.every((b,j)=>b.height>=26&&Math.abs(b.height-(j<4?g:c).height)<1&&Math.abs(b.width-(j<4?g:c).width)<1
+     &&(desktop?b.width+1>=b.height:Math.abs(b.width-b.height)<1));
    const home=rect('pg-home');
    const guides=r.left>=g.right&&Math.abs(g.top-r.top)<1&&Math.abs(e.top-h.top)<1
      &&Math.abs(g.left-e.left)<1&&Math.abs(r.left-h.left)<1&&e.top>=g.bottom;
    const calculators=subtitle.top>=Math.max(e.bottom,h.bottom)-1&&i.left>=c.right&&m.left>=i.right
      &&Math.abs(i.top-c.top)<1&&Math.abs(m.top-i.top)<1&&Math.abs((c.left+m.right)-(g.left+r.right))<2;
-   const layout=guides&&calculators&&home.width<=478.5&&Math.abs(home.left+home.right-innerWidth)<2
+   const fluid=mobile?home.width<=478.5:Math.abs(home.width-innerWidth)<1;
+   const layout=guides&&calculators&&fluid&&Math.abs(home.left+home.right-innerWidth)<2
      &&document.getElementById('pg-plantation').inert;
-   return {title:title.width>0&&title.bottom<=g.top+1&&subtitle.width>0&&subtitle.bottom<=c.top+1,inside,tiles:square&&layout,
+   return {title:title.width>0&&title.bottom<=g.top+1&&subtitle.width>0&&subtitle.bottom<=c.top+1,inside,tiles:uniform&&layout,
+     size:[g.width,g.height,c.width,c.height,...['.pg-word','#pg-title','#pg-elite > span','#pg-iv > span:last-child'].map(sel=>parseFloat(getComputedStyle(document.querySelector(sel)).fontSize))],
      coords:all.map(b=>[b.x,b.y,b.width,b.height]),fits,layout,distinct,scroll:[document.documentElement.scrollWidth,document.documentElement.scrollHeight]};
-  });
+  },overlay);
+  metrics.set(width+'x'+height,bounds.size);
   if(!bounds.title||!bounds.inside||!bounds.tiles)problems.push([width,height,'menu',bounds]);
  }
  console.log("Menu",JSON.stringify(problems));
+ if(!overlay){
+  for(const [width,height] of [[864,764],[478,921],[1366,768]]){
+   await page.setViewportSize({width,height});
+   const jpg=await page.screenshot({type:'jpeg',quality:82,animations:'disabled'});
+   for(const piece of jpg.toString('base64').match(/.{1,3500}/g))console.log('DESKTOP-'+width+' '+piece);
+  }
+ }
+ if(!overlay){
+  const at=(w,h)=>metrics.get(w+'x'+h);
+  assert(at(864,764)[0]>260&&at(1024,764)[0]>at(864,764)[0],'O menu acompanha a largura da janela do PC');
+  for(const [width,height] of [[1920,1080],[2560,1440],[3840,2160]]){
+    const ratio=height/720;
+    assert(at(width,height).every((v,i)=>Math.abs(v-ratio*at(1280,720)[i])<1),'Botões e fontes proporcionais em '+width);
+  }
+  console.log('PC · botões e fontes em 864 × 764, Full HD e 4K',JSON.stringify([at(864,764),at(1920,1080),at(3840,2160)]));
+ }
  await testHomePages(page,dimensions,overlay);
  await page.setViewportSize(initial);
  assert.equal(await page.evaluate(()=>document.querySelector('#damagePanel').shadowRoot),null);
@@ -159,9 +180,11 @@ export async function testDamage(browser,overlay){
  await L('license').locator('summary').click();
  for(const [width,height] of dimensions){
   await page.setViewportSize({width,height});
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>r())));
   const bad=await page.locator('#damagePanel').evaluate(host=>{
    const root=host.shadowRoot,s=root.getElementById('sheet'),main=root.querySelector('main');
    const bad=[];
+   if(Math.abs(host.getBoundingClientRect().height-innerHeight)>1||document.documentElement.scrollHeight>innerHeight+1)bad.push('altura da janela');
    if(s.scrollWidth>s.clientWidth+1||main.scrollWidth>main.clientWidth+1||host.scrollWidth>host.clientWidth+1)bad.push('largura');
    for(const el of root.querySelectorAll('input,select,button,.editStats,.result,.grid,.grid>span,.pair')){
     if(!el.offsetHeight)continue;
