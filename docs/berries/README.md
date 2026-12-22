@@ -9,7 +9,7 @@
 Abra [POKEGIO-Berries.html](POKEGIO-Berries.html) no GitHub, use **Download raw file** (ícone de seta para baixo) e abra o arquivo salvo no navegador. A prévia funciona offline e mantém os lotes neste navegador quando o armazenamento está disponível.
 
 - **Para testar em minutos**, toque em **Simular**, escolha a berry e a quantidade de canteiros, confira as sementes e confirme o plantio de teste. Use **Avançar** para visitar as regas e a colheita. Cada ação pede confirmação. Os lotes simulados são temporários e independentes dos reais.
-- **Para acompanhar um lote real**, saia da simulação, plante no jogo e regue ao plantar. Use **Confirmar plantio**. A primeira rega programada ocorre **8 horas depois** para todas as berries. Os exemplos da pesquisa abaixo documentam outras estratégias de rega.
+- **Para acompanhar um lote real**, saia da simulação, plante no jogo e regue ao plantar. Use **Confirmar plantio**. A primeira rega programada ocorre **8 horas após o plantio** e a segunda, **8 horas após a confirmação da primeira**. Se o lote já estiver maduro, o aviso será de colheita. Os exemplos da pesquisa abaixo documentam outras estratégias de rega.
 - **Para receber avisos**, mantenha a prévia aberta. Em **Alertas**, configure o som e as notificações disponíveis no navegador. Em **Meus lotes → Receita e opções do lote → Salvar agenda**, baixe os horários em formato de calendário. Importe o arquivo e confira os lembretes. Refaça a importação se os horários mudarem.
 
 A prévia não instala nem atualiza o POKEGIO. A pesquisa original segue abaixo.
