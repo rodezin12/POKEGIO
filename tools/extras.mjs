@@ -76,12 +76,55 @@ async function testHooh(page){
    const pic=new Image();
    pic.src=art.querySelector('image').getAttribute('href');
    await pic.decode();
+   const face=new Image();
+   face.src=art.querySelector('g[mask="url(#pg-cynthia-face)"] image').getAttribute('href');
+   await face.decode();
+   if(!face.src.startsWith('data:image/')||face.naturalWidth<150||face.naturalHeight<134)return false;
    const box=button.getBoundingClientRect(),caption=button.querySelector('span').getBoundingClientRect();
    return pic.naturalWidth===736&&pic.naturalHeight===1308&&
      frame.width>0&&frame.height>0&&frame.left>=box.left&&frame.right<=box.right&&
      frame.top>=box.top&&frame.bottom<=box.bottom+1&&caption.bottom<=box.bottom+1&&
      (frame.bottom<=caption.top+1||frame.right<=caption.left+1);
  }),'Cynthia deve carregar offline e caber sem cobrir a legenda da Elite 4');
+ if(!overlay){
+   const output=(id,data)=>{
+     for(const part of data.match(/.{1,3100}/g))console.log('FACE-'+id+' '+part);
+   };
+   const saved=page.viewportSize();
+   await page.setViewportSize({width:860,height:740});
+   const svg=elite.locator('.pg-cynthia');
+   const packaged=await svg.evaluate(async art=>{
+     const input=new Image();input.src=art.querySelector('g[mask] image').getAttribute('href');await input.decode();
+     const canvas=document.createElement('canvas');canvas.width=canvas.height=240;
+     const ctx=canvas.getContext('2d');ctx.imageSmoothingQuality='high';
+     ctx.drawImage(input,0,0,240,240);return canvas.toDataURL('image/webp',0.967).split(',')[1];
+   });
+   output(240,packaged);
+   await svg.evaluate(art=>{
+     window.testCynthia=art;
+     document.body.append(art);
+     art.setAttribute('viewBox','285 380 150 120');
+     art.style.cssText='position:fixed;left:0;top:0;width:750px;height:600px;background:#0a1e33;z-index:2147483646';
+   });
+   for(const [id,opacity] of [[100,'0'],[200,'1']]){
+     await page.evaluate(v=>window.testCynthia.querySelector('g[mask]').style.opacity=v,opacity);
+     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+     output(id,(await page.screenshot({type:'jpeg',quality:93,clip:{x:0,y:0,width:750,height:600}})).toString('base64'));
+   }
+   await elite.evaluate(b=>{
+     const art=window.testCynthia;
+     art.setAttribute('viewBox','-4 341 698 562');art.removeAttribute('style');
+     art.querySelector('g[mask]').removeAttribute('style');
+     b.prepend(art);delete window.testCynthia;
+   });
+   for(const [width,height] of [[478,921],[864,764],[1920,1080],[3840,2160]]){
+     await page.setViewportSize({width,height});
+     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+     output(width,(await elite.screenshot({type:'png',animations:'disabled'})).toString('base64'));
+   }
+   await page.setViewportSize(saved);
+   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+ }
  assert(await at('#pg-hooh img').evaluate(async img=>{
    await img.decode();
    const canvas=document.createElement('canvas');
