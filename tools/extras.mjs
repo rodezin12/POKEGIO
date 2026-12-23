@@ -45,11 +45,11 @@ export async function testExtras(page,overlay){
  await click('#pg-iv');
  assert.equal(await at('#iv-c0').inputValue(),'500');
  await click('.pg-ivback');
- await testHooh(page,overlay);
+ await testHooh(page);
  await testElite(page,overlay);
 }
 
-async function testHooh(page,overlay){
+async function testHooh(page){
  const at=s=>page.locator(s);
  const click=s=>at(s).click();
  const read=s=>at(s).textContent();
@@ -86,47 +86,6 @@ async function testHooh(page,overlay){
      frame.top>=box.top&&frame.bottom<=box.bottom+1&&caption.bottom<=box.bottom+1&&
      (frame.bottom<=caption.top+1||frame.right<=caption.left+1);
  }),'Cynthia deve carregar offline e caber sem cobrir a legenda da Elite 4');
- {
-   const output=(id,data)=>{
-     for(const part of data.match(/.{1,3100}/g))console.log('FACE-'+id+' '+part);
-   };
-   const saved=page.viewportSize();
-   if(!overlay){
-     await page.setViewportSize({width:860,height:740});
-     const svg=elite.locator('.pg-cynthia');
-     await svg.evaluate(art=>{
-     window.testCynthia=art;
-     document.body.append(art);
-     art.setAttribute('viewBox','285 380 150 120');
-     art.style.cssText='position:fixed;left:0;top:0;width:750px;height:600px;background:#0a1e33;z-index:2147483646';
-   });
-   for(const [id,opacity] of [[200,'1']]){
-     await page.evaluate(v=>window.testCynthia.querySelector('g[mask]').style.opacity=v,opacity);
-     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
-     output(id,(await page.screenshot({type:'jpeg',quality:93,clip:{x:0,y:0,width:750,height:600}})).toString('base64'));
-   }
-   await elite.evaluate(b=>{
-     const art=window.testCynthia;
-     art.setAttribute('viewBox','-4 341 698 562');art.removeAttribute('style');
-     art.querySelector('g[mask]').removeAttribute('style');
-     b.prepend(art);delete window.testCynthia;
-   });
-
-   }
-   for(const [width,height] of overlay?[[318,244],[390,844]]:[[478,921],[864,764],[1920,1080],[1600,2580]]){
-     await page.setViewportSize({width,height});
-     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
-     output(width,(await elite.screenshot({type:'png',animations:'disabled'})).toString('base64'));
-     if(width===478||width===1600){
-       const layer=elite.locator('.pg-cynthia g[mask]');
-       await layer.evaluate(n=>n.style.opacity='0');
-       output(width===478?472:6000,(await elite.screenshot({type:'png',animations:'disabled'})).toString('base64'));
-       await layer.evaluate(n=>n.removeAttribute('style'));
-     }
-   }
-   await page.setViewportSize(saved);
-   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
- }
  assert(await at('#pg-hooh img').evaluate(async img=>{
    await img.decode();
    const canvas=document.createElement('canvas');
