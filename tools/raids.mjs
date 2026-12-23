@@ -3,7 +3,7 @@ import {runInNewContext} from 'node:vm';
 import {pathToFileURL} from 'node:url';
 
 // Somente os dados locais do jogo são lidos. Os sets são texto, nunca código.
-export function parseRaids(src,raw,calc){
+export function parseRaids(src,raw,calc,catalog=''){
  const gen=calc.Generations.get(5);
  const dex=JSON.parse(src.match(/id="pg-eggs-data">([^<]+)<\/script>/)[1]).D;
  const norm=v=>v.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -12,8 +12,7 @@ export function parseRaids(src,raw,calc){
  const stat=['hp','atk','def','spa','spd','spe'];
  const sets=new Map();
  const text=raw.replace(/^\uFEFF/,'').replace(/\r/g,'').split('\n').map(s=>s.trim()).filter(s=>!s.startsWith('#')).join('\n').trim();
- if(!text)return [];
- for(const [order,block] of text.split(/\n{2,}/).entries()){
+ for(const [order,block] of (text?text.split(/\n{2,}/):[]).entries()){
    const [head,...lines]=block.split('\n');
    const fail=msg=>{throw new Error('Raid HUB · set '+(order+1)+' ('+head+'): '+msg)};
    const [who,item='']=head.split(/\s+@\s+/,2);
@@ -62,14 +61,31 @@ export function parseRaids(src,raw,calc){
    entry.builds.push(build);
    sets.set(mon.name,entry);
  }
+
+ // Lista de referência: só tipagem, função e natureza. Não substitui um set completo.
+ const full=new Set(sets.keys());
+ for(const line of catalog.replace(/\r/g,'').split('\n').map(s=>s.trim()).filter(s=>s&&!s.startsWith('#'))){
+   const [name,role,nature='']=line.split('|').map(s=>s.trim());
+   const fail=msg=>{throw new Error('Raid HUB · catálogo ('+line+'): '+msg)};
+   const mon=gen.species.get(norm(name));
+   const id=mon&&numbers.get(norm(mon.baseSpecies||mon.name));
+   if(!id||mon.types.some(t=>!types[t]))fail('espécie ou forma não reconhecida');
+   if(!['Físico','Especial','Suporte','Menção'].includes(role))fail('função inválida');
+   if(nature&&!nature.split('/').every(n=>Object.hasOwn(calc.NATURES,n.trim())))fail('natureza inválida');
+   if(full.has(mon.name))continue;
+   const entry=sets.get(mon.name)||{id,name:mon.name,types:mon.types.map(t=>types[t]),builds:[]};
+   if(entry.builds.some(b=>b.role===role))fail('entrada repetida');
+   entry.builds.push({role,nature,moves:[]});
+   sets.set(mon.name,entry);
+ }
  return [...sets.values()];
 }
 
-export function compileRaids(src,raw){
+export function compileRaids(src,raw,catalog=''){
  const engine=src.match(/function loadDamageEngine\(\)\{[\s\S]*?\n\}/);
  if(!engine)throw Error('Motor de dados ausente');
  const calc=runInNewContext(engine[0]+'\nloadDamageEngine()',{}, {timeout:5000});
- return parseRaids(src,raw,calc);
+ return parseRaids(src,raw,calc,catalog);
 }
 
 
@@ -104,17 +120,18 @@ export async function readPokePaste(url){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const path='app/index.html',src=fs.readFileSync(path,'utf8');
  const raw=fs.readFileSync('raids/pokepastes.txt','utf8');
+ const catalog=fs.readFileSync('raids/catalogo.txt','utf8');
  const pending=raw.match(/^# Importar: (\S+)\s*$/m);
  let list;
  if(pending){
    const sets=await readPokePaste(pending[1]);
    console.log('Prévia de importação · '+sets.length+' configurações');
    if(!process.argv.includes('--write'))for(const block of sets)console.log('Configuração para revisão '+JSON.stringify(block));
-   list=compileRaids(src,raw+'\n\n'+sets.join('\n\n'));
+   list=compileRaids(src,raw+'\n\n'+sets.join('\n\n'),catalog);
    console.log('Prévia do catálogo · '+list.map(m=>m.name+' ('+m.types.join('/')+')').join(' · '));
    if(process.argv.includes('--write'))fs.writeFileSync('raids/pokepastes.txt',raw.replace(pending[0],()=> '# Fonte: '+pending[1]).trimEnd()+'\n\n'+sets.join('\n\n')+'\n');
  }
- else list=compileRaids(src,raw);
+ else list=compileRaids(src,raw,catalog);
  const data=JSON.stringify(list).replaceAll('<','\\u003c');
  const tag=/<script type="application\/json" id="pg-raids-data">[^<]*<\/script>/g;
  if(src.match(tag)?.length!==1)throw Error('O bloco pg-raids-data precisa ser único');

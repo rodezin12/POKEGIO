@@ -50,6 +50,7 @@ export async function testRaidHub(page,dimensions,overlay){
      const card=at('article').nth(i),build=mon.builds[0];
      assert.deepEqual(await card.locator('.types span').allTextContents(),mon.types);
      assert.deepEqual(await card.locator('.moves li').allTextContents(),build.moves);
+     if(!build.moves.length){assert.equal(await card.locator('.pending').count(),1);continue}
      assert.deepEqual(await card.locator('.stats div').nth(1).locator('span').allTextContents(),['IVs',...build.ivs.map(String)]);
      assert.deepEqual(await card.locator('.stats div').nth(2).locator('span').allTextContents(),['EVs',...build.evs.map(String)]);
    }

@@ -10,6 +10,10 @@ O HUB tem 18 filtros. Todos mostra uma entrada por espécie ou forma. Os outros 
 
 Cada cartão reúne nome, sprite local, tipagens, categoria de ataque, natureza, nível, habilidade, item, IVs, EVs e até quatro golpes. A seleção das configurações muda os dados dentro do cartão. A paginação se adapta à janela.
 
+## Lista de referência
+
+[catalogo.txt](catalogo.txt) traz espécies ainda sem set completo, no formato `Nome | Função | Naturezas`. O cartão mostra só tipagem, função e natureza. Quando um Poképaste da mesma espécie é incluído, o set completo substitui a referência. Rode `node tools/raids.mjs --write` após editar.
+
 ## Como incorporar os próximos Poképastes
 
 1. Ler o texto do Poképaste recebido. Para importar um link público autorizado, acrescentar ao fim de `raids/pokepastes.txt` uma linha com `# Importar: ` seguida da URL. Usar `node tools/raids.mjs --write` e conferir o texto gerado. O comando troca a indicação de importação pela fonte e pelos sets, preservando os zeros explícitos, a ordem e o número de golpes. A consulta ao Poképaste ocorre apenas na importação. O app e as compilações seguintes usam o texto local.

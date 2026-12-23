@@ -1,0 +1,203 @@
+# Raid HUB — lista de referência (PDF "Pokémon Type Analysis", 22/12/2026).
+# Formato: Nome | Função | Naturezas. Só vale para espécies sem set em pokepastes.txt.
+Darmanitan | Físico | Adamant / Lonely / Naughty
+Emboar | Físico | Adamant / Lonely / Naughty
+Blaziken | Físico | Adamant / Lonely / Naughty
+Entei | Físico | Adamant / Lonely / Naughty
+Arcanine | Físico | Adamant / Lonely / Naughty
+Infernape | Físico | Adamant / Lonely / Naughty
+Chandelure | Especial | Modest / Mild / Rash
+Volcarona | Especial | Modest / Mild / Rash
+Heatran | Especial | Modest / Mild / Rash
+Moltres | Especial | Modest / Mild / Rash
+Magmortar | Especial | Modest / Mild / Rash
+Typhlosion | Especial | Modest / Mild / Rash
+Ninetales | Menção | 
+Camerupt | Menção | 
+Breloom | Físico | Adamant / Lonely / Naughty
+Terrakion | Físico | Adamant / Lonely / Naughty
+Gallade | Físico | Adamant / Lonely / Naughty
+Mienshao | Físico | Adamant / Lonely / Naughty
+Primeape | Físico | Adamant / Lonely / Naughty
+Medicham | Físico | Adamant / Lonely / Naughty
+Lucario | Especial | Modest / Mild / Rash
+Blaziken | Especial | Modest / Mild / Rash
+Infernape | Especial | Modest / Mild / Rash
+Virizion | Especial | Modest / Mild / Rash
+Cobalion | Especial | Modest / Mild / Rash
+Toxicroak | Especial | Modest / Mild / Rash
+Poliwrath | Menção | 
+Scrafty | Menção | 
+Tyranitar | Físico | Adamant / Lonely / Naughty
+Absol | Físico | Adamant / Lonely / Naughty
+Bisharp | Físico | Adamant / Lonely / Naughty
+Honchkrow | Físico | Adamant / Lonely / Naughty
+Weavile | Físico | Adamant / Lonely / Naughty
+Krookodile | Físico | Adamant / Lonely / Naughty
+Hydreigon | Especial | Modest / Mild / Rash
+Zoroark | Especial | Modest / Mild / Rash
+Houndoom | Especial | Modest / Mild / Rash
+Sharpedo | Especial | Modest / Mild / Rash
+Liepard | Especial | Modest / Mild / Rash
+Mightyena | Menção | 
+Electivire | Físico | Adamant / Lonely / Naughty
+Luxray | Físico | Adamant / Lonely / Naughty
+Eelektross | Físico | Adamant / Lonely / Naughty
+Zebstrika | Físico | Adamant / Lonely / Naughty
+Raichu | Físico | Adamant / Lonely / Naughty
+Pikachu | Físico | Adamant / Lonely / Naughty
+Magnezone | Especial | Modest / Mild / Rash
+Zapdos | Especial | Modest / Mild / Rash
+Ampharos | Especial | Modest / Mild / Rash
+Raikou | Especial | Modest / Mild / Rash
+Rotom-Wash | Especial | Modest / Mild / Rash
+Galvantula | Especial | Modest / Mild / Rash
+Manectric | Menção | 
+Lanturn | Menção | 
+Gyarados | Físico | Adamant / Lonely / Naughty
+Sharpedo | Físico | Adamant / Lonely / Naughty
+Crawdaunt | Físico | Adamant / Lonely / Naughty
+Feraligatr | Físico | Adamant / Lonely / Naughty
+Floatzel | Físico | Adamant / Lonely / Naughty
+Samurott | Físico | Adamant / Lonely / Naughty
+Starmie | Especial | Modest / Mild / Rash
+Kingdra | Especial | Modest / Mild / Rash
+Suicune | Especial | Modest / Mild / Rash
+Ludicolo | Especial | Modest / Mild / Rash
+Blastoise | Especial | Modest / Mild / Rash
+Pelipper | Menção | 
+Politoed | Menção | 
+Slowking | Menção | 
+Mamoswine | Físico | Adamant / Lonely / Naughty
+Cloyster | Físico | Adamant / Lonely / Naughty
+Abomasnow | Físico | Adamant / Lonely / Naughty
+Glalie | Físico | Adamant / Lonely / Naughty
+Froslass | Físico | Adamant / Lonely / Naughty
+Glaceon | Especial | Modest / Mild / Rash
+Jynx | Especial | Modest / Mild / Rash
+Vanilluxe | Especial | Modest / Mild / Rash
+Rotom-Frost | Especial | Modest / Mild / Rash
+Cryogonal | Especial | Modest / Mild / Rash
+Articuno | Especial | Modest / Mild / Rash
+Walrein | Menção | 
+Dewgong | Menção | 
+Piloswine | Menção | 
+Delibird | Menção | 
+Excadrill | Físico | Adamant / Lonely / Naughty
+Garchomp | Físico | Adamant / Lonely / Naughty
+Flygon | Físico | Adamant / Lonely / Naughty
+Gliscor | Físico | Adamant / Lonely / Naughty
+Landorus | Especial | Modest / Mild / Rash
+Nidoking | Especial | Modest / Mild / Rash
+Seismitoad | Especial | Modest / Mild / Rash
+Swampert | Especial | Modest / Mild / Rash
+Whiscash | Especial | Modest / Mild / Rash
+Nidoqueen | Especial | Modest / Mild / Rash
+Donphan | Menção | 
+Hippowdon | Menção | 
+Torterra | Menção | 
+Escavalier | Físico | Adamant / Lonely / Naughty
+Scizor | Físico | Adamant / Lonely / Naughty
+Heracross | Físico | Adamant / Lonely / Naughty
+Pinsir | Físico | Adamant / Lonely / Naughty
+Leavanny | Físico | Adamant / Lonely / Naughty
+Scolipede | Físico | Adamant / Lonely / Naughty
+Yanmega | Especial | Modest / Mild / Rash
+Accelgor | Especial | Modest / Mild / Rash
+Mothim | Especial | Modest / Mild / Rash
+Venomoth | Especial | Modest / Mild / Rash
+Scyther | Menção | 
+Ninjask | Menção | 
+Shedinja | Menção | 
+Rampardos | Físico | Adamant / Lonely / Naughty
+Archeops | Físico | Adamant / Lonely / Naughty
+Kabutops | Físico | Adamant / Lonely / Naughty
+Aerodactyl | Físico | Adamant / Lonely / Naughty
+Omastar | Especial | Modest / Mild / Rash
+Lunatone | Especial | Modest / Mild / Rash
+Carracosta | Especial | Modest / Mild / Rash
+Cradily | Especial | Modest / Mild / Rash
+Magcargo | Especial | Modest / Mild / Rash
+Aggron | Menção | 
+Gigalith | Menção | 
+Rhyperior | Menção | 
+Golurk | Físico | Adamant / Lonely / Naughty
+Banette | Físico | Adamant / Lonely / Naughty
+Dusknoir | Físico | Adamant / Lonely / Naughty
+Gengar | Especial | Modest / Mild / Rash
+Cofagrigus | Especial | Modest / Mild / Rash
+Drifblim | Especial | Modest / Mild / Rash
+Jellicent | Especial | Modest / Mild / Rash
+Mismagius | Menção | 
+Rotom | Menção | 
+Spiritomb | Menção | 
+Metagross | Físico | Adamant / Lonely / Naughty
+Exeggutor | Físico | Adamant / Lonely / Naughty
+Solrock | Físico | Adamant / Lonely / Naughty
+Alakazam | Especial | Modest / Mild / Rash
+Reuniclus | Especial | Modest / Mild / Rash
+Beheeyem | Especial | Modest / Mild / Rash
+Sigilyph | Especial | Modest / Mild / Rash
+Gothitelle | Especial | Modest / Mild / Rash
+Swoobat | Especial | Modest / Mild / Rash
+Espeon | Menção | 
+Braviary | Físico | Adamant / Lonely / Naughty
+Staraptor | Físico | Adamant / Lonely / Naughty
+Unfezant | Físico | Adamant / Lonely / Naughty
+Crobat | Físico | Adamant / Lonely / Naughty
+Charizard | Especial | Modest / Mild / Rash
+Xatu | Especial | Modest / Mild / Rash
+Swanna | Especial | Modest / Mild / Rash
+Skarmory | Menção | 
+Haxorus | Físico | Adamant / Lonely / Naughty
+Salamence | Físico | Adamant / Lonely / Naughty
+Dragonite | Físico | Adamant / Lonely / Naughty
+Druddigon | Físico | Adamant / Lonely / Naughty
+Latios | Especial | Modest / Mild / Rash
+Latias | Especial | Modest / Mild / Rash
+Altaria | Especial | Modest / Mild / Rash
+Kyurem | Menção | 
+Durant | Físico | Adamant / Lonely / Naughty
+Empoleon | Especial | Modest / Mild / Rash
+Klinklang | Especial | Modest / Mild / Rash
+Ferrothorn | Especial | Modest / Mild / Rash
+Toxicroak | Físico | Adamant / Lonely / Naughty
+Muk | Físico | Adamant / Lonely / Naughty
+Garbodor | Físico | Adamant / Lonely / Naughty
+Drapion | Físico | Adamant / Lonely / Naughty
+Roserade | Especial | Modest / Mild / Rash
+Seviper | Especial | Modest / Mild / Rash
+Venusaur | Menção | 
+Tentacruel | Menção | 
+Weezing | Menção | 
+Ursaring | Físico | Adamant / Lonely / Naughty
+Zangoose | Físico | Adamant / Lonely / Naughty
+Bouffalant | Físico | Adamant / Lonely / Naughty
+Tauros | Físico | Adamant / Lonely / Naughty
+Porygon-Z | Especial | Modest / Mild / Rash
+Exploud | Especial | Modest / Mild / Rash
+Castform | Especial | Modest / Mild / Rash
+Cinccino | Especial | Modest / Mild / Rash
+Ambipom | Especial | Modest / Mild / Rash
+Audino | Especial | Modest / Mild / Rash
+Snorlax | Menção | 
+Slaking | Menção | 
+Blissey | Menção | 
+Porygon2 | Menção | 
+Cacturne | Físico | Adamant / Lonely / Naughty
+Sawsbuck | Físico | Adamant / Lonely / Naughty
+Shiftry | Físico | Adamant / Lonely / Naughty
+Lilligant | Especial | Modest / Mild / Rash
+Sceptile | Especial | Modest / Mild / Rash
+Simisage | Especial | Modest / Mild / Rash
+Serperior | Especial | Modest / Mild / Rash
+Meganium | Menção | 
+Tangrowth | Menção | 
+Murkrow | Suporte | 
+Whimsicott | Suporte | 
+Bronzong | Suporte | 
+Sableye | Suporte | 
+Clefairy | Suporte | 
+Torkoal | Suporte | 
+Mantine | Suporte | 
+Smeargle | Suporte | 
