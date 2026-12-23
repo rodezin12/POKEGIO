@@ -45,11 +45,11 @@ export async function testExtras(page,overlay){
  await click('#pg-iv');
  assert.equal(await at('#iv-c0').inputValue(),'500');
  await click('.pg-ivback');
- await testHooh(page);
+ await testHooh(page,overlay);
  await testElite(page,overlay);
 }
 
-async function testHooh(page){
+async function testHooh(page,overlay){
  const at=s=>page.locator(s);
  const click=s=>at(s).click();
  const read=s=>at(s).textContent();
