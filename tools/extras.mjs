@@ -76,6 +76,10 @@ async function testHooh(page){
    const pic=new Image();
    pic.src=art.querySelector('image').getAttribute('href');
    await pic.decode();
+   const face=new Image();
+   face.src=art.querySelector('g[mask="url(#pg-cynthia-face)"] image').getAttribute('href');
+   await face.decode();
+   if(!face.src.startsWith('data:image/')||face.naturalWidth<150||face.naturalHeight<134)return false;
    const box=button.getBoundingClientRect(),caption=button.querySelector('span').getBoundingClientRect();
    return pic.naturalWidth===736&&pic.naturalHeight===1308&&
      frame.width>0&&frame.height>0&&frame.left>=box.left&&frame.right<=box.right&&
