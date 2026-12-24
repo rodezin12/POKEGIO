@@ -60,8 +60,10 @@ sealed class Opacidade : Form
         if(!File.Exists(exe) || !File.Exists(Path.Combine(dir,"POKEGIO.html"))){
             MessageBox.Show("Extraia todo o ZIP antes de abrir o guia.","POKEGIO");return;
         }
+        Atualizador.Iniciar(dir);
         using(var child=Process.Start(new ProcessStartInfo(exe){WorkingDirectory=dir,UseShellExecute=false}))
         using(var control=new Opacidade(child)) Application.Run();
+        Atualizador.Instalar();
     }
 
     Opacidade(Process child)

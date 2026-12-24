@@ -2,7 +2,7 @@ name: POKEGIO • testar e publicar
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'android/**', 'shell/**', 'tools/**', 'windows/**', '.github/workflows/check.yml']
+    paths: ['app/**', 'android/**', 'shell/**', 'tools/**', 'windows/**', 'native/**', '.github/workflows/check.yml']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -39,7 +39,7 @@ jobs:
         run: |
           node tools/check.mjs
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev libglib2.0-bin desktop-file-utils rpm xvfb xauth dbus-x11 openbox xdotool
+          sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev libsoup-3.0-dev libglib2.0-bin desktop-file-utils rpm xvfb xauth dbus-x11 openbox xdotool
           bash linux/build.sh
           sudo apt-get install -y ./out/POKEGIO-Linux-x86_64.deb
           timeout 165s dbus-run-session -- xvfb-run -a -s '-screen 0 1280x1024x24' bash linux/test.sh

@@ -6,6 +6,7 @@
 
 #define PAGE "pokegio://guia/index.html"
 #define RES "/br/com/pokegio/"
+#include "atualizador.h"
 static GtkWidget *main_window, *bubble, *pin, *minimize_button;
 static WebKitWebView *view;
 static GdkPixbuf *logo;
@@ -99,6 +100,8 @@ static void save_preferences(void) {
 
 static gboolean quit_window(GtkWidget *widget, GdkEvent *event, gpointer data) {
     save_preferences();
+    gtk_widget_hide(bubble);
+    gtk_widget_hide(main_window);
     g_application_quit(G_APPLICATION(gtk_window_get_application(GTK_WINDOW(main_window))));
     return TRUE;
 }
@@ -339,6 +342,8 @@ static void activate(GtkApplication *app, gpointer data) {
     webkit_web_view_load_uri(view, PAGE);
 #ifdef TEST_GUI
     start_smoke_test();
+#else
+    start_update_check();
 #endif
 }
 
@@ -351,5 +356,6 @@ int main(int argc, char **argv) {
     if (logo) g_object_unref(logo);
     if (settings) g_key_file_unref(settings);
     g_free(settings_path);
+    apply_update();
     return result ? result : status;
 }

@@ -1,0 +1,121 @@
+name: POKEGIO • instaladores
+# Publica somente quando native/VERSION muda. Atualizações do guia não passam por aqui.
+on:
+  push:
+    branches: [main]
+    paths: ['native/VERSION']
+  pull_request:
+    branches: [main]
+    paths: ['native/**', 'windows/**', 'linux/**', 'android/**', 'tools/android.sh', 'tools/instalador*', '.github/workflows/instaladores.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pokegio-instaladores-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  compilar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Gerar os instaladores de Windows e Linux
+        run: |
+          set -euo pipefail
+          node tools/check.mjs
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends nsis libgtk-3-dev libwebkit2gtk-4.1-dev libsoup-3.0-dev libglib2.0-bin desktop-file-utils rpm
+          bash linux/build.sh
+          bash tools/instalador-windows.sh
+      - name: Gerar o APK com a chave permanente
+        env:
+          ANDROID_KEYSTORE_B64: ${{ github.event_name != 'pull_request' && secrets.POKEGIO_KEYSTORE_B64 || '' }}
+          STORE_PASSWORD: ${{ github.event_name != 'pull_request' && secrets.POKEGIO_KEYSTORE_PASSWORD || '' }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$ANDROID_KEYSTORE_B64" ]]; then
+            echo '::warning::Sem POKEGIO_KEYSTORE_B64: o Android fica fora desta publicação.'
+            exit 0
+          fi
+          # Compara a assinatura com a do APK já publicado.
+          if git fetch --depth=1 origin refs/heads/stable; then
+            mkdir -p previous
+            git show FETCH_HEAD:POKEGIO-Android.apk > previous/POKEGIO-Android.apk
+          fi
+          bash tools/android.sh
+          cp dist/POKEGIO-Android.apk out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instaladores
+          path: out/POKEGIO*
+          if-no-files-found: error
+          retention-days: 7
+  testar-windows:
+    needs: compilar
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: instaladores
+          path: pacotes
+      - shell: powershell
+        run: ./tools/instalador-test.ps1
+  publicar:
+    needs: [compilar, testar-windows]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: instaladores
+          path: out
+      - name: Publicar a versão nativa e avisar os apps instalados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$(tr -d '[:space:]' < native/VERSION)"
+          tag="native-v$version"
+          # Uma versão publicada não muda: ao repetir o fluxo, reaproveite os arquivos dela.
+          if gh release view "$tag" >/dev/null 2>&1; then
+            rm -rf out
+            gh release download "$tag" -D out
+          else
+            gh release create "$tag" out/POKEGIO* --target "$GITHUB_SHA" --latest=false \
+              --title "POKEGIO · aplicativo $version" --notes "Instaladores da janela nativa $version."
+          fi
+          node tools/native-manifest.mjs out > native.properties
+
+          parent=()
+          if git fetch --depth=1 origin refs/heads/native-channel; then
+            parent=(-p FETCH_HEAD)
+            live="$(git show FETCH_HEAD:native.properties | sed -n 's/^version=//p')"
+            if [[ "$(printf '%s\n' "$live" "$version" | sort -V | tail -1)" != "$version" ]]; then
+              echo "O canal já está na versão $live."; exit 0
+            fi
+          fi
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+          export GIT_INDEX_FILE="$RUNNER_TEMP/native-index"
+          git read-tree --empty
+          blob=$(git hash-object -w native.properties)
+          git update-index --add --cacheinfo "100644,$blob,native.properties"
+          commit=$(git commit-tree "$(git write-tree)" "${parent[@]}" -m "Canal nativo $version")
+          git push origin "$commit:refs/heads/native-channel"
+
+          # Links fixos para quem instala pela primeira vez.
+          if ! gh release view instaladores >/dev/null 2>&1; then
+            gh release create instaladores --target "$GITHUB_SHA" --latest=false \
+              --title "POKEGIO · instaladores" --notes "Última versão de cada instalador."
+          fi
+          gh release upload instaladores out/POKEGIO* --clobber

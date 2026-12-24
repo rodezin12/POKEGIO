@@ -25,6 +25,6 @@ pub=$(git commit-tree "$tree" "${parent[@]}" -m "Distribui POKEGIO $tag de $GITH
 unset GIT_INDEX_FILE
 git push origin "$pub:refs/heads/stable"
 if ! gh release view "$tag" >/dev/null 2>&1; then
-  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Raid HUB · 197 Pokémon organizados pelas 17 tipagens." --latest dist/POKEGIO* dist/SHA256SUMS.txt
+  gh release create "$tag" --target "$GITHUB_SHA" --title "POKEGIO $tag" --notes "Instaladores para Windows, Linux e Android com atualização do aplicativo. A primeira instalação é manual; veja a seção Downloads do README." --latest dist/POKEGIO* dist/SHA256SUMS.txt
 fi
 gh release view "$tag" --json url,assets --jq '.url, (.assets[] | [.name,.size] | @tsv)'

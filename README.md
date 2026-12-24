@@ -30,6 +30,20 @@ Abra **Ho-oH** e toque em **Time de farm**. Selecione **Shuckle**, **Rotom-Heat*
 
 ## Downloads
 
+### Instaladores com atualização automática
+
+| Aparelho | Instalador | Como o app se atualiza |
+| --- | --- | --- |
+| Windows x64 | [POKEGIO-Setup-x64.exe](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Setup-x64.exe) | Baixa ao abrir e instala em silêncio ao fechar |
+| Linux x86_64, por usuário | [POKEGIO-Linux-x86_64.run](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Linux-x86_64.run) (`sh POKEGIO-Linux-x86_64.run`) | Baixa ao abrir e instala em silêncio ao fechar |
+| Ubuntu, Mint, Debian | [DEB](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Linux-x86_64.deb) | Ao fechar, o sistema pede a senha de administrador |
+| Fedora | [RPM](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Linux-x86_64.rpm) | Ao fechar, o sistema pede a senha de administrador |
+| Android 8 ou superior | [POKEGIO-Android.apk](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Android.apk) | Permita “instalar apps” uma vez. No Android 12+ costuma instalar sem perguntar; antes disso, pede confirmação |
+
+A primeira instalação é manual. O ZIP, o TAR.GZ e o HTML não instalam nada sozinhos. O progresso não é apagado pelas atualizações. No `.run`, `--remover` desinstala.
+
+### Outros formatos
+
 | Aparelho | Arquivo |
 | --- | --- |
 | Android 8 ou superior, com guia offline | [POKEGIO.apk](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO.apk) · [APK em ZIP](https://github.com/rodezin12/POKEGIO/releases/latest/download/POKEGIO-Android.zip) |

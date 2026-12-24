@@ -2,7 +2,7 @@ name: POKEGIO • Linux
 on:
   push:
     branches: [main]
-    paths: ['linux/**', '.github/workflows/linux.yml']
+    paths: ['linux/**', 'native/**', '.github/workflows/linux.yml']
   workflow_dispatch:
   workflow_run:
     workflows: ['POKEGIO • testar e publicar']
@@ -26,7 +26,7 @@ jobs:
         run: |
           node tools/check.mjs
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev libglib2.0-bin desktop-file-utils rpm xvfb xauth dbus-x11 openbox xdotool
+          sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev libsoup-3.0-dev libglib2.0-bin desktop-file-utils rpm xvfb xauth dbus-x11 openbox xdotool
       - name: Gerar DEB, RPM e pasta portátil
         run: bash linux/build.sh
       - name: Instalar no Ubuntu e testar GTK, WebKit, GitHub e modo offline
@@ -64,10 +64,10 @@ jobs:
           tag=v$(jq -r .version dist/channel.json)
           gh release view "$tag" -R "$GITHUB_REPOSITORY" --json url --jq .url
           (cd out && sha256sum -c SHA256SUMS-Linux.txt)
-          gh release upload "$tag" out/POKEGIO-Linux-x86_64.{deb,rpm,tar.gz} out/SHA256SUMS-Linux.txt -R "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$tag" out/POKEGIO-Linux-x86_64.{deb,rpm,tar.gz,run} out/SHA256SUMS-Linux.txt -R "$GITHUB_REPOSITORY" --clobber
           mkdir verify
           cd verify
-          for file in POKEGIO-Linux-x86_64.{deb,rpm,tar.gz} SHA256SUMS-Linux.txt; do
+          for file in POKEGIO-Linux-x86_64.{deb,rpm,tar.gz,run} SHA256SUMS-Linux.txt; do
             curl -fsSL --retry 4 --retry-all-errors -o "$file" "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$file"
           done
           cmp SHA256SUMS-Linux.txt ../out/SHA256SUMS-Linux.txt

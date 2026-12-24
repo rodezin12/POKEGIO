@@ -76,8 +76,9 @@ def install_probe():
         (dest / "android").mkdir()
         (dest / "tools").mkdir()
         (dest / "dist").mkdir()
+        shutil.copytree("native", dest / "native")
         shutil.copy("dist/POKEGIO.html", dest / "dist")
-        for name in ("android/AndroidManifest.xml", "android/Main.java", "android/PanelSize.java", "android/BerryPlan.java", "android/BerryAlarm.java", "tools/BerryPlanTest.java",
+        for name in ("android/AndroidManifest.xml", "android/Main.java", "android/PanelSize.java", "android/BerryPlan.java", "android/BerryAlarm.java", "android/Updater.java", "tools/BerryPlanTest.java",
                      "tools/PanelSizeTest.java", "tools/OverlayProbe.java", "tools/AlarmProbe.java", "tools/android.sh"):
             code = Path(name).read_text().replace(package, probe)
             code = code.replace(package.replace(".", "/"), probe.replace(".", "/"))
