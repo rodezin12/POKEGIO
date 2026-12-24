@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
 <title>POKEGIO</title>
-<meta name="pokegio-version" content="1.25.4">
+<meta name="pokegio-version" content="1.25.5">
 <style>
 :root{
  --bg:#05070d;--panel:#0a1220;--panel2:#101d31;--line:#24445c;--text:#f2f6ff;
@@ -5539,7 +5539,7 @@ const node=n=>{if(skip(n)||done.get(n)===n.data)return;const p=n.parentElement,v
 let observer;const watch=r=>{if(!observer||observed.has(r))return;observed.add(r);observer.observe(r,{subtree:true,childList:true,characterData:true})};
 const walk=r=>{if(r.nodeType===3)return node(r);watch(r);if(r.shadowRoot)walk(r.shadowRoot);const w=document.createTreeWalker(r,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();)n.nodeType===3?node(n):(attrsOf(n),n.shadowRoot&&walk(n.shadowRoot))};
 const box=document.createElement('div');box.id='pg-lang';
-box.style.cssText='position:fixed;top:8px;left:8px;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:120;color:#fff;font:12px sans-serif';
+box.style.cssText='position:fixed;top:68px;left:8px;top:max(68px,calc(68px + env(safe-area-inset-top)));left:max(8px,env(safe-area-inset-left));z-index:120;color:#fff;font:12px sans-serif';
 const names=[['en','English'],['es','Español'],['pt','Português (PT-BR)']],L={pt:['Guia','Golpes','Itens'],en:['Guide','Moves','Items'],es:['Guía','Movimientos','Objetos']}[c.g];
 const choices=(k,label,o)=>'<fieldset style="border:0;padding:0;margin:8px 0 0"><legend style="display:block;color:#cde9fb;font-weight:700;padding:0 0 4px">'+label+'</legend><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px">'+o.map(([v,t])=>'<button type="button" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(c[k]===v)+'" style="min-height:40px;padding:5px 7px;border:1px solid '+(c[k]===v?'#2dd4bf':'#304b65')+';border-radius:8px;background:'+(c[k]===v?'#123c47':'#0b2233')+';color:#fff;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer;touch-action:manipulation">'+t+'</button>').join('')+'</div></fieldset>';
 const trigger=document.createElement('button');trigger.type='button';trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','pg-lang-menu');trigger.textContent='🌐 '+c.g.toUpperCase();trigger.style.cssText='min-height:40px;padding:7px 10px;border:1px solid #2dd4bf;border-radius:10px;background:#0b2233;color:#fff;font:700 13px system-ui,sans-serif;cursor:pointer;touch-action:manipulation';
