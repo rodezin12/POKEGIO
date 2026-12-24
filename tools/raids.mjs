@@ -27,7 +27,7 @@ export function parseRaids(src,raw,calc,catalog=''){
      const nat=line.match(/^(\w+) Nature$/i);
      if(/^[-~]\s+/.test(line))moves.push(line.slice(1).trim());
      else if(nat&&!nature)nature=nat[1];
-     else if(tag&&/^(Ability|EVs|IVs|Level|Role|Happiness|Shiny|Gender|Pokeball|OT|Language|Tera Type)$/i.test(tag[1])){
+     else if(tag&&/^(Ability|EVs|IVs|Level|Role|Label|Optional|Happiness|Shiny|Gender|Pokeball|OT|Language|Tera Type)$/i.test(tag[1])){
        const k=tag[1].toLowerCase();
        if(fields.has(k))fail('campo repetido: '+k);
        fields.set(k,tag[2].trim());
@@ -56,6 +56,8 @@ export function parseRaids(src,raw,calc,catalog=''){
    }
    if(!['Físico','Especial','Misto','Suporte'].includes(role))fail('Role inválido');
    const build={role,nature,ability,item,level,ivs:split('ivs'),evs:split('evs'),moves};
+   if(fields.has('label'))build.label=fields.get('label');
+   if(fields.has('optional'))build.optional=fields.get('optional').split(/\s*,\s*/);
    const entry=sets.get(mon.name)||{id,name:mon.name,types:mon.types.map(t=>types[t]),builds:[]};
    if(entry.builds.some(b=>JSON.stringify(b)===JSON.stringify(build)))fail('configuração repetida');
    entry.builds.push(build);

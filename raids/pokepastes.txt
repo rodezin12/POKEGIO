@@ -21,9 +21,10 @@ Ability: Flame Body
 EVs: 252 SpA / 252 Spe
 Modest Nature
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
-- Flamethrower
 - Bug Buzz
 - Overheat
+- Incinerate
+- Fiery Dance
 
 Hydreigon
 Ability: Levitate
@@ -48,3 +49,223 @@ IVs: 25 HP / 0 Atk / 25 Def / 25 SpD
 - Weather Ball
 - Captivate
 - Hydro Pump
+
+Infernape
+Ability: Blaze
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+- Flamethrower
+- Focus Blast
+- Fake Tears
+- Overheat
+
+Darmanitan
+Ability: Sheer Force
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+IVs: 0 HP / 0 Def / 0 SpA / 0 SpD
+- Flare Blitz
+- Fire Punch
+
+Emboar
+Ability: Reckless
+EVs: 252 HP / 252 Atk
+Brave Nature
+IVs: 0 Def / 0 SpA / 0 SpD / 0 Spe
+Label: Trick Room
+Optional: Close Combat
+- Head Smash
+- Flare Blitz
+- Wild Charge
+- Assurance
+
+Emboar
+Ability: Reckless
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+IVs: 0 HP / 0 Def / 0 SpA / 0 SpD
+Label: Sem Trick Room
+- Flare Blitz
+- Close Combat
+- Head Smash
+
+Chandelure
+Ability: Flash Fire
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+Optional: Heat Wave, Flamethrower, Incinerate
+- Overheat
+- Shadow Ball
+- Hex
+
+Heatran
+Ability: Flash Fire
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+Optional: Flash Cannon, Metal Sound, Lava Plume
+- Eruption
+- Flamethrower
+- Heat Wave
+
+Typhlosion
+Ability: Blaze / Flash Fire
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+Optional: Overheat, Lava Plume, Heat Wave, Focus Blast (raid do Absol)
+- Eruption
+- Flamethrower
+- Blast Burn
+
+Ninetales
+Ability: Drought
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+- Incinerate
+- Flamethrower
+- Overheat
+- Fire Blast
+
+Houndoom
+Ability: Flash Fire
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+Optional: Snarl, Taunt, Overheat, Incinerate, Fire Blast
+- Flamethrower
+- Dark Pulse
+
+Galvantula
+Ability: Swarm / Compoundeyes
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+- Bug Buzz
+- Thunder
+
+Accelgor
+Ability: Hydration
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+- Bug Buzz
+- Gastro Acid
+- Focus Blast
+
+Yanmega
+Ability: Qualquer
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+- Bug Buzz
+- Defog
+- Tailwind
+
+Scolipede
+Ability: Speed Boost / Swarm
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+IVs: 0 HP / 0 Def / 0 SpA / 0 SpD
+- X-Scissor
+- Bug Bite
+- Poison Jab
+- Gunk Shot
+
+Scyther
+Ability: Technician
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+IVs: 0 HP / 0 Def / 0 SpA / 0 SpD
+- Aerial Ace
+- Defog
+- Tailwind
+- Bug Bite
+
+Heracross
+Ability: Swarm
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+IVs: 0 HP / 0 Def / 0 SpA / 0 SpD
+- Close Combat
+- Brick Break
+- Bug Bite
+- Megahorn
+
+Weavile
+Ability: Pickpocket
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+IVs: 0 HP / 0 Def / 0 SpA / 0 SpD
+- Thief
+- Assurance
+- Fling
+- Icicle Spear
+
+Glaceon
+Ability: Snow Cloak
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+- Blizzard
+- Ice Beam
+- Reflect
+- Haze
+
+Jynx
+Ability: Dry Skin
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+- Blizzard
+- Ice Beam
+- Reflect
+- Light Screen
+
+Rotom-Frost
+Ability: Levitate
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+- Thunderbolt
+- Thunder
+- Toxic
+- Blizzard
+
+Cryogonal
+Ability: Levitate
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+- Blizzard
+- Ice Beam
+- Haze
+- Defog
+
+Vanilluxe
+Ability: Snow Warning
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+- Blizzard
+- Ice Beam
+- Hyper Voice
+- Icy Wind
+
+Cloyster
+Ability: Skill Link
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+IVs: 0 HP / 0 Def / 0 SpA / 0 SpD
+- Icicle Spear
+
+Lapras
+Ability: Water Absorb
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+IVs: 0 HP / 0 Def / 0 SpA / 0 SpD
+- Icicle Spear
+- Waterfall
