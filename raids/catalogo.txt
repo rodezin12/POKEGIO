@@ -87,7 +87,6 @@ Excadrill | Físico | Adamant / Lonely / Naughty
 Garchomp | Físico | Adamant / Lonely / Naughty
 Flygon | Físico | Adamant / Lonely / Naughty
 Gliscor | Físico | Adamant / Lonely / Naughty
-Landorus | Especial | Modest / Mild / Rash
 Nidoking | Especial | Modest / Mild / Rash
 Seismitoad | Especial | Modest / Mild / Rash
 Swampert | Especial | Modest / Mild / Rash
@@ -153,10 +152,7 @@ Haxorus | Físico | Adamant / Lonely / Naughty
 Salamence | Físico | Adamant / Lonely / Naughty
 Dragonite | Físico | Adamant / Lonely / Naughty
 Druddigon | Físico | Adamant / Lonely / Naughty
-Latios | Especial | Modest / Mild / Rash
-Latias | Especial | Modest / Mild / Rash
 Altaria | Especial | Modest / Mild / Rash
-Kyurem | Menção | 
 Durant | Físico | Adamant / Lonely / Naughty
 Empoleon | Especial | Modest / Mild / Rash
 Klinklang | Especial | Modest / Mild / Rash
