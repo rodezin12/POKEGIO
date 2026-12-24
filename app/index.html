@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
 <title>POKEGIO</title>
-<meta name="pokegio-version" content="1.25.0">
+<meta name="pokegio-version" content="1.25.1">
 <style>
 :root{
  --bg:#05070d;--panel:#0a1220;--panel2:#101d31;--line:#24445c;--text:#f2f6ff;
@@ -1902,7 +1902,7 @@ html.pg-pc body{background:var(--pg-sky)}
 </div>
 <button type="button" id="pg-next-menu" class="pg-slide" aria-label="Ir para Plantação de Berries e Raids" aria-controls="pg-plantation"></button>
 <button type="button" id="pg-prev-menu" class="pg-slide" aria-label="Voltar ao menu e calculadoras" aria-controls="pg-main" hidden></button>
-<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.25.0</div>
+<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.25.1</div>
 <div class="intro-cover" aria-label="Pular abertura"><canvas class="intro-motion" width="1" height="1"></canvas></div>
 </section>
 <section id="pg-raids-panel" aria-label="Raid HUB" hidden></section>
@@ -5521,11 +5521,11 @@ const tr=s=>{let v=s;if(c.g!=='pt'){v=f(s);if(v===s)v=s.split(/(?<=[.!?])(?=\s)/
 const done=new WeakMap,skip=n=>!n.parentElement||n.parentElement.closest('script,style,textarea,#pg-lang');
 const node=n=>{if(skip(n)||done.get(n)===n.data)return;const p=n.parentElement,v=tr(n.data);if(v!==n.data){if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.value=p.value;n.data=v}done.set(n,n.data)};
 const walk=r=>{if(r.nodeType===3)return node(r);const w=document.createTreeWalker(r,4);for(let n;n=w.nextNode();)node(n)};
-const box=document.createElement('details');box.id='pg-lang';box.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99999;background:#0b2233;color:#fff;border:1px solid #2dd4bf;border-radius:10px;padding:6px 10px;font:13px sans-serif';
+const box=document.createElement('details');box.id='pg-lang';box.style.cssText='position:relative;background:#0b2233;color:#fff;border:1px solid #2dd4bf;border-radius:10px;padding:1px 6px;font:12px sans-serif';
 const row=(k,label,o)=>'<label style="display:block;margin-top:6px">'+label+' <select data-k="'+k+'">'+o.map(([v,t])=>'<option value="'+v+'"'+(c[k]===v?' selected':'')+'>'+t+'</option>').join('')+'</select></label>';
 const names=[['en','English'],['es','Español'],['pt','Português (nomes em inglês)']],L={pt:['Guia','Golpes','Itens'],en:['Guide','Moves','Items'],es:['Guía','Movimientos','Objetos']}[c.g];
-box.innerHTML='<summary>🌐 '+c.g.toUpperCase()+'</summary>'+row('g',L[0],[['pt','Português'],['en','English'],['es','Español']])+row('m',L[1],names)+row('i',L[2],names);
+box.innerHTML='<summary>🌐 '+c.g.toUpperCase()+'</summary><div style="position:absolute;right:0;top:100%;z-index:30;white-space:nowrap;background:#0b2233;border:1px solid #2dd4bf;border-radius:10px;padding:2px 10px 8px">'+row('g',L[0],[['pt','Português'],['en','English'],['es','Español']])+row('m',L[1],names)+row('i',L[2],names)+'</div>';
 box.onchange=e=>{c[e.target.dataset.k]=e.target.value;try{localStorage.setItem(K,JSON.stringify(c))}catch(x){}location.reload()};
-document.body.append(box);document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[c.g];walk(document.body);
+(document.querySelector('#pg-home .pg-guild')||document.body).append(box);document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[c.g];walk(document.body);
 new MutationObserver(l=>l.forEach(m=>m.type==='childList'?m.addedNodes.forEach(walk):node(m.target))).observe(document.body,{subtree:true,childList:true,characterData:true})})()</script>
 </body></html>
