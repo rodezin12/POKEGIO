@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
 <title>POKEGIO</title>
-<meta name="pokegio-version" content="1.26.3">
+<meta name="pokegio-version" content="1.27.0">
 <style>
 :root{
  --bg:#05070d;--panel:#0a1220;--panel2:#101d31;--line:#24445c;--text:#f2f6ff;
@@ -1932,7 +1932,7 @@ html.pg-pc body{background:var(--pg-sky)}
   </form>
  </section>
 </div>
-<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.26.3</div>
+<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.27.0</div>
 <div class="intro-cover" aria-label="Pular abertura"><canvas class="intro-motion" width="1" height="1"></canvas></div>
 </section>
 <section id="pg-raids-panel" aria-label="Raid HUB" hidden></section>
@@ -2297,6 +2297,8 @@ function createDamageUI(host,close,overlay){
  const root=host.attachShadow({mode:'open'}),q=id=>root.getElementById(id);
  const calc=loadDamageEngine();
  const gen=calc.Generations.get(5);
+ // Ajustes do PokeMMO: sah-leem/mmoshowdown-damage-calc (MIT).
+ const MMO={"m":{"Air Cutter":{"basePower":60},"Assurance":{"basePower":60},"Aura Sphere":{"isBullet":true,"isPulse":true,"basePower":80},"Blizzard":{"basePower":110},"Bubble":{"basePower":40},"Chatter":{"basePower":65},"Crabhammer":{"basePower":100},"Draco Meteor":{"basePower":130},"Dragon Pulse":{"isPulse":true,"basePower":85},"Energy Ball":{"isBullet":true,"basePower":90},"Fell Stinger":{"basePower":30},"Fire Blast":{"basePower":110},"Fire Pledge":{"basePower":80},"Flamethrower":{"basePower":90},"Flying Press":{"basePower":100},"Frost Breath":{"basePower":60},"Fury Cutter":{"isSlicing":true,"basePower":40},"Future Sight":{"basePower":120},"Heat Wave":{"basePower":95},"Hex":{"basePower":65},"Hidden Power":{"basePower":60},"Hidden Power Bug":{"basePower":60},"Hidden Power Dark":{"basePower":60},"Hidden Power Dragon":{"basePower":60},"Hidden Power Electric":{"basePower":60},"Hidden Power Fighting":{"basePower":60},"Hidden Power Fire":{"basePower":60},"Hidden Power Flying":{"basePower":60},"Hidden Power Ghost":{"basePower":60},"Hidden Power Grass":{"basePower":60},"Hidden Power Ground":{"basePower":60},"Hidden Power Ice":{"basePower":60},"Hidden Power Poison":{"basePower":60},"Hidden Power Psychic":{"basePower":60},"Hidden Power Rock":{"basePower":60},"Hidden Power Steel":{"basePower":60},"Hidden Power Water":{"basePower":60},"Hurricane":{"basePower":110},"Hydro Pump":{"basePower":110},"Ice Beam":{"basePower":90},"Incinerate":{"basePower":60},"Knock Off":{"basePower":20},"Leaf Storm":{"basePower":130},"Leech Life":{"basePower":80},"Lick":{"basePower":30},"Low Sweep":{"basePower":65},"Luster Purge":{"basePower":95},"Magma Storm":{"basePower":100},"Meteor Mash":{"basePower":90},"Mystical Fire":{"basePower":75},"Outrage":{"basePower":90},"Overheat":{"basePower":130},"Parabolic Charge":{"basePower":65},"Pin Missile":{"basePower":25},"Power Gem":{"basePower":80},"Rapid Spin":{"basePower":50},"Rock Tomb":{"basePower":60},"Skull Bash":{"basePower":130},"Smelling Salts":{"basePower":70},"Smog":{"basePower":30},"Snore":{"basePower":50},"Storm Throw":{"basePower":60},"Struggle Bug":{"basePower":50},"Sucker Punch":{"basePower":70},"Surf":{"basePower":90},"Synchronoise":{"basePower":120},"Tackle":{"basePower":40},"Techno Blast":{"basePower":120},"Thief":{"basePower":60},"Thunder":{"basePower":110},"Thunderbolt":{"basePower":90},"Vine Whip":{"basePower":45},"Wake-Up Slap":{"basePower":70},"Water Pledge":{"basePower":80},"Acid Spray":{"isBullet":true},"Aerial Ace":{"isSlicing":true},"Air Slash":{"isSlicing":true},"Barrage":{"isBullet":true},"Bullet Seed":{"isBullet":true},"Cross Poison":{"isSlicing":true},"Dark Pulse":{"isPulse":true},"Egg Bomb":{"isBullet":true},"Electro Ball":{"isBullet":true},"Focus Blast":{"isBullet":true},"Grass Pledge":{"basePower":80},"Gyro Ball":{"isBullet":true},"Heal Pulse":{"isPulse":true},"Ice Ball":{"isBullet":true},"Leaf Blade":{"isSlicing":true},"Magnet Bomb":{"isBullet":true},"Mist Ball":{"isBullet":true},"Mud Bomb":{"isBullet":true},"Muddy Water":{"basePower":90},"Night Slash":{"isSlicing":true},"Octazooka":{"isBullet":true},"Psycho Cut":{"isSlicing":true},"Razor Leaf":{"isSlicing":true},"Razor Shell":{"isSlicing":true},"Rock Wrecker":{"isBullet":true},"Sacred Sword":{"isSlicing":true},"Searing Shot":{"isBullet":true},"Seed Bomb":{"isBullet":true},"Shadow Ball":{"isBullet":true},"Slash":{"isSlicing":true},"Sludge Bomb":{"isBullet":true},"Solar Blade":{"isSlicing":true},"Water Pulse":{"isPulse":true},"Weather Ball":{"isBullet":true},"X-Scissor":{"isSlicing":true},"Zap Cannon":{"isBullet":true}},"s":{"Alakazam":{"baseStats":{"hp":55,"atk":50,"def":45,"spa":135,"spd":95,"spe":120}},"Ampharos":{"baseStats":{"hp":90,"atk":75,"def":85,"spa":115,"spd":90,"spe":55}},"Arbok":{"baseStats":{"hp":60,"atk":95,"def":69,"spa":65,"spd":79,"spe":80}},"Ariados":{"baseStats":{"hp":70,"atk":90,"def":70,"spa":60,"spd":70,"spe":40}},"Azumarill":{"baseStats":{"hp":100,"atk":50,"def":80,"spa":60,"spd":80,"spe":50}},"Beartic":{"baseStats":{"hp":95,"atk":130,"def":80,"spa":70,"spd":80,"spe":50}},"Beautifly":{"baseStats":{"hp":60,"atk":70,"def":50,"spa":100,"spd":50,"spe":65}},"Beedrill":{"baseStats":{"hp":65,"atk":90,"def":40,"spa":45,"spd":80,"spe":75}},"Bellossom":{"baseStats":{"hp":75,"atk":80,"def":95,"spa":90,"spd":100,"spe":50}},"Butterfree":{"baseStats":{"hp":60,"atk":45,"def":50,"spa":90,"spd":80,"spe":70}},"Chimecho":{"baseStats":{"hp":75,"atk":50,"def":80,"spa":95,"spd":90,"spe":65}},"Clefable":{"baseStats":{"hp":95,"atk":70,"def":73,"spa":95,"spd":90,"spe":60}},"Corsola":{"baseStats":{"hp":65,"atk":55,"def":95,"spa":65,"spd":95,"spe":35}},"Cresselia":{"baseStats":{"hp":120,"atk":70,"def":110,"spa":75,"spd":120,"spe":85}},"Crustle":{"baseStats":{"hp":70,"atk":105,"def":125,"spa":65,"spd":75,"spe":45}},"Cryogonal":{"baseStats":{"hp":80,"atk":50,"def":50,"spa":95,"spd":135,"spe":105}},"Delcatty":{"baseStats":{"hp":70,"atk":65,"def":65,"spa":55,"spd":55,"spe":90}},"Dodrio":{"baseStats":{"hp":60,"atk":110,"def":70,"spa":60,"spd":60,"spe":110}},"Dugtrio":{"baseStats":{"hp":35,"atk":100,"def":50,"spa":50,"spd":70,"spe":120}},"Electrode":{"baseStats":{"hp":60,"atk":50,"def":70,"spa":80,"spd":80,"spe":150}},"Exeggutor":{"baseStats":{"hp":95,"atk":95,"def":85,"spa":125,"spd":75,"spe":55}},"Exploud":{"baseStats":{"hp":104,"atk":91,"def":63,"spa":91,"spd":73,"spe":68}},"Farfetch’d":{"baseStats":{"hp":52,"atk":90,"def":55,"spa":58,"spd":62,"spe":60}},"Gigalith":{"baseStats":{"hp":85,"atk":135,"def":130,"spa":60,"spd":80,"spe":25}},"Golem":{"baseStats":{"hp":80,"atk":120,"def":130,"spa":55,"spd":65,"spe":45}},"Illumise":{"baseStats":{"hp":65,"atk":47,"def":75,"spa":73,"spd":85,"spe":85}},"Jumpluff":{"baseStats":{"hp":75,"atk":55,"def":70,"spa":55,"spd":95,"spe":110}},"Krookodile":{"baseStats":{"hp":95,"atk":117,"def":80,"spa":65,"spd":70,"spe":92}},"Leavanny":{"baseStats":{"hp":75,"atk":103,"def":80,"spa":70,"spd":80,"spe":92}},"Lunatone":{"baseStats":{"hp":90,"atk":55,"def":65,"spa":95,"spd":85,"spe":70}},"Magcargo":{"baseStats":{"hp":60,"atk":50,"def":120,"spa":90,"spd":80,"spe":30}},"Mantine":{"baseStats":{"hp":85,"atk":40,"def":70,"spa":80,"spd":140,"spe":70}},"Masquerain":{"baseStats":{"hp":70,"atk":60,"def":62,"spa":100,"spd":82,"spe":80}},"Nidoking":{"baseStats":{"hp":81,"atk":102,"def":77,"spa":85,"spd":75,"spe":85}},"Nidoqueen":{"baseStats":{"hp":90,"atk":92,"def":87,"spa":75,"spd":85,"spe":76}},"Noctowl":{"baseStats":{"hp":100,"atk":50,"def":50,"spa":86,"spd":96,"spe":70}},"Pelipper":{"baseStats":{"hp":60,"atk":50,"def":100,"spa":95,"spd":70,"spe":65}},"Pidgeot":{"baseStats":{"hp":83,"atk":80,"def":75,"spa":70,"spd":70,"spe":101}},"Pikachu":{"baseStats":{"hp":35,"atk":55,"def":40,"spa":50,"spd":50,"spe":90}},"Poliwrath":{"baseStats":{"hp":90,"atk":95,"def":95,"spa":70,"spd":90,"spe":70}},"Qwilfish":{"baseStats":{"hp":65,"atk":95,"def":85,"spa":55,"spd":55,"spe":85}},"Raichu":{"baseStats":{"hp":60,"atk":90,"def":55,"spa":90,"spd":80,"spe":110}},"Roserade":{"baseStats":{"hp":60,"atk":70,"def":65,"spa":125,"spd":105,"spe":90}},"Scolipede":{"baseStats":{"hp":60,"atk":100,"def":89,"spa":55,"spd":69,"spe":112}},"Seismitoad":{"baseStats":{"hp":105,"atk":95,"def":75,"spa":85,"spd":75,"spe":74}},"Solrock":{"baseStats":{"hp":90,"atk":95,"def":85,"spa":55,"spd":65,"spe":70}},"Staraptor":{"baseStats":{"hp":85,"atk":120,"def":70,"spa":50,"spd":60,"spe":100}},"Stoutland":{"baseStats":{"hp":85,"atk":110,"def":90,"spa":45,"spd":90,"spe":80}},"Swellow":{"baseStats":{"hp":60,"atk":85,"def":60,"spa":75,"spd":50,"spe":125}},"Unfezant":{"baseStats":{"hp":80,"atk":115,"def":80,"spa":65,"spd":55,"spe":93}},"Victreebel":{"baseStats":{"hp":80,"atk":105,"def":65,"spa":100,"spd":70,"spe":70}},"Vileplume":{"baseStats":{"hp":75,"atk":80,"def":85,"spa":110,"spd":90,"spe":50}},"Volbeat":{"baseStats":{"hp":65,"atk":73,"def":75,"spa":47,"spd":85,"spe":85}},"Wigglytuff":{"baseStats":{"hp":140,"atk":70,"def":45,"spa":85,"spd":50,"spe":45}},"Woobat":{"baseStats":{"hp":65,"atk":45,"def":43,"spa":55,"spd":43,"spe":72}}}},MOVES4=['m1','m2','m3','m4'],ST=['Saudável','Queimado','Paralisado','Envenenado','Muito envenenado','Dormindo','Congelado'],STID=['','brn','par','psn','tox','slp','frz'];
  const stats=['hp','atk','def','spa','spd','spe'];
  const weather=[undefined,'Sun','Rain','Sand','Hail'];
  const catalog=key=>Array.from(gen[key],x=>x.name).filter(Boolean).sort();
@@ -2318,7 +2320,10 @@ function createDamageUI(host,close,overlay){
     ${select(s+'it','Item',items)}
     <div class="grid"><span>Atributo</span><span>EV</span><span>IV</span><span>Estágio</span>${rows}</div>
     <output class="evcount" id="${s}total"></output>
-   </details></article>`;
+    ${select(s+'st','Status',ST)}
+   </details>
+   ${MOVES4.map((m,i)=>select(s+m,'Golpe '+(i+1),['—',...catalog('moves')])).join('')}
+   <button type="button" data-save="${s}">💾 Salvar Pokémon</button></article>`;
  }
  root.innerHTML=`<style>*{box-sizing:border-box}main{max-width:760px;margin:auto;padding:14px;font:14px/1.45 system-ui}nav,h3,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}nav,h3{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#60e5fa}button,input,select{font:inherit;border:1px solid #304b65;border-radius:10px;background:var(--bg);color:white;min-width:0;padding:9px;min-height:42px}button{font-weight:700;cursor:pointer}select,input{width:100%;font-size:16px}h1{font-size:24px;letter-spacing:-.8px;margin:15px 0}article,.result{padding:14px;border:1px solid #213d57;background:var(--panel);border-radius:16px;margin-bottom:10px}h3{margin:0 0 7px}article:nth-child(2) h3{color:#cfb1ff}.pair,.grid,.both{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) 78px}.grid{grid-template-columns:40px repeat(3,minmax(0,1fr));align-items:center;margin-top:10px}.grid input{padding:5px}.both{grid-template-columns:repeat(2,minmax(0,1fr))}label,summary,small{display:block;color:#b4cbe1;font-size:13px}summary{margin-top:9px;cursor:pointer}details label{margin-top:5px}
 .editStats{--accent:#6eeaff;display:flex;gap:9px;align-items:center;min-height:46px;margin-top:12px;padding:9px 12px;color:var(--accent);border:1px solid transparent;border-radius:10px;font-size:14px;font-weight:700;line-height:1.3;list-style:none;user-select:none}
@@ -2451,6 +2456,7 @@ option{background:var(--panel);color:var(--text)}
  <div id="sheet"><main><nav><button id="back">‹ Voltar</button><span>POKEGIO</span></nav>
  <div class="row"><h1>Calculadora de dano</h1><button id="swap">⇄ Inverter</button></div>
  <div class="both">${side('a','Atacante')}${side('d','Defensor')}</div>
+ <article><div id="mine"></div><div id="saved"></div><button type="button" id="fresh">＋ Novo cálculo</button></article>
  <article>${select('move','Golpe',catalog('moves'))}<div class="row" id="conditions">
  ${select('weather','Clima',['Normal','Sol','Chuva','Tempestade de areia','Granizo'])}
  <label class="critical"><input type="checkbox" id="crit"> Crítico</label></div></article>
@@ -2459,9 +2465,10 @@ option{background:var(--panel);color:var(--text)}
   <div class="track" aria-hidden="true"><div id="minimum"></div><div id="spread"></div></div>
   <div id="verdict"></div></div><div id="notice"></div>
  </div>
- <small>Pokémon Showdown · Geração V · Batalha individual<br>Os valores mudam automaticamente. Regras específicas do PokeMMO não incluídas.</small>
+ <small>Pokémon Showdown · Geração V · Batalha individual<br>Os valores mudam automaticamente. Inclui os ajustes de golpes e espécies do PokeMMO (mmoshowdown).</small>
  <details id="license"><summary>Créditos e licença · @smogon/calc 0.12.0</summary>
  Pokémon Showdown Damage Calculator · Honko e colaboradores
+ Ajustes PokeMMO: Suhleam · github.com/sah-leem/mmoshowdown-damage-calc (MIT)
  github.com/smogon/damage-calc
 
 The MIT License (MIT)
@@ -2502,13 +2509,13 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</deta
  }
  function pokemon(s){
   const values=t=>Object.fromEntries(stats.filter(k=>k!=='hp'||t!=='up').map(k=>[k,+q(s+k+t).value]));
-  return new calc.Pokemon(gen,q(s).value,{level:+q(s+'lvl').value,nature:q(s+'nat').value,
+  return new calc.Pokemon(gen,q(s).value,{overrides:MMO.s[q(s).value],status:STID[q(s+'st').selectedIndex],level:+q(s+'lvl').value,nature:q(s+'nat').value,
    ability:q(s+'ab').selectedIndex?q(s+'ab').value:undefined,item:q(s+'it').selectedIndex?q(s+'it').value:undefined,
    evs:values('ev'),ivs:values('iv'),boosts:values('up')});
  }
  // Mantenha futuras regras do PokeMMO nesta fronteira, fora do motor distribuído pelo Smogon.
  function battle(a,d){
-  const m=new calc.Move(gen,q('move').value,{isCrit:q('crit').checked,ability:a.ability,item:a.item});
+  const m=new calc.Move(gen,q('move').value,{overrides:MMO.m[q('move').value],isCrit:q('crit').checked,ability:a.ability,item:a.item});
   const field=new calc.Field({gameType:'Singles',weather:weather[q('weather').selectedIndex]});
   return calc.calculate(gen,a,d,m,field);
  }
@@ -2538,11 +2545,41 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</deta
    q('minimum').style.width=Math.min(100,min)+'%';
    q('spread').style.width=(Math.min(100,max)-Math.min(100,min))+'%';
    q('verdict').textContent=verdict(r,lo,hi,hp);
+   moveList(a,d);
   }catch(err){
    q('output').hidden=true;q('notice').textContent='Não foi possível calcular este golpe. Confira as configurações.';
    console.error(err);
   }
  }
+ // Golpes do atacante: toque para ver os detalhes.
+ function moveList(a,d){
+  q('mine').innerHTML=MOVES4.map(m=>q('a'+m).value).filter(n=>n!=='—').map(n=>{
+   const [lo,hi]=calc.calculate(gen,a,d,new calc.Move(gen,n,{overrides:MMO.m[n],ability:a.ability,item:a.item}),new calc.Field({weather:weather[q('weather').selectedIndex]})).range(),hp=d.maxHP();
+   return '<button type="button" data-move="'+escape(n)+'">'+escape(n)+' · '+pct(lo*100/hp)+' – '+pct(hi*100/hp)+'</button>';
+  }).join('');
+ }
+ // Pokémon salvos neste aparelho.
+ const KEY='pokegio.calc.salvos';
+ let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+ const own=s=>fields.filter(el=>el.id!=='move'&&el.id!=='weather'&&el.id[0]===s);
+ const apply=(s,v)=>{for(const el of own(s)){const x=v[el.id.slice(1)];if(x!=null)el.value=x}if(s==='a'&&q('am1').value!=='—')q('move').value=q('am1').value;run()};
+ function list(){
+  q('saved').innerHTML=saved.length?'<small>Salvos · toque para usar</small>'+saved.map((p,i)=>'<div class="row"><span>'+escape(p.name)+'</span><button type="button" data-use="a'+i+'">Atacante</button><button type="button" data-use="d'+i+'">Defensor</button><button type="button" data-del="'+i+'" aria-label="Apagar">✕</button></div>').join(''):'<small>Nenhum Pokémon salvo.</small>';
+ }
+ const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){q('notice').textContent='Não foi possível salvar neste aparelho.'}list()};
+ const initial=fields.map(el=>el.value);
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.save){const s=d.save,v=Object.fromEntries(own(s).map(el=>[el.id.slice(1),el.value]));
+   const name=[q(s).value,q(s+'nat').value,q(s+'it').selectedIndex?q(s+'it').value:''].filter(Boolean).join(' · ');
+   saved=[{name,v},...saved.filter(p=>p.name!==name)];keep();b.textContent='✓ Salvo';setTimeout(()=>b.textContent='💾 Salvar Pokémon',1500)}
+  else if(d.use){const p=saved[+d.use.slice(1)];apply(d.use[0],{'':p.v[''],...p.v})}
+  else if(d.del){saved.splice(+d.del,1);keep()}
+  else if(d.move){q('move').value=d.move;run()}
+  else if(b.id==='fresh'){fields.forEach((el,i)=>el.value=initial[i]);run()}
+ });
+ root.addEventListener('change',e=>{if(/^am[1-4]$/.test(e.target.id)&&e.target.value!=='—'){q('move').value=e.target.value;run()}});
+ list();
  q('back').onclick=close;
  q('swap').onclick=()=>{
   for(const el of root.querySelectorAll('#attack input,#attack select')){
