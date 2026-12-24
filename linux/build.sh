@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 test "$(uname -m)" = x86_64
-v=$(cat work/version)
+# Os pacotes seguem a versão da janela nativa. O guia embutido tem a versão própria.
+v="$(tr -d '[:space:]' < native/VERSION)"
+guia=$(cat work/version)
 dir="$PWD/work/linux"
 mkdir -p "$dir" out
 cat > "$dir/data.xml" <<'XML'
@@ -18,7 +20,8 @@ glib-compile-resources "$dir/data.xml" --sourcedir=work/assets --sourcedir=linux
 ccflags=(-O2 -Wall -Wextra -Wno-unused-parameter -Werror=implicit-function-declaration \
   -fstack-protector-strong -D_FORTIFY_SOURCE=2 -fPIE -pie -Wl,-z,relro,-z,now)
 compile() {
-  gcc "${ccflags[@]}" "$@" linux/pokegio.c "$dir/data.c" $(pkg-config --cflags --libs gtk+-3.0 webkit2gtk-4.1)
+  gcc "${ccflags[@]}" "-DNATIVE_VERSION=\"$v\"" "$@" linux/pokegio.c "$dir/data.c" \
+    $(pkg-config --cflags --libs gtk+-3.0 webkit2gtk-4.1 libsoup-3.0)
 }
 compile -o "$dir/pokegio"
 strip "$dir/pokegio"
@@ -40,7 +43,7 @@ Section: utils
 Priority: optional
 Maintainer: POKEGIO <rodezin12@users.noreply.github.com>
 Homepage: https://github.com/rodezin12/POKEGIO
-Depends: libc6 (>= 2.34), libgtk-3-0t64 | libgtk-3-0, libglib2.0-0t64 | libglib2.0-0, libwebkit2gtk-4.1-0 (>= 2.40), ca-certificates
+Depends: libc6 (>= 2.34), libgtk-3-0t64 | libgtk-3-0, libglib2.0-0t64 | libglib2.0-0, libwebkit2gtk-4.1-0 (>= 2.40), libsoup-3.0-0, ca-certificates
 Description: Guia flutuante de PokeMMO para Linux
  Gym Rerun, mapas, equipes e estratégias do Red com atualização do guia.
 EOF
@@ -56,7 +59,7 @@ Release: 1
 Summary: Guia flutuante de PokeMMO para Linux
 License: Other
 URL: https://github.com/rodezin12/POKEGIO
-Requires: gtk3, webkit2gtk4.1 >= 2.40, ca-certificates
+Requires: gtk3, webkit2gtk4.1 >= 2.40, libsoup3, ca-certificates
 
 %description
 Gym Rerun, mapas, equipes e estratégias do Red com atualização do guia.
@@ -79,7 +82,7 @@ portable="$dir/portable/POKEGIO"
 install -Dm755 "$dir/pokegio" "$portable/POKEGIO"
 cp dist/POKEGIO.html "$portable/"
 cat > "$portable/LEIA-ME.txt" <<EOF
-POKEGIO $v para Linux x86_64
+POKEGIO $guia para Linux x86_64
 
 Extraia a pasta e abra POKEGIO. Se necessário, permita a execução nas propriedades do arquivo.
 O programa usa GTK 3 e WebKitGTK 4.1. O instalador DEB ou RPM resolve essas dependências.
@@ -93,4 +96,12 @@ https://github.com/rodezin12/POKEGIO/releases
 EOF
 tar -czf "out/$pkg.tar.gz" --owner=0 --group=0 -C "$dir/portable" POKEGIO
 tar -tvzf "out/$pkg.tar.gz"
-(cd out && sha256sum "$pkg".{deb,rpm,tar.gz} > SHA256SUMS-Linux.txt && sha256sum -c SHA256SUMS-Linux.txt)
+# Instalador por usuário: script seguido do conteúdo compactado.
+payload="$dir/payload"
+rm -rf "$payload"
+install -Dm755 "$dir/pokegio" "$payload/POKEGIO"
+install -Dm644 work/res/drawable/icon.png "$payload/pokegio.png"
+install -Dm644 linux/pokegio.desktop "$payload/pokegio.desktop"
+{ cat linux/instalar.sh; tar -czf - --owner=0 --group=0 -C "$payload" .; } > "out/$pkg.run"
+chmod 755 "out/$pkg.run"
+(cd out && sha256sum "$pkg".{deb,rpm,tar.gz,run} > SHA256SUMS-Linux.txt && sha256sum -c SHA256SUMS-Linux.txt)

@@ -31,12 +31,14 @@ assert.equal(png.readUInt32BE(20),256);
 const header=Buffer.from([0,0,1,0,1,0,0,0,0,0,1,0,32,0,0,0,0,0,22,0,0,0]);
 header.writeUInt32LE(png.length,14);
 fs.writeFileSync('work/pokegio.ico',Buffer.concat([header,png]));
-execFileSync('dotnet',['build','windows/Opacidade.csproj','-c','Release','--nologo','-o','work/controle'],{stdio:'inherit'});
+const nativeVersion=fs.readFileSync('native/VERSION','utf8').trim();
+assert(/^\d{1,2}\.\d{1,2}\.\d{1,2}$/.test(nativeVersion),'Defina native/VERSION como X.Y.Z');
+execFileSync('dotnet',['build','windows/Opacidade.csproj','-c','Release','-p:Version='+nativeVersion,'--nologo','-o','work/controle'],{stdio:'inherit'});
 fs.copyFileSync('work/controle/POKEGIO.exe','work/POKEGIO.exe');
 fs.copyFileSync('windows/POKEGIO.exe','work/POKEGIO-Janela.exe');
 const ctl=fs.readFileSync('work/POKEGIO.exe');
 assert.equal(ctl.readUInt16LE(ctl.readUInt32LE(0x3c)+4),0x8664,'Controle x64');
-fs.writeFileSync('work/LEIA-ME.txt','POKEGIO '+version+'\r\n\r\nExtraia o ZIP inteiro. Mantenha os dois executáveis e o HTML juntos. Abra POKEGIO.exe e use a aba ◐ junto à borda para ajustar a opacidade. Requer .NET Framework 4.7.2 ou superior e Microsoft Edge WebView2.\r\nUse o botão de menos para recolher o guia. Arraste o ícone para mover e clique para voltar. A janela clássica POKEGIO-Janela.exe mantém o ícone antigo e não exibe a aba.\r\nAs atualizações do guia chegam pelo GitHub. Abra o menu para ver a versão.\r\n');
+fs.writeFileSync('work/LEIA-ME.txt','POKEGIO '+version+'\r\n\r\nExtraia o ZIP inteiro. Mantenha os dois executáveis e o HTML juntos. Abra POKEGIO.exe e use a aba ◐ junto à borda para ajustar a opacidade. Requer .NET Framework 4.7.2 ou superior e Microsoft Edge WebView2.\r\nUse o botão de menos para recolher o guia. Arraste o ícone para mover e clique para voltar. A janela clássica POKEGIO-Janela.exe mantém o ícone antigo e não exibe a aba.\r\nAs atualizações do guia chegam pelo GitHub. Abra o menu para ver a versão. Para a janela também se atualizar sozinha, use o POKEGIO-Setup-x64.exe da página de releases.\r\n');
 if(process.platform==='win32'){
   execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',
    "$ErrorActionPreference='Stop'; Compress-Archive -Force -LiteralPath work/POKEGIO.exe,work/POKEGIO-Janela.exe,work/LEIA-ME.txt,dist/POKEGIO.html -DestinationPath dist/POKEGIO-Windows-x64.zip"],{stdio:'inherit'});

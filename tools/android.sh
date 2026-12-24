@@ -25,8 +25,19 @@ with wave.open('work/res/raw/berry_alert.wav','wb') as out:
         out.writeframes(bytes(int(rate*.24)*2))
 PY
 "$bt/aapt2" compile --dir work/res -o work/res.zip
-"$bt/aapt2" link -I "$api" --manifest android/AndroidManifest.xml -A work/assets --java work/gen -o work/base.apk work/res.zip
-javac -encoding UTF-8 -source 8 -target 8 -classpath "$api" -d work/classes android/Main.java android/BerryPlan.java android/BerryAlarm.java android/PanelSize.java work/gen/br/com/pokegio/berries/R.java
+# A versão do APK vem de native/VERSION. Com a chave permanente, o app passa a se
+# chamar br.com.pokegio.app e consegue instalar as próprias atualizações.
+native="$(tr -d '[:space:]' < native/VERSION)"
+IFS=. read -r major minor patch <<< "$native"
+code=$((major*10000+minor*100+patch))
+link=(--version-code "$code" --version-name "$native" --replace-version)
+appid=br.com.pokegio.berries
+if [[ -n "${ANDROID_KEYSTORE_B64:-}" ]]; then
+  appid=br.com.pokegio.app
+  link+=(--rename-manifest-package "$appid")
+fi
+"$bt/aapt2" link -I "$api" --manifest android/AndroidManifest.xml "${link[@]}" -A work/assets --java work/gen -o work/base.apk work/res.zip
+javac -encoding UTF-8 -source 8 -target 8 -classpath "$api" -d work/classes android/Main.java android/BerryPlan.java android/BerryAlarm.java android/PanelSize.java android/Updater.java work/gen/br/com/pokegio/berries/R.java
 jar cf work/classes.jar -C work/classes .
 "$bt/d8" --lib "$api" --min-api 26 --output work/dex work/classes.jar
 zip -q -j work/base.apk work/dex/classes.dex
@@ -34,17 +45,17 @@ zip -q -j work/base.apk work/dex/classes.dex
 # Preserve o instalador assinado para atualizações de conteúdo da mesma edição.
 identity(){ "$bt/aapt" dump badging "$1" | sed -n "s/^package: name='\\([^']*\\)' versionCode='\\([^']*\\)'.*/\\1:\\2/p"; }
 target="$(identity work/aligned.apk)"
-test "$target" = "br.com.pokegio.berries:11700"
+test "$target" = "$appid:$code"
 previous_id=''
 if [[ -s previous/POKEGIO-Android.apk ]]; then previous_id="$(identity previous/POKEGIO-Android.apk)"; fi
-if [[ "$previous_id" == "$target" && -z "${ANDROID_KEYSTORE_B64:-}" ]]; then
+if [[ -n "$previous_id" && -z "${ANDROID_KEYSTORE_B64:-}" ]]; then
   cp previous/POKEGIO-Android.apk dist/POKEGIO-Android.apk
+  if [[ "$previous_id" != "$target" ]]; then
+    echo '::warning::Sem a chave permanente: o APK anterior foi mantido e o Android não se atualiza sozinho.'
+    target="$previous_id"
+  fi
   echo 'Mantida a assinatura da primeira instalação. O guia é atualizado pela rede.'
 else
-  if [[ "$previous_id" == br.com.pokegio.berries:* && -z "${ANDROID_KEYSTORE_B64:-}" ]]; then
-    echo 'Nova versão da janela sem a chave da instalação anterior.' >&2
-    exit 1
-  fi
   keyfile="$(mktemp -d)/signing.p12"
   trap 'rm -f "$keyfile"' EXIT
   if [[ -n "${ANDROID_KEYSTORE_B64:-}" ]]; then
@@ -57,7 +68,7 @@ else
   "$bt/apksigner" sign --ks "$keyfile" --ks-pass env:STORE_PASSWORD --ks-key-alias pokegio --out dist/POKEGIO-Android.apk work/aligned.apk
   unzip -p dist/POKEGIO-Android.apk assets/index.html | cmp - dist/POKEGIO.html
   unzip -p dist/POKEGIO-Android.apk classes.dex | cmp - work/dex/classes.dex
-  if [[ "$previous_id" == br.com.pokegio.berries:* ]]; then
+  if [[ "$previous_id" == "$appid":* ]]; then
     signer(){ "$bt/apksigner" verify --print-certs "$1" | grep -F 'certificate SHA-256 digest:'; }
     previous_signer="$(signer previous/POKEGIO-Android.apk)"
     test "$previous_signer" = "$(signer dist/POKEGIO-Android.apk)"

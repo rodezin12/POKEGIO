@@ -81,6 +81,7 @@ public class Main extends Activity {
  WebView standalone;
  @Override public void onCreate(Bundle saved){
   super.onCreate(saved);
+  Updater.onLaunch(this);
   LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);
   int p=dp(this,18);box.setPadding(p,p,p,p);box.setBackgroundColor(0xff081523);
   box.addView(text(this,"POKEGIO",25));
@@ -114,7 +115,10 @@ public class Main extends Activity {
   }
  }
  @Override public void onBackPressed(){if(standalone!=null&&standalone.canGoBack())standalone.goBack();else super.onBackPressed();}
- @Override public void onDestroy(){if(standalone!=null){release(standalone);standalone=null;}super.onDestroy();}
+ @Override public void onDestroy(){
+  if(standalone!=null){release(standalone);standalone=null;if(isFinishing())Updater.install(this);}
+  super.onDestroy();
+ }
 
  public static class Overlay extends Service {
   WindowManager wm;WindowManager.LayoutParams lp;
@@ -434,6 +438,8 @@ public class Main extends Activity {
     catch(IllegalArgumentException e){Log.w(TAG,"Janela já removida",e);}
    }
    if(web!=null){release(web);web=null;}
+   // A janela fechou: momento de instalar sem interromper o jogo.
+   Updater.install(this);
    stopForeground(true);super.onDestroy();
   }
  }

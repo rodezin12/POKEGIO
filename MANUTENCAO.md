@@ -9,11 +9,30 @@ A referência oficial é a branch `main` de [rodezin12/POKEGIO](https://github.c
 - O ZIP mantém a janela original 1.5 como `POKEGIO-Janela.exe`. `windows/Opacidade.cs` compila o novo `POKEGIO.exe` para Windows x64. Ele inicia o executável original e só ajusta a opacidade da janela do processo iniciado. A compilação de `tools/check.mjs` requer SDK .NET e acesso ao pacote de referências do .NET Framework 4.7.2.
 - `android/` contém o projeto nativo para Android 8 ou mais recente. Para construir localmente, use JDK 17, SDK Android 35, Node 20 ou superior, zip, Git e Bash. Execute `node tools/check.mjs` e depois `bash tools/android.sh`.
 
+## Janela nativa e instaladores
+
+O guia (`app/index.html`) e a janela nativa têm versões separadas. Mudanças no guia chegam pelo aviso **Atualizar**, sem instalador. Ao mudar `windows/`, `linux/`, `android/` ou o executável clássico, aumente `native/VERSION` (X.Y.Z, cada parte de 0 a 99). Sem isso, os apps instalados não recebem a mudança.
+
+O fluxo `instaladores.yml` gera os pacotes, testa o Setup no Windows, publica a release `native-vX.Y.Z` e só então atualiza `native.properties` na branch `native-channel`. Uma versão publicada não é recompilada. Os links fixos ficam na release `instaladores`. Nenhuma dessas releases é marcada como *latest*.
+
+Os apps conferem tamanho e SHA-256 do manifesto antes de instalar. Isso detecta arquivo corrompido ou trocado na release, mas não protege contra quem tiver acesso de escrita ao repositório: essa pessoa passa a poder executar código nos computadores dos jogadores. Proteja `main`, `native-channel`, `stable` e use autenticação em dois fatores.
+
+No Windows, a atualização só age na cópia instalada pelo Setup (arquivo `instalado.txt`). No Linux, vale para o `.run`, o DEB e o RPM. No Android, só para `br.com.pokegio.app`, que exige a chave permanente.
+
 ## Assinatura Android
 
 O fluxo aceita os secrets de Actions `POKEGIO_KEYSTORE_B64` e `POKEGIO_KEYSTORE_PASSWORD` com um arquivo PKCS12 privado, alias `pokegio` e a mesma senha para chave e arquivo. Nunca inclua esses dados no repositório, logs ou conversas.
 
-Sem esses secrets, o primeiro instalador usa uma chave temporária e a compilação preserva o mesmo APK nas publicações seguintes. A chave privada não é publicada nem guardada. O conteúdo é atualizado dentro do carregador. Não remova a branch stable nem descarte a cópia do primeiro APK. Uma nova compilação nativa com assinatura diferente exigirá instalação separada ou reinstalação. Uma chave permanente adicionada depois não reproduz a assinatura antiga.
+Sem esses secrets, o primeiro instalador usa uma chave temporária e a compilação preserva o mesmo APK nas publicações seguintes. A chave privada não é publicada nem guardada. O conteúdo é atualizado dentro do carregador. Não remova a branch stable nem descarte a cópia do primeiro APK. Uma nova compilação nativa com assinatura diferente exigirá instalação separada ou reinstalação.
+
+**Para o Android se atualizar sozinho, crie a chave uma única vez** e guarde uma cópia fora do GitHub. Perdê-la obriga todos a reinstalar.
+
+```sh
+keytool -genkeypair -alias pokegio -keystore pokegio.p12 -storetype PKCS12 -keyalg RSA -keysize 3072 -validity 10950 -dname 'CN=POKEGIO'
+base64 -w0 pokegio.p12   # valor do secret POKEGIO_KEYSTORE_B64
+```
+
+Com os secrets configurados, o APK passa a ser `br.com.pokegio.app`, com código derivado de `native/VERSION`. Ele é instalado ao lado do antigo, com progresso próprio, porque a chave anterior não foi guardada. Sem os secrets, a publicação do guia continua mantendo o APK anterior. Uma chave permanente adicionada depois não reproduz a assinatura antiga.
 
 A edição Android 1.17.0 chama-se POKEGIO. O pacote `br.com.pokegio.berries` tem código 11700 e preserva as instalações anteriores. Distribua `POKEGIO.apk` e mantenha as cópias idênticas nos links históricos. A atividade de teste AlarmProbe existe apenas no APK descartável do emulador.
 
