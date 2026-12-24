@@ -27,6 +27,8 @@ for(const path of ['dist/data/production.min.js','dist/production.min.js']){
  assert.equal(hash(embedded),hash(official),'O pacote embutido deve ser idêntico ao publicado no npm');
 }
 const gen=C.Generations.get(5);
+// Mesmos ajustes do PokeMMO que o app aplica sobre o motor.
+const MMO=JSON.parse(source.match(/const MMO=(\{.*?\}),MOVES4=/)[1]);
 const startA=['Garchomp',{level:50,nature:'Jolly',evs:{atk:252}}];
 const startD=['Metagross',{level:50,nature:'Adamant',evs:{hp:252}}];
 const special=['Kingdra',{level:67,nature:'Modest',item:'Choice Specs',ability:'Swift Swim',evs:{spa:252,spe:252,hp:6},ivs:{atk:0,spa:27},boosts:{spa:1,spe:-1}}];
@@ -46,8 +48,9 @@ const cases=[
  [startA,['Metagross',{level:50,nature:'Adamant'}],'Earthquake'],
 ];
 function expected([a,d,m,weather,isCrit]){
- const A=new C.Pokemon(gen,...a),D=new C.Pokemon(gen,...d);
- const move=new C.Move(gen,m,{ability:A.ability,item:A.item,isCrit});
+ const poke=([n,o])=>new C.Pokemon(gen,n,{...o,overrides:MMO.s[n]});
+ const A=poke(a),D=poke(d);
+ const move=new C.Move(gen,m,{overrides:MMO.m[m],ability:A.ability,item:A.item,isCrit});
  const [x,y]=C.calculate(gen,A,D,move,new C.Field({weather,gameType:'Singles'})).range();
  const hp=D.maxHP(),pct=v=>(v*100/hp).toFixed(1).replace('.',',')+'%';
  return [x+' – '+y+' de '+hp+' HP',pct(x)+' – '+pct(y)];
