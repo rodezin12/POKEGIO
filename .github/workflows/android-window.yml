@@ -1,7 +1,7 @@
 name: POKEGIO • Janela Android
 on:
   pull_request:
-    paths: ['android/**', 'tools/android.sh', 'tools/overlay-test.py', '.github/workflows/android-window.yml']
+    paths: ['android/**', 'native/**', 'tools/android.sh', 'tools/overlay-test.py', '.github/workflows/android-window.yml']
   workflow_dispatch:
 permissions:
   contents: read
