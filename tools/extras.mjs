@@ -509,6 +509,10 @@ async function testElite(page,overlay){
  await choose('Fica');
  await steps(['Nasty Plot','Encore','Use X Accuracy']);
  await regions();
+ await openLead(1,'Koga','Rhyperior');
+ await choose('Earthquake');
+ await steps(['Charm','Troque para Slowbro','Yawn até entrar Gengar, Lapras ou Samurott','Troque para Politoed (sacrifique para ativar a chuva)','Troque para Poliwrath','Belly Drum']);
+ await regions();
  const ding=await inspect();
  assert.deepEqual(ding,[622,221,23,3,2,0]);
  await click('.dx-back');
