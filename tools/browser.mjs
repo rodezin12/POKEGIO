@@ -69,7 +69,7 @@ async function choose(index){
  await p.locator('#pg-pix-modal').waitFor({state:'visible'});
  assert.equal(await p.locator('#pg-pix-message').textContent(),'Apoie o projeto Pokegio para podermos continuar trazendo o melhor conteúdo para vocês');
  assert.match(await p.locator('#pg-pix-any-amount').textContent(),/Não há valor mínimo/);
- assert.equal(await p.locator('#pg-pix-key').inputValue(),'10766765458');
+ assert.equal(await p.locator('#pg-pix-key').inputValue(),'76f433e0-3d4b-421d-a661-5e8800f24663');
  assert.equal(await p.locator('#pg-pix-recipient').textContent(),'Beneficiário: GEOVANNI ANDERSON LIMA MA');
  assert.equal(await p.locator('#pg-pix-city').textContent(),'Cidade: São Cristóvão');
  const expectedPixPayload='00020126400014br.gov.bcb.pix0111107667654580203Pix5204000053039865802BR5925GEOVANNI_ANDERSON_LIMA_MA6013SAO_CRISTOVAO622905252gKfdK7ShM66VsLpa8LyRUz0q6304650A';
@@ -80,7 +80,7 @@ async function choose(index){
  assert(Math.abs(keyRect.y-copyRect.y)<3&&copyRect.x>=keyRect.x+keyRect.width-1,'Botão de cópia fica ao lado da chave');
  await p.evaluate(()=>{Object.defineProperty(window,'isSecureContext',{configurable:true,value:true});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.__copiedPix=value}}})});
  await p.locator('#pg-pix-copy').click();
- assert.equal(await p.evaluate(()=>window.__copiedPix),'10766765458');
+ assert.equal(await p.evaluate(()=>window.__copiedPix),'76f433e0-3d4b-421d-a661-5e8800f24663');
  assert.equal(await p.locator('#pg-pix-status').textContent(),'Chave Pix copiada.');
  await p.keyboard.press('Escape');await p.locator('#pg-pix-modal').waitFor({state:'hidden'});
  await p.locator('#pg-gym').click();await p.locator('#pg-dance').waitFor();
