@@ -1851,7 +1851,7 @@ html.pg-pc body{background:var(--pg-sky)}
 /* Ficha com guia. A barra de retorno permanece visível na janela flutuante. */
 #pg-christmas-info.with-guide{
  --cg-gap:12px;--cg-pad:14px;--cg-line:#284055;
- width:844px;max-width:calc(97vw / var(--pc-scale,1));max-height:calc(96vh / var(--pc-scale,1));max-height:calc(96dvh / var(--pc-scale,1));
+ width:1060px;max-width:calc(97vw / var(--pc-scale,1));max-height:calc(96vh / var(--pc-scale,1));max-height:calc(96dvh / var(--pc-scale,1));
  margin:auto;padding:0;border:1px solid transparent;border-radius:17px;
  color:#edf6ff;background:linear-gradient(#0b1526,#060e19) padding-box,var(--pg-edge) border-box;
  box-shadow:0 12px 55px #000a;overflow:hidden;text-align:left;font:14px/1.42 system-ui
@@ -1867,7 +1867,7 @@ html.pg-pc body{background:var(--pg-sky)}
 #pg-christmas-guide{grid-column:1/-1;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--cg-line)}
 #pg-christmas-guide .cg-tabs{display:none}
 #pg-christmas-guide .cg-content{
- display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:var(--cg-gap);
+ display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:var(--cg-gap);
  padding:var(--cg-gap);min-height:0;align-items:start;overflow:auto;overscroll-behavior:contain;
  overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:#50718f transparent
 }
@@ -1891,6 +1891,9 @@ html.pg-pc body{background:var(--pg-sky)}
 #pg-christmas-notes .cg-alert{--accent:#ffd183;border-color:#654731;background:linear-gradient(120deg,#2d231d,#1b1b26);color:#ffe9d1}
 #pg-christmas-team{--accent:#f7faff;background:#0c1829}
 #pg-christmas-team ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:691px){
+ #pg-christmas-team ul{grid-template-columns:repeat(auto-fit,minmax(142px,1fr))}
+}
 #pg-christmas-team li{
  border:1px solid #2c465f;border-radius:10px;background:linear-gradient(135deg,#162c44,#101e33);
  padding:9px;display:flex;flex-direction:column;gap:4px;line-height:1.35;font-size:.94em;color:#c6dcf2
@@ -1898,6 +1901,7 @@ html.pg-pc body{background:var(--pg-sky)}
 #pg-christmas-team li>div{display:flex;align-items:center;gap:6px}
 #pg-christmas-team .cg-sprite{width:40px;height:30px;flex:none;background:var(--raid-atlas) no-repeat;image-rendering:pixelated;filter:drop-shadow(0 2px 2px #0009)}
 #pg-christmas-team strong{display:block;color:#fff;font-size:1.06em}
+#pg-christmas-team li>span{text-wrap:balance}
 #pg-christmas-team small{display:block;font-weight:650;color:#73eacc}
 #pg-christmas-team li[data-source="prepare"] small{color:#ffce82}
 #pg-christmas-team em{font-style:normal;font-weight:650;color:#d8bbff}
@@ -1946,6 +1950,10 @@ html.pg-pc body{background:var(--pg-sky)}
  #pg-christmas-team li>div{gap:5px}
  #pg-christmas-team li>div>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
  #pg-christmas-info.with-guide img{width:26px;height:26px}
+}
+@media(max-height:170px){
+ #pg-christmas-team li{padding-block:1px;line-height:1.15}
+ #pg-christmas-guide.show-team .cg-content{padding-block:2px}
 }
 @media(max-width:460px),(max-height:570px){
  #pg-christmas-panel{--space:5px;--star:11px}
@@ -2246,10 +2254,16 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
     "alert": ["Contra Flareon","Flareon carrega uma Sitrus Berry. Flash Fire dá imunidade a Fogo. Use Rock Slide contra ele."],
     "team": [
       {"name":"Volcarona","moves":["Incinerate","Fiery Dance"]},
+      {"name":"Murkrow","moves":["Tailwind","Haze"],"role":"Suporte","ability":"Prankster"},
+      {"name":"Whimsicott","moves":["Tailwind","Fake Tears"],"role":"Suporte","ability":"Prankster"},
       {"name":"Aerodactyl","moves":["Rock Slide","Tailwind"]},
       {"name":"Bronzong","moves":["Heal Block"]},
       {"name":"Infernape","moves":["Flamethrower"]},
       {"name":"Chandelure","moves":["Overheat"]},
+      {"name":"Typhlosion","moves":["Flamethrower","Blast Burn"]},
+      {"name":"Charizard","moves":["Flamethrower","Blast Burn"]},
+      {"name":"Ninetales","moves":["Flamethrower"],"ability":"Drought"},
+      {"name":"Moltres","moves":["Flamethrower","Overheat"]},
       {"name":"Yanmega","moves":["Tailwind"]}
     ]
   },
@@ -2262,16 +2276,24 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
     ],
     "plan": [
       "Combine Tailwind com sol e comece com ataques físicos de Fogo ou Lutador.",
-      "Com Reflect em campo, passe a golpes especiais de Fogo em área. Renove Tailwind sem interromper o dano."
+      "Com Reflect em campo, passe a golpes especiais de Fogo em área. Renove Tailwind sem interromper o dano.",
+      "Para usar golpes de Terra, ative Gravity contra Magnet Rise. Sem Gravity, use Close Combat, Brick Break ou Rock Slide.",
+      "Se Tyranitar trouxer areia com Sand Stream, restaure o sol antes dos golpes de Fogo."
     ],
     "alert": ["Apoio com Prankster","Se o suporte sobreviver, aproveite Fake Tears, Safeguard, Tailwind ou Defog conforme os golpes disponíveis."],
     "team": [
+      {"name":"Murkrow","moves":["Tailwind","Haze","Defog"],"role":"Suporte","ability":"Prankster"},
+      {"name":"Whimsicott","moves":["Tailwind","Fake Tears"],"role":"Suporte","ability":"Prankster"},
       {"name":"Ninetales","moves":["Flamethrower"],"ability":"Drought"},
       {"name":"Infernape","moves":["Flare Blitz","Close Combat"]},
       {"name":"Heatran","moves":["Heat Wave"]},
       {"name":"Typhlosion","moves":["Eruption"]},
-      {"name":"Whimsicott","moves":["Tailwind","Fake Tears"],"ability":"Prankster"},
-      {"name":"Murkrow","moves":["Tailwind","Defog"],"ability":"Prankster"}
+      {"name":"Entei","moves":["Sacred Fire","Flare Blitz"]},
+      {"name":"Zapdos","moves":["Tailwind","Heat Wave"]},
+      {"name":"Sableye","moves":["Gravity"],"role":"Suporte","ability":"Prankster"},
+      {"name":"Krookodile","moves":["Earthquake","Close Combat"]},
+      {"name":"Excadrill","moves":["Drill Run","Brick Break"]},
+      {"name":"Tyranitar","moves":["Rock Slide","Brick Break"]}
     ]
   },
   "Stantler/3": {
@@ -2292,7 +2314,13 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
       {"name":"Infernape","moves":["Focus Blast"]},
       {"name":"Accelgor","moves":["Focus Blast"]},
       {"name":"Primeape","moves":["Close Combat"],"ability":"Vital Spirit"},
-      {"name":"Heracross","moves":["Close Combat"]}
+      {"name":"Heracross","moves":["Close Combat"]},
+      {"name":"Raikou","moves":["Aura Sphere"]},
+      {"name":"Reuniclus","moves":["Focus Blast"]},
+      {"name":"Gallade","moves":["Close Combat"]},
+      {"name":"Mienshao","moves":["Close Combat"]},
+      {"name":"Blaziken","moves":["Focus Blast"]},
+      {"name":"Emboar","moves":["Close Combat"]}
     ]
   },
   "Chimecho/3": {
@@ -2308,12 +2336,18 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
     ],
     "alert": ["Golpe obrigatório","Todos os Pokémon do tipo Sombrio da equipe precisam de Sucker Punch."],
     "team": [
+      {"name":"Murkrow","moves":["Tailwind","Haze","Sucker Punch"],"role":"Suporte","ability":"Prankster"},
+      {"name":"Whimsicott","moves":["Tailwind","Fake Tears","Trick Room"],"role":"Suporte","ability":"Prankster"},
       {"name":"Cryogonal","moves":["Haze"]},
       {"name":"Bronzong","moves":["Heal Block","Trick Room"]},
       {"name":"Absol","moves":["Sucker Punch"]},
       {"name":"Bisharp","moves":["Sucker Punch"]},
       {"name":"Honchkrow","moves":["Sucker Punch"]},
-      {"name":"Murkrow","moves":["Haze","Sucker Punch"]}
+      {"name":"Shiftry","moves":["Sucker Punch"]},
+      {"name":"Liepard","moves":["Sucker Punch"]},
+      {"name":"Toxicroak","moves":["Sucker Punch"]},
+      {"name":"Reuniclus","moves":["Heal Block","Trick Room"]},
+      {"name":"Articuno","moves":["Haze"],"role":"Suporte"}
     ]
   },
   "Sawsbuck/3": {
@@ -2329,12 +2363,18 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
     ],
     "alert": ["Alvo único","Concentre o dano especial apenas em Sawsbuck. Evite golpes de contato e não ataque os reforços."],
     "team": [
+      {"name":"Murkrow","moves":["Tailwind","Haze"],"role":"Suporte","ability":"Prankster"},
+      {"name":"Whimsicott","moves":["Tailwind","Fake Tears","Sunny Day"],"role":"Suporte","ability":"Prankster"},
       {"name":"Volcarona","moves":["Incinerate","Fiery Dance"]},
-      {"name":"Whimsicott","moves":["Tailwind","Sunny Day"],"ability":"Prankster"},
       {"name":"Ninetales","moves":["Flamethrower"],"ability":"Drought"},
       {"name":"Infernape","moves":["Flamethrower","Overheat"]},
       {"name":"Cryogonal","moves":["Haze"]},
-      {"name":"Charizard","moves":["Flamethrower"]}
+      {"name":"Charizard","moves":["Flamethrower"]},
+      {"name":"Typhlosion","moves":["Flamethrower","Blast Burn"]},
+      {"name":"Moltres","moves":["Flamethrower","Overheat"]},
+      {"name":"Chandelure","moves":["Overheat"]},
+      {"name":"Heatran","moves":["Flamethrower"]},
+      {"name":"Articuno","moves":["Tailwind","Haze"],"role":"Suporte"}
     ]
   },
   "Beartic/3": {
@@ -2350,12 +2390,18 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
     ],
     "alert": ["Reta final","Prepare outro atacante de Fogo para entrar se Roar forçar uma troca. Evite golpes do tipo Sombrio após a proteção."],
     "team": [
-      {"name":"Yanmega","moves":["Tailwind"]},
+      {"name":"Murkrow","moves":["Tailwind","Haze"],"role":"Suporte","ability":"Prankster"},
+      {"name":"Whimsicott","moves":["Tailwind","Fake Tears"],"role":"Suporte","ability":"Prankster"},
       {"name":"Volcarona","moves":["Incinerate","Fiery Dance"]},
       {"name":"Darmanitan","moves":["Flare Blitz"]},
       {"name":"Chandelure","moves":["Overheat"]},
       {"name":"Scyther","moves":["Tailwind"]},
-      {"name":"Typhlosion","moves":["Flamethrower"]}
+      {"name":"Typhlosion","moves":["Flamethrower"]},
+      {"name":"Entei","moves":["Sacred Fire","Flare Blitz"]},
+      {"name":"Moltres","moves":["Flamethrower","Overheat"]},
+      {"name":"Charizard","moves":["Flamethrower","Blast Burn"]},
+      {"name":"Suicune","moves":["Tailwind","Reflect"],"role":"Suporte"},
+      {"name":"Yanmega","moves":["Tailwind"]}
     ]
   }
 }
@@ -5721,7 +5767,7 @@ function connect(root,data){
      labels.append(element('strong',mon.name),element('small',build?'Set do HUB':'Preparar'));
      head.append(sprite,labels);
      box.append(head);
-     const features=[mon.builds.length>1&&build?.role,pick.ability,pick.item].filter(Boolean);
+     const features=[pick.role||(mon.builds.length>1&&build?.role),pick.ability,pick.item].filter(Boolean);
      if(features.length)box.append(element('em',features.join(' · ')));
      box.append(element('span',pick.moves.join(' · ')));
      picks.append(box);
@@ -6205,6 +6251,9 @@ async function fetchText(path,max){
 Object.assign(Z.guide,{'Pokémons e Itens':'宝可梦与道具','Raids Seazonais':'季节性团体战','Raids de Natal':'圣诞团体战','Estratégia ainda não cadastrada.':'暂无攻略。','Voltar ao Raid HUB':'返回团体战中心'});
 for(const n of [3,4,5]){Z.guide[n+' estrelas']=n+'星';D.ui[n+' estrelas']=[n+' stars',n+' estrellas']}
 for(const [pt,[en,es,zh]] of Object.entries({
+ "Para usar golpes de Terra, ative Gravity contra Magnet Rise. Sem Gravity, use Close Combat, Brick Break ou Rock Slide.":["To hit with Ground moves, counter Magnet Rise with Gravity. Without Gravity, use Close Combat, Brick Break or Rock Slide.","Para usar ataques de Tierra, contrarresta Magnet Rise con Gravity. Sin Gravity, usa Close Combat, Brick Break o Rock Slide.","用 Gravity 抵消 Magnet Rise 后再使用地面系招式。没有 Gravity 时，使用 Close Combat、Brick Break 或 Rock Slide。"],
+ "Se Tyranitar trouxer areia com Sand Stream, restaure o sol antes dos golpes de Fogo.":["If Tyranitar brings sand with Sand Stream, restore the sun before using Fire moves.","Si Tyranitar provoca una tormenta de arena con Sand Stream, recupera el sol antes de usar ataques de Fuego.","如果 Tyranitar 的 Sand Stream 引起沙暴，使用火系招式前先恢复晴天。"],
+ "Suporte":["Support","Apoyo","辅助"],
  "Notas":["Notes","Notas","笔记"],
  "Pokémons recomendados":["Recommended Pokémon","Pokémon recomendados","推荐宝可梦"],
  "Mecânicas":["Mechanics","Mecánicas","战斗机制"],

@@ -20,7 +20,13 @@ A grade de três colunas segue a ordem dos grupos de `initChristmas`. Cada ficha
 
 #### Notas e recomendações
 
-As seis primeiras raids de três estrelas têm guias em `pg-christmas-guides` no HTML. A chave combina o nome e a dificuldade, como `Glaceon/3`. As demais fichas mantêm o aviso de estratégia pendente. Os marcos de HP e as orientações vêm do guia da equipe, com notas agrupadas por assunto. As seis opções de cada ficha são sugestões para os papéis da raid, sem obrigação de usar todas juntas.
+As seis primeiras raids de três estrelas têm guias em `pg-christmas-guides` no HTML. A chave combina o nome e a dificuldade, como `Glaceon/3`. As demais fichas mantêm o aviso de estratégia pendente. Os marcos de HP e as orientações vêm do guia da equipe, com notas agrupadas por assunto. Cada ficha oferece 12 alternativas de espécies diferentes. A escolha depende da função de cada jogador.
+
+Para Tailwind e Haze, a lista inclui Murkrow com Prankster. Whimsicott combina Tailwind e Fake Tears. Stantler usa Trick Room e Sweet Scent na abertura e tem uma seleção própria. Na [raid de Raichu](https://mmobreeder.com/raids/raichu), [Sableye](https://pokemmo.info/pokedex/302) pode usar Gravity contra Magnet Rise para viabilizar [Krookodile](https://pokemmo.info/pokedex/553) e [Excadrill](https://pokemmo.info/pokedex/530). [Tyranitar](https://mmoshowdown.com/dex/pokemon/tyranitar/ou/) oferece Rock Slide e Brick Break. Se Sand Stream substituir o sol, restaure o clima antes dos ataques de Fogo.
+
+Entre os lendários, [Suicune](https://pokemmo.info/pokedex/245) e [Articuno](https://pokemmo.info/pokedex/144) dão suporte. [Raikou](https://pokemmo.info/pokedex/243) usa Aura Sphere contra Stantler. [Entei](https://mmoshowdown.com/dex/pokemon/entei/ou/), [Moltres](https://pokemmo.info/pokedex/146) e [Zapdos](https://pokemmo.info/pokedex/145) oferecem golpes de Fogo.
+
+Outras opções para Stantler incluem [Reuniclus](https://pokemmo.info/pokedex/579), [Gallade](https://pokemmo.info/pokedex/475), [Mienshao](https://pokemmo.info/pokedex/620) e [Blaziken](https://pokemmo.info/pokedex/257). Para Chimecho, [Shiftry](https://pokemmo.info/pokedex/275), [Liepard](https://pokemmo.info/pokedex/510) e [Toxicroak](https://pokemmo.info/pokedex/454) oferecem Sucker Punch.
 
 Cada opção em `team` referencia o nome exato do catálogo, uma lista de golpes e, quando necessário, a habilidade ou o item. A ficha busca a sprite pelo ID do HUB. Para mostrar **Set do HUB**, a mesma configuração tem de atender a todos os requisitos. **Preparar** indica um ajuste, inclusive para espécies que só têm função e natureza cadastradas. As sugestões não alteram os Poképastes originais.
 
