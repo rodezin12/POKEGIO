@@ -1826,7 +1826,7 @@ html.pg-pc body{background:var(--pg-sky)}
 }
 #pg-christmas-panel .rc-bar{padding:5px 9px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--pg-bar);border-bottom:1px solid #294258}
 #pg-christmas-panel h2{font-size:17px;margin:0;letter-spacing:-.3px}
-#pg-christmas-panel .rc-bar button{justify-self:start}
+#pg-christmas-panel .rc-bar button{justify-self:start;white-space:nowrap}
 #pg-christmas-panel .rc-bar img{justify-self:end;width:48px;height:36px;image-rendering:auto}
 #pg-christmas-panel .rc-wrap{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:var(--space)}
 #pg-christmas-panel .rc-search{margin-bottom:var(--space)}
@@ -1868,7 +1868,7 @@ html.pg-pc body{background:var(--pg-sky)}
  #pg-christmas-panel{--space:2px;--sprite:23px;--star:8px}
  #pg-christmas-panel .rc-bar{padding:1px 4px}
  #pg-christmas-panel .rc-bar img{height:23px}
- #pg-christmas-panel .rc-search input{padding:2px 0;font-size:12px}
+ #pg-christmas-panel .rc-search input{padding:1px 0;font-size:12px}
  #pg-christmas-panel .rc-search button{font-size:16px;min-height:20px;padding:0 6px}
  #pg-christmas-panel .rc-keys{margin-top:2px}
  #pg-christmas-panel .rc-keys button{min-height:20px;padding:0;font-size:10px}
@@ -1876,6 +1876,10 @@ html.pg-pc body{background:var(--pg-sky)}
  #pg-christmas-panel .pg-pages button{height:21px}
  #pg-christmas-info img{height:23px}
  #pg-christmas-info button{min-height:22px;padding:2px}
+}
+@media(max-width:240px){
+ #pg-christmas-panel .rc-bar{grid-template-columns:auto minmax(0,1fr) 30px;gap:3px}
+ #pg-christmas-panel .rc-bar h2{text-align:center}
 }
 #pg-home:not(.pg-grid) #pg-lang{left:auto!important;right:8px;top:8px!important}
 #pg-home:not(.pg-grid) #pg-lang-menu{left:auto!important;right:0}
