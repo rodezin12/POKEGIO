@@ -2,6 +2,9 @@
 # Sem função explícita, a categoria de cada golpe determina a aba.
 Flygon | Físico | Earthquake
 Flygon | Especial | Earth Power
+Tyranitar | | Earthquake
+Excadrill | | Earthquake
+Krookodile | | Earthquake
 Toxicroak | Especial | Focus Blast
 Blaziken | Especial | Focus Blast
 Garchomp | | Earthquake

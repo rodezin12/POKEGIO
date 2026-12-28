@@ -20,19 +20,19 @@ A grade de três colunas segue a ordem dos grupos de `initChristmas`. Cada ficha
 
 #### Notas e recomendações
 
-As seis primeiras raids de três estrelas têm guias em `pg-christmas-guides` no HTML. A chave combina o nome e a dificuldade, como `Glaceon/3`. As demais fichas mantêm o aviso de estratégia pendente. Os marcos de HP e as orientações vêm do guia da equipe, com notas agrupadas por assunto. As listas têm 11 opções para Glaceon, 14 para Raichu, 15 para Stantler, 10 para Chimecho, 11 para Sawsbuck e 12 para Beartic.
+As seis primeiras raids de três estrelas têm guias em `pg-christmas-guides` no HTML. A chave combina o nome e a dificuldade, como `Glaceon/3`. As demais fichas mantêm o aviso de estratégia pendente. Os marcos de HP e as orientações vêm do guia da equipe, com notas agrupadas por assunto. As listas têm 11 opções para Glaceon, 13 para Raichu, 15 para Stantler, 10 para Chimecho, 11 para Sawsbuck e 12 para Beartic.
 
 Cada sugestão deve cumprir uma função indicada no guia. Os ataques visam o chefe. Contra Glaceon, [Aerodactyl](https://pokemmo.info/pokedex/142) usa Rock Slide porque acerta Glaceon e Flareon ao mesmo tempo. Contra Sawsbuck, após a abertura com Incinerate, use ataques especiais de Fogo de alvo único e sem contato.
 
 [Murkrow](https://pokemmo.info/pokedex/198) oferece Tailwind ou Haze conforme a estratégia de cada raid. [Whimsicott](https://pokemmo.info/pokedex/547) oferece Tailwind, com Fake Tears contra Raichu e Sunny Day contra Sawsbuck se houver neve.
 
-Contra Raichu, os Pokémon de Terra ou Pedra usam apenas golpes físicos do tipo Lutador. [Krookodile](https://pokemmo.info/pokedex/553) usa Close Combat. [Excadrill](https://pokemmo.info/pokedex/530), [Tyranitar](https://mmoshowdown.com/dex/pokemon/tyranitar/ou/) e [Garchomp](https://mmoshowdown.com/dex/pokemon/garchomp/) usam Brick Break. [Rhyperior](https://pokemmo.info/pokedex/464), [Flygon](https://pokemmo.info/pokedex/330) e [Rampardos](https://pokemmo.info/pokedex/409) usam Superpower. Depois da fase de dano físico, o guia pede ataques especiais de Fogo em área.
+Contra Raichu, Krookodile, Excadrill, Tyranitar, Garchomp e Rampardos usam Earthquake. Flygon tem duas opções separadas no mesmo cartão. A física usa Earthquake e a especial usa Earth Power. Essas indicações vêm da lista da equipe e estão registradas em [golpes.txt](golpes.txt). A tipagem da espécie ou do ataque pedido no guia, por si só, não determina os golpes do Pokémon.
 
 Os dois lendários de suporte são [Suicune](https://pokemmo.info/pokedex/245) com Tailwind contra Beartic e [Articuno](https://pokemmo.info/pokedex/144) com Haze contra Chimecho e Sawsbuck. Os demais lendários só entram como atacantes. [Raikou](https://pokemmo.info/pokedex/243) usa Aura Sphere contra Stantler. [Entei](https://mmoshowdown.com/dex/pokemon/entei/ou/), [Moltres](https://pokemmo.info/pokedex/146) e Heatran oferecem ataques de Fogo.
 
 Contra Stantler, Slowbro usa Trick Room e Smeargle ou Mawile podem usar Sweet Scent. Ambos os usuários precisam de Iron Ball. Para Chimecho, Zoroark entra com Assurance e Sucker Punch na mesma configuração física.
 
-Cada opção em `team` referencia o nome exato do catálogo, uma lista de golpes e, quando necessário, a habilidade ou o item. A ficha busca a sprite pelo ID do HUB. A mesma configuração precisa atender a todos os requisitos. A ficha indica **Set do HUB** para sets completos e **Golpes do HUB** para listas de golpes avulsos. **Preparar** indica um ajuste, inclusive para espécies que só têm função e natureza cadastradas. As sugestões não alteram os Poképastes originais.
+Cada opção em `team` referencia o nome exato do catálogo, uma lista de golpes e, quando necessário, a habilidade ou o item. A ficha busca a sprite pelo ID do HUB. Por padrão, a mesma configuração precisa atender a todos os requisitos. Quando o campo `alternatives` é `true`, cada golpe representa uma opção independente. O cartão busca a função de cada opção no HUB e a exibe junto ao golpe. A ficha indica **Set do HUB** para sets completos e **Golpes do HUB** para listas de golpes avulsos. **Preparar** indica um ajuste, inclusive para espécies que só têm função e natureza cadastradas. As sugestões não alteram os Poképastes originais.
 
 Os testes em [raids-test.mjs](../tools/raids-test.mjs) conferem a espécie no catálogo e comparam os golpes de cada ficha com as funções do guia. O motor local fornece a tipagem, a categoria e os dados de alvo e contato. Em Chimecho, todos os Pokémon do tipo Sombrio precisam de Sucker Punch, inclusive Murkrow como suporte.
 

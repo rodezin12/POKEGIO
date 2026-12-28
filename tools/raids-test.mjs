@@ -37,7 +37,9 @@ function matchesGuide(boss,mon,move){
    case 'Glaceon':
      return (type==='Fire'&&category!=='Status')||['Heal Block','Tailwind'].includes(name)||(name==='Rock Slide'&&spread);
    case 'Raichu':
-     if(mon.types.some(t=>t==='Terra'||t==='Pedra'))return fighting;
+     if(mon.types.some(t=>t==='Terra'||t==='Pedra')){
+       return type==='Ground'&&mon.builds.some(b=>b.moves.includes(name));
+     }
      return fighting||(type==='Fire'&&(category==='Physical'||(category==='Special'&&spread)))||
        ['Sunny Day','Tailwind','Defog','Fake Tears','Safeguard'].includes(name);
    case 'Stantler':
@@ -118,7 +120,8 @@ async function testChristmas(page,dimensions,overlay){
    assert((await team.locator('[data-mon="'+pick+'"]').textContent()).includes(move));
    const recs=await team.locator('li').evaluateAll(items=>items.map(el=>{
      const s=getComputedStyle(el.querySelector('.cg-sprite'));
-     return [el.dataset.mon,s.backgroundPosition,s.backgroundImage.startsWith('url("data:image/'),el.dataset.source,el.lastElementChild.textContent];
+     const options=Array.from(el.querySelectorAll('.cg-moves'),line=>line.textContent);
+     return [el.dataset.mon,s.backgroundPosition,s.backgroundImage.startsWith('url("data:image/'),el.dataset.source,options.join(' · '),options];
    }));
    const roster=new Map(recs.map(([mon,,,,moves])=>[mon,moves.split(' · ')]));
    assert.equal(roster.size,recs.length,'Espécie repetida em '+name);
@@ -131,16 +134,26 @@ async function testChristmas(page,dimensions,overlay){
      }
    }
    if(name==='Raichu'){
-     for(const mon of ['Krookodile','Excadrill','Tyranitar','Rhyperior','Garchomp','Rampardos','Flygon'])assert(roster.has(mon));
+     for(const mon of ['Krookodile','Excadrill','Tyranitar','Garchomp','Rampardos']){
+       assert.deepEqual(roster.get(mon),['Earthquake'],mon);
+       assert.equal(await team.locator('[data-mon="'+mon+'"] em').textContent(),'Físico');
+     }
+     assert.deepEqual(roster.get('Flygon'),['Earthquake','Earth Power']);
+     assert.deepEqual(await team.locator('[data-mon="Flygon"] > span').allTextContents(),
+       ['Físico · Earthquake','Especial · Earth Power']);
+     assert(!roster.has('Rhyperior'));
      assert(!roster.has('Zapdos'));
-     assert(roster.get('Whimsicott').includes('Fake Tears'));
-     assert(roster.get('Murkrow').includes('Defog'));
+     assert.deepEqual(roster.get('Whimsicott'),['Tailwind','Fake Tears']);
+     assert.deepEqual(roster.get('Murkrow'),['Tailwind','Defog']);
      assert.doesNotMatch(await guide.locator('.cg-plan').textContent(),/Gravity|Earthquake|Rock Slide|Sand Stream/);
    }
-   for(const [mon,pos,icon,source,moves] of recs){
+   for(const [mon,pos,icon,source,moves,options] of recs){
      recommended.add(mon);
      const m=hub.find(e=>e.name===mon);
      assert(m&&icon,mon+' no Raid HUB');
+     if(name==='Raichu'&&!['Murkrow','Whimsicott'].includes(mon)){
+       assert.notEqual(source,'prepare',mon+' precisa ter os golpes no HUB');
+     }
      for(const label of roster.get(mon)){
        const move=dex.moves.get(label.toLowerCase().replace(/[^a-z0-9]/g,''));
        assert(move&&matchesGuide(name,m,move),name+' · '+mon+' · '+label+' fora do guia');
@@ -154,7 +167,11 @@ async function testChristmas(page,dimensions,overlay){
        assert(!(await team.locator('[data-mon="'+mon+'"]').textContent()).includes('Suporte'));
      }
      assert.equal(pos,(-(m.id%12)*40)+'px '+(-Math.floor(m.id/12)*30)+'px');
-     if(source!=='prepare')assert(m.builds.some(b=>Boolean(b.level)===(source==='hub')&&moves.split(' · ').every(move=>b.moves.includes(move))));
+     if(source!=='prepare'){
+       for(const option of options)assert(m.builds.some(b=>option.split(' · ').every(move=>b.moves.includes(move))),mon+' · '+option);
+       const complete=options.every(option=>m.builds.some(b=>b.level&&option.split(' · ').every(move=>b.moves.includes(move))));
+       assert.equal(source,complete?'hub':'moves',mon+' · origem da recomendação');
+     }
      if(name==='Chimecho'&&m.types.includes('Sombrio'))assert(moves.includes('Sucker Punch'));
    }
    if(name==='Stantler'){
