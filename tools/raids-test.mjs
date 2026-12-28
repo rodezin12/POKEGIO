@@ -72,6 +72,7 @@ async function testChristmas(page,dimensions,overlay){
  const hub=JSON.parse(await page.locator('#pg-raids-data').textContent());
  const guide=info.locator('#pg-christmas-guide'),team=info.locator('#pg-christmas-team');
  const recommended=new Set();
+ const legendary=new Set(['Articuno','Zapdos','Moltres','Raikou','Entei','Suicune','Heatran','Terrakion','Virizion','Cobalion']);
  let total=0;
  await page.setViewportSize({width:464,height:915});
  for(const [name,hp,pick,move,note] of checks){
@@ -96,7 +97,10 @@ async function testChristmas(page,dimensions,overlay){
      }
    }
    if(name==='Raichu'){
-     for(const mon of ['Krookodile','Excadrill','Tyranitar'])assert(roster.has(mon));
+     for(const mon of ['Krookodile','Excadrill','Tyranitar','Rhyperior'])assert(roster.has(mon));
+     assert(!roster.has('Zapdos'));
+     assert.deepEqual(roster.get('Excadrill'),['Earthquake','Brick Break']);
+     assert.deepEqual(roster.get('Rhyperior'),['Earthquake','Rock Slide']);
      assert(roster.get('Sableye')?.includes('Gravity'));
      assert((await guide.locator('.cg-plan').textContent()).includes('Magnet Rise'));
    }
@@ -104,6 +108,10 @@ async function testChristmas(page,dimensions,overlay){
      recommended.add(mon);
      const m=hub.find(e=>e.name===mon);
      assert(m&&icon,mon+' no Raid HUB');
+     if(legendary.has(mon)){
+       assert.doesNotMatch(moves,/Tailwind|Haze|Reflect|Light Screen|Fake Tears|Defog|Safeguard/);
+       assert(!(await team.locator('[data-mon="'+mon+'"]').textContent()).includes('Suporte'));
+     }
      assert.equal(pos,(-(m.id%12)*40)+'px '+(-Math.floor(m.id/12)*30)+'px');
      if(source==='hub')assert(m.builds.some(b=>moves.split(' · ').every(move=>b.moves.includes(move))));
      if(name==='Chimecho'&&m.types.includes('Sombrio'))assert(moves.includes('Sucker Punch'));
@@ -121,7 +129,7 @@ async function testChristmas(page,dimensions,overlay){
    }
    await activate(info.locator('form button'));await info.waitFor({state:'hidden'});
  }
- for(const mon of ['Typhlosion','Charizard','Ninetales','Suicune','Articuno','Entei','Raikou','Moltres','Zapdos'])assert(recommended.has(mon),mon);
+ for(const mon of ['Typhlosion','Charizard','Ninetales','Suicune','Articuno','Entei','Raikou','Moltres'])assert(recommended.has(mon),mon);
  console.log('Natal · seis guias, marcos de HP, sprites e '+total+' recomendações do Raid HUB');
  await page.setViewportSize({width:318,height:244});
  if(overlay){
