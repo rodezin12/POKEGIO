@@ -182,7 +182,7 @@ async function choose(index){
  await p.locator('#next').click();await p.locator('#pg-return').click();await p.locator('#pg-star [data-back]').click();await p.locator('#pg-homeback').click();
  await p.locator('#pg-red').click();await p.locator('#pg-red-card').waitFor();
  await checkPalette(p,'#pg-red','#pg-home','#pg-red-card,#pg-homeback');
- await p.locator('#pg-red-card').click();await p.locator('#pgc').waitFor();await report('Aberturas','.rc-wrap');
+ await p.locator('#pg-red-card').click();await p.locator('#pgc').waitFor();await report('Aberturas','#pgc .rc-wrap');
  await checkPalette(p,'#pg-red','#pgc');
  assert.equal(await p.locator('#pgc [data-count]').textContent(),'Aberturas');
  assert(await p.locator('#pgc [data-count]').isVisible());
@@ -192,8 +192,8 @@ async function choose(index){
  await movesBox('#pgc .rc-moves','#pgc');
  await p.locator('#pgc [data-back]').click();
  await reveal('[data-lead="Pikachu"]','#pgc');await p.locator('[data-lead="Pikachu"]').click();
- await report('Pikachu','.rc-wrap');
- await reveal('[data-region="5"]','#pgc');await p.locator('[data-region="5"]').click();await report('Unova','.rc-wrap');await p.locator('#pgc [data-reset]').click();await p.locator('#pgc [data-back]').click();await p.locator('#pg-homeback').click();
+ await report('Pikachu','#pgc .rc-wrap');
+ await reveal('[data-region="5"]','#pgc');await p.locator('[data-region="5"]').click();await report('Unova','#pgc .rc-wrap');await p.locator('#pgc [data-reset]').click();await p.locator('#pgc [data-back]').click();await p.locator('#pg-homeback').click();
  // O carregador antigo vê a ponte, mas só o guia vê a nova edição.
  mode='bad';await p.evaluate(()=>window.dispatchEvent(new Event('online')));
  await p.locator('#pg-install').waitFor();
