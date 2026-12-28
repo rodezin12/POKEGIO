@@ -12,10 +12,10 @@ Por exemplo, para ensinar Water Spout a Squirtle, use Wailmer ♂ com o golpe e 
 
 Toque em **Raid HUB**, abaixo de **Plantação**. Se o menu tiver duas páginas, use a seta à direita para chegar à segunda.
 
-- **Pokémons e Itens** abre o catálogo pelo ícone do Infernape. Selecione **Todos** ou uma das 17 tipagens. Pokémon com duas tipagens aparecem nos dois filtros. Quando houver opções físicas e especiais, alterne entre elas no mesmo cartão. Use **Itens para Raid** para consultar os itens e **Pokémons** para voltar à lista.
+- **Pokémons e Itens** abre o catálogo pelo ícone do Infernape. Selecione **Todos** ou uma das 17 tipagens. Pokémon com duas tipagens aparecem nos dois filtros. Alterne entre as opções de ataque físico, especial e suporte no mesmo cartão. Use **Itens para Raid** para consultar os itens e **Pokémons** para voltar à lista.
 - **Raids Seazonais** leva a **Raids de Natal**, identificada pela Jirachi. Busque o Pokémon pelo nome ou percorra os botões em três colunas. As estrelas indicam a dificuldade. A Jirachi aparece duas vezes, com quatro e cinco estrelas. Toque em um botão para abrir a ficha daquela dificuldade.
 
-As fichas de Glaceon, Raichu, Stantler, Chimecho, Sawsbuck e Beartic reúnem mecânicas por faixa de HP, notas de estratégia e **12 Pokémons recomendados** por raid. Em janelas pequenas, alterne entre as notas e as recomendações. **Set do HUB** indica que os golpes destacados estão juntos em uma configuração cadastrada. **Preparar** sinaliza uma combinação sugerida para a raid.
+As fichas de Glaceon, Raichu, Stantler, Chimecho, Sawsbuck e Beartic reúnem mecânicas por faixa de HP, notas de estratégia e **12 a 15 Pokémon recomendados** por raid. Em janelas pequenas, alterne entre as notas e as recomendações. **Set do HUB** indica uma configuração completa. **Golpes do HUB** identifica os golpes cadastrados sem os demais atributos. **Preparar** sinaliza um ajuste de golpe, habilidade ou item para a raid.
 
 Use **Voltar** ou **Esc** para retornar um nível.
 

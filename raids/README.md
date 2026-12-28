@@ -20,19 +20,19 @@ A grade de três colunas segue a ordem dos grupos de `initChristmas`. Cada ficha
 
 #### Notas e recomendações
 
-As seis primeiras raids de três estrelas têm guias em `pg-christmas-guides` no HTML. A chave combina o nome e a dificuldade, como `Glaceon/3`. As demais fichas mantêm o aviso de estratégia pendente. Os marcos de HP e as orientações vêm do guia da equipe, com notas agrupadas por assunto. Cada ficha oferece 12 alternativas de espécies diferentes. A escolha depende da função de cada jogador.
+As seis primeiras raids de três estrelas têm guias em `pg-christmas-guides` no HTML. A chave combina o nome e a dificuldade, como `Glaceon/3`. As demais fichas mantêm o aviso de estratégia pendente. Os marcos de HP e as orientações vêm do guia da equipe, com notas agrupadas por assunto. Raichu e Stantler oferecem 15 opções cada. As outras quatro fichas oferecem 12 cada. A escolha depende da função de cada jogador.
 
 Para Tailwind e Haze, a lista inclui Murkrow com Prankster. Whimsicott combina Tailwind e Fake Tears. Stantler usa Trick Room e Sweet Scent na abertura e tem uma seleção própria. Na [raid de Raichu](https://mmobreeder.com/raids/raichu), [Sableye](https://pokemmo.info/pokedex/302) pode usar Gravity contra Magnet Rise para viabilizar [Krookodile](https://pokemmo.info/pokedex/553) e [Excadrill](https://pokemmo.info/pokedex/530). [Tyranitar](https://mmoshowdown.com/dex/pokemon/tyranitar/ou/) oferece Rock Slide e Brick Break. Se Sand Stream substituir o sol, restaure o clima antes dos ataques de Fogo.
 
 Contra Raichu, [Rhyperior](https://pokemmo.info/pokedex/464) oferece Earthquake e Rock Slide. [Excadrill](https://pokemmo.info/pokedex/530) usa Earthquake e Brick Break. Enquanto Magnet Rise estiver ativo sem Gravity, prefira os golpes alternativos.
 
-As recomendações de lendários servem exclusivamente para ataque. [Suicune](https://pokemmo.info/pokedex/245) pode usar Hydro Pump ou Scald contra Flareon na raid de Glaceon. [Articuno](https://pokemmo.info/pokedex/144) tem Ice Beam e Air Slash para atingir apenas Sawsbuck. [Raikou](https://pokemmo.info/pokedex/243) usa Aura Sphere contra Stantler. [Entei](https://mmoshowdown.com/dex/pokemon/entei/ou/), [Moltres](https://pokemmo.info/pokedex/146) e Heatran oferecem ataques de Fogo.
+Os dois lendários de suporte são [Suicune](https://pokemmo.info/pokedex/245) com Tailwind contra Beartic e [Articuno](https://pokemmo.info/pokedex/144) com Haze contra Chimecho e Sawsbuck. Suicune também usa Hydro Pump contra o Flareon de Glaceon. Os demais lendários só entram como atacantes. [Raikou](https://pokemmo.info/pokedex/243) usa Aura Sphere contra Stantler. [Entei](https://mmoshowdown.com/dex/pokemon/entei/ou/), [Moltres](https://pokemmo.info/pokedex/146) e Heatran oferecem ataques de Fogo.
 
-Outras opções para Stantler incluem [Reuniclus](https://pokemmo.info/pokedex/579), [Gallade](https://pokemmo.info/pokedex/475), [Mienshao](https://pokemmo.info/pokedex/620) e [Blaziken](https://pokemmo.info/pokedex/257). Para Chimecho, [Shiftry](https://pokemmo.info/pokedex/275), [Liepard](https://pokemmo.info/pokedex/510) e [Toxicroak](https://pokemmo.info/pokedex/454) oferecem Sucker Punch.
+Contra Stantler, Slowbro usa Trick Room e Smeargle ou Mawile podem usar Sweet Scent. Ambos os usuários precisam de Iron Ball. Para Chimecho, Zoroark entra com Assurance e Sucker Punch na mesma configuração física.
 
-Cada opção em `team` referencia o nome exato do catálogo, uma lista de golpes e, quando necessário, a habilidade ou o item. A ficha busca a sprite pelo ID do HUB. Para mostrar **Set do HUB**, a mesma configuração tem de atender a todos os requisitos. **Preparar** indica um ajuste, inclusive para espécies que só têm função e natureza cadastradas. As sugestões não alteram os Poképastes originais.
+Cada opção em `team` referencia o nome exato do catálogo, uma lista de golpes e, quando necessário, a habilidade ou o item. A ficha busca a sprite pelo ID do HUB. A mesma configuração precisa atender a todos os requisitos. A ficha indica **Set do HUB** para sets completos e **Golpes do HUB** para listas de golpes avulsos. **Preparar** indica um ajuste, inclusive para espécies que só têm função e natureza cadastradas. As sugestões não alteram os Poképastes originais.
 
-As combinações adicionais foram conferidas nas fichas de [Aerodactyl](https://pokemmo.info/pokedex/142) e [Bronzong](https://pokemmo.info/pokedex/437) para Rock Slide, controle de cura e Trick Room, de [Murkrow](https://pokemmo.info/pokedex/198) e [Whimsicott](https://pokemmo.info/pokedex/547) para apoio com Prankster, de [Venusaur](https://pokemmo.info/pokedex/3) para Sweet Scent e de [Primeape](https://www.mmoshowdown.com/dex/pokemon/primeape/tcou/) para Vital Spirit e Close Combat. As opções de Sucker Punch incluem [Absol](https://pokemmo.info/pokedex/359), [Bisharp](https://pokemmo.info/pokedex/625), [Honchkrow](https://pokemmo.info/pokedex/430) e Murkrow.
+As combinações adicionais foram conferidas nas fichas de [Aerodactyl](https://pokemmo.info/pokedex/142) e [Bronzong](https://pokemmo.info/pokedex/437) para Rock Slide, controle de cura e Trick Room, de [Murkrow](https://pokemmo.info/pokedex/198) e [Whimsicott](https://pokemmo.info/pokedex/547) para apoio com Prankster, e de [Primeape](https://www.mmoshowdown.com/dex/pokemon/primeape/tcou/) para Vital Spirit e Close Combat. As opções de Sucker Punch incluem [Absol](https://pokemmo.info/pokedex/359), [Bisharp](https://pokemmo.info/pokedex/625), [Honchkrow](https://pokemmo.info/pokedex/430) e Murkrow.
 
 ### Pokémons e Itens
 
@@ -42,7 +42,13 @@ Cada cartão reúne nome, sprite local, tipagens, categoria de ataque, natureza,
 
 ## Lista de referência
 
-[catalogo.txt](catalogo.txt) traz espécies ainda sem set completo, no formato `Nome | Função | Naturezas`. O cartão mostra só tipagem, função e natureza. Quando um Poképaste da mesma espécie é incluído, o set completo substitui a referência. Rode `node tools/raids.mjs --write` após editar.
+[catalogo.txt](catalogo.txt) traz espécies ainda sem set completo, no formato `Nome | Função | Naturezas`. Quando um Poképaste da mesma espécie é incluído, o set completo substitui a referência. Rode `node tools/raids.mjs --write` após editar.
+
+## Golpes avulsos
+
+Em [golpes.txt](golpes.txt), use uma linha por espécie e função no formato `Nome | Função opcional | Golpe, Golpe`. Deixe a coluna do meio vazia para separar os golpes pela categoria do motor de geração 5. Por exemplo, `Lucario | | Close Combat, Aura Sphere` gera opções de ataque físico e especial. Golpes de status vão para Suporte. É possível indicar a função explicitamente.
+
+O importador ignora golpes já registrados naquela espécie, preserva configurações completas e mantém no máximo quatro golpes por opção. Uma referência com natureza continua a exibi-la quando ganha golpes da mesma função. Os demais campos só aparecem quando há um set completo. Depois de editar, execute `node tools/raids.mjs --write` e `node tools/raids.mjs` e salve o HTML junto com as fontes.
 
 ## Como incorporar os próximos Poképastes
 

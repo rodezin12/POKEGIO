@@ -1,0 +1,46 @@
+# Nome | Função opcional | Golpes separados por vírgula
+# Sem função explícita, a categoria de cada golpe determina a aba.
+Flygon | Físico | Earthquake
+Flygon | Especial | Earth Power
+Toxicroak | Especial | Focus Blast
+Blaziken | Especial | Focus Blast
+Garchomp | | Earthquake
+Rampardos | | Earthquake, Assurance
+Zoroark | Físico | Assurance, Sucker Punch
+Zoroark | Especial | Dark Pulse
+Moltres | | Flamethrower, Overheat
+Zapdos | | Thunder, Discharge
+Raikou | | Discharge, Thunder, Aura Sphere
+Entei | | Sacred Fire
+Suicune | Suporte | Tailwind
+Suicune | Especial | Blizzard, Hydro Pump
+Articuno | Suporte | Haze
+Articuno | Especial | Blizzard
+Lucario | | Close Combat, Aura Sphere
+Gallade | | Close Combat, Sacred Sword
+Primeape | | Close Combat
+Medicham | | Close Combat
+Heracross | | Bug Buzz
+Breloom | | Mach Punch
+Mienshao | | Close Combat
+Absol | | Close Combat, Sucker Punch
+Bisharp | | Sucker Punch
+Camerupt | | Eruption
+Ferrothorn | | Ingrain
+Plusle | | Thunder
+Minun | | Thunder
+Ampharos | | Thunder
+Raichu | | Volt Tackle
+Staraptor | | Final Gambit, Brave Bird
+Slowbro | | Trick Room, Scald
+Sableye | | Gravity, Trick, Reflect, Light Screen
+Blissey | | Seismic Toss, Psywave
+Lapras | | Psywave
+Jynx | | Skill Swap
+Murkrow | | Quash, Defog
+Smeargle | | Heal Block, Sweet Scent
+Mawile | | Sweet Scent
+Emboar | | Focus Blast
+Rapidash | | Flare Blitz
+Kingdra | | Hydro Pump, Brine
+Blastoise | | Water Spout

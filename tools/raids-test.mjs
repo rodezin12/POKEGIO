@@ -16,6 +16,15 @@ function fixture(){
  assert.throws(()=>compileRaids(src,physical.replace('252 Atk','253 Atk')),/inválido/);
  assert.throws(()=>compileRaids(src,physical.replace('4 HP','60 HP')),/510/);
  assert.throws(()=>compileRaids(src,physical+'\n\n'+physical),/repetida/);
+ const sample=compileRaids(src,physical,'Flygon | Físico | Adamant',[
+   'Infernape | | Close Combat, Focus Blast','Flygon | | Earthquake, Earth Power',
+   'Flygon | | earthquake','Slowbro | | Trick Room, Scald','Jynx | Suporte | Skill Swap'
+ ].join('\n'));
+ assert.deepEqual(sample[0].builds[0],list[0].builds[0]);
+ assert.deepEqual(sample[0].builds[1].moves,['Focus Blast']);
+ assert.deepEqual(sample[1].builds.map(b=>[b.role,b.nature,b.moves]),[['Físico','Adamant',['Earthquake']],['Especial','',['Earth Power']]]);
+ assert.deepEqual(sample[2].builds.map(b=>b.role),['Suporte','Especial']);
+ assert.throws(()=>compileRaids(src,physical,'','Flygon | | NãoExiste'),/golpe desconhecido/);
  return list;
 }
 
@@ -108,15 +117,27 @@ async function testChristmas(page,dimensions,overlay){
      recommended.add(mon);
      const m=hub.find(e=>e.name===mon);
      assert(m&&icon,mon+' no Raid HUB');
-     if(legendary.has(mon)){
+     if((mon==='Suicune'&&name==='Beartic')||(mon==='Articuno'&&['Chimecho','Sawsbuck'].includes(name))){
+       assert.equal(moves,mon==='Suicune'?'Tailwind':'Haze');
+       assert.equal(source,'moves');
+       assert.equal(await team.locator('[data-mon="'+mon+'"] em').textContent(),'Suporte');
+     }else if(legendary.has(mon)){
        assert.doesNotMatch(moves,/Tailwind|Haze|Reflect|Light Screen|Fake Tears|Defog|Safeguard/);
        assert(!(await team.locator('[data-mon="'+mon+'"]').textContent()).includes('Suporte'));
      }
      assert.equal(pos,(-(m.id%12)*40)+'px '+(-Math.floor(m.id/12)*30)+'px');
-     if(source==='hub')assert(m.builds.some(b=>moves.split(' · ').every(move=>b.moves.includes(move))));
+     if(source!=='prepare')assert(m.builds.some(b=>Boolean(b.level)===(source==='hub')&&moves.split(' · ').every(move=>b.moves.includes(move))));
      if(name==='Chimecho'&&m.types.includes('Sombrio'))assert(moves.includes('Sucker Punch'));
    }
-   if(name==='Stantler')assert.equal(await team.locator('em').filter({hasText:'Iron Ball'}).count(),2);
+   if(name==='Stantler'){
+     for(const mon of ['Slowbro','Smeargle','Mawile'])assert.match(await team.locator('[data-mon="'+mon+'"] em').textContent(),/Iron Ball/);
+     assert.deepEqual(roster.get('Gallade'),['Close Combat','Sacred Sword']);
+   }
+   if(name==='Chimecho')assert.deepEqual(roster.get('Zoroark'),['Assurance','Sucker Punch']);
+   if(name==='Beartic')assert.deepEqual(roster.get('Suicune'),['Tailwind']);
+   if(name==='Chimecho'||name==='Sawsbuck')assert.deepEqual(roster.get('Articuno'),['Haze']);
+   if(name==='Glaceon')assert.deepEqual(roster.get('Suicune'),['Hydro Pump']);
+   if(name==='Sawsbuck')assert(!recs.some(r=>r[4].includes('Blizzard')));
    if(name==='Glaceon'){
      for(const [width,height] of [[200,130],[318,244],[864,764]]){
        await page.setViewportSize({width,height});
@@ -129,7 +150,7 @@ async function testChristmas(page,dimensions,overlay){
    }
    await activate(info.locator('form button'));await info.waitFor({state:'hidden'});
  }
- for(const mon of ['Typhlosion','Charizard','Ninetales','Suicune','Articuno','Entei','Raikou','Moltres'])assert(recommended.has(mon),mon);
+ for(const mon of ['Typhlosion','Charizard','Ninetales','Suicune','Entei','Raikou','Moltres','Flygon','Garchomp','Smeargle','Camerupt','Rapidash'])assert(recommended.has(mon),mon);
  console.log('Natal · seis guias, marcos de HP, sprites e '+total+' recomendações do Raid HUB');
  await page.setViewportSize({width:318,height:244});
  if(overlay){
@@ -235,6 +256,11 @@ export async function testRaidHub(page,dimensions,overlay){
      assert.deepEqual(await card.locator('.types span').allTextContents(),mon.types);
      assert.deepEqual(await card.locator('.moves li').allTextContents(),build.moves);
      if(!build.moves.length){assert.equal(await card.locator('.pending').count(),1);continue}
+     if(!build.level){
+       assert.equal(await card.locator('.stats,.pending').count(),0);
+       assert.doesNotMatch(await card.textContent(),/undefined|null|NaN/);
+       continue;
+     }
      assert.deepEqual(await card.locator('.stats div').nth(1).locator('span').allTextContents(),['IVs',...build.ivs.map(String)]);
      assert.deepEqual(await card.locator('.stats div').nth(2).locator('span').allTextContents(),['EVs',...build.evs.map(String)]);
    }

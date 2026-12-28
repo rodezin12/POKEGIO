@@ -3,7 +3,7 @@ import {runInNewContext} from 'node:vm';
 import {pathToFileURL} from 'node:url';
 
 // Somente os dados locais do jogo são lidos. Os sets são texto, nunca código.
-export function parseRaids(src,raw,calc,catalog=''){
+export function parseRaids(src,raw,calc,catalog='',additions=''){
  const gen=calc.Generations.get(5);
  const dex=JSON.parse(src.match(/id="pg-eggs-data">([^<]+)<\/script>/)[1]).D;
  const norm=v=>v.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -80,14 +80,45 @@ export function parseRaids(src,raw,calc,catalog=''){
    entry.builds.push({role,nature,moves:[]});
    sets.set(mon.name,entry);
  }
+ // Golpes avulsos não fornecem atributos de criação nem alteram os Poképastes.
+ const roles={Physical:'Físico',Special:'Especial',Status:'Suporte'};
+ for(const rawLine of additions.split(/\r?\n/)){
+   const line=rawLine.trim();
+   if(!line||line.startsWith('#'))continue;
+   const fields=line.split('|').map(x=>x.trim());
+   const [name,role,values]=fields;
+   const fail=msg=>{throw Error('Raid HUB · golpes de '+name+': '+msg)};
+   if(fields.length!==3||!values)fail('use Nome | Função opcional | Golpes');
+   if(role&&!Object.values(roles).includes(role))fail('função inválida');
+   const mon=gen.species.get(norm(name));
+   const id=mon&&numbers.get(norm(mon.baseSpecies||mon.name));
+   if(!id||mon.types.some(t=>!types[t]))fail('espécie ou forma não reconhecida');
+   const entry=sets.get(mon.name)||{id,name:mon.name,types:mon.types.map(t=>types[t]),builds:[]};
+   for(const value of values.split(',')){
+     const key=norm(value),move=gen.moves.get(key);
+     if(!move||!roles[move.category])fail('golpe desconhecido: '+value.trim());
+     if(entry.builds.some(b=>[...b.moves,...(b.optional||[])].some(m=>norm(m)===key)))continue;
+     const category=role||roles[move.category];
+     let target=entry.builds.find(b=>!b.level&&b.role===category&&b.moves.length<4);
+     if(!target){
+       target={role:category,nature:'',moves:[]};
+       entry.builds.push(target);
+     }
+     target.moves.push(move.name);
+   }
+   entry.builds=entry.builds.filter(b=>b.role!=='Menção'||b.moves.length||b.nature);
+   // Exiba primeiro os sets completos e as funções com golpes conhecidos.
+   entry.builds.sort((a,b)=>Number(!a.moves.length)-Number(!b.moves.length));
+   sets.set(mon.name,entry);
+ }
  return [...sets.values()];
 }
 
-export function compileRaids(src,raw,catalog=''){
+export function compileRaids(src,raw,catalog='',additions=''){
  const engine=src.match(/function loadDamageEngine\(\)\{[\s\S]*?\n\}/);
  if(!engine)throw Error('Motor de dados ausente');
  const calc=runInNewContext(engine[0]+'\nloadDamageEngine()',{}, {timeout:5000});
- return parseRaids(src,raw,calc,catalog);
+ return parseRaids(src,raw,calc,catalog,additions);
 }
 
 
@@ -123,17 +154,18 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const path='app/index.html',src=fs.readFileSync(path,'utf8');
  const raw=fs.readFileSync('raids/pokepastes.txt','utf8');
  const catalog=fs.readFileSync('raids/catalogo.txt','utf8');
+ const additions=fs.readFileSync('raids/golpes.txt','utf8');
  const pending=raw.match(/^# Importar: (\S+)\s*$/m);
  let list;
  if(pending){
    const sets=await readPokePaste(pending[1]);
    console.log('Prévia de importação · '+sets.length+' configurações');
    if(!process.argv.includes('--write'))for(const block of sets)console.log('Configuração para revisão '+JSON.stringify(block));
-   list=compileRaids(src,raw+'\n\n'+sets.join('\n\n'),catalog);
+   list=compileRaids(src,raw+'\n\n'+sets.join('\n\n'),catalog,additions);
    console.log('Prévia do catálogo · '+list.map(m=>m.name+' ('+m.types.join('/')+')').join(' · '));
    if(process.argv.includes('--write'))fs.writeFileSync('raids/pokepastes.txt',raw.replace(pending[0],()=> '# Fonte: '+pending[1]).trimEnd()+'\n\n'+sets.join('\n\n')+'\n');
  }
- else list=compileRaids(src,raw,catalog);
+ else list=compileRaids(src,raw,catalog,additions);
  const data=JSON.stringify(list).replaceAll('<','\\u003c');
  const tag=/<script type="application\/json" id="pg-raids-data">[^<]*<\/script>/g;
  if(src.match(tag)?.length!==1)throw Error('O bloco pg-raids-data precisa ser único');
