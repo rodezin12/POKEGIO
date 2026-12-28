@@ -25,6 +25,17 @@ function fixture(){
  assert.deepEqual(sample[1].builds.map(b=>[b.role,b.nature,b.moves]),[['Físico','Adamant',['Earthquake']],['Especial','',['Earth Power']]]);
  assert.deepEqual(sample[2].builds.map(b=>b.role),['Suporte','Especial']);
  assert.throws(()=>compileRaids(src,physical,'','Flygon | | NãoExiste'),/golpe desconhecido/);
+ const ref={name:'Flygon',role:'Físico',source:'exemplo',ivs:{Atk:31,Spe:0},evs:{Atk:252},moves:['Earthquake']};
+ const fromGuide=override=>compileRaids(src,physical,'Flygon | Físico | Adamant','',
+   {sources:{exemplo:{label:'Exemplo',url:'https://example.org/'}},sets:[{...ref,...override}]});
+ const partial=fromGuide({})[1].builds[0];
+ assert.deepEqual(partial.ivs,[null,31,null,null,null,0]);
+ assert.deepEqual(partial.evs,[null,252,null,null,null,null]);
+ assert.equal(partial.level,undefined);
+ assert.throws(()=>fromGuide({ivs:{Spe:32}}),/ivs inválidos/);
+ assert.throws(()=>fromGuide({evs:{Atk:252,Def:252,Spe:252}}),/510 EVs/);
+ assert.throws(()=>fromGuide({moves:['NãoExiste']}),/golpe desconhecido/);
+ assert.throws(()=>fromGuide({source:'desconhecida'}),/fonte ausente/);
  return list;
 }
 
@@ -321,14 +332,16 @@ export async function testRaidHub(page,dimensions,overlay){
      const card=at('article').nth(i),build=mon.builds[0];
      assert.deepEqual(await card.locator('.types span').allTextContents(),mon.types);
      assert.deepEqual(await card.locator('.moves li').allTextContents(),build.moves);
-     if(!build.moves.length){assert.equal(await card.locator('.pending').count(),1);continue}
-     if(!build.level){
-       assert.equal(await card.locator('.stats,.pending').count(),0);
-       assert.doesNotMatch(await card.textContent(),/undefined|null|NaN/);
+     if(build.guide)assert.equal(await card.locator('.source dd').textContent(),build.guide);
+     assert.doesNotMatch(await card.textContent(),/undefined|null|NaN/);
+     if(!build.moves.length)assert.equal(await card.locator('.pending').count(),1);
+     if(!build.ivs||[...build.ivs,...build.evs].every(v=>v===null)){
+       assert.equal(await card.locator('.stats').count(),0);
        continue;
      }
-     assert.deepEqual(await card.locator('.stats div').nth(1).locator('span').allTextContents(),['IVs',...build.ivs.map(String)]);
-     assert.deepEqual(await card.locator('.stats div').nth(2).locator('span').allTextContents(),['EVs',...build.evs.map(String)]);
+     const cell=x=>String(x??'—');
+     assert.deepEqual(await card.locator('.stats div').nth(1).locator('span').allTextContents(),['IVs',...build.ivs.map(cell)]);
+     assert.deepEqual(await card.locator('.stats div').nth(2).locator('span').allTextContents(),['EVs',...build.evs.map(cell)]);
    }
    console.log('Raid HUB · catálogo conferido em Todos e nas 17 tipagens · '+stock.length+' Pokémon');
  }

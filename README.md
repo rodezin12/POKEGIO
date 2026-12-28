@@ -19,7 +19,7 @@ As fichas de Glaceon, Raichu, Stantler, Chimecho, Sawsbuck e Beartic reúnem mec
 
 Use **Voltar** ou **Esc** para retornar um nível.
 
-[Como incluir Poképastes](raids/README.md)
+Nas fichas com a linha **Guia**, o traço indica um valor que o autor deixou em aberto. O zero representa um valor indicado de forma explícita. Consulte as [fontes por Pokémon e as pendências](raids/FONTES.md) ou veja [como incluir Poképastes](raids/README.md).
 
 ## Plantação de Berries
 

@@ -42,6 +42,12 @@ O catálogo tem 18 filtros. Todos mostra uma entrada por espécie ou forma. Os o
 
 Cada cartão reúne nome, sprite local, tipagens, categoria de ataque, natureza, nível, habilidade, item, IVs, EVs e até quatro golpes. A seleção das configurações muda os dados dentro do cartão. A paginação se adapta à janela.
 
+## Guias de raid
+
+O [índice de fontes](FONTES.md) reúne os links e as espécies que ficaram sem golpes confirmados. Em [guias.json](guias.json), cada entrada de `sets` deve corresponder a uma função publicada para uma espécie existente. O campo `source` identifica a fonte na tabela `sources`. Mantenha variações incompatíveis em entradas separadas. Os campos `ivs` e `evs` aceitam HP, Atk, Def, SpA, SpD e Spe. Omita valores que o guia não indicar. O conversor preserva zeros, mínimos e intervalos de IVs.
+
+O importador só substitui uma referência parcial quando os golpes que ela já contém estão juntos na nova opção. Os sets de Poképaste permanecem intactos. Atualize o índice de fontes, rode `node tools/raids.mjs --write` e depois `node tools/raids.mjs`. As convenções de IVs e EVs omitidos nos Poképastes valem apenas para esse formato.
+
 ## Lista de referência
 
 [catalogo.txt](catalogo.txt) traz espécies ainda sem set completo, no formato `Nome | Função | Naturezas`. Quando um Poképaste da mesma espécie é incluído, o set completo substitui a referência. Rode `node tools/raids.mjs --write` após editar.

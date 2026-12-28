@@ -3,7 +3,7 @@ import {runInNewContext} from 'node:vm';
 import {pathToFileURL} from 'node:url';
 
 // Somente os dados locais do jogo são lidos. Os sets são texto, nunca código.
-export function parseRaids(src,raw,calc,catalog='',additions=''){
+export function parseRaids(src,raw,calc,catalog='',additions='',guides){
  const gen=calc.Generations.get(5);
  const dex=JSON.parse(src.match(/id="pg-eggs-data">([^<]+)<\/script>/)[1]).D;
  const norm=v=>v.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -111,7 +111,54 @@ export function parseRaids(src,raw,calc,catalog='',additions=''){
    entry.builds.sort((a,b)=>Number(!a.moves.length)-Number(!b.moves.length));
    sets.set(mon.name,entry);
  }
+ if(guides)applyGuides(sets,guides,calc,gen);
  return [...sets.values()];
+}
+
+// Um guia cita apenas os atributos necessários para a estratégia. Uma lacuna
+// não equivale a 0 EVs ou 31 IVs, nem autoriza combinar sets de guias distintos.
+function applyGuides(sets,{sources,sets:rows},calc,gen){
+ const stats=['HP','Atk','Def','SpA','SpD','Spe'];
+ for(const row of rows){
+   const {name,role,moves,source,nature,ability,item}=row,entry=sets.get(name);
+   const fail=reason=>{throw Error('Raid HUB · guia '+source+' · '+name+': '+reason)};
+   if(!entry||!['Físico','Especial','Suporte','Misto'].includes(role))fail('espécie ou função inválida');
+   const ref=sources[source];
+   if(!ref?.label||!ref.url?.startsWith('https://'))fail('fonte ausente');
+   if(nature&&!Object.hasOwn(calc.NATURES,nature))fail('natureza inválida');
+   if(!Array.isArray(moves)||moves.length>4||new Set(moves).size!==moves.length)fail('golpes inválidos');
+   for(const label of moves){
+     const move=gen.moves.get(label.toLowerCase().replace(/[^a-z0-9]/g,''));
+     if(!move)fail('golpe desconhecido: '+label);
+     if(name==='Murkrow'&&(role!=='Suporte'||move.category!=='Status'))fail('Murkrow é exclusivamente suporte');
+   }
+   function values(key){
+     const data=row[key]||{},iv=key==='ivs';
+     for(const [stat,v] of Object.entries(data)){
+       const range=iv&&typeof v==='string'&&v.match(/^(\d+)(?:–(\d+)|\+)$/);
+       const valid=range ? +range[1]<=+(range[2]||31)&&+(range[2]||31)<=31 :
+         Number.isInteger(v)&&v>=0&&v<=(iv?31:252);
+       if(!stats.includes(stat)||!valid)fail(key+' inválidos em '+stat);
+     }
+     if(!iv&&Object.values(data).reduce((a,b)=>a+b,0)>510)fail('mais de 510 EVs');
+     return stats.map(k=>data[k]??null);
+   }
+   const build={role,guide:ref.label,nature:nature||'',ability:ability||'',item:item||'',
+     ivs:values('ivs'),evs:values('evs'),moves};
+   if(entry.builds.some(b=>b.role===role&&b.guide===build.guide))fail('referência repetida');
+   // Preserva Poképastes e golpes do jogador. Só substitui uma ficha parcial
+   // se todos os seus golpes estiverem juntos no guia da mesma função.
+   const prior=entry.builds.findIndex(b=>!b.level&&!b.guide&&(b.role===role||b.role==='Menção')&&
+     b.moves.every(m=>moves.includes(m)));
+   if(prior>=0){
+     if(!build.nature&&entry.builds[prior].nature)build.catalogNature=entry.builds[prior].nature;
+     entry.builds[prior]=build;
+   }
+   else entry.builds.push(build);
+ }
+ // Uma função ainda sem golpes continua disponível após as fichas utilizáveis.
+ const rank=b=>b.moves.length?0:b.guide?1:2;
+ for(const entry of sets.values())entry.builds.sort((a,b)=>rank(a)-rank(b));
 }
 
 export function raidEngine(src){
@@ -119,8 +166,8 @@ export function raidEngine(src){
  if(!engine)throw Error('Motor de dados ausente');
  return runInNewContext(engine[0]+'\nloadDamageEngine()',{}, {timeout:5000});
 }
-export function compileRaids(src,raw,catalog='',additions=''){
- return parseRaids(src,raw,raidEngine(src),catalog,additions);
+export function compileRaids(src,raw,catalog='',additions='',guides){
+ return parseRaids(src,raw,raidEngine(src),catalog,additions,guides);
 }
 
 
@@ -157,17 +204,18 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const raw=fs.readFileSync('raids/pokepastes.txt','utf8');
  const catalog=fs.readFileSync('raids/catalogo.txt','utf8');
  const additions=fs.readFileSync('raids/golpes.txt','utf8');
+ const guides=JSON.parse(fs.readFileSync('raids/guias.json','utf8'));
  const pending=raw.match(/^# Importar: (\S+)\s*$/m);
  let list;
  if(pending){
    const sets=await readPokePaste(pending[1]);
    console.log('Prévia de importação · '+sets.length+' configurações');
    if(!process.argv.includes('--write'))for(const block of sets)console.log('Configuração para revisão '+JSON.stringify(block));
-   list=compileRaids(src,raw+'\n\n'+sets.join('\n\n'),catalog,additions);
+   list=compileRaids(src,raw+'\n\n'+sets.join('\n\n'),catalog,additions,guides);
    console.log('Prévia do catálogo · '+list.map(m=>m.name+' ('+m.types.join('/')+')').join(' · '));
    if(process.argv.includes('--write'))fs.writeFileSync('raids/pokepastes.txt',raw.replace(pending[0],()=> '# Fonte: '+pending[1]).trimEnd()+'\n\n'+sets.join('\n\n')+'\n');
  }
- else list=compileRaids(src,raw,catalog,additions);
+ else list=compileRaids(src,raw,catalog,additions,guides);
  const data=JSON.stringify(list).replaceAll('<','\\u003c');
  const tag=/<script type="application\/json" id="pg-raids-data">[^<]*<\/script>/g;
  if(src.match(tag)?.length!==1)throw Error('O bloco pg-raids-data precisa ser único');
