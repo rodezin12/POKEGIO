@@ -114,11 +114,13 @@ export function parseRaids(src,raw,calc,catalog='',additions=''){
  return [...sets.values()];
 }
 
-export function compileRaids(src,raw,catalog='',additions=''){
+export function raidEngine(src){
  const engine=src.match(/function loadDamageEngine\(\)\{[\s\S]*?\n\}/);
  if(!engine)throw Error('Motor de dados ausente');
- const calc=runInNewContext(engine[0]+'\nloadDamageEngine()',{}, {timeout:5000});
- return parseRaids(src,raw,calc,catalog,additions);
+ return runInNewContext(engine[0]+'\nloadDamageEngine()',{}, {timeout:5000});
+}
+export function compileRaids(src,raw,catalog='',additions=''){
+ return parseRaids(src,raw,raidEngine(src),catalog,additions);
 }
 
 

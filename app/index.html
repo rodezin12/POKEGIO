@@ -2251,20 +2251,19 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
       "Abra com Incinerate para tentar remover a Berry. Depois, concentre os golpes de Fogo em Glaceon.",
       "Ative Heal Block no segundo turno. Tailwind é opcional."
     ],
-    "alert": ["Contra Flareon","Flareon carrega uma Sitrus Berry. Flash Fire dá imunidade a Fogo. Use Rock Slide contra ele."],
+    "alert": ["Dano em área","Use Rock Slide para atingir Glaceon e Flareon ao mesmo tempo. Flareon segura uma Sitrus Berry e é imune a Fogo por causa de Flash Fire. Mantenha os ataques de alvo único em Glaceon."],
     "team": [
       {"name":"Volcarona","moves":["Incinerate","Fiery Dance"]},
-      {"name":"Murkrow","moves":["Tailwind","Haze"],"role":"Suporte","ability":"Prankster"},
-      {"name":"Whimsicott","moves":["Tailwind","Fake Tears"],"role":"Suporte","ability":"Prankster"},
-      {"name":"Aerodactyl","moves":["Rock Slide","Tailwind"]},
+      {"name":"Murkrow","moves":["Tailwind"],"role":"Suporte","ability":"Prankster"},
+      {"name":"Whimsicott","moves":["Tailwind"],"role":"Suporte","ability":"Prankster"},
+      {"name":"Aerodactyl","moves":["Rock Slide"],"role":"Dano em área"},
       {"name":"Smeargle","moves":["Heal Block"],"role":"Suporte"},
       {"name":"Infernape","moves":["Flamethrower"]},
       {"name":"Chandelure","moves":["Overheat"]},
       {"name":"Typhlosion","moves":["Flamethrower","Blast Burn"]},
       {"name":"Charizard","moves":["Flamethrower","Blast Burn"]},
-      {"name":"Ninetales","moves":["Flamethrower"],"ability":"Drought"},
-      {"name":"Moltres","moves":["Flamethrower","Overheat"],"role":"Especial"},
-      {"name":"Suicune","moves":["Hydro Pump"],"role":"Contra Flareon"}
+      {"name":"Ninetales","moves":["Flamethrower"]},
+      {"name":"Moltres","moves":["Flamethrower","Overheat"],"role":"Especial"}
     ]
   },
   "Raichu/3": {
@@ -2275,28 +2274,25 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
       ["30%","Raichu usa Nasty Plot."]
     ],
     "plan": [
-      "Combine Tailwind com sol e comece com ataques físicos de Fogo ou Lutador.",
-      "Com Reflect em campo, passe a golpes especiais de Fogo em área. Renove Tailwind sem interromper o dano.",
-      "Para usar golpes de Terra, ative Gravity contra Magnet Rise. Sem Gravity, use Close Combat, Brick Break ou Rock Slide.",
-      "Se Tyranitar trouxer areia com Sand Stream, restaure o sol antes dos golpes de Fogo."
+      "Ative Tailwind e o sol. Ataque Raichu com golpes físicos de Fogo ou Lutador.",
+      "Quando Raichu ativar Reflect, passe a golpes especiais de Fogo em área. Renove Tailwind e continue atacando."
     ],
     "alert": ["Apoio com Prankster","Se o suporte sobreviver, aproveite Fake Tears, Safeguard, Tailwind ou Defog conforme os golpes disponíveis."],
     "team": [
-      {"name":"Murkrow","moves":["Tailwind","Haze","Defog","Quash"],"role":"Suporte","ability":"Prankster"},
+      {"name":"Murkrow","moves":["Tailwind","Defog"],"role":"Suporte","ability":"Prankster"},
       {"name":"Whimsicott","moves":["Tailwind","Fake Tears"],"role":"Suporte","ability":"Prankster"},
-      {"name":"Ninetales","moves":["Flamethrower"],"ability":"Drought"},
+      {"name":"Ninetales","moves":["Incinerate"],"ability":"Drought"},
       {"name":"Infernape","moves":["Flare Blitz","Close Combat"]},
-      {"name":"Heatran","moves":["Heat Wave"],"role":"Especial"},
-      {"name":"Typhlosion","moves":["Eruption"]},
+      {"name":"Heatran","moves":["Heat Wave"],"role":"Fogo especial em área"},
+      {"name":"Typhlosion","moves":["Eruption"],"role":"Fogo especial em área"},
       {"name":"Entei","moves":["Sacred Fire"],"role":"Físico"},
-      {"name":"Rhyperior","moves":["Earthquake","Rock Slide"],"role":"Físico"},
-      {"name":"Sableye","moves":["Gravity"],"role":"Suporte","ability":"Prankster"},
-      {"name":"Krookodile","moves":["Earthquake","Close Combat"]},
-      {"name":"Excadrill","moves":["Earthquake","Brick Break"],"role":"Físico"},
-      {"name":"Tyranitar","moves":["Rock Slide","Brick Break"]},
-      {"name":"Garchomp","moves":["Earthquake"]},
-      {"name":"Flygon","moves":["Earth Power"]},
-      {"name":"Rampardos","moves":["Earthquake"]}
+      {"name":"Rhyperior","moves":["Superpower"],"role":"Lutador físico"},
+      {"name":"Krookodile","moves":["Close Combat"],"role":"Lutador físico"},
+      {"name":"Excadrill","moves":["Brick Break"],"role":"Lutador físico"},
+      {"name":"Tyranitar","moves":["Brick Break"],"role":"Lutador físico"},
+      {"name":"Garchomp","moves":["Brick Break"],"role":"Lutador físico"},
+      {"name":"Flygon","moves":["Superpower"],"role":"Lutador físico"},
+      {"name":"Rampardos","moves":["Superpower"],"role":"Lutador físico"}
     ]
   },
   "Stantler/3": {
@@ -2310,13 +2306,13 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
       "Combine Trick Room e Sweet Scent na abertura. Os dois usuários precisam de Iron Ball.",
       "Priorize golpes do tipo Lutador. Use Focus Blast na transição dos 75% de HP e retome os ataques de Lutador."
     ],
-    "alert": ["Sono e troca forçada","Reserve Primeape com Vital Spirit para a faixa de Hypnosis. Prepare uma alternativa para a troca provocada por Roar."],
+    "alert": ["Sono e troca forçada","Use Primeape na faixa de 50–60% de HP, quando Stantler usa Hypnosis. Fique atento a Roar aos 25%."],
     "team": [
       {"name":"Slowbro","moves":["Trick Room"],"item":"Iron Ball"},
       {"name":"Mawile","moves":["Sweet Scent"],"item":"Iron Ball"},
       {"name":"Smeargle","moves":["Sweet Scent"],"item":"Iron Ball"},
       {"name":"Infernape","moves":["Focus Blast"]},
-      {"name":"Primeape","moves":["Close Combat"],"ability":"Vital Spirit"},
+      {"name":"Primeape","moves":["Close Combat"]},
       {"name":"Heracross","moves":["Close Combat"]},
       {"name":"Raikou","moves":["Aura Sphere"],"role":"Especial"},
       {"name":"Lucario","moves":["Aura Sphere"]},
@@ -2342,15 +2338,13 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
     ],
     "alert": ["Golpe obrigatório","Todos os Pokémon do tipo Sombrio da equipe precisam de Sucker Punch."],
     "team": [
-      {"name":"Murkrow","moves":["Tailwind","Haze","Sucker Punch"],"role":"Suporte","ability":"Prankster"},
-      {"name":"Whimsicott","moves":["Tailwind","Fake Tears","Trick Room"],"role":"Suporte","ability":"Prankster"},
+      {"name":"Murkrow","moves":["Haze","Sucker Punch"],"role":"Suporte","ability":"Prankster"},
       {"name":"Cryogonal","moves":["Haze"]},
       {"name":"Bronzong","moves":["Heal Block","Trick Room"]},
       {"name":"Absol","moves":["Sucker Punch"]},
       {"name":"Bisharp","moves":["Sucker Punch"]},
       {"name":"Zoroark","moves":["Assurance","Sucker Punch"]},
       {"name":"Articuno","moves":["Haze"],"role":"Suporte"},
-      {"name":"Liepard","moves":["Sucker Punch"]},
       {"name":"Rampardos","moves":["Assurance"]},
       {"name":"Slowbro","moves":["Trick Room"],"role":"Suporte"},
       {"name":"Smeargle","moves":["Heal Block"],"role":"Suporte"}
@@ -2370,7 +2364,7 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
     "alert": ["Alvo único","Concentre o dano especial apenas em Sawsbuck. Evite golpes de contato e não ataque os reforços."],
     "team": [
       {"name":"Murkrow","moves":["Tailwind","Haze"],"role":"Suporte","ability":"Prankster"},
-      {"name":"Whimsicott","moves":["Tailwind","Fake Tears","Sunny Day"],"role":"Suporte","ability":"Prankster"},
+      {"name":"Whimsicott","moves":["Tailwind","Sunny Day"],"role":"Suporte","ability":"Prankster"},
       {"name":"Volcarona","moves":["Incinerate","Fiery Dance"]},
       {"name":"Ninetales","moves":["Flamethrower"],"ability":"Drought"},
       {"name":"Infernape","moves":["Flamethrower","Overheat"]},
@@ -2379,8 +2373,7 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
       {"name":"Typhlosion","moves":["Flamethrower","Blast Burn"]},
       {"name":"Moltres","moves":["Flamethrower","Overheat"],"role":"Especial"},
       {"name":"Chandelure","moves":["Overheat"]},
-      {"name":"Heatran","moves":["Flamethrower"],"role":"Especial"},
-      {"name":"Blaziken","moves":["Focus Blast"]}
+      {"name":"Heatran","moves":["Flamethrower"],"role":"Especial"}
     ]
   },
   "Beartic/3": {
@@ -2396,8 +2389,8 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
     ],
     "alert": ["Reta final","Prepare outro atacante de Fogo para entrar se Roar forçar uma troca. Evite golpes do tipo Sombrio após a proteção."],
     "team": [
-      {"name":"Murkrow","moves":["Tailwind","Haze"],"role":"Suporte","ability":"Prankster"},
-      {"name":"Whimsicott","moves":["Tailwind","Fake Tears"],"role":"Suporte","ability":"Prankster"},
+      {"name":"Murkrow","moves":["Tailwind"],"role":"Suporte","ability":"Prankster"},
+      {"name":"Whimsicott","moves":["Tailwind"],"role":"Suporte","ability":"Prankster"},
       {"name":"Volcarona","moves":["Incinerate","Fiery Dance"]},
       {"name":"Suicune","moves":["Tailwind"],"role":"Suporte"},
       {"name":"Chandelure","moves":["Overheat"]},
@@ -6261,8 +6254,6 @@ async function fetchText(path,max){
 Object.assign(Z.guide,{'Pokémons e Itens':'宝可梦与道具','Raids Seazonais':'季节性团体战','Raids de Natal':'圣诞团体战','Estratégia ainda não cadastrada.':'暂无攻略。','Voltar ao Raid HUB':'返回团体战中心'});
 for(const n of [3,4,5]){Z.guide[n+' estrelas']=n+'星';D.ui[n+' estrelas']=[n+' stars',n+' estrellas']}
 for(const [pt,[en,es,zh]] of Object.entries({
- "Para usar golpes de Terra, ative Gravity contra Magnet Rise. Sem Gravity, use Close Combat, Brick Break ou Rock Slide.":["To hit with Ground moves, counter Magnet Rise with Gravity. Without Gravity, use Close Combat, Brick Break or Rock Slide.","Para usar ataques de Tierra, contrarresta Magnet Rise con Gravity. Sin Gravity, usa Close Combat, Brick Break o Rock Slide.","用 Gravity 抵消 Magnet Rise 后再使用地面系招式。没有 Gravity 时，使用 Close Combat、Brick Break 或 Rock Slide。"],
- "Se Tyranitar trouxer areia com Sand Stream, restaure o sol antes dos golpes de Fogo.":["If Tyranitar brings sand with Sand Stream, restore the sun before using Fire moves.","Si Tyranitar provoca una tormenta de arena con Sand Stream, recupera el sol antes de usar ataques de Fuego.","如果 Tyranitar 的 Sand Stream 引起沙暴，使用火系招式前先恢复晴天。"],
  "Suporte":["Support","Apoyo","辅助"],
  "Notas":["Notes","Notas","笔记"],
  "Pokémons recomendados":["Recommended Pokémon","Pokémon recomendados","推荐宝可梦"],
@@ -6278,14 +6269,16 @@ for(const [pt,[en,es,zh]] of Object.entries({
  "Glaceon ativa Reflect.":["Glaceon sets up Reflect.","Glaceon activa Reflect.","Glaceon 开启 Reflect。"],
  "Abra com Incinerate para tentar remover a Berry. Depois, concentre os golpes de Fogo em Glaceon.":["Open with Incinerate to try to remove the Berry. Then focus Fire moves on Glaceon.","Abre con Incinerate para intentar eliminar la Baya. Luego dirige los ataques de Fuego a Glaceon.","开场用 Incinerate 尝试烧掉树果，然后集火 Glaceon，使用火系招式。"],
  "Ative Heal Block no segundo turno. Tailwind é opcional.":["Use Heal Block on the second turn. Tailwind is optional.","Usa Heal Block en el segundo turno. Tailwind es opcional.","第二回合使用 Heal Block。可选用 Tailwind。"],
- "Contra Flareon":["Against Flareon","Contra Flareon","应对 Flareon"],
- "Flareon carrega uma Sitrus Berry. Flash Fire dá imunidade a Fogo. Use Rock Slide contra ele.":["Flareon holds a Sitrus Berry. Flash Fire makes it immune to Fire. Use Rock Slide against it.","Flareon lleva una Sitrus Berry. Flash Fire le da inmunidad al Fuego. Usa Rock Slide contra él.","Flareon 携带 Sitrus Berry，Flash Fire 使其免疫火系招式。用 Rock Slide 攻击它。"],
+ "Dano em área":["Spread damage","Daño en área","范围伤害"],
+ "Lutador físico":["Physical Fighting","Lucha físico","格斗系物攻"],
+ "Fogo especial em área":["Fire · Special · Area","Fuego especial en área","火系群体特攻"],
+ "Use Rock Slide para atingir Glaceon e Flareon ao mesmo tempo. Flareon segura uma Sitrus Berry e é imune a Fogo por causa de Flash Fire. Mantenha os ataques de alvo único em Glaceon.":["Use Rock Slide to hit Glaceon and Flareon together. Flareon holds a Sitrus Berry and is immune to Fire thanks to Flash Fire. Aim single-target attacks at Glaceon.","Usa Rock Slide para golpear a Glaceon y Flareon a la vez. Flareon lleva una Sitrus Berry y es inmune al Fuego gracias a Flash Fire. Dirige los ataques individuales a Glaceon.","用 Rock Slide 同时攻击 Glaceon 和 Flareon。Flareon 携带 Sitrus Berry，因 Flash Fire 免疫火系招式。单体攻击始终瞄准 Glaceon。"],
  "Clefairy entra como reforço.":["Clefairy joins as backup.","Clefairy llega de refuerzo.","Clefairy 作为援军登场。"],
  "Raichu ativa Magnet Rise.":["Raichu uses Magnet Rise.","Raichu activa Magnet Rise.","Raichu 使用 Magnet Rise。"],
  "Raichu ativa Reflect.":["Raichu sets up Reflect.","Raichu activa Reflect.","Raichu 开启 Reflect。"],
  "Raichu usa Nasty Plot.":["Raichu uses Nasty Plot.","Raichu usa Nasty Plot.","Raichu 使用 Nasty Plot。"],
- "Combine Tailwind com sol e comece com ataques físicos de Fogo ou Lutador.":["Combine Tailwind with sun and start with physical Fire or Fighting moves.","Combina Tailwind con sol y empieza con ataques físicos de Fuego o Lucha.","开场配合 Tailwind 和晴天，先用火系或格斗系物理招式。"],
- "Com Reflect em campo, passe a golpes especiais de Fogo em área. Renove Tailwind sem interromper o dano.":["Once Reflect is up, switch to special Fire moves that hit multiple targets. Refresh Tailwind while keeping up the damage.","Cuando se active Reflect, pasa a ataques especiales de Fuego en área. Renueva Tailwind sin dejar de atacar.","出现 Reflect 后改用火系群体特攻招式。持续输出并补上 Tailwind。"],
+ "Ative Tailwind e o sol. Ataque Raichu com golpes físicos de Fogo ou Lutador.":["Set up Tailwind and sun. Target Raichu with physical Fire or Fighting moves.","Activa Tailwind y el sol. Ataca a Raichu con movimientos físicos de Fuego o Lucha.","开场开启 Tailwind 和晴天，用火系或格斗系物理招式攻击 Raichu。"],
+ "Quando Raichu ativar Reflect, passe a golpes especiais de Fogo em área. Renove Tailwind e continue atacando.":["When Raichu sets up Reflect, switch to special Fire moves that hit multiple targets. Refresh Tailwind and keep attacking.","Cuando Raichu active Reflect, usa ataques especiales de Fuego en área. Renueva Tailwind y sigue atacando.","Raichu 开启 Reflect 后，改用火系群体特攻招式。补上 Tailwind 并持续攻击。"],
  "Apoio com Prankster":["Prankster support","Apoyo con Prankster","Prankster 辅助"],
  "Se o suporte sobreviver, aproveite Fake Tears, Safeguard, Tailwind ou Defog conforme os golpes disponíveis.":["If your support survives, use Fake Tears, Safeguard, Tailwind or Defog depending on its moveset.","Si el apoyo sobrevive, aprovecha Fake Tears, Safeguard, Tailwind o Defog según sus movimientos.","若辅助存活，根据配招使用 Fake Tears、Safeguard、Tailwind 或 Defog。"],
  "Stantler ativa Trick Room e reduz o dano físico.":["Stantler sets up Trick Room and reduces physical damage.","Stantler activa Trick Room y reduce el daño físico.","Stantler 开启 Trick Room 并降低所受物理伤害。"],
@@ -6295,7 +6288,7 @@ for(const [pt,[en,es,zh]] of Object.entries({
  "Combine Trick Room e Sweet Scent na abertura. Os dois usuários precisam de Iron Ball.":["Open with Trick Room and Sweet Scent. Both users need an Iron Ball.","Abre con Trick Room y Sweet Scent. Ambos usuarios tienen que llevar Iron Ball.","开场同时使用 Trick Room 和 Sweet Scent。两名使用者都需要携带 Iron Ball。"],
  "Priorize golpes do tipo Lutador. Use Focus Blast na transição dos 75% de HP e retome os ataques de Lutador.":["Prioritize Fighting moves. Use Focus Blast around 75% HP, then resume your Fighting attacks.","Prioriza los ataques de Lucha. Usa Focus Blast al llegar al 75% de PS y retoma los ataques de Lucha.","优先使用格斗系招式。HP 降到 75% 左右时用 Focus Blast，随后继续格斗系输出。"],
  "Sono e troca forçada":["Sleep and forced switches","Sueño y cambio forzado","睡眠与强制换人"],
- "Reserve Primeape com Vital Spirit para a faixa de Hypnosis. Prepare uma alternativa para a troca provocada por Roar.":["Save Primeape with Vital Spirit for Hypnosis. Have a backup ready if Roar forces a switch.","Reserva a Primeape con Vital Spirit para Hypnosis. Prepara un relevo por si Roar fuerza un cambio.","留好具有 Vital Spirit 的 Primeape 应对 Hypnosis。准备替补以应对 Roar 的强制换人。"],
+ "Use Primeape na faixa de 50–60% de HP, quando Stantler usa Hypnosis. Fique atento a Roar aos 25%.":["Bring in Primeape at 50–60% HP when Stantler uses Hypnosis. Watch for Roar at 25%.","Usa a Primeape al llegar al 50–60% de PS, cuando Stantler usa Hypnosis. Ten cuidado con Roar al 25%.","在 Stantler 剩余 50–60% HP 使用 Hypnosis 时换上 Primeape。剩余 25% 时注意 Roar。"],
  "Chimecho recebe um impulso unidirecional.":["Chimecho gets a one-way boost.","Chimecho recibe un impulso unidireccional.","Chimecho 获得单向强化。"],
  "O tipo de dano se inverte.":["The damage type is reversed.","Se invierte el tipo de daño.","伤害类型反转。"],
  "Chimecho usa Wish.":["Chimecho uses Wish.","Chimecho usa Wish.","Chimecho 使用 Wish。"],

@@ -1,4 +1,4 @@
-import {compileRaids} from './raids.mjs';
+import {compileRaids,raidEngine} from './raids.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {checkPalette} from './palette.mjs';
@@ -28,7 +28,32 @@ function fixture(){
  return list;
 }
 
+// Valida a função de cada golpe em relação ao chefe e às instruções do guia.
+function matchesGuide(boss,mon,move){
+ const {name,type,category,target}=move;
+ const spread=target==='allAdjacentFoes';
+ const fighting=type==='Fighting'&&category==='Physical';
+ switch(boss){
+   case 'Glaceon':
+     return (type==='Fire'&&category!=='Status')||['Heal Block','Tailwind'].includes(name)||(name==='Rock Slide'&&spread);
+   case 'Raichu':
+     if(mon.types.some(t=>t==='Terra'||t==='Pedra'))return fighting;
+     return fighting||(type==='Fire'&&(category==='Physical'||(category==='Special'&&spread)))||
+       ['Sunny Day','Tailwind','Defog','Fake Tears','Safeguard'].includes(name);
+   case 'Stantler':
+     return (type==='Fighting'&&category!=='Status')||['Trick Room','Sweet Scent'].includes(name);
+   case 'Chimecho':
+     return (type==='Dark'&&category!=='Status')||['Haze','Heal Block','Trick Room'].includes(name);
+   case 'Sawsbuck':
+     return ['Tailwind','Haze','Sunny Day','Incinerate'].includes(name)||
+       (type==='Fire'&&category==='Special'&&!target&&!move.flags?.contact);
+   case 'Beartic':
+     return name==='Tailwind'||(type==='Fire'&&category!=='Status');
+ }
+}
+
 async function testChristmas(page,dimensions,overlay){
+ const dex=raidEngine(fs.readFileSync('app/index.html','utf8')).Generations.get(5);
  const panel=page.locator('#pg-christmas-panel'),grid=panel.locator('.rc-grid');
  const field=panel.locator('input'),cards=grid.locator('button'),info=panel.locator('dialog');
  const activate=button=>overlay?button.tap():button.click();
@@ -73,7 +98,7 @@ async function testChristmas(page,dimensions,overlay){
  const checks=[
    ['Glaceon',['80%','65%'],'Aerodactyl','Rock Slide','Flash Fire'],
    ['Raichu',['85%','60%','30%'],'Infernape','Flare Blitz','Prankster'],
-   ['Stantler',['75%','50–60%','25%'],'Primeape','Vital Spirit','Hypnosis'],
+   ['Stantler',['75%','50–60%','25%'],'Primeape','Close Combat','Hypnosis'],
    ['Chimecho',['65%','50%','33%'],'Bronzong','Heal Block','Sucker Punch'],
    ['Sawsbuck',['75%','50%','15%'],'Whimsicott','Sunny Day','Agility'],
    ['Beartic',['75%','30%','25%'],'Volcarona','Incinerate','Salac Berry']
@@ -99,24 +124,27 @@ async function testChristmas(page,dimensions,overlay){
    assert.equal(roster.size,recs.length,'Espécie repetida em '+name);
    assert(roster.size>=10,'Poucas opções para '+name);
    total+=roster.size;
-   if(name!=='Stantler'){
-     for(const [mon,moves] of [['Murkrow',['Tailwind','Haze']],['Whimsicott',['Tailwind','Fake Tears']]]){
-       assert(moves.every(move=>roster.get(mon)?.includes(move)),mon+' em '+name);
+   if(['Glaceon','Raichu','Sawsbuck','Beartic'].includes(name)){
+     for(const mon of ['Murkrow','Whimsicott']){
+       assert(roster.get(mon)?.includes('Tailwind'),mon+' em '+name);
        assert.equal(await team.locator('[data-mon="'+mon+'"] em').textContent(),'Suporte · Prankster');
      }
    }
    if(name==='Raichu'){
-     for(const mon of ['Krookodile','Excadrill','Tyranitar','Rhyperior'])assert(roster.has(mon));
+     for(const mon of ['Krookodile','Excadrill','Tyranitar','Rhyperior','Garchomp','Rampardos','Flygon'])assert(roster.has(mon));
      assert(!roster.has('Zapdos'));
-     assert.deepEqual(roster.get('Excadrill'),['Earthquake','Brick Break']);
-     assert.deepEqual(roster.get('Rhyperior'),['Earthquake','Rock Slide']);
-     assert(roster.get('Sableye')?.includes('Gravity'));
-     assert((await guide.locator('.cg-plan').textContent()).includes('Magnet Rise'));
+     assert(roster.get('Whimsicott').includes('Fake Tears'));
+     assert(roster.get('Murkrow').includes('Defog'));
+     assert.doesNotMatch(await guide.locator('.cg-plan').textContent(),/Gravity|Earthquake|Rock Slide|Sand Stream/);
    }
    for(const [mon,pos,icon,source,moves] of recs){
      recommended.add(mon);
      const m=hub.find(e=>e.name===mon);
      assert(m&&icon,mon+' no Raid HUB');
+     for(const label of roster.get(mon)){
+       const move=dex.moves.get(label.toLowerCase().replace(/[^a-z0-9]/g,''));
+       assert(move&&matchesGuide(name,m,move),name+' · '+mon+' · '+label+' fora do guia');
+     }
      if((mon==='Suicune'&&name==='Beartic')||(mon==='Articuno'&&['Chimecho','Sawsbuck'].includes(name))){
        assert.equal(moves,mon==='Suicune'?'Tailwind':'Haze');
        assert.equal(source,'moves');
@@ -136,7 +164,11 @@ async function testChristmas(page,dimensions,overlay){
    if(name==='Chimecho')assert.deepEqual(roster.get('Zoroark'),['Assurance','Sucker Punch']);
    if(name==='Beartic')assert.deepEqual(roster.get('Suicune'),['Tailwind']);
    if(name==='Chimecho'||name==='Sawsbuck')assert.deepEqual(roster.get('Articuno'),['Haze']);
-   if(name==='Glaceon')assert.deepEqual(roster.get('Suicune'),['Hydro Pump']);
+   if(name==='Glaceon'){
+     assert(!roster.has('Suicune'));
+     assert.deepEqual(roster.get('Aerodactyl'),['Rock Slide']);
+     assert.match(await guide.locator('.cg-alert').textContent(),/Rock Slide.*Glaceon e Flareon ao mesmo tempo/);
+   }
    if(name==='Sawsbuck')assert(!recs.some(r=>r[4].includes('Blizzard')));
    if(name==='Glaceon'){
      for(const [width,height] of [[200,130],[318,244],[864,764]]){
