@@ -10,7 +10,12 @@ Por exemplo, para ensinar Water Spout a Squirtle, use Wailmer ♂ com o golpe e 
 
 ## Raid HUB
 
-Toque em **Raid HUB**, abaixo de **Plantação**. Se o menu tiver duas páginas, use a seta à direita para chegar à segunda. Selecione **Todos** ou uma das 17 tipagens. Quando houver opções físicas e especiais, alterne entre elas no mesmo cartão. A primeira seleção inclui Infernape, Charizard, Volcarona, Hydreigon, Raichu e Politoed. Pokémon com duas tipagens aparecem em ambos os filtros.
+Toque em **Raid HUB**, abaixo de **Plantação**. Se o menu tiver duas páginas, use a seta à direita para chegar à segunda.
+
+- **Pokémons e Itens** abre o catálogo pelo ícone do Infernape. Selecione **Todos** ou uma das 17 tipagens. Pokémon com duas tipagens aparecem nos dois filtros. Quando houver opções físicas e especiais, alterne entre elas no mesmo cartão. Use **Itens para Raid** para consultar os itens e **Pokémons** para voltar à lista.
+- **Raids Seazonais** leva a **Raids de Natal**, identificada pela Jirachi. A tela indica quando ainda não há raids cadastradas.
+
+Use **Voltar** ou **Esc** para retornar um nível.
 
 [Como incluir Poképastes](raids/README.md)
 

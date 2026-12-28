@@ -48,7 +48,7 @@ export async function testHomePages(page,dimensions,overlay){
    await page.keyboard.press('ArrowRight');
    assert.equal(await page.evaluate(()=>location.hash),home);
    await raid.click();
-   await page.locator('#pg-raids-panel').waitFor();
+   await page.locator('#pg-raid-choices').waitFor();
    await page.keyboard.press('Escape');
    await raid.waitFor();
    assert.equal(await page.evaluate(()=>location.hash),home);
