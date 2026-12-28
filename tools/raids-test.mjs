@@ -61,6 +61,50 @@ async function testChristmas(page,dimensions,overlay){
    });
    assert.deepEqual(result,names,'Raids de Natal em '+width+' × '+height);
  }
+ const checks=[
+   ['Glaceon',['80%','65%'],'Aerodactyl','Rock Slide','Flash Fire'],
+   ['Raichu',['85%','60%','30%'],'Infernape','Flare Blitz','Prankster'],
+   ['Stantler',['75%','50–60%','25%'],'Primeape','Vital Spirit','Hypnosis'],
+   ['Chimecho',['65%','50%','33%'],'Bronzong','Heal Block','Sucker Punch'],
+   ['Sawsbuck',['75%','50%','15%'],'Whimsicott','Sunny Day','Agility'],
+   ['Beartic',['75%','30%','25%'],'Volcarona','Incinerate','Salac Berry']
+ ];
+ const hub=JSON.parse(await page.locator('#pg-raids-data').textContent());
+ const guide=info.locator('#pg-christmas-guide'),team=info.locator('#pg-christmas-team');
+ await page.setViewportSize({width:464,height:915});
+ for(const [name,hp,pick,move,note] of checks){
+   await activate(grid.locator('[data-raid="'+name+'"]'));await guide.waitFor();
+   assert.equal(await info.locator('h2 b').textContent(),name);
+   assert.deepEqual(await guide.locator('dt').allTextContents(),['Início',...hp.map(v=>v+' HP')]);
+   assert((await info.locator('#pg-christmas-notes').textContent()).includes(note));
+   assert.equal(await team.locator('h3').textContent(),'Pokémons recomendados');
+   assert((await team.locator('[data-mon="'+pick+'"]').textContent()).includes(move));
+   const recs=await team.locator('li').evaluateAll(items=>items.map(el=>{
+     const s=getComputedStyle(el.querySelector('.cg-sprite'));
+     return [el.dataset.mon,s.backgroundPosition,s.backgroundImage.startsWith('url("data:image/'),el.dataset.source,el.lastElementChild.textContent];
+   }));
+   assert.equal(new Set(recs.map(r=>r[0])).size,6);
+   for(const [mon,pos,icon,source,moves] of recs){
+     const m=hub.find(e=>e.name===mon);
+     assert(m&&icon,mon+' no Raid HUB');
+     assert.equal(pos,(-(m.id%12)*40)+'px '+(-Math.floor(m.id/12)*30)+'px');
+     if(source==='hub')assert(m.builds.some(b=>moves.split(' · ').every(move=>b.moves.includes(move))));
+     if(name==='Chimecho'&&m.types.includes('Sombrio'))assert(moves.includes('Sucker Punch'));
+   }
+   if(name==='Stantler')assert.equal(await team.locator('em').filter({hasText:'Iron Ball'}).count(),2);
+   if(name==='Glaceon'){
+     for(const [width,height] of [[200,130],[318,244],[864,764]]){
+       await page.setViewportSize({width,height});
+       if(width<=318)await activate(guide.locator('.cg-tabs button').last());
+       await team.waitFor();
+       assert(await info.evaluate(el=>[el,...el.querySelectorAll('.cg-content,li')].every(n=>n.scrollWidth<=n.clientWidth+1)),'Largura da ficha '+width);
+       if(width<=318)await activate(guide.locator('.cg-tabs button').first());
+     }
+     await page.setViewportSize({width:464,height:915});
+   }
+   await activate(info.locator('form button'));await info.waitFor({state:'hidden'});
+ }
+ console.log('Natal · seis guias, marcos de HP, sprites e 36 recomendações do Raid HUB');
  await page.setViewportSize({width:318,height:244});
  if(overlay){
    await activate(field);
@@ -72,7 +116,8 @@ async function testChristmas(page,dimensions,overlay){
    await activate(pair.nth(i));await info.waitFor();
    assert.equal(await info.locator('b').textContent(),'Jirachi');
    assert.equal(await info.locator('.christmas-stars i').count(),4+i);
-   if(i)await activate(info.locator('button'));else await page.keyboard.press('Escape');
+   assert(await guide.isHidden());
+   if(i)await activate(info.locator('form button'));else await page.keyboard.press('Escape');
    await info.waitFor({state:'hidden'});
    assert.equal(await pair.count(),2);
  }
@@ -80,7 +125,8 @@ async function testChristmas(page,dimensions,overlay){
    await field.fill('zzz');await panel.locator('[role=status]').waitFor();
    await field.fill('clefa');await field.press('Enter');await info.waitFor();
    assert.equal(await info.locator('b').textContent(),'Clefable');
-   await activate(info.locator('button'));
+   assert(await guide.isHidden());
+   await activate(info.locator('form button'));
  }
  await activate(panel.locator('[data-clear]'));
  assert.equal(await field.inputValue(),'');
@@ -121,7 +167,6 @@ export async function testRaidHub(page,dimensions,overlay){
  const at=s=>panel.locator(s);
  await page.setViewportSize({width:464,height:915});
  const actual=await page.locator('#pg-raids-data').textContent();
- if(overlay)await page.locator('#pg-raids-data').evaluate((el,data)=>el.textContent=JSON.stringify(data),fixture());
  await activate(raid);await catalog.waitFor();
  assert.deepEqual(await page.locator('#pg-raid-choices span').allTextContents(),['Pokémons e Itens','Raids Seazonais']);
  assert(await panel.isHidden());
@@ -136,6 +181,7 @@ export async function testRaidHub(page,dimensions,overlay){
  await page.setViewportSize({width:464,height:915});
  await page.keyboard.press('Escape');await seasonal.waitFor();
  assert(await seasonal.evaluate(el=>document.activeElement===el));
+ if(overlay)await page.locator('#pg-raids-data').evaluate((el,data)=>el.textContent=JSON.stringify(data),fixture());
  await activate(catalog);
  await at('#back').waitFor();
  assert(await page.locator('#pg-home').isHidden());

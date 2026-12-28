@@ -18,6 +18,14 @@ A grade de três colunas segue a ordem dos grupos de `initChristmas`. Cada ficha
 | ★★★★ | Tangrowth, Vanilluxe, Togekiss, Gardevoir, Salamence, Jirachi |
 | ★★★★★ | Jirachi |
 
+#### Notas e recomendações
+
+As seis primeiras raids de três estrelas têm guias em `pg-christmas-guides` no HTML. A chave combina o nome e a dificuldade, como `Glaceon/3`. As demais fichas mantêm o aviso de estratégia pendente. Os marcos de HP e as orientações vêm do guia da equipe, com notas agrupadas por assunto. As seis opções de cada ficha são sugestões para os papéis da raid, sem obrigação de usar todas juntas.
+
+Cada opção em `team` referencia o nome exato do catálogo, uma lista de golpes e, quando necessário, a habilidade ou o item. A ficha busca a sprite pelo ID do HUB. Para mostrar **Set do HUB**, a mesma configuração tem de atender a todos os requisitos. **Preparar** indica um ajuste, inclusive para espécies que só têm função e natureza cadastradas. As sugestões não alteram os Poképastes originais.
+
+As combinações adicionais foram conferidas nas fichas de [Aerodactyl](https://pokemmo.info/pokedex/142) e [Bronzong](https://pokemmo.info/pokedex/437) para Rock Slide, controle de cura e Trick Room, de [Murkrow](https://pokemmo.info/pokedex/198) e [Whimsicott](https://pokemmo.info/pokedex/547) para apoio com Prankster, de [Venusaur](https://pokemmo.info/pokedex/3) para Sweet Scent e de [Primeape](https://www.mmoshowdown.com/dex/pokemon/primeape/tcou/) para Vital Spirit e Close Combat. As opções de Sucker Punch incluem [Absol](https://pokemmo.info/pokedex/359), [Bisharp](https://pokemmo.info/pokedex/625), [Honchkrow](https://pokemmo.info/pokedex/430) e Murkrow.
+
 ### Pokémons e Itens
 
 O catálogo tem 18 filtros. Todos mostra uma entrada por espécie ou forma. Os outros 17 são Fogo, Água, Planta, Inseto, Voador, Dragão, Gelo, Lutador, Fantasma, Veneno, Psíquico, Elétrico, Normal, Pedra, Aço, Terra e Sombrio. Um Pokémon de dupla tipagem aparece nos dois filtros. A tipagem do Pokémon determina o filtro, independentemente dos golpes.

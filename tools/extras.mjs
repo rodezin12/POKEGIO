@@ -67,7 +67,11 @@ async function testHooh(page){
    }
    await page.setViewportSize(initial);
  }
- const eliteBox=await at('#pg-elite').boundingBox(),hoohBox=await at('#pg-hooh').boundingBox();
+ // A volta ao menu é animada. Meça os dois botões no mesmo quadro.
+ const [eliteBox,hoohBox]=await page.evaluate(()=>['pg-elite','pg-hooh'].map(id=>{
+   const button=document.getElementById(id);
+   return button?.getClientRects().length?button.getBoundingClientRect().toJSON():null;
+ }));
  assert(eliteBox&&hoohBox&&Math.abs(eliteBox.y-hoohBox.y)<1&&hoohBox.x>eliteBox.x,'Ho-oH ao lado de Elite 4');
  const elite=at('#pg-elite');
  assert.equal(await elite.getAttribute('aria-label'),'Elite 4');
