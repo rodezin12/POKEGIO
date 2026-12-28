@@ -1,6 +1,7 @@
 import {compileRaids} from './raids.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {checkPalette} from './palette.mjs';
 
 // Dados efêmeros para testar a troca de configuração, as duas tipagens e a paginação.
 function fixture(){
@@ -16,6 +17,76 @@ function fixture(){
  assert.throws(()=>compileRaids(src,physical.replace('4 HP','60 HP')),/510/);
  assert.throws(()=>compileRaids(src,physical+'\n\n'+physical),/repetida/);
  return list;
+}
+
+async function testChristmas(page,dimensions,overlay){
+ const panel=page.locator('#pg-christmas-panel'),grid=panel.locator('.rc-grid');
+ const field=panel.locator('input'),cards=grid.locator('button'),info=panel.locator('dialog');
+ const activate=button=>overlay?button.tap():button.click();
+ await panel.waitFor();
+ await panel.evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{}))));
+ assert.equal(await panel.locator('#pg-christmas-title').textContent(),'Raids de Natal');
+ await checkPalette(page,'#pg-red','#pg-christmas-panel','.rc-grid button,.rc-search');
+ const names='Glaceon Raichu Stantler Chimecho Sawsbuck Beartic Clefable Tangrowth Vanilluxe Togekiss Gardevoir Salamence Jirachi Jirachi'.split(' ');
+ const actual=await cards.evaluateAll(buttons=>buttons.map(b=>[
+   b.querySelector('b').textContent,b.querySelectorAll('.christmas-stars i').length,
+   b.querySelector('[role=img]').getAttribute('aria-label'),b.querySelector('img').naturalWidth
+ ]));
+ assert.deepEqual(actual,names.map((name,i)=>{
+   const stars=i<7?3:i<13?4:5;
+   return [name,stars,stars+' estrelas',96];
+ }));
+ for(const [width,height] of dimensions){
+   await page.setViewportSize({width,height});
+   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   const result=await panel.evaluate(el=>{
+     const box=el.querySelector('.rc-wrap'),nav=box.nav,seen=[];
+     const next=nav&&!nav.hidden?nav.lastElementChild:null;
+     if(next)while(!nav.firstElementChild.disabled)nav.firstElementChild.click();
+     for(let i=0;i<6;i++){
+       const visible=Array.from(box.querySelectorAll('[data-raid]')).filter(b=>b.offsetHeight);
+       if(box.scrollWidth>box.clientWidth+1||box.scrollHeight>box.clientHeight+1)return 'rolagem';
+       if(!visible.length||visible.length%3&&next&&!next.disabled)return 'fileira incompleta';
+       for(const [j,b] of visible.entries()){
+         const rect=b.getBoundingClientRect(),label=b.querySelector('b').getBoundingClientRect();
+         if(rect.left< -1||rect.right>innerWidth+1||rect.bottom>innerHeight+1||label.width>rect.width+1)return b.dataset.raid;
+         if(j%3===0&&j&&b.offsetTop<=visible[j-1].offsetTop)return 'mais de três colunas';
+         if(j%3!==0&&(b.offsetTop!==visible[j-1].offsetTop||b.offsetLeft<=visible[j-1].offsetLeft))return 'menos de três colunas';
+         seen.push(b.dataset.raid);
+       }
+       if(!next||next.disabled)break;
+       next.click();
+     }
+     return seen;
+   });
+   assert.deepEqual(result,names,'Raids de Natal em '+width+' × '+height);
+ }
+ await page.setViewportSize({width:318,height:244});
+ if(overlay){
+   await activate(field);
+   for(const key of ['J','I','R','OK'])await activate(panel.locator('[data-key="'+key+'"]'));
+ }else await field.fill('JIR');
+ const pair=grid.locator('button:visible');
+ assert.deepEqual(await pair.locator('b').allTextContents(),['Jirachi','Jirachi']);
+ for(const i of [0,1]){
+   await activate(pair.nth(i));await info.waitFor();
+   assert.equal(await info.locator('b').textContent(),'Jirachi');
+   assert.equal(await info.locator('.christmas-stars i').count(),4+i);
+   if(i)await activate(info.locator('button'));else await page.keyboard.press('Escape');
+   await info.waitFor({state:'hidden'});
+   assert.equal(await pair.count(),2);
+ }
+ if(!overlay){
+   await field.fill('zzz');await panel.locator('[role=status]').waitFor();
+   await field.fill('clefa');await field.press('Enter');await info.waitFor();
+   assert.equal(await info.locator('b').textContent(),'Clefable');
+   await activate(info.locator('button'));
+ }
+ await activate(panel.locator('[data-clear]'));
+ assert.equal(await field.inputValue(),'');
+ assert.equal(await pair.first().locator('b').textContent(),'Glaceon');
+ await activate(panel.locator('#pg-christmas-back'));
+ console.log('Natal · 14 raids, três colunas, busca e dificuldades em '+dimensions.length+' tamanhos');
 }
 
 export async function testRaidHub(page,dimensions,overlay){
@@ -59,9 +130,10 @@ export async function testRaidHub(page,dimensions,overlay){
  assert.equal(await christmas.textContent().then(s=>s.trim()),'Raids de Natal');
  await checkTiles(1);
  await page.setViewportSize({width:464,height:915});
- await activate(christmas);await page.locator('#pg-christmas-empty').waitFor();
- assert.equal(await page.locator('#pg-title').textContent(),'Raids de Natal');
- await activate(back);await christmas.waitFor();
+ await activate(christmas);await testChristmas(page,dimensions,overlay);
+ await christmas.waitFor();
+ assert(await christmas.evaluate(el=>document.activeElement===el));
+ await page.setViewportSize({width:464,height:915});
  await page.keyboard.press('Escape');await seasonal.waitFor();
  assert(await seasonal.evaluate(el=>document.activeElement===el));
  await activate(catalog);

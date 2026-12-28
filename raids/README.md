@@ -8,6 +8,18 @@ O [primeiro Poképaste](https://pokepast.es/376f96f6be663a70) inclui Infernape, 
 
 Dentro do Raid HUB (`#raid-hub`), os dois atalhos ficam lado a lado em `#pg-raid-choices`. **Pokémons e Itens** mantém o endereço `#raids` para o catálogo. **Raids Seazonais** abre `#seasonal-raids` e dá acesso a **Raids de Natal** (`#christmas-raids`). Os ícones estão disponíveis offline.
 
+### Raids de Natal
+
+A grade de três colunas segue a ordem dos grupos de `initChristmas`. Cada ficha usa o nome e a dificuldade em conjunto para distinguir as duas entradas da Jirachi. Os [sprites frontais da PokéAPI](https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon) ficam em `pg-christmas-icons`. Cada espécie tem só uma imagem, mesmo quando aparece em mais de um grupo.
+
+| Dificuldade | Pokémon |
+| --- | --- |
+| ★★★ | Glaceon, Raichu, Stantler, Chimecho, Sawsbuck, Beartic, Clefable |
+| ★★★★ | Tangrowth, Vanilluxe, Togekiss, Gardevoir, Salamence, Jirachi |
+| ★★★★★ | Jirachi |
+
+### Pokémons e Itens
+
 O catálogo tem 18 filtros. Todos mostra uma entrada por espécie ou forma. Os outros 17 são Fogo, Água, Planta, Inseto, Voador, Dragão, Gelo, Lutador, Fantasma, Veneno, Psíquico, Elétrico, Normal, Pedra, Aço, Terra e Sombrio. Um Pokémon de dupla tipagem aparece nos dois filtros. A tipagem do Pokémon determina o filtro, independentemente dos golpes.
 
 Cada cartão reúne nome, sprite local, tipagens, categoria de ataque, natureza, nível, habilidade, item, IVs, EVs e até quatro golpes. A seleção das configurações muda os dados dentro do cartão. A paginação se adapta à janela.
