@@ -106,6 +106,14 @@ async function testChristmas(page,dimensions,overlay){
    ['Beartic',['75%','30%','25%'],'Volcarona','Incinerate','Salac Berry']
  ];
  const hub=JSON.parse(await page.locator('#pg-raids-data').textContent());
+ const murkrow=hub.find(m=>m.name==='Murkrow');
+ assert(murkrow?.builds.length);
+ for(const build of murkrow.builds){
+   assert.equal(build.role,'Suporte');
+   for(const label of [...build.moves,...(build.optional||[])]){
+     assert.equal(dex.moves.get(label.toLowerCase().replace(/[^a-z0-9]/g,''))?.category,'Status','Murkrow · '+label);
+   }
+ }
  const guide=info.locator('#pg-christmas-guide'),team=info.locator('#pg-christmas-team');
  const recommended=new Set();
  const legendary=new Set(['Articuno','Zapdos','Moltres','Raikou','Entei','Suicune','Heatran','Terrakion','Virizion','Cobalion']);
@@ -157,6 +165,10 @@ async function testChristmas(page,dimensions,overlay){
      for(const label of roster.get(mon)){
        const move=dex.moves.get(label.toLowerCase().replace(/[^a-z0-9]/g,''));
        assert(move&&matchesGuide(name,m,move),name+' · '+mon+' · '+label+' fora do guia');
+       if(mon==='Murkrow'){
+         assert.equal(move.category,'Status',name+' · Murkrow só usa golpes de suporte');
+         assert(m.builds.some(b=>b.moves.includes(label)));
+       }
      }
      if((mon==='Suicune'&&name==='Beartic')||(mon==='Articuno'&&['Chimecho','Sawsbuck'].includes(name))){
        assert.equal(moves,mon==='Suicune'?'Tailwind':'Haze');
@@ -172,13 +184,18 @@ async function testChristmas(page,dimensions,overlay){
        const complete=options.every(option=>m.builds.some(b=>b.level&&option.split(' · ').every(move=>b.moves.includes(move))));
        assert.equal(source,complete?'hub':'moves',mon+' · origem da recomendação');
      }
-     if(name==='Chimecho'&&m.types.includes('Sombrio'))assert(moves.includes('Sucker Punch'));
+     if(name==='Chimecho'&&m.types.includes('Sombrio')&&mon!=='Murkrow')assert(moves.includes('Sucker Punch'));
    }
    if(name==='Stantler'){
      for(const mon of ['Slowbro','Smeargle','Mawile'])assert.match(await team.locator('[data-mon="'+mon+'"] em').textContent(),/Iron Ball/);
      assert.deepEqual(roster.get('Gallade'),['Close Combat','Sacred Sword']);
    }
-   if(name==='Chimecho')assert.deepEqual(roster.get('Zoroark'),['Assurance','Sucker Punch']);
+   if(name==='Chimecho'){
+     assert.deepEqual(roster.get('Murkrow'),['Haze']);
+     assert.equal(await team.locator('[data-mon="Murkrow"] em').textContent(),'Suporte · Prankster');
+     assert.match(await guide.locator('.cg-alert').textContent(),/Murkrow entra apenas como suporte com Haze/);
+     assert.deepEqual(roster.get('Zoroark'),['Assurance','Sucker Punch']);
+   }
    if(name==='Beartic')assert.deepEqual(roster.get('Suicune'),['Tailwind']);
    if(name==='Chimecho'||name==='Sawsbuck')assert.deepEqual(roster.get('Articuno'),['Haze']);
    if(name==='Glaceon'){

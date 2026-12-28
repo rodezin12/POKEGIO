@@ -24,7 +24,7 @@ As seis primeiras raids de três estrelas têm guias em `pg-christmas-guides` no
 
 Cada sugestão deve cumprir uma função indicada no guia. Os ataques visam o chefe. Contra Glaceon, [Aerodactyl](https://pokemmo.info/pokedex/142) usa Rock Slide porque acerta Glaceon e Flareon ao mesmo tempo. Contra Sawsbuck, após a abertura com Incinerate, use ataques especiais de Fogo de alvo único e sem contato.
 
-[Murkrow](https://pokemmo.info/pokedex/198) oferece Tailwind ou Haze conforme a estratégia de cada raid. [Whimsicott](https://pokemmo.info/pokedex/547) oferece Tailwind, com Fake Tears contra Raichu e Sunny Day contra Sawsbuck se houver neve.
+[Murkrow](https://pokemmo.info/pokedex/198) atua exclusivamente como suporte com Quash, Defog, Tailwind e Haze no HUB. Cada guia mostra apenas os golpes indicados para a raid. [Whimsicott](https://pokemmo.info/pokedex/547) oferece Tailwind, com Fake Tears contra Raichu e Sunny Day contra Sawsbuck se houver neve.
 
 Contra Raichu, Krookodile, Excadrill, Tyranitar, Garchomp e Rampardos usam Earthquake. Flygon tem duas opções separadas no mesmo cartão. A física usa Earthquake e a especial usa Earth Power. Essas indicações vêm da lista da equipe e estão registradas em [golpes.txt](golpes.txt). A tipagem da espécie ou do ataque pedido no guia, por si só, não determina os golpes do Pokémon.
 
@@ -34,7 +34,7 @@ Contra Stantler, Slowbro usa Trick Room e Smeargle ou Mawile podem usar Sweet Sc
 
 Cada opção em `team` referencia o nome exato do catálogo, uma lista de golpes e, quando necessário, a habilidade ou o item. A ficha busca a sprite pelo ID do HUB. Por padrão, a mesma configuração precisa atender a todos os requisitos. Quando o campo `alternatives` é `true`, cada golpe representa uma opção independente. O cartão busca a função de cada opção no HUB e a exibe junto ao golpe. A ficha indica **Set do HUB** para sets completos e **Golpes do HUB** para listas de golpes avulsos. **Preparar** indica um ajuste, inclusive para espécies que só têm função e natureza cadastradas. As sugestões não alteram os Poképastes originais.
 
-Os testes em [raids-test.mjs](../tools/raids-test.mjs) conferem a espécie no catálogo e comparam os golpes de cada ficha com as funções do guia. O motor local fornece a tipagem, a categoria e os dados de alvo e contato. Em Chimecho, todos os Pokémon do tipo Sombrio precisam de Sucker Punch, inclusive Murkrow como suporte.
+Os testes em [raids-test.mjs](../tools/raids-test.mjs) conferem a espécie no catálogo e comparam os golpes de cada ficha com as funções do guia. O motor local fornece a tipagem, a categoria e os dados de alvo e contato. Contra Chimecho, Murkrow usa apenas Haze. Sucker Punch é obrigatório para os atacantes do tipo Sombrio.
 
 ### Pokémons e Itens
 

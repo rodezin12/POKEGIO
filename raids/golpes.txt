@@ -40,7 +40,7 @@ Sableye | | Gravity, Trick, Reflect, Light Screen
 Blissey | | Seismic Toss, Psywave
 Lapras | | Psywave
 Jynx | | Skill Swap
-Murkrow | | Quash, Defog
+Murkrow | Suporte | Quash, Defog, Tailwind, Haze
 Smeargle | | Heal Block, Sweet Scent
 Mawile | | Sweet Scent
 Emboar | | Focus Blast
