@@ -26,6 +26,8 @@ Medicham | | Close Combat
 Heracross | | Bug Buzz
 Breloom | | Mach Punch
 Mienshao | | Close Combat
+Machamp | | Close Combat
+Poliwrath | | Close Combat
 Absol | | Close Combat, Sucker Punch
 Bisharp | | Sucker Punch
 Camerupt | | Eruption
@@ -37,6 +39,7 @@ Raichu | | Volt Tackle
 Staraptor | | Final Gambit, Brave Bird
 Slowbro | | Trick Room, Scald
 Sableye | | Gravity, Trick, Reflect, Light Screen
+Sableye | | Heal Block
 Blissey | | Seismic Toss, Psywave
 Lapras | | Psywave
 Jynx | | Skill Swap

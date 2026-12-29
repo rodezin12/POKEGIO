@@ -20,7 +20,9 @@ A grade de três colunas segue a ordem dos grupos de `initChristmas`. Cada ficha
 
 #### Notas e recomendações
 
-As seis primeiras raids de três estrelas têm guias em `pg-christmas-guides` no HTML. A chave combina o nome e a dificuldade, como `Glaceon/3`. As demais fichas mantêm o aviso de estratégia pendente. Os marcos de HP e as orientações vêm do guia da equipe, com notas agrupadas por assunto. As listas têm 11 opções para Glaceon, 13 para Raichu, 15 para Stantler, 10 para Chimecho, 11 para Sawsbuck e 12 para Beartic.
+As sete raids de três estrelas têm guias em `pg-christmas-guides` no HTML. A chave combina o nome e a dificuldade, como `Glaceon/3`. As demais fichas mantêm o aviso de estratégia pendente. Em `events`, só os rótulos terminados em `%` recebem o sufixo de HP. As listas têm 11 opções para Glaceon, 13 para Raichu, 15 para Stantler, 10 para Chimecho, 11 para Sawsbuck, 12 para Beartic e 11 para Clefable.
+
+Contra Clefable, use Heal Block com Smeargle ou Sableye nos turnos 1 e 3. Repita no turno 5 apenas se necessário. Haze não remove o buff da Clefable. Ataque em todos os turnos com Close Combat. Gallade também pode usar Sacred Sword.
 
 Cada sugestão deve cumprir uma função indicada no guia. Os ataques visam o chefe. Contra Glaceon, [Aerodactyl](https://pokemmo.info/pokedex/142) usa Rock Slide porque acerta Glaceon e Flareon ao mesmo tempo. Contra Sawsbuck, após a abertura com Incinerate, use ataques especiais de Fogo de alvo único e sem contato.
 

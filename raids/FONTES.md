@@ -1,6 +1,8 @@
-# Fontes do Raid HUB · 1.27.8
+# Fontes do Raid HUB · 1.27.9
 
-Esta revisão acrescenta 125 fichas de guias para 107 Pokémon do catálogo. Dos 199 Pokémon, 132 têm ao menos um golpe cadastrado. Os sets de Poképastes e os golpes fornecidos pela equipe foram preservados.
+O catálogo inclui 125 fichas de guias para 107 espécies. Dos 200 Pokémon, 133 têm ao menos um golpe cadastrado.
+
+Para a raid de Natal da Clefable, a equipe indicou Heal Block para [Sableye](https://www.mmoshowdown.com/dex/pokemon/sableye/) e Close Combat para [Machamp](https://www.mmoshowdown.com/dex/pokemon/machamp/uu/) e [Poliwrath](https://www.mmoshowdown.com/dex/pokemon/poliwrath/). Esses golpes foram acrescentados em [golpes.txt](golpes.txt). As outras oito recomendações já constavam do HUB.
 
 ## Como ler as fichas
 

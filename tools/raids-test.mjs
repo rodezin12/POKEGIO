@@ -62,6 +62,9 @@ function matchesGuide(boss,mon,move){
        (type==='Fire'&&category==='Special'&&!target&&!move.flags?.contact);
    case 'Beartic':
      return name==='Tailwind'||(type==='Fire'&&category!=='Status');
+   case 'Clefable':
+     return ['Smeargle','Sableye'].includes(mon.name)?name==='Heal Block':
+       fighting&&(name==='Close Combat'||(mon.name==='Gallade'&&name==='Sacred Sword'));
  }
 }
 
@@ -108,13 +111,15 @@ async function testChristmas(page,dimensions,overlay){
    });
    assert.deepEqual(result,names,'Raids de Natal em '+width+' × '+height);
  }
+ const hp=(...values)=>['Início',...values.map(v=>v+' HP')];
  const checks=[
-   ['Glaceon',['80%','65%'],'Aerodactyl','Rock Slide','Flash Fire'],
-   ['Raichu',['85%','60%','30%'],'Infernape','Flare Blitz','Prankster'],
-   ['Stantler',['75%','50–60%','25%'],'Primeape','Close Combat','Hypnosis'],
-   ['Chimecho',['65%','50%','33%'],'Bronzong','Heal Block','Sucker Punch'],
-   ['Sawsbuck',['75%','50%','15%'],'Whimsicott','Sunny Day','Agility'],
-   ['Beartic',['75%','30%','25%'],'Volcarona','Incinerate','Salac Berry']
+   ['Glaceon',hp('80%','65%'),'Aerodactyl','Rock Slide','Flash Fire'],
+   ['Raichu',hp('85%','60%','30%'),'Infernape','Flare Blitz','Prankster'],
+   ['Stantler',hp('75%','50–60%','25%'),'Primeape','Close Combat','Hypnosis'],
+   ['Chimecho',hp('65%','50%','33%'),'Bronzong','Heal Block','Sucker Punch'],
+   ['Sawsbuck',hp('75%','50%','15%'),'Whimsicott','Sunny Day','Agility'],
+   ['Beartic',hp('75%','30%','25%'),'Volcarona','Incinerate','Salac Berry'],
+   ['Clefable',['Turno 1','Turno 2','Turno 3','Turno 4','Turno 5'],'Sableye','Heal Block','Haze não remove o buff da Clefable.']
  ];
  const hub=JSON.parse(await page.locator('#pg-raids-data').textContent());
  const murkrow=hub.find(m=>m.name==='Murkrow');
@@ -130,10 +135,11 @@ async function testChristmas(page,dimensions,overlay){
  const legendary=new Set(['Articuno','Zapdos','Moltres','Raikou','Entei','Suicune','Heatran','Terrakion','Virizion','Cobalion']);
  let total=0;
  await page.setViewportSize({width:464,height:915});
- for(const [name,hp,pick,move,note] of checks){
+ for(const [name,labels,pick,move,note] of checks){
    await activate(grid.locator('[data-raid="'+name+'"]'));await guide.waitFor();
    assert.equal(await info.locator('h2 b').textContent(),name);
-   assert.deepEqual(await guide.locator('dt').allTextContents(),['Início',...hp.map(v=>v+' HP')]);
+   assert.deepEqual(await guide.locator('dt').allTextContents(),labels);
+   assert(await info.locator('#pg-christmas-pending').isHidden());
    assert((await info.locator('#pg-christmas-notes').textContent()).includes(note));
    assert.equal(await team.locator('h3').textContent(),'Pokémons recomendados');
    assert((await team.locator('[data-mon="'+pick+'"]').textContent()).includes(move));
@@ -208,6 +214,19 @@ async function testChristmas(page,dimensions,overlay){
      assert.deepEqual(roster.get('Zoroark'),['Assurance','Sucker Punch']);
    }
    if(name==='Beartic')assert.deepEqual(roster.get('Suicune'),['Tailwind']);
+   if(name==='Clefable'){
+     const attack='Ataque do tipo Lutador.',block='Heal Block + ataque do tipo Lutador.';
+     assert.deepEqual(await guide.locator('dd').allTextContents(),
+       [block,attack,block,attack,attack+' Heal Block só se necessário.']);
+     assert.match(await guide.locator('.cg-plan').textContent(),/Heal Block.*turnos 1 e 3.*turno 5 apenas se necessário/);
+     assert.deepEqual([...roster.keys()],['Smeargle','Sableye','Primeape','Lucario','Gallade','Medicham','Mienshao','Heracross','Infernape','Machamp','Poliwrath']);
+     for(const [mon,moves] of roster){
+       const support=mon==='Smeargle'||mon==='Sableye';
+       assert.deepEqual(moves,support?['Heal Block']:mon==='Gallade'?['Close Combat','Sacred Sword']:['Close Combat'],mon);
+       assert.equal(await team.locator('[data-mon="'+mon+'"] em').textContent(),support?'Suporte':'Físico');
+     }
+     assert.equal(await team.locator('[data-source="prepare"]').count(),0);
+   }
    if(name==='Chimecho'||name==='Sawsbuck')assert.deepEqual(roster.get('Articuno'),['Haze']);
    if(name==='Glaceon'){
      assert(!roster.has('Suicune'));
@@ -215,9 +234,10 @@ async function testChristmas(page,dimensions,overlay){
      assert.match(await guide.locator('.cg-alert').textContent(),/Rock Slide.*Glaceon e Flareon ao mesmo tempo/);
    }
    if(name==='Sawsbuck')assert(!recs.some(r=>r[4].includes('Blizzard')));
-   if(name==='Glaceon'){
+   if(name==='Glaceon'||name==='Clefable'){
      for(const [width,height] of [[200,130],[318,244],[864,764]]){
        await page.setViewportSize({width,height});
+       assert(await guide.locator('.cg-content').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Notas de '+name+' em '+width);
        if(width<=318)await activate(guide.locator('.cg-tabs button').last());
        await team.waitFor();
        assert(await info.evaluate(el=>[el,...el.querySelectorAll('.cg-content,li')].every(n=>n.scrollWidth<=n.clientWidth+1)),'Largura da ficha '+width);
@@ -228,7 +248,7 @@ async function testChristmas(page,dimensions,overlay){
    await activate(info.locator('form button'));await info.waitFor({state:'hidden'});
  }
  for(const mon of ['Typhlosion','Charizard','Ninetales','Suicune','Entei','Raikou','Moltres','Flygon','Garchomp','Smeargle','Camerupt','Rapidash'])assert(recommended.has(mon),mon);
- console.log('Natal · seis guias, marcos de HP, sprites e '+total+' recomendações do Raid HUB');
+ console.log('Natal · '+checks.length+' guias, marcos de HP, turnos, sprites e '+total+' recomendações do Raid HUB');
  await page.setViewportSize({width:318,height:244});
  if(overlay){
    await activate(field);
@@ -249,7 +269,8 @@ async function testChristmas(page,dimensions,overlay){
    await field.fill('zzz');await panel.locator('[role=status]').waitFor();
    await field.fill('clefa');await field.press('Enter');await info.waitFor();
    assert.equal(await info.locator('b').textContent(),'Clefable');
-   assert(await guide.isHidden());
+   assert(await guide.isVisible());
+   assert.equal(await guide.locator('dt').count(),5);
    await activate(info.locator('form button'));
  }
  await activate(panel.locator('[data-clear]'));
