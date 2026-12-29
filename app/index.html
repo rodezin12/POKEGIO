@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
 <title>POKEGIO</title>
-<meta name="pokegio-version" content="1.28.0">
+<meta name="pokegio-version" content="1.28.1">
 <style>
 :root{
  --bg:#05070d;--panel:#0a1220;--panel2:#101d31;--line:#24445c;--text:#f2f6ff;
@@ -2210,7 +2210,7 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
   <p id="pg-pix-status" class="pg-support-status" role="status" aria-live="polite"></p>
  </section>
 </div>
-<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.28.0</div>
+<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.28.1</div>
 <div class="intro-cover" aria-label="Pular abertura"><canvas class="intro-motion" width="1" height="1"></canvas></div>
 </section>
 <section id="pg-christmas-panel" aria-labelledby="pg-christmas-title" hidden>
@@ -2603,6 +2603,16 @@ ul{padding:0;margin:0}
 :host{--sea:#ffdb81;--stroke:var(--pg-edge);--gold:#ffdc84}
 #app{background:var(--pg-sky);border-top-color:var(--gold)}
 header img{height:48px;image-rendering:pixelated;filter:drop-shadow(0 0 7px #ff855966)}
+#now{grid-column:1/-1;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px;color:#bad0e7;font-size:13px;font-weight:650}
+#now time{display:inline-flex;align-items:center;gap:5px;color:#89ffe0;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+#now time:before{content:"";width:12px;height:12px;border:1.5px solid;border-radius:50%;background:linear-gradient(currentColor,currentColor) 50% 30%/1.5px 40% no-repeat,linear-gradient(currentColor,currentColor) 73% 55%/33% 1.5px no-repeat}
+#now .cycle{white-space:nowrap}
+#now button{margin-left:auto;color:#9eecff;border-color:#2e6477;background:#0c283b;font-size:12px;padding:6px 10px}
+#fields .auto{color:#89ffe0;letter-spacing:.03em;margin-left:6px}
+.filter [data-filter=auto]{color:#89ffe0}
+.filter button[aria-pressed=true]{border-color:var(--gold)}
+#result .step p{margin:3px 0 6px}
+#result .tide{font-size:12px;color:#ffd29c;margin-top:8px}
 #chooser{margin:0}
 #fields{grid-template-columns:minmax(0,1.55fr) repeat(2,minmax(0,1fr));gap:7px}
 #fields button{background:var(--pg-face);border-color:transparent;box-shadow:var(--pg-glow)}
@@ -2650,7 +2660,15 @@ header img{height:48px;image-rendering:pixelated;filter:drop-shadow(0 0 7px #ff8
  #fields .select{min-height:45px}
  .spot{padding:9px}
 }
+@container(max-width:270px){
+ #now>span:first-child{display:none}
+}
 @container(max-width:310px){
+ #now{font-size:11px;gap:4px}
+ #now time{font-size:12px}
+ #now button{padding:4px 6px;font-size:11px}
+ #fields .k{letter-spacing:0}
+ #fields .auto{margin-left:3px}
  #fields .select{min-height:36px;padding:4px}
  #fields .val strong{font-size:12px}
  .spothead{flex-wrap:wrap}.spot{padding:6px}
@@ -2661,6 +2679,10 @@ header img{height:48px;image-rendering:pixelated;filter:drop-shadow(0 0 7px #ff8
 }
 @media(max-height:480px){
  #app{grid-template-columns:auto minmax(0,1fr)}
+ #now{margin:0 3px;font-size:11px;gap:5px}
+ #now time{font-size:12px}
+ #now button{font-size:11px;padding:4px 7px}
+ #app.typing #now{display:none}
  #result{margin:0}header img{display:none}h1{font-size:clamp(12px,5cqw,18px);text-align:right}
  #exit{min-width:0}
  .sectionbar{margin-bottom:3px}.sectionbar h2{font-size:13px}
@@ -2672,6 +2694,11 @@ header img{height:48px;image-rendering:pixelated;filter:drop-shadow(0 0 7px #ff8
 </style>
 <main><div id="app">
 <header><div class="flex"><h1>Shiny Hunting</h1></div></header>
+<div id="now">
+ <span>Agora no jogo</span><time><span id="clock"></span></time>
+ <span class="cycle"><span id="liveSeason"></span> · <span id="livePeriod"></span></span>
+ <button type="button" id="live" hidden>Usar agora</button>
+</div>
 <div id="fields" hidden>
  <button type="button" id="pk" data-open="pk" aria-controls="chooser" class="select"></button>
  <button type="button" id="season" data-open="season" aria-controls="chooser" class="select"></button>
@@ -5652,6 +5679,17 @@ function pokemonPicker(p){
  }
  return {svg,pic,num,label,pager,tile,choices};
 }
+// Um dia de jogo a cada seis horas UTC. O calendário normal segue o mês real.
+function shinyClock(ms){
+ const minutes=Math.floor(ms/15000)%1440,hour=Math.floor(minutes/60);
+ const two=n=>String(n).padStart(2,'0');
+ return {
+   time:two(hour)+':'+two(minutes%60),
+   season:new Date(ms).getUTCMonth()%4+1,
+   period:hour<4||hour>=21?3:hour<11?1:2,
+   lowTide:hour%12>=3&&hour%12<9
+ };
+}
 // A frequência é a da espécie entre as hordas. Cada área aparece uma vez,
 // com a melhor janela no topo e as demais estações logo abaixo.
 function mountShiny(host,exit){
@@ -5667,13 +5705,15 @@ function mountShiny(host,exit){
  const list=Object.keys(mons).map(Number).map(id=>({id,pk:id,desc:num(id)}));
  const hours=['04:00–10:59','11:00–20:59','21:00–03:59'];
  const labels={season:['Todas',...seasons],period:['Todos',...periods]};
- const filters={season:0,period:0};
+ // null acompanha o jogo, zero inclui todas as opções e os demais valores são fixos.
+ const manual={season:null,period:null};
+ let filters={},timer,blocked=false;
  const field=get('search'),result=get('result'),items=get('items');
  let mode='',current=0,page=0,ranking=[],shown=0;
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const fmt=v=>v.toLocaleString(document.documentElement.lang||'pt-BR',{maximumFractionDigits:2});
  const percent=v=>v==null?'?':v?fmt(v)+'%':'—';
- const reset='<button type="button" id="reset">Limpar filtros</button>';
+ const reset='<button type="button" id="reset">Ver todas as hordas</button>';
  const focus=k=>get(k).focus({preventScroll:true});
  get('close').innerHTML=svg('close',16);
  get('glass').innerHTML=svg('search',17);
@@ -5693,12 +5733,42 @@ function mountShiny(host,exit){
    app.classList.toggle('typing',on);
    host.scrollTop=0;
  }
+ function stopClock(){clearTimeout(timer)}
+ function syncClock(redraw=true){
+   stopClock();
+   if(host.hidden)return;
+   const ms=Date.now(),now=shinyClock(ms);
+   const next={season:manual.season??now.season,period:manual.period??now.period,
+     highTide:manual.period===null&&!now.lowTide};
+   const changed=next.season!==filters.season||next.period!==filters.period||
+     (next.highTide!==filters.highTide&&current&&Object.keys(mons[current].spots).some(basement));
+   filters=next;
+   if(get('clock').textContent!==now.time)get('clock').textContent=now.time;
+   for(const k of ['season','period']){
+     const el=get(k==='season'?'liveSeason':'livePeriod');
+     if(el.dataset.index!==String(now[k])){
+       el.dataset.index=now[k];
+       el.textContent=labels[k][now[k]];
+     }
+   }
+   get('live').hidden=!!mode||(manual.season===null&&manual.period===null);
+   if(redraw&&!mode&&current&&changed)drawResult();
+   // Alinhar ao próximo minuto do jogo e recalcular pelo relógio após uma suspensão.
+   if(!document.hidden)timer=setTimeout(syncClock,15000-ms%15000);
+ }
+ function resume(){syncClock()}
+ document.addEventListener('visibilitychange',()=>document.hidden?stopClock():resume());
+ window.addEventListener('focus',resume);
+ window.addEventListener('pageshow',resume);
+ window.addEventListener('pagehide',stopClock);
+ const basement=id=>/^Shoal Cave \(B[12]F\)$/.test(areas[id].place);
  const compare=(a,b)=>b.score-a.score||b.rate-a.rate||Number(!!a.area.notes)-Number(!!b.area.notes)
    ||b.hits-a.hits||a.hi-b.hi||a.area.region.localeCompare(b.area.region)
    ||a.area.place.localeCompare(b.area.place,'en',{numeric:true})||a.id.localeCompare(b.id)||a.seasons[0]-b.seasons[0];
  function rankSpots(){
    const season=filters.season-1,time=filters.period-1;
    const rows=[];
+   blocked=false;
    for(const [id,{size,windows}] of Object.entries(mons[current].spots)){
      const options=[];
      for(const w of windows){
@@ -5710,6 +5780,7 @@ function mountShiny(host,exit){
          hits:w.rates.filter(p=>p===rate).length});
      }
      if(options.length){
+       if(filters.highTide&&basement(id)){blocked=true;continue}
        const [best,...others]=options.sort(compare);
        rows.push({...best,others});
      }
@@ -5748,14 +5819,22 @@ function mountShiny(host,exit){
    get('more').hidden=shown===ranking.length;
  }
  function drawResult(){
+   for(const k of ['season','period']){
+     const title='<span>'+(k==='season'?'Estação':'Horário')+'</span>'+
+       (manual[k]===null?'<span class="auto">Auto</span>':'');
+     get(k).innerHTML=label(title,labels[k][filters[k]])+svg('down');
+   }
    ranking=rankSpots();shown=0;
+   const tide=blocked?'<p class="tide">Maré alta em Shoal Cave. Os subsolos só ficam acessíveis na maré baixa.</p>':'';
    if(!ranking.length){
-     result.innerHTML='<div class="step"><p>Nenhuma horda com esses filtros.</p>'+reset+'</div>';
+     const empty=manual.season===null&&manual.period===null?'Nenhuma horda disponível agora.':'Nenhuma horda com esses filtros.';
+     result.innerHTML='<div class="step"><p>'+empty+'</p>'+tide+reset+'</div>';
      return;
    }
-   result.innerHTML='<div id="spots"></div><button id="more">Ver mais spots</button>'+
+   result.innerHTML='<div id="spots"></div><button id="more">Ver mais spots</button>'+tide+
      (filters.season||filters.period?reset:'')+
      '<details class="explain"><summary>Como escolher o spot</summary>'+
+     '<p>O modo automático segue o relógio do aparelho em UTC e o calendário mensal do jogo. Em eventos com estações especiais, ajuste a estação manualmente.</p>'+
      '<p>O rendimento é o tamanho da horda multiplicado pela frequência da espécie. Sem filtro de horário, vale o melhor período.</p>'+
      '<p>As porcentagens indicam a espécie da horda. A chance de shiny é individual. Use o relógio do jogo.</p>'+
      '<p>O traço indica ausência e a interrogação indica taxa desconhecida. Confira os golpes selvagens no jogo.</p></details>';
@@ -5767,6 +5846,7 @@ function mountShiny(host,exit){
  }
  function open(which){
    keyboard(false);mode=which;page=0;
+   syncClock(false);
    get('fields').hidden=!!mode;
    get('chooser').hidden=!mode;
    get('searchbox').hidden=mode!=='pk';
@@ -5777,13 +5857,11 @@ function mountShiny(host,exit){
      field.value='';drawList();
    }else if(mode){
      get('pickTitle').textContent=mode==='season'?'Estação':'Horário do jogo';
-     items.innerHTML='<div class="filter">'+labels[mode].map((t,i)=>
-       '<button data-filter="'+i+'" aria-pressed="'+(i===filters[mode])+'"><span>'+t+'</span>'+
+     items.innerHTML='<div class="filter"><button data-filter="auto" aria-pressed="'+(manual[mode]===null)+'">Automático</button>'+labels[mode].map((t,i)=>
+       '<button data-filter="'+i+'" aria-pressed="'+(i===manual[mode])+'"><span>'+t+'</span>'+
        (mode==='period'&&i?'<small>'+hours[i-1]+'</small>':'')+'</button>').join('')+'</div>';
    }else{
      get('pk').innerHTML=pic(current)+label('Pokémon '+num(current),name(current))+svg('down');
-     get('season').innerHTML=label('Estação',labels.season[filters.season])+svg('down');
-     get('period').innerHTML=label('Horário',labels.period[filters.period])+svg('down');
      drawResult();
    }
    host.scrollTop=0;
@@ -5814,12 +5892,14 @@ function mountShiny(host,exit){
    }else if(d.val!==undefined){
      current=Number(d.val);open('');focus('pk');
    }else if(d.filter!==undefined){
-     const k=mode;filters[k]=Number(d.filter);open('');focus(k);
-   }else if(b.id==='reset'){filters.season=filters.period=0;open('');focus('pk')}
+     const k=mode;manual[k]=d.filter==='auto'?null:Number(d.filter);open('');focus(k);
+   }else if(b.id==='reset'||b.id==='live'){
+     manual.season=manual.period=b.id==='live'?null:0;open('');focus('pk');
+   }
    else if(b.id==='more')addSpots();
  });
  window.addEventListener('resize',()=>{if(!host.hidden&&mode==='pk'){page=0;drawList()}});
- return {back,show(){open(current?'':'pk');focus(!current&&!growing?'search':'exit')}};
+ return {back,hide:stopClock,show(){open(current?'':'pk');focus(!current&&!growing?'search':'exit')}};
 }
 
 function mountEggMoves(host,exit){
@@ -6392,7 +6472,7 @@ function connect(root,data){
  if(isShiny&&old!==page){
    if(!shinyUI)shinyUI=mountShiny(shinyPanel,leaveShiny);
    shinyUI.show();
- }
+ }else if(!isShiny)shinyUI?.hide();
  eggPanel.hidden=!isEgg;
  if(isEgg&&old!==page){
    if(!eggUI)eggUI=mountEggMoves(eggPanel,leaveExtra);
@@ -6637,7 +6717,14 @@ for(const [pt,[en,es,zh]] of Object.entries({
  "Caverna":["Cave","Cueva","洞穴"],
  "Só Sweet Scent":["Sweet Scent only","Solo Dulce Aroma","仅甜甜香气"],
  "Nenhuma horda com esses filtros.":["No hordes match these filters.","No hay hordas con estos filtros.","没有符合条件的群怪。"],
- "Limpar filtros":["Clear filters","Borrar filtros","清除筛选"],
+ "Agora no jogo":["In game now","Ahora en el juego","当前游戏时间"],
+ "Auto":["Auto","Auto","自动"],
+ "Automático":["Automatic","Automático","自动"],
+ "Usar agora":["Use current time","Usar hora actual","恢复自动"],
+ "Ver todas as hordas":["Show all hordes","Ver todas las hordas","查看所有群怪"],
+ "Nenhuma horda disponível agora.":["No hordes available right now.","No hay hordas disponibles ahora.","目前没有可用的群怪。"],
+ "Maré alta em Shoal Cave. Os subsolos só ficam acessíveis na maré baixa.":["High tide in Shoal Cave. The lower floors are only accessible at low tide.","Marea alta en Shoal Cave. Solo se puede acceder a los sótanos con marea baja.","浅滩洞穴当前为涨潮期。地下层仅在退潮时开放。"],
+ "O modo automático segue o relógio do aparelho em UTC e o calendário mensal do jogo. Em eventos com estações especiais, ajuste a estação manualmente.":["Automatic mode uses your device’s UTC clock and the game’s monthly calendar. Set the season manually during events with special seasons.","El modo automático usa el reloj UTC del dispositivo y el calendario mensual del juego. Ajusta la estación manualmente durante eventos con estaciones especiales.","自动模式使用设备的 UTC 时间与游戏的月度日历。特殊活动期间可手动调整季节。"],
  "O rendimento é o tamanho da horda multiplicado pela frequência da espécie. Sem filtro de horário, vale o melhor período.":["Yield is horde size times species frequency. Without a time filter, the best period is used.","El rendimiento es el tamaño de la horda por la frecuencia de la especie. Sin filtro horario, se usa el mejor período.","每次目标数等于群怪数量乘以该种出现概率。未选时段时按最佳时段排序。"],
  "As porcentagens indicam a espécie da horda. A chance de shiny é individual. Use o relógio do jogo.":["Rates refer to the horde species. Each Pokémon has its own shiny roll. Use the in-game clock.","Las tasas indican la especie de la horda. Cada Pokémon tiene su propia probabilidad shiny. Usa el reloj del juego.","百分比为该种群怪出现概率。每只宝可梦独立判定闪光。请使用游戏时间。"],
  "O traço indica ausência e a interrogação indica taxa desconhecida. Confira os golpes selvagens no jogo.":["A dash means absent and a question mark means unknown. Check wild moves in game.","El guion indica ausencia y el signo de interrogación una tasa desconocida. Comprueba los movimientos en el juego.","横线表示不出现，问号表示概率未知。请在游戏内确认野生招式。"],

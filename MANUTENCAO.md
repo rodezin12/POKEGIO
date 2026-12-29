@@ -17,6 +17,12 @@ O bloco `pg-shiny-data` em `app/index.html` contém todos os dados necessários 
 
 Execute `node tools/shiny.mjs` para verificar o catálogo embutido. Ao atualizar a cobertura, confira as novas contagens e ajuste as expectativas desse teste. A interface calcula o rendimento antes de arredondar os números e usa o horário do jogo. Em caso de empate, prioriza a frequência, locais sem ressalvas, mais períodos com a taxa máxima e menor nível máximo. Os testes em `tools/shiny-test.mjs` rodam junto com `node tools/browser.mjs`.
 
+### Relógio do Shiny Hunting
+
+O [relógio de jogo](https://pikammo.fr/Pokemmo/en/tools/heure) completa quatro dias por dia real, com meia-noite às 00h, 06h, 12h e 18h UTC. Cada minuto leva 15 segundos reais. A manhã começa às 04h do jogo, o dia às 11h e a noite às 21h. O [calendário regular](https://www.pikammo.fr/Pokemmo/en/guide/saisons) começa em janeiro com a primavera e avança uma estação a cada mês. O guia usa a virada do mês em UTC, sem comunicação com o cliente do jogo. Eventos podem mudar esse calendário.
+
+Em `mountShiny`, o valor manual `null` acompanha o relógio, zero inclui todas as opções e os valores positivos fixam um filtro. O relógio volta a consultar `Date.now()` a cada minuto do jogo e ao retomar a janela. A troca de minuto por si só preserva a busca, a paginação e os detalhes abertos. Quando o horário é automático, o guia considera o acesso aos subsolos de [Shoal Cave](https://pikammo.fr/Pokemmo/en/locations/shoal-cave) apenas durante a [maré baixa](https://forums.pokemmo.com/index.php?/topic/145374-pokemon-encounter-index-for-pokemmo/), das 03h às 08h59 e das 15h às 20h59 do jogo. O filtro manual permite consultar o catálogo completo.
+
 ## Janela nativa e instaladores
 
 O guia (`app/index.html`) e a janela nativa têm versões separadas. Mudanças no guia chegam pelo aviso **Atualizar**, sem instalador. Ao mudar `windows/`, `linux/`, `android/` ou o executável clássico, aumente `native/VERSION` (X.Y.Z, cada parte de 0 a 99). Sem isso, os apps instalados não recebem a mudança.

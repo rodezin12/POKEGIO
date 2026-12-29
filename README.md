@@ -8,7 +8,11 @@ Toque no **Typhlosion shiny**. No menu de duas páginas, ele fica ao lado do Rai
 
 O **SPOT RECOMENDADO** aparece primeiro. O guia ordena os locais pela média de Pokémon da espécie por uso de Sweet Scent. Por exemplo, no verão pela manhã, uma horda de 3 Growlithe com frequência de 100% rende 3 alvos por uso. Uma de 5 com frequência de 50% rende 2,5 em média. A porcentagem indica com que frequência a horda é daquela espécie. Cada Pokémon tem sua própria chance de ser shiny.
 
-Use **Estação** e **Horário** para recalcular a lista de acordo com o jogo. Sem filtros, o guia compara o melhor período de cada local. Abra **Outras estações** para ver variações no mesmo spot. Um traço indica ausência e uma interrogação indica taxa desconhecida, como no único local de Zorua. Confira os golpes selvagens e os avisos de área antes de começar a caça.
+**Agora no jogo** mostra o horário e a estação calculados pelo relógio do aparelho. Os filtros começam em **Auto**. O guia atualiza a recomendação quando muda o período ou a estação. Se não houver uma horda disponível, toque em **Ver todas as hordas** para planejar outra hora ou estação.
+
+Para simular outra condição, toque em **Estação** ou **Horário**. Cada filtro pode seguir o jogo, ficar fixo ou incluir todas as opções. Por exemplo, se um evento mudar a estação, selecione-a manualmente e deixe o horário em **Automático**. Toque em **Usar agora** para voltar aos dois filtros automáticos. O cálculo funciona offline e segue o calendário mensal normal, por isso mantenha a data e a hora do aparelho corretas.
+
+Abra **Outras estações** para ver as variações de um spot ao consultar todas as estações. Um traço indica ausência e uma interrogação indica taxa desconhecida, como no único local de Zorua. Confira os golpes selvagens e os avisos de área antes de começar a caça.
 
 ## Egg Moves
 
