@@ -1,6 +1,14 @@
 # POKEGIO
 
-Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp, o farm de **Ho-oH**, as calculadoras de **dano**, **IV** e **Egg Moves**, a **Plantação de Berries** e o **Raid HUB**.
+Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp, o farm de **Ho-oH**, as calculadoras de **dano**, **IV** e **Egg Moves**, a **Plantação de Berries**, o **Raid HUB** e o **Shiny Hunting**.
+
+## Shiny Hunting
+
+Toque no **Typhlosion shiny**. No menu de duas páginas, ele fica ao lado do Raid HUB na segunda página. Busque pelo nome ou pelo número da Pokédex e selecione uma das 320 espécies com hordas catalogadas. A consulta funciona offline.
+
+O **SPOT RECOMENDADO** aparece primeiro. O guia ordena os locais pela média de Pokémon da espécie por uso de Sweet Scent. Por exemplo, no verão pela manhã, uma horda de 3 Growlithe com frequência de 100% rende 3 alvos por uso. Uma de 5 com frequência de 50% rende 2,5 em média. A porcentagem indica com que frequência a horda é daquela espécie. Cada Pokémon tem sua própria chance de ser shiny.
+
+Use **Estação** e **Horário** para recalcular a lista de acordo com o jogo. Sem filtros, o guia compara o melhor período de cada local. Abra **Outras estações** para ver variações no mesmo spot. Um traço indica ausência e uma interrogação indica taxa desconhecida, como no único local de Zorua. Confira os golpes selvagens e os avisos de área antes de começar a caça.
 
 ## Egg Moves
 
@@ -87,7 +95,7 @@ Ao abrir o novo app, permita a sobreposição para usar o guia por cima do jogo.
 
 ## Tamanho da janela no PC
 
-No Windows e no Linux, arraste a borda da janela para ajustar o tamanho do guia. Na janela padrão e no Android, o menu tem duas páginas. Ao atingir pelo menos **540 pixels de largura e 480 de altura** na área interna da janela do PC, o menu reúne os nove botões em três linhas.
+No Windows e no Linux, arraste a borda da janela para ajustar o tamanho do guia. Na janela padrão e no Android, o menu tem duas páginas. Ao atingir pelo menos **540 pixels de largura e 480 de altura** na área interna da janela do PC, o menu reúne os dez atalhos. **Shiny Hunting** ocupa uma faixa abaixo das três linhas a seguir.
 
 | | | |
 | --- | --- | --- |

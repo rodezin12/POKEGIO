@@ -9,6 +9,14 @@ A referência oficial é a branch `main` de [rodezin12/POKEGIO](https://github.c
 - O ZIP mantém a janela original 1.5 como `POKEGIO-Janela.exe`. `windows/Opacidade.cs` compila o novo `POKEGIO.exe` para Windows x64. Ele inicia o executável original e só ajusta a opacidade da janela do processo iniciado. A compilação de `tools/check.mjs` requer SDK .NET e acesso ao pacote de referências do .NET Framework 4.7.2.
 - `android/` contém o projeto nativo para Android 8 ou mais recente. Para construir localmente, use JDK 17, SDK Android 35, Node 20 ou superior, zip, Git e Bash. Execute `node tools/check.mjs` e depois `bash tools/android.sh`.
 
+## Shiny Hunting
+
+O catálogo de 29/12/2026 reúne 320 espécies e 677 spots. Os locais, níveis e taxas vêm da [Pokédex do PokeMMO Hub](https://pokemmohub.com/tools/pokedex/). Para conferir as janelas e o rendimento, consulte o [guia sazonal](https://forums.pokemmo.com/index.php?/topic/200533-the-seasonal-shiny-hunting-guide/), o [levantamento de Kanto](https://forums.pokemmo.com/index.php?/topic/200701-the-ultimate-2026-all-hordes-kanto-summer-edition/) e o [guia do MMOBreeder](https://mmobreeder.com/guides/shiny-hunting). O botão usa o [sprite shiny de Typhlosion do PokeAPI](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/shiny/157.png).
+
+O bloco `pg-shiny-data` em `app/index.html` contém todos os dados necessários para o app. Para importar outra revisão do catálogo, rode `node tools/shiny.mjs --write caminho/hordas-pokegio.json` na raiz do repositório. O importador lê `consulta`, `estacoes`, `ordemTaxas`, `spots` e `hordas`. Ele agrupa registros idênticos por espécie e spot, preservando as diferenças de estação, forma, nível, golpes e taxas. Cada tripla segue a ordem manhã, dia e noite. Zero indica ausência e `null` indica taxa desconhecida.
+
+Execute `node tools/shiny.mjs` para verificar o catálogo embutido. Ao atualizar a cobertura, confira as novas contagens e ajuste as expectativas desse teste. A interface calcula o rendimento antes de arredondar os números e usa o horário do jogo. Em caso de empate, prioriza a frequência, locais sem ressalvas, mais períodos com a taxa máxima e menor nível máximo. Os testes em `tools/shiny-test.mjs` rodam junto com `node tools/browser.mjs`.
+
 ## Janela nativa e instaladores
 
 O guia (`app/index.html`) e a janela nativa têm versões separadas. Mudanças no guia chegam pelo aviso **Atualizar**, sem instalador. Ao mudar `windows/`, `linux/`, `android/` ou o executável clássico, aumente `native/VERSION` (X.Y.Z, cada parte de 0 a 99). Sem isso, os apps instalados não recebem a mudança.

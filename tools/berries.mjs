@@ -31,7 +31,7 @@ export async function testBerries(page,overlay){
      return JSON.stringify({allowed:true,exact:true,sound:true,vibrate:true,test:command.op==='test'?Date.now()+30000:0});
    };
  });
- assert.equal(await page.locator('#pg-raids-title').textContent(),'RAIDS:');
+ assert.equal(await page.locator('#pg-raids-title').textContent(),'RAIDS E SHINIES');
  await menu.locator('#pg-berries').click();
  await $('#grid').waitFor();
  assert.equal(await $('#recipe').count(),0);

@@ -1,4 +1,5 @@
 import {testRaidHub} from './raids-test.mjs';
+import {testShiny} from './shiny-test.mjs';
 import assert from 'node:assert/strict';
 
 export async function testHomePages(page,dimensions,overlay){
@@ -11,6 +12,13 @@ export async function testHomePages(page,dimensions,overlay){
  for(const [width,height] of dimensions){
    await page.setViewportSize({width,height});
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+   assert(await page.locator('#pg-shiny').evaluate(el=>{
+     const r=el.getBoundingClientRect(),raid=document.getElementById('pg-raids').getBoundingClientRect();
+     const inside=n=>n.width>0&&n.height>0&&n.top>=r.top-1&&n.bottom<=r.bottom+1&&n.left>=r.left-1&&n.right<=r.right+1;
+     return r.top>=-1&&r.left>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1
+       &&(r.top>=raid.bottom||r.left>=raid.right)
+       &&inside(el.querySelector('img').getBoundingClientRect())&&inside(el.querySelector('span').getBoundingClientRect());
+   }),'Atalho do Shiny Hunting em '+width+' × '+height);
    if(!overlay&&width>=540&&height>=480){
      assert(await page.locator('#pg-choices #pg-berries').isVisible());
      assert(await page.locator('#pg-choices #pg-raids').isVisible());
@@ -37,6 +45,7 @@ export async function testHomePages(page,dimensions,overlay){
    });
    assert(valid,'Plantação ou Raid HUB fora da segunda página em '+width+' × '+height);
  }
+ await testShiny(page,overlay);
  await testRaidHub(page,dimensions,overlay);
  if(!overlay)await page.setViewportSize({width:478,height:921});
  await prev.click();await next.waitFor();
