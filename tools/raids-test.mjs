@@ -65,6 +65,9 @@ function matchesGuide(boss,mon,move){
    case 'Clefable':
      return ['Smeargle','Sableye'].includes(mon.name)?name==='Heal Block':
        fighting&&(name==='Close Combat'||(mon.name==='Gallade'&&name==='Sacred Sword'));
+   case 'Tangrowth':
+     return ['Tailwind','Heal Block','Incinerate'].includes(name)||
+       (['Fire','Grass','Ground'].includes(type)&&category!=='Status'&&!target);
  }
 }
 
@@ -119,7 +122,8 @@ async function testChristmas(page,dimensions,overlay){
    ['Chimecho',hp('65%','50%','33%'),'Bronzong','Heal Block','Sucker Punch'],
    ['Sawsbuck',hp('75%','50%','15%'),'Whimsicott','Sunny Day','Agility'],
    ['Beartic',hp('75%','30%','25%'),'Volcarona','Incinerate','Salac Berry'],
-   ['Clefable',['Turno 1','Turno 2','Turno 3','Turno 4','Turno 5'],'Sableye','Heal Block','Haze não remove o buff da Clefable.']
+   ['Clefable',['Turno 1','Turno 2','Turno 3','Turno 4','Turno 5'],'Sableye','Heal Block','Haze não remove o buff da Clefable.'],
+   ['Tangrowth',['Turno 1','Turno 2','Turno 3','Turno 4','Turno 5','Turno 6'],'Ninetales','Incinerate','Inversão aos 30% de HP']
  ];
  const hub=JSON.parse(await page.locator('#pg-raids-data').textContent());
  const murkrow=hub.find(m=>m.name==='Murkrow');
@@ -152,7 +156,7 @@ async function testChristmas(page,dimensions,overlay){
    assert.equal(roster.size,recs.length,'Espécie repetida em '+name);
    assert(roster.size>=10,'Poucas opções para '+name);
    total+=roster.size;
-   if(['Glaceon','Raichu','Sawsbuck','Beartic'].includes(name)){
+   if(['Glaceon','Raichu','Sawsbuck','Beartic','Tangrowth'].includes(name)){
      for(const mon of ['Murkrow','Whimsicott']){
        assert(roster.get(mon)?.includes('Tailwind'),mon+' em '+name);
        assert.equal(await team.locator('[data-mon="'+mon+'"] em').textContent(),'Suporte · Prankster');
@@ -214,6 +218,21 @@ async function testChristmas(page,dimensions,overlay){
      assert.deepEqual(roster.get('Zoroark'),['Assurance','Sucker Punch']);
    }
    if(name==='Beartic')assert.deepEqual(roster.get('Suicune'),['Tailwind']);
+   if(name==='Tangrowth'){
+     assert.equal(await info.locator('.christmas-stars i').count(),4);
+     const turns=await guide.locator('dd').allTextContents();
+     assert.match(turns[0],/Tailwind.*Incinerate/);
+     assert.match(turns[1],/Fogo/);
+     assert.match(turns[2],/Fogo.*Heal Block.*inverter.*30% de HP/);
+     assert.match(turns[3],/ainda não houve inversão.*Pokémon de Fogo.*Se já houve.*Planta ou Terra/);
+     assert.match(turns[4],/Tailwind.*Heal Block se necessário.*Planta ou Terra/);
+     assert.match(turns[5],/Planta ou Terra/);
+     assert.match(await guide.locator('.cg-plan').textContent(),/Elimine Cherrim.*Heal Pulse.*Sem Cherrim.*alvo único.*Tangrowth.*Exeggutor.*Explosion/);
+     assert.deepEqual(roster.get('Smeargle'),['Heal Block']);
+     assert.deepEqual(roster.get('Roserade'),['Leaf Storm']);
+     assert.deepEqual(roster.get('Nidoking'),['Earth Power']);
+     assert.equal(await team.locator('[data-source="prepare"]').count(),0);
+   }
    if(name==='Clefable'){
      const attack='Ataque do tipo Lutador.',block='Heal Block + ataque do tipo Lutador.';
      assert.deepEqual(await guide.locator('dd').allTextContents(),
@@ -234,7 +253,7 @@ async function testChristmas(page,dimensions,overlay){
      assert.match(await guide.locator('.cg-alert').textContent(),/Rock Slide.*Glaceon e Flareon ao mesmo tempo/);
    }
    if(name==='Sawsbuck')assert(!recs.some(r=>r[4].includes('Blizzard')));
-   if(name==='Glaceon'||name==='Clefable'){
+   if(['Glaceon','Clefable','Tangrowth'].includes(name)){
      for(const [width,height] of [[200,130],[318,244],[864,764]]){
        await page.setViewportSize({width,height});
        assert(await guide.locator('.cg-content').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Notas de '+name+' em '+width);

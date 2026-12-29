@@ -29,6 +29,8 @@ Toque em **Raid HUB**, abaixo de **Plantação**. Se o menu tiver duas páginas,
 
 As sete raids de três estrelas têm notas de estratégia e **10 a 15 Pokémon recomendados** por raid. As fichas de Glaceon, Raichu, Stantler, Chimecho, Sawsbuck e Beartic mostram as mecânicas por faixa de HP. A de **Clefable** organiza a luta em cinco turnos. Ataque com golpes do tipo Lutador em todos eles. Use **Heal Block** nos turnos 1 e 3 e, se necessário, no turno 5. **Haze não remove o buff da Clefable.**
 
+A ficha de **Tangrowth ★★★★** traz seis turnos e 13 opções do Raid HUB. Tangrowth inverte as fraquezas aos **30% de HP**. No turno 4, use um Pokémon de Fogo se a inversão ainda não aconteceu. Após a inversão, ataque com Planta ou Terra. Elimine Cherrim para impedir Heal Pulse e, sem Cherrim em campo, use golpes de alvo único em Tangrowth. Exeggutor pode usar Explosion.
+
 Em janelas pequenas, alterne entre as notas e as recomendações. **Set do HUB** indica uma configuração completa. **Golpes do HUB** identifica os golpes cadastrados sem os demais atributos. **Preparar** sinaliza um ajuste de golpe, habilidade ou item para a raid.
 
 Use **Voltar** ou **Esc** para retornar um nível.
