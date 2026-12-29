@@ -123,7 +123,7 @@ async function testChristmas(page,dimensions,overlay){
    ['Sawsbuck',hp('75%','50%','15%'),'Whimsicott','Sunny Day','Agility'],
    ['Beartic',hp('75%','30%','25%'),'Volcarona','Incinerate','Salac Berry'],
    ['Clefable',['Turno 1','Turno 2','Turno 3','Turno 4','Turno 5'],'Sableye','Heal Block','Haze não remove o buff da Clefable.'],
-   ['Tangrowth',['Turno 1','Turno 2','Turno 3','Turno 4','Turno 5','Turno 6'],'Ninetales','Incinerate','Inversão aos 30% de HP']
+   ['Tangrowth',['Turno 1','Turno 2','Turno 3','Turno 4','Turno 5','Turno 6'],'Ninetales','Incinerate','Inversão aos 40% de HP']
  ];
  const hub=JSON.parse(await page.locator('#pg-raids-data').textContent());
  const murkrow=hub.find(m=>m.name==='Murkrow');
@@ -223,7 +223,7 @@ async function testChristmas(page,dimensions,overlay){
      const turns=await guide.locator('dd').allTextContents();
      assert.match(turns[0],/Tailwind.*Incinerate/);
      assert.match(turns[1],/Fogo/);
-     assert.match(turns[2],/Fogo.*Heal Block.*inverter.*30% de HP/);
+     assert.match(turns[2],/Fogo.*Heal Block.*inverter.*40% de HP/);
      assert.match(turns[3],/ainda não houve inversão.*Pokémon de Fogo.*Se já houve.*Planta ou Terra/);
      assert.match(turns[4],/Tailwind.*Heal Block se necessário.*Planta ou Terra/);
      assert.match(turns[5],/Planta ou Terra/);

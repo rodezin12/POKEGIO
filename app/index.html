@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
 <title>POKEGIO</title>
-<meta name="pokegio-version" content="1.28.2">
+<meta name="pokegio-version" content="1.28.3">
 <style>
 :root{
  --bg:#05070d;--panel:#0a1220;--panel2:#101d31;--line:#24445c;--text:#f2f6ff;
@@ -2210,7 +2210,7 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
   <p id="pg-pix-status" class="pg-support-status" role="status" aria-live="polite"></p>
  </section>
 </div>
-<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.28.2</div>
+<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.28.3</div>
 <div class="intro-cover" aria-label="Pular abertura"><canvas class="intro-motion" width="1" height="1"></canvas></div>
 </section>
 <section id="pg-christmas-panel" aria-labelledby="pg-christmas-title" hidden>
@@ -2454,7 +2454,7 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
     "events": [
       ["Turno 1","Tailwind + Incinerate."],
       ["Turno 2","Ataque com Fogo."],
-      ["Turno 3","Ataque com Fogo e use Heal Block. Tangrowth já pode inverter as fraquezas se chegar a 30% de HP."],
+      ["Turno 3","Ataque com Fogo e use Heal Block. Tangrowth já pode inverter as fraquezas se chegar a 40% de HP."],
       ["Turno 4","Se ainda não houve inversão, use um Pokémon de Fogo. Se já houve, ataque com Planta ou Terra."],
       ["Turno 5","Renove Tailwind e use Heal Block se necessário. Após a inversão, ataque com Planta ou Terra."],
       ["Turno 6","Continue atacando com Planta ou Terra após a inversão."]
@@ -2464,7 +2464,7 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
       "Sem Cherrim em campo, use golpes de alvo único em Tangrowth.",
       "Cuidado com Exeggutor. Ele pode usar Explosion."
     ],
-    "alert": ["Inversão aos 30% de HP","No turno 4, confira se Tangrowth já inverteu as fraquezas. Mantenha um Pokémon de Fogo até a inversão."],
+    "alert": ["Inversão aos 40% de HP","No turno 4, confira se Tangrowth já inverteu as fraquezas. Mantenha um Pokémon de Fogo até a inversão."],
     "team": [
       {"name":"Murkrow","moves":["Tailwind"],"role":"Suporte","ability":"Prankster"},
       {"name":"Whimsicott","moves":["Tailwind"],"role":"Suporte","ability":"Prankster"},
@@ -6836,14 +6836,14 @@ for(const [pt,[en,es,zh]] of Object.entries({
  "Atenção":["Watch out","Atención","注意"],
  "Haze não remove o buff da Clefable.":["Haze does not remove Clefable’s buff.","Haze no elimina la mejora de Clefable.","Haze 无法消除 Clefable 的强化效果。"],
  "Ataque com Fogo.":["Use a Fire attack.","Ataca con Fuego.","使用火系招式攻击。"],
- "Ataque com Fogo e use Heal Block. Tangrowth já pode inverter as fraquezas se chegar a 30% de HP.":["Use Fire attacks and Heal Block. Tangrowth can already reverse its weaknesses this turn if it reaches 30% HP.","Ataca con Fuego y usa Heal Block. Tangrowth ya puede invertir sus debilidades si llega al 30% de PS.","使用火系招式攻击并使用 Heal Block。若 Tangrowth 的 HP 降至 30%，本回合就可能反转弱点。"],
+ "Ataque com Fogo e use Heal Block. Tangrowth já pode inverter as fraquezas se chegar a 40% de HP.":["Use Fire attacks and Heal Block. Tangrowth can already reverse its weaknesses this turn if it reaches 40% HP.","Ataca con Fuego y usa Heal Block. Tangrowth ya puede invertir sus debilidades si llega al 40% de PS.","使用火系招式攻击并使用 Heal Block。若 Tangrowth 的 HP 降至 40%，本回合就可能反转弱点。"],
  "Se ainda não houve inversão, use um Pokémon de Fogo. Se já houve, ataque com Planta ou Terra.":["If Tangrowth hasn’t reversed its weaknesses yet, use a Fire-type Pokémon. After the reversal, use Grass or Ground attacks.","Si aún no ha invertido sus debilidades, usa un Pokémon de tipo Fuego. Si ya lo hizo, ataca con Planta o Tierra.","如果弱点尚未反转，使用火系宝可梦。反转后用草系或地面系招式攻击。"],
  "Renove Tailwind e use Heal Block se necessário. Após a inversão, ataque com Planta ou Terra.":["Refresh Tailwind and use Heal Block if needed. After the reversal, use Grass or Ground attacks.","Renueva Tailwind y usa Heal Block si es necesario. Tras la inversión, ataca con Planta o Tierra.","再次使用 Tailwind，必要时使用 Heal Block。弱点反转后用草系或地面系招式攻击。"],
  "Continue atacando com Planta ou Terra após a inversão.":["After the reversal, keep using Grass or Ground attacks.","Tras la inversión, sigue atacando con Planta o Tierra.","弱点反转后继续用草系或地面系招式攻击。"],
  "Elimine Cherrim primeiro para impedir que use Heal Pulse.":["Take out Cherrim first to prevent it from using Heal Pulse.","Derrota primero a Cherrim para evitar que use Heal Pulse.","优先击倒 Cherrim，防止它使用 Heal Pulse。"],
  "Sem Cherrim em campo, use golpes de alvo único em Tangrowth.":["When Cherrim is off the field, use single-target moves on Tangrowth.","Sin Cherrim en el campo, usa ataques de un solo objetivo contra Tangrowth.","场上没有 Cherrim 时，用单体招式攻击 Tangrowth。"],
  "Cuidado com Exeggutor. Ele pode usar Explosion.":["Watch out for Exeggutor. It can use Explosion.","Cuidado con Exeggutor. Puede usar Explosion.","当心 Exeggutor，它可能使用 Explosion。"],
- "Inversão aos 30% de HP":["Reversal at 30% HP","Inversión al 30% de PS","HP 降至 30% 时反转"],
+ "Inversão aos 40% de HP":["Reversal at 40% HP","Inversión al 40% de PS","HP 降至 40% 时反转"],
  "No turno 4, confira se Tangrowth já inverteu as fraquezas. Mantenha um Pokémon de Fogo até a inversão.":["On turn 4, check whether Tangrowth has reversed its weaknesses. Keep a Fire-type Pokémon in play until it does.","En el turno 4, comprueba si Tangrowth ya invirtió sus debilidades. Mantén un Pokémon de tipo Fuego hasta que lo haga.","第 4 回合确认 Tangrowth 是否已反转弱点。反转前让火系宝可梦留场。"],
  "Prepare outro atacante de Fogo para entrar se Roar forçar uma troca. Evite golpes do tipo Sombrio após a proteção.":["Have another Fire attacker ready if Roar forces a switch. Avoid Dark moves once the protection is up.","Ten listo otro atacante de Fuego por si Roar fuerza un cambio. Evita ataques de tipo Siniestro tras la protección.","准备另一名火系攻击手应对 Roar 强制换人。保护生效后避免恶系招式。"]
 })){D.ui[pt]=[en,es];Z.guide[pt]=zh}

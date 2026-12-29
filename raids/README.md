@@ -22,7 +22,7 @@ A grade de três colunas segue a ordem dos grupos de `initChristmas`. Cada ficha
 
 As sete raids de três estrelas e Tangrowth de quatro estrelas têm guias em `pg-christmas-guides` no HTML. A chave combina o nome e a dificuldade, como `Tangrowth/4`. As demais fichas mantêm o aviso de estratégia pendente. Em `events`, só os rótulos terminados em `%` recebem o sufixo de HP. As listas têm 11 opções para Glaceon, 13 para Raichu, 15 para Stantler, 10 para Chimecho, 11 para Sawsbuck, 12 para Beartic, 11 para Clefable e 13 para Tangrowth.
 
-Contra Tangrowth, abra com Tailwind e Incinerate. Use Fogo no turno 2 e combine Fogo com Heal Block no turno 3. Aos 30% de HP, Tangrowth inverte as fraquezas. No turno 4, mantenha um Pokémon de Fogo se a inversão ainda não ocorreu. Após a inversão, ataque com Planta ou Terra até o turno 6. No turno 5, renove Tailwind e use Heal Block se necessário. Priorize Cherrim para impedir Heal Pulse. Sem Cherrim, use golpes de alvo único em Tangrowth. Exeggutor pode usar Explosion.
+Contra Tangrowth, abra com Tailwind e Incinerate. Use Fogo no turno 2 e combine Fogo com Heal Block no turno 3. Aos 40% de HP, Tangrowth inverte as fraquezas. No turno 4, mantenha um Pokémon de Fogo se a inversão ainda não ocorreu. Após a inversão, ataque com Planta ou Terra até o turno 6. No turno 5, renove Tailwind e use Heal Block se necessário. Priorize Cherrim para impedir Heal Pulse. Sem Cherrim, use golpes de alvo único em Tangrowth. Exeggutor pode usar Explosion.
 
 Contra Clefable, use Heal Block com Smeargle ou Sableye nos turnos 1 e 3. Repita no turno 5 apenas se necessário. Haze não remove o buff da Clefable. Ataque em todos os turnos com Close Combat. Gallade também pode usar Sacred Sword.
 
