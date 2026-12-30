@@ -11,6 +11,8 @@ A referência oficial é a branch `main` de [rodezin12/POKEGIO](https://github.c
 
 ## Suporte
 
+No Android com `?floating=1`, a janela usa `FLAG_NOT_FOCUSABLE` para manter o foco no jogo. O teclado de suporte edita uma cópia temporária do texto no próprio guia. **Pronto** copia o texto para o campo original e preserva a validação de e-mail. O teste em `tools/support-test.mjs` cobre edição, acentos, cancelamento, e-mail, tamanho mínimo e foco sem sobreposição.
+
 O formulário em `app/index.html` usa `fetch` com POST, `FormData` e resposta JSON. O destino do Formspree precisa coincidir no formulário, no `connect-src` de `tools/check.mjs` e em `SUPPORT` de `android/Main.java`. Mantenha a permissão limitada ao endereço exato e, no Android, ao POST fora da navegação principal. A política continua bloqueando a navegação por formulário. O carregador em `shell/loader.html` aplica a política embutida mesmo quando abre um guia mais recente do cache.
 
 Ao trocar o destino, atualize também `tools/support-test.mjs` e publique juntos o guia e os instaladores com uma nova versão em `native/VERSION`. O teste no Chrome intercepta os envios no pacote local e na origem simulada do Android. Confere a mensagem com e sem e-mail, a recuperação de falhas de rede, HTTP 429 e 503 e o reenvio, sem encaminhar conteúdo real ao suporte.

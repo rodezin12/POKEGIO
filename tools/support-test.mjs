@@ -1,5 +1,38 @@
 import assert from 'node:assert/strict';
 
+async function testSupportKeys(page,field){
+ const keys=async(...codes)=>{
+   for(const key of codes)await field('keys').locator('[data-key="'+key+'"]').click();
+ };
+ await field('message').click();
+ if(!new URL(page.url()).searchParams.has('floating')){
+   assert(!await field('editor').isVisible());
+   assert(await field('message').evaluate(el=>el===document.activeElement&&el.inputMode!=='none'));
+   return;
+ }
+ await field('editor').waitFor();
+ const size=page.viewportSize();
+ await page.setViewportSize({width:200,height:130});
+ assert(await field('editor').evaluate(root=>Array.from(root.querySelectorAll('button,textarea')).every(el=>{
+   const r=el.getBoundingClientRect();
+   return r.width>0&&r.height>0&&r.x>=0&&r.y>=0&&r.bottom<=innerHeight+1&&r.right<=innerWidth+1;
+ })));
+ await page.setViewportSize(size);
+ await keys('shift','O','l','accent','á',' ','a','back','enter','a','ç','accent','ã','o');
+ await field('done').click();
+ assert.equal(await field('message').inputValue(),'Olá \nação');
+ await field('message').click();
+ await keys('back');
+ await field('cancel').click();
+ assert.equal(await field('message').inputValue(),'Olá \nação');
+ await field('email').click();
+ await keys('a','_','numbers','1','numbers','@','t','.com');
+ await field('done').click();
+ assert.equal(await field('email').inputValue(),'a_1@t.com');
+ assert.equal(await field('draft').inputValue(),'');
+ await field('email').fill('');
+}
+
 // Exercita a política de conexão do pacote real. O teste nunca envia mensagens ao serviço.
 export async function testSupport(page){
  const endpoint='https://formspree.io/f/xeakvjpd';
@@ -25,6 +58,8 @@ export async function testSupport(page){
    };
    await field('open').click();
    assert.equal(await field('form').getAttribute('action'),endpoint);
+   await testSupportKeys(page,field);
+   assert.equal(requests.length,0,'Pronto só confirma a edição, sem enviar o formulário');
    const message='Teste local do suporte',email='teste@example.invalid';
    await field('message').fill(message);
    assert.match(await send(),/Mensagem enviada/);
