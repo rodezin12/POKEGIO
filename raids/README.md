@@ -24,6 +24,8 @@ O [guia do Natal de 2026](https://forums.pokemmo.com/index.php?/topic/202257-xma
 
 Em `pg-suicune-data`, cada entrada de `teams` corresponde a um jogador. Mantenha as seis posições na ordem original e os atributos em HP, Atk, Def, SpA, SpD e Spe. Preserve os valores parciais, os IVs marcados com `x` e as restrições de natureza. A sexta vaga do P1 aceita qualquer Pokémon de Planta com Velocidade acima de 255 e um golpe forte de Planta. Roserade e Virizion são as opções preferidas.
 
+O Raid HUB lê as equipes desse mesmo bloco. Depois de alterar as fichas, rode `node tools/raids.mjs --write` e confira com `node tools/raids.mjs`. O importador associa `player` e `slot` a cada configuração e mantém inclusive as opções idênticas de jogadores diferentes. A função é calculada pelas categorias dos golpes, como nos Poképastes. A lista `choices` registra as duas opções da sexta vaga do P1 sem atribuir item, natureza, habilidade, nível, IVs ou EVs. No filtro P1, as duas ficam juntas. Nos cartões de Roserade e Virizion, cada uma aparece como alternativa do P1.
+
 As quatro posições de `turns[].actions` correspondem a P1, P2, P3 e P4. O campo `slot` identifica a vaga na equipe daquele jogador, de 1 a 6. O campo `order` indica a ordem da ação, inclusive 3/4 no turno 3 e 2/3 no turno 4. O item vem da ficha da equipe. O campo `omitItem` preserva os espaços sem item da tabela de turnos.
 
 No turno 5, P3 pode usar Captivate com Roserade ou Ampharos. P4 escolhe Thunder com Ampharos ou Close Combat com Virizion. O asterisco de Leaf Storm do P2 no turno 9 foi mantido sem explicação adicional porque a tabela não inclui uma nota para ele. O HP aproximado chega a 0% no turno 10. O turno 11 só indica ação para P1 e não informa HP.
@@ -54,7 +56,7 @@ Os testes em [raids-test.mjs](../tools/raids-test.mjs) conferem a espécie no ca
 
 ### Pokémons e Itens
 
-O catálogo tem 18 filtros. Todos mostra uma entrada por espécie ou forma. Os outros 17 são Fogo, Água, Planta, Inseto, Voador, Dragão, Gelo, Lutador, Fantasma, Veneno, Psíquico, Elétrico, Normal, Pedra, Aço, Terra e Sombrio. Um Pokémon de dupla tipagem aparece nos dois filtros. A tipagem do Pokémon determina o filtro, independentemente dos golpes.
+O catálogo tem 18 filtros gerais. Todos mostra uma entrada por espécie ou forma. Os outros 17 são Fogo, Água, Planta, Inseto, Voador, Dragão, Gelo, Lutador, Fantasma, Veneno, Psíquico, Elétrico, Normal, Pedra, Aço, Terra e Sombrio. Um Pokémon de dupla tipagem aparece nos dois filtros. A tipagem do Pokémon determina o filtro, independentemente dos golpes. A linha **Suicune Alfa** filtra as opções da raid ou as seis vagas de um único jogador.
 
 Cada cartão reúne nome, sprite local, tipagens, categoria de ataque, natureza, nível, habilidade, item, IVs, EVs e até quatro golpes. A seleção das configurações muda os dados dentro do cartão. A paginação se adapta à janela.
 

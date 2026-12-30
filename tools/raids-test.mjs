@@ -388,6 +388,67 @@ async function testChristmas(page,dimensions,overlay){
  console.log('Natal · '+names.length+' raids, três colunas, busca e dificuldades em '+dimensions.length+' tamanhos');
 }
 
+async function testSuicuneHub(page,at,stock){
+ const {teams}=JSON.parse(await page.locator('#pg-suicune-data').textContent());
+ const entries=stock.filter(m=>m.builds.some(b=>b.player));
+ assert.equal(entries.length,12);
+ assert.equal(entries.flatMap(m=>m.builds.filter(b=>b.player)).length,25);
+ assert.deepEqual(entries.find(m=>m.name==='Shaymin-Sky').types,['Planta','Voador']);
+ assert.deepEqual(entries.find(m=>m.name==='Vileplume').types,['Planta','Veneno']);
+ const filter=p=>at('[data-squad="'+p+'"]');
+ await page.setViewportSize({width:478,height:1240});
+ for(const [i,team] of teams.entries()){
+   await filter(i+1).click();
+   assert.equal(await at('article').count(),6);
+   const cards=await at('article').evaluateAll(els=>els.map(el=>({
+     names:Array.from(el.querySelectorAll('h2'),n=>n.textContent),
+     player:el.querySelector('.squad-picks span').textContent,
+     slot:el.querySelector('.source dt').textContent,
+     nature:el.querySelector('.bar b')?.textContent,
+     details:Array.from(el.querySelectorAll('.rows:not(.source) dd'),n=>n.textContent),
+     stats:Array.from(el.querySelectorAll('.stats div'),row=>Array.from(row.children).slice(1).map(n=>n.textContent).join('/')),
+     moves:Array.from(el.querySelectorAll('.moves li'),n=>n.textContent),
+     note:el.querySelector('.squad-note')?.textContent,
+     highlight:el.querySelector('.highlight')?.textContent
+   })));
+   for(const [slot,m] of team.entries()){
+     const card=cards[slot];
+     assert.deepEqual(card.names.sort(),(m.choices||[m.name]).slice().sort());
+     assert.equal(card.player,'P'+(i+1));
+     assert.equal(card.slot,'Vaga '+(slot+1));
+     assert.deepEqual(card.moves,m.moves);
+     assert.equal(card.nature,m.nature);
+     assert.deepEqual(card.details,m.choices?[]:[m.ability,m.item]);
+     assert.deepEqual(card.stats,m.choices?[]:['HP/Atk/Def/SpA/SpD/Spe',m.iv,m.ev]);
+     assert.equal(card.note,m.note);
+     assert.equal(card.highlight,m.highlight==='ability'?'Suction Cups':m.highlight==='speIV'?'29':undefined);
+   }
+   assert(await at('#cards').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+ }
+ assert(await at('.sprite .sky').evaluate(el=>getComputedStyle(el).backgroundImage.startsWith('url("data:image/png')));
+ await filter(0).click();
+ assert.equal(await at('article').count(),12);
+ const zapdos=at('article[aria-label="Zapdos"]');
+ assert.deepEqual(await zapdos.locator('.squad-picks button').allTextContents(),['P1','P2','P3','P4']);
+ for(const [p,spe] of [[3,'80'],[4,'252'],[1,'252'],[2,'252']]){
+   await zapdos.getByRole('button',{name:'Zapdos · Suicune Alfa · P'+p}).click();
+   assert.equal(await zapdos.locator('.stats div').last().locator('span').last().textContent(),spe);
+   assert.equal(await zapdos.locator('.rows dd').nth(1).textContent(),p===1?'Choice Specs':'Electric Gem');
+ }
+ await at('[data-type="Fogo"]').click();
+ const fox=at('article[aria-label="Ninetales"]');
+ while(await fox.isHidden()&&await at('#previous').isVisible()){
+   await at('#next').click();
+   if((await at('#page').textContent()).startsWith('1 /'))break;
+ }
+ await fox.locator('.squad-picks button').click();
+ assert.deepEqual(await fox.locator('.moves li').allTextContents(),['Captivate']);
+ await fox.locator('.modes button').first().click();
+ assert.deepEqual(await fox.locator('.moves li').allTextContents(),['Incinerate','Flamethrower','Overheat','Fire Blast']);
+ await at('[data-type="Todos"]').click();
+ console.log('Raid HUB · Suicune Alfa, 23 builds e duas alternativas em quatro equipes');
+}
+
 export async function testRaidHub(page,dimensions,overlay){
  const raid=page.locator('#pg-raids'),panel=page.locator('#pg-raids-panel');
  const catalog=page.locator('#pg-raid-catalog'),seasonal=page.locator('#pg-seasonal-raids');
@@ -461,7 +522,8 @@ export async function testRaidHub(page,dimensions,overlay){
      const card=at('article').nth(i),build=mon.builds[0];
      assert.deepEqual(await card.locator('.types span').allTextContents(),mon.types);
      assert.deepEqual(await card.locator('.moves li').allTextContents(),build.moves);
-     if(build.guide)assert.equal(await card.locator('.source dd').textContent(),build.guide);
+     if(build.player)assert.equal(await card.locator('.squad-picks strong').textContent(),build.guide);
+     else if(build.guide)assert.equal(await card.locator('.source dd').textContent(),build.guide);
      assert.doesNotMatch(await card.textContent(),/undefined|null|NaN/);
      if(!build.moves.length)assert.equal(await card.locator('.pending').count(),1);
      if(!build.ivs||[...build.ivs,...build.evs].every(v=>v===null)){
@@ -473,6 +535,7 @@ export async function testRaidHub(page,dimensions,overlay){
      assert.deepEqual(await card.locator('.stats div').nth(2).locator('span').allTextContents(),['EVs',...build.evs.map(cell)]);
    }
    console.log('Raid HUB · catálogo conferido em Todos e nas 17 tipagens · '+stock.length+' Pokémon');
+   await testSuicuneHub(page,at,stock);
  }
  if(overlay){
    const visible=at('article:visible');

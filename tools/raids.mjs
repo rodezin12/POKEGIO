@@ -3,7 +3,7 @@ import {runInNewContext} from 'node:vm';
 import {pathToFileURL} from 'node:url';
 
 // Somente os dados locais do jogo são lidos. Os sets são texto, nunca código.
-export function parseRaids(src,raw,calc,catalog='',additions='',guides){
+export function parseRaids(src,raw,calc,catalog='',additions='',guides,teams){
  const gen=calc.Generations.get(5);
  const dex=JSON.parse(src.match(/id="pg-eggs-data">([^<]+)<\/script>/)[1]).D;
  const norm=v=>v.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -112,7 +112,54 @@ export function parseRaids(src,raw,calc,catalog='',additions='',guides){
    sets.set(mon.name,entry);
  }
  if(guides)applyGuides(sets,guides,calc,gen);
+ if(teams)applySuicune(sets,teams,calc,gen,numbers,types,norm);
  return [...sets.values()];
+}
+
+// Cada vaga pertence ao seu jogador. Até sets idênticos têm seletores distintos.
+function applySuicune(sets,teams,calc,gen,numbers,types,norm){
+ if(teams.length!==4||teams.some(team=>team.length!==6))throw Error('Suicune Alfa · confira as quatro equipes de seis');
+ for(const [i,team] of teams.entries())for(const [j,m] of team.entries()){
+   const player=i+1,slot=j+1,guide='Suicune Alfa';
+   const fail=why=>{throw Error(guide+' · P'+player+' · '+m.name+': '+why)};
+   function add(name,fields){
+     const mon=gen.species.get(norm(name));
+     const id=mon&&numbers.get(norm(mon.baseSpecies||mon.name));
+     if(!id||mon.name!==name||mon.types.some(t=>!types[t]))fail('espécie ou forma inválida');
+     const entry=sets.get(name)||{id,name,types:mon.types.map(t=>types[t]),builds:[]};
+     if(entry.builds.some(b=>b.guide===guide&&b.player===player))fail('opção repetida');
+     const build={guide,player,slot,...fields,moves:m.moves};
+     // Abra uma ficha com golpes em vez da referência vazia de Cradily ou Virizion.
+     if(!fields.note&&entry.builds.length&&!entry.builds[0].moves.length)entry.builds.unshift(build);
+     else entry.builds.push(build);
+     sets.set(name,entry);
+   }
+   if(m.choices){
+     if(player!==1||slot!==6||!m.note||!m.choices.length)fail('vaga flexível inválida');
+     for(const name of m.choices)add(name,{role:'Alternativa',note:m.note});
+     continue;
+   }
+   const {nature,ability,item,moves,highlight}=m;
+   if(!ability||!item||!(Object.hasOwn(calc.NATURES,nature)||
+      ['Neutra em Def e SpD','Qualquer','+Def','Não reduzir Velocidade'].includes(nature)))fail('confira habilidade, item e natureza');
+   if(!moves.length||moves.length>4||new Set(moves).size!==moves.length)fail('golpes inválidos');
+   const categories=moves.map(move=>gen.moves.get(norm(move))?.category);
+   if(categories.includes(undefined))fail('golpe desconhecido');
+   const physical=categories.includes('Physical'),special=categories.includes('Special');
+   const role=physical?(special?'Misto':'Físico'):(special?'Especial':'Suporte');
+   function stats(key){
+     const iv=key==='iv',parts=m[key].split('/');
+     if(parts.length!==6)fail('esperados seis valores de '+key);
+     const values=parts.map(s=>{
+       if(iv&&s==='x')return s;
+       if(!/^\d+$/.test(s)||+s>(iv?31:252))fail(key+' inválido');
+       return Number(s);
+     });
+     if(!iv&&values.reduce((a,b)=>a+b,0)>510)fail('mais de 510 EVs');
+     return values;
+   }
+   add(m.name,{role,nature,ability,item,ivs:stats('iv'),evs:stats('ev'),highlight});
+ }
 }
 
 // Um guia cita apenas os atributos necessários para a estratégia. Uma lacuna
@@ -166,8 +213,8 @@ export function raidEngine(src){
  if(!engine)throw Error('Motor de dados ausente');
  return runInNewContext(engine[0]+'\nloadDamageEngine()',{}, {timeout:5000});
 }
-export function compileRaids(src,raw,catalog='',additions='',guides){
- return parseRaids(src,raw,raidEngine(src),catalog,additions,guides);
+export function compileRaids(src,raw,catalog='',additions='',guides,teams){
+ return parseRaids(src,raw,raidEngine(src),catalog,additions,guides,teams);
 }
 
 
@@ -205,17 +252,18 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const catalog=fs.readFileSync('raids/catalogo.txt','utf8');
  const additions=fs.readFileSync('raids/golpes.txt','utf8');
  const guides=JSON.parse(fs.readFileSync('raids/guias.json','utf8'));
+ const {teams}=JSON.parse(src.match(/id="pg-suicune-data">([^<]+)</)[1]);
  const pending=raw.match(/^# Importar: (\S+)\s*$/m);
  let list;
  if(pending){
    const sets=await readPokePaste(pending[1]);
    console.log('Prévia de importação · '+sets.length+' configurações');
    if(!process.argv.includes('--write'))for(const block of sets)console.log('Configuração para revisão '+JSON.stringify(block));
-   list=compileRaids(src,raw+'\n\n'+sets.join('\n\n'),catalog,additions,guides);
+   list=compileRaids(src,raw+'\n\n'+sets.join('\n\n'),catalog,additions,guides,teams);
    console.log('Prévia do catálogo · '+list.map(m=>m.name+' ('+m.types.join('/')+')').join(' · '));
    if(process.argv.includes('--write'))fs.writeFileSync('raids/pokepastes.txt',raw.replace(pending[0],()=> '# Fonte: '+pending[1]).trimEnd()+'\n\n'+sets.join('\n\n')+'\n');
  }
- else list=compileRaids(src,raw,catalog,additions,guides);
+ else list=compileRaids(src,raw,catalog,additions,guides,teams);
  const data=JSON.stringify(list).replaceAll('<','\\u003c');
  const tag=/<script type="application\/json" id="pg-raids-data">[^<]*<\/script>/g;
  if(src.match(tag)?.length!==1)throw Error('O bloco pg-raids-data precisa ser único');

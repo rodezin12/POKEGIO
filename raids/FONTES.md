@@ -1,6 +1,8 @@
-# Fontes do Raid HUB · 1.27.9
+# Fontes do Raid HUB · 1.29.1
 
-O catálogo inclui 125 fichas de guias para 107 espécies. Dos 200 Pokémon, 133 têm ao menos um golpe cadastrado.
+O catálogo inclui 150 fichas de guias para 112 espécies e formas. Dos 202 Pokémon, 137 têm ao menos um golpe cadastrado.
+
+As [equipes do Suicune Alfa](README.md#suicune-alfa) vêm das tabelas de turnos e configurações fornecidas para o POKEGIO. Há 23 fichas com atributos definidos e duas opções para a sexta vaga do jogador 1. Os IVs livres usam **x**. Zeros e restrições de natureza seguem o guia. **Suction Cups** no Cradily do P1 e **29** no IV de Velocidade do Shaymin-Sky do P4 recebem destaque.
 
 Para a raid de Natal da Clefable, a equipe indicou Heal Block para [Sableye](https://www.mmoshowdown.com/dex/pokemon/sableye/) e Close Combat para [Machamp](https://www.mmoshowdown.com/dex/pokemon/machamp/uu/) e [Poliwrath](https://www.mmoshowdown.com/dex/pokemon/poliwrath/). Esses golpes foram acrescentados em [golpes.txt](golpes.txt). As outras oito recomendações já constavam do HUB.
 
@@ -50,7 +52,7 @@ Para a raid de Natal da Clefable, a equipe indicou Heal Block para [Sableye](htt
 
 ## Sem golpes confirmados para uso pelo jogador
 
-67 Pokémon permanecem sem golpe. A lista inclui Altaria e Slowking, com habilidade informada no fórum, e Nidoqueen, com natureza citada no guia de Ampharos.
+65 Pokémon permanecem sem golpe. A lista inclui Altaria e Slowking, com habilidade informada no fórum, e Nidoqueen, com natureza citada no guia de Ampharos.
 
 - Altaria
 - Ambipom
@@ -62,7 +64,6 @@ Para a raid de Natal da Clefable, a equipe indicou Heal Block para [Sableye](htt
 - Castform
 - Cinccino
 - Cobalion
-- Cradily
 - Delibird
 - Dewgong
 - Donphan
@@ -114,7 +115,6 @@ Para a raid de Natal da Clefable, a equipe indicou Heal Block para [Sableye](htt
 - Unfezant
 - Ursaring
 - Venomoth
-- Virizion
 - Walrein
 - Whiscash
 - Zangoose
