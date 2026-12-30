@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
 <title>POKEGIO</title>
-<meta name="pokegio-version" content="1.30.0">
+<meta name="pokegio-version" content="1.30.1">
 <style>
 :root{
  --bg:#05070d;--panel:#0a1220;--panel2:#101d31;--line:#24445c;--text:#f2f6ff;
@@ -2304,7 +2304,7 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
   <p id="pg-pix-status" class="pg-support-status" role="status" aria-live="polite"></p>
  </section>
 </div>
-<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.30.0</div>
+<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.30.1</div>
 <div class="intro-cover" aria-label="Pular abertura"><canvas class="intro-motion" width="1" height="1"></canvas></div>
 </section>
 <section id="pg-christmas-panel" aria-labelledby="pg-christmas-title" hidden>
@@ -2937,6 +2937,56 @@ td img{height:25px;width:25px;transform:scale(1.22)}
  .pair{margin-top:2px}
  article{padding:2px}article img{height:30px}
 }
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+article a{display:flex;flex:1;flex-direction:column;align-items:center;width:100%;border-radius:10px}
+.action{display:flex;gap:5px;align-items:center;margin-top:auto;padding-top:7px;font-size:.86em;font-weight:700;color:var(--color)}
+.action::before{content:"›";order:1;font:700 1.35em/1 system-ui}
+article:hover,article:focus-within{border-color:var(--color);box-shadow:inset 0 0 18px var(--glow)}
+#next-pair a,td a{border-radius:5px}
+#next-pair a:hover,td a:hover{color:var(--ice);text-decoration:underline}
+td a{display:block;padding:3px 0}
+td{padding-block:1px}
+#legend-guide{--accent:var(--ice);overflow-y:auto;min-height:0;padding:var(--gap);overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:#426583 transparent;overflow-wrap:anywhere;font-size:13px;line-height:1.4;color:#dbe9fa}
+#legend-guide[data-region="Johto"]{--accent:var(--gold)}
+.legend-id{display:flex;align-items:center;gap:12px}
+.legend-id img{width:78px;height:78px;flex:none;filter:drop-shadow(0 3px 4px #0007);
+ border:1px solid var(--line);border-radius:14px;background:radial-gradient(#284467,#101e34)}
+.legend-tags{display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap;font-size:.94em}
+#legend-region{text-transform:uppercase;letter-spacing:.07em;color:var(--accent)}
+#legend-active{color:var(--dim);font-weight:600}
+#legend-active.in-season{color:#81f3ce}
+#legend-species{font-size:1.65em;color:white}
+#legend-months,#legend-unlock{color:var(--dim)}
+#legend-unlock{margin-top:6px}
+.hunt-panel{--tone:var(--accent);padding:12px;margin-top:var(--gap);background:linear-gradient(125deg,#12263f,#0e192b);border:1px solid var(--line);border-radius:13px}
+.hunt-panel h2{color:var(--tone);font-size:1.15em;margin-bottom:5px}
+.hunt-panel .hint{color:var(--dim);font-size:.93em;border-top:1px solid var(--line);padding-top:7px;margin-top:8px}
+.hunt-panel ol{margin:6px 0 0;padding-left:1.48em}
+.hunt-panel li::marker{color:var(--tone);font-weight:800}
+.hunt-panel li+li{margin-top:6px}
+#legend-spots strong{color:white}
+#legend-spots li:first-child strong{color:var(--tone)}
+.odds{--tone:#86efd0}
+.rate{font-weight:800;font-size:1.3em;color:white;font-variant-numeric:tabular-nums}
+.odds dl,.odds dd{margin:0}
+.odds dt{font-weight:750;margin-top:8px;color:#b0fae3}
+.capture{--tone:#ffcf89}
+#legend-tip{color:#ffe5bb}
+@container(max-width:395px){
+ #legend-guide{--gap:8px}
+ .hunt-panel{padding:9px}
+ .legend-id img{width:60px;height:60px}
+ .legend-id{gap:8px}
+}
+@container(max-width:305px){
+ #legend-guide{--gap:6px;font-size:11.5px}
+ .legend-id img{width:43px;height:43px}
+ #legend-species{font-size:1.38em}
+ .hunt-panel{padding:7px}
+ .action{font-size:.89em}
+}
 </style>
 <main>
  <header><button id="back" type="button" aria-label="Voltar"></button><h1>Rotação de Lendários</h1></header>
@@ -2957,6 +3007,46 @@ td img{height:25px;width:25px;transform:scale(1.22)}
    <tbody></tbody>
   </table>
  </div>
+ <section id="legend-guide" aria-labelledby="legend-species" hidden tabindex="0">
+  <div class="legend-id">
+   <img alt="">
+   <div>
+    <div class="legend-tags"><strong id="legend-region"></strong><span id="legend-active"></span></div>
+    <h2 id="legend-species"></h2>
+    <div id="legend-months"></div>
+   </div>
+  </div>
+  <p id="legend-unlock"></p>
+  <div class="hunt-panel">
+   <h2>Spots recomendados</h2>
+   <p id="legend-method"></p>
+   <ol id="legend-spots"></ol>
+   <p class="hint">Os spots oferecem outros Pokémon interessantes. A rota não aumenta a chance do lendário. Lure é opcional.</p>
+  </div>
+  <section class="hunt-panel odds">
+   <h2>Chance de aparição</h2>
+   <p class="rate">0,0125% a 0,1%</p>
+   <p>Chance base estimada de 1 em 8.000 a 1 em 1.000 por encontro válido. A taxa exata não foi divulgada.</p>
+   <dl>
+    <dt>Legendary Lure</dt>
+    <dd>Por 300 passos, aumenta em 15% os encontros gerais e em 30% a chance do lendário ainda não capturado no mês. O bônus multiplica a chance base por 1,30.</dd>
+    <dt>Expert Lure</dt>
+    <dd>Alternativa para ter 10% mais encontros comuns, sem bônus específico para o lendário.</dd>
+    <dt>Illuminate ou Swarm</dt>
+    <dd>Coloque um Pokémon com uma dessas habilidades na primeira vaga para gerar mais encontros.</dd>
+   </dl>
+   <p class="hint">Hordas chamadas com Sweet Scent não contam. O truque do Repel não melhora a chance.</p>
+  </section>
+  <section class="hunt-panel capture">
+   <h2>Dicas de captura</h2>
+   <p id="legend-tip"></p>
+   <ol>
+    <li>Use False Swipe até restar 1 HP. Evite veneno e queimadura no alvo.</li>
+    <li>Use Spore com Smeargle ou Breloom. Repita quando o lendário acordar.</li>
+    <li>Comece com Ultra Ball. A partir do turno 11, a Timer Ball atinge o bônus máximo de 4×.</li>
+   </ol>
+  </section>
+ </section>
 </main>
 </template>
 <script type="application/json" id="pg-legends-icons">{"Articuno":"iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAMFBMVEUAAAAAAAAAMVIAUnMAe71Kg9VSUlJaORhqrPaLalKUxf+0lHO9KTnNzc3N5v/////gF58NAAAAAXRSTlMAQObYZgAABQtJREFUWMPtlz1r40gYx0cyZK/UOPbF5K6wRzGnTXOJx8uJdLYHsuXZYUCk2C+wxd5VIeQayxY8uFhws4sJW8QhYKZY2DLkK9zXOFhSGFJcdc09M4r2iCzJ6/JgJ2DL0v83z+vMKIR8GxsMvqG+pH7dDLDUzcFmxJG6LnY5Pd+uUgUmSjw9H7dUgQl+lH5aUge7kGuCKxxXKWDuLk5v8twJUO88uWkr1YIo06fSkZKTtF7HDD6cHmTpbySg/XSWLLWI4PQ6Q38dwGTurma9pgBGi4NV/QsA0FmaP31wYOH96CgN+MroMWhVf1rn65aHT45GKQOTUYDzwESpQTrma46AHz69bS+0AQAsW32lMSDIALQBQANpPbF2dZbAT933QgOo0OHp9dLQWQLfSQPGI2A83Zq2uqplAU0tH5leqqfqhq2RAWDqIu5jktJZQgBewAieAhZ4j0m6aaR7iaoFBKMhyQImakBXesamujViwDE9jZ9WnKSoUV7pPbKvyglgd3DJtDvagk5S1GJsf3U57psYEoCD0GbsOKs65lTv4WS1BSbJAHthGUSHfAGU0TsrGxNNsuodLsbcXNUSC/OVJJlEPQLu7jVvUUodUjN1CxndVfUVOWOJhe1tzvaEQK88L4lhvppW+NLdlDOxQL2TAKivZwMjDTw7Yzi9QI9IzXvsvXpGBIw2sTXwyQ935QZtUJLULWQsc7uiei1qn3YuP/38IJ2kbpmzxy5FLJBowvrj049/RwjYejWcOCQPoExGUVAnO39OowDb1vZgGy20WA6B+iCQQYgx4FIakpIPoZ8fMpqQkkkpQ9LBkiPgA2vmFsG0htY3MYiXWjYsgSsxDX1DZJsoGxNB87NpBz+Md6QGreZYQJ8QkcGrz5oYgWvWDoTYlXmJok0E5HL5l2kSbSBAd1jBySsHUr6KAUBbEUSeygsgBprSWy6X957RB9gY/XJejmKf5OBtDEQISMCTZ0CVU3B4l5sJ0JR+NIlq6BAtPO6/Q/1SzUF6nn8TqP7+fM37AwL3GhiAN1KemlvOGuBtDEQGYLvr5jfAx3s1x5p7Q0YazlpgkgADa73YAPf3H9WkisBXvjQhcP8UYKxeCGArTIbSh0Ess3GzCula4ATXtwHsPYCxEI2COii1WFQR0PsNsV286HEunDWAXsp9vSvjBfdB8G4RMLmSjwAbAbQBcBc8LAoCc+RDFA2JPfZhbPSil50pjueYp4a4FUAQ9MkeH2tEULqdGUSJ40w8BqSM+raLv2HcoS1+aA68tN4fa+PdSdkAsu+2Ra897jh2i7cqGcDey5BzPDuDKpN9DXDUC/QlB7BFyA9ppdeuVSXVgIs0HhJ4gCHQygJc3H6sSu+wKk9oVQNtwXVTuG4msNc1ubYq3cGgj/uHtnCo9TZ38S8DcOPMWeL58wprDPolGm94bpcj4OQCpHI8q7S7Pz0uNpuJVjZgJ9W3EOi1j2fmzUGfvhgCLwLIzntM6C+zMmPmsO4JBDJ66T/g2XvRFufTtjADa4EeZTUfS6xeTFF1Pu1xLde1YFke6dfK+Ovs7h0VGIcQ3JRO9Hq8oLtRf/vBocezxCXtUyd/wW2dXd7Npg7ZmU178fS8UE/evL47R/2zi9sPFRTH7VS0o33/z9kt6s/v7n6nFeMRLd7tLWo9EPJ6dnH5G17rsf4/TIdsPezMzh3y9cNyLqYXmwAYu/NmM4CSrc2Ab+N/MP4Fzts+aNLoAKUAAAAASUVORK5CYII=","Zapdos":"iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAJ1BMVEUAAAAQEBBSORBqamp7ahicexCcizHFahjVrAje3t72lBj/1UH////7NQAhAAAAAXRSTlMAQObYZgAAA5FJREFUWMPtlkGL4kgUxyu19D0v0Bg6fdCiwZDsZfe8lwF3ztogLHhqWPqul8DcEqahIF9hL+1F8JaAILyTc1lY+kPte1WJxmibntPA4AOjVv1/9X8vqXoqxDWucY2fOfp8kRclN+PGF1nyNe5fApxNg3A+AIhg0wCQtBLPA7IaDnDaArZnARmXtcgSrqFpMC5OxC7r98YB4iO9wVnA3BNwhYqxFAdgQ/DUtYDMm8CUZgBchXiojHLCsi+CCQPbvsQGMEWaB2B9KZoAfQ02IMZ0h2JMhdrrN6T3WM8GDuxzQhwEOHGVxIymZFHrCQAvtityamYYIOcRwBICZYA4NRO3NDoGZfTYp8wqAwc0j2zYJcMYtwpdNgcefTTpIG4HUBvQjG8sZpgFGX3axttBUFg91voM9gZ7C8rKLw1KV9fqq9jqpgER1qLAkt8m/LHWb60+O9IL4VuLgAspOAuv1udGbwyO9rg2RJETMBmwVxU6N/q2AQMmqaCY4a+3bFXptbkY4Hg7+pVFGah/ZrYUk0vO65uMxAnAFj7C+jZHHVd6nRt91krI5sQWfj5cLnNSVAlpfp0zMBYaC62j4TrMtLGgkdzo9bF+Op2OLZB7Koy+KFrRz9AmbyJXR2eWFiuVUmYGw2i50DpMIT/oNQv6zcNdV6h1ma0Xc6Uz3Qy7W1SLsHNKrYe+Bh02gWq26XGYz1bARfq6FZlSRy1nT0Sv+jRI3e5UjqqBeu2Xhv5sX4PwGGjU/U6ndUJTgq//agMv77R9I6MSwjagx2eBGT+IaJ5WudF+9i9a3Jh7HdGudIzoT5c7nv+uxc2MV/Veq42rvz67jitq5owF6VMQcg9k6knuqpZCzPi04hTMgnR54DXvv9WAqIZbT8EM/S6cXQ0knrfr+sn95U05b654eCLgU+IN512Ac/9vPyLgmSxGvXk3IJy1G83l5+cnqrmXDOeq30XczRn4ewT369dk6BF3sYTf4G4VLeTDaARvBCQ+nbXHC8Af/63mq95CLkef0h0kBCiNeCEr8NZJL1lES3B9Oqbs8Hj6AI5C0bJfVmB7To8A6mCXix4w4NrdkTJQdt0mSmQgauA1zLHzxvYSzlpyL7vb0e/t+GOACOncwS714s6cnJUFXjxqTiVI9UFAZp6e+DhwO7fTvd3TMoO48LpLJsA9ANBdAaVU9c4xyALkB4D9/1dHFo5Q4nuiL65xjWv86PgfTMRKAXaPjqAAAAAASUVORK5CYII=","Moltres":"iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAMFBMVEUAAAAAAABSOSliYmJzQRCLYkq0i2LNzc3VCAjelBDuYjn/pEr/xUr/1WL/7mL///8nPj5uAAAAAXRSTlMAQObYZgAABDdJREFUWMPtl79r41gQx+UkhVBl7TnhAgu57LG+ZiEH9wecAyqsrBsbstU2Maz/DhVbvHtsE1CRd4jgAxdvR3GXIiehIosaw2PrxUb/QXBx9RU3T79sOZZy6rbIa2zs+czMd2beWFaU5/N8vsNDrJqAWkWQrR+SCmf1gJLgpTntkZpAt+SLEj9Kg5UFKNFwaJcAtBx4XFZtrBEoScm0yaOyajDWXL5dRIN1N7/glgoAfhWw4Z4QN/IksE3FnmPTcRHwOQ2iBcAGoKaaRUg3BPhzBDwOxZRU1cqAzUwh4NM5YJXItsab4oooRUSbQuA9kpzhpugSrhQQLYgCKYBsB2ZdCopaACLfx4w4WZerZhH3RBfGirbubRp5ABQZRRln10VVeQ6EYCmFuZliScH1OBqADEiwk5yuAIHTB1YB8MEFGSABuG+BR+FTJwNmBBNe17Dwg/nKhQsRd33gopkBqMJfB8APMKkcd/3ozn0Ln8L0gx6KWAc0WPhSdVYgFfm7v8OJc58DwvC9lX83QiDKQqhjlWKRb4UpLlODl5jT2wIQxaMHcUkJKMT1Jr3lLJUQA6HryV5bGRBFADyJQIFTmPSc5UOYz7eYGXA3Jtl4aJFMyEuqrrr+BO2XX5fCzm8QpmQDBQsbqiZtcD3XS8qqBYvemXm9XArRWd05B5EzrmIv435TD7ibaoZg3gsF+hfhWt17MUAguQCYM04ehbimEN1eI4D2nfVFI5gTEuLH06KhLaGcjjE9Tlyjd/2A/k6bxT3AmEPcbyTpG861nBQy1jw6Eb3lgwj1ZvFOtpD4M7pLAQ+TIlIKTm1POJi//mh1tCTArXSSpHiVgh/dGs5XTMjYspxMdjX1kiLhysO7RsAN/Nh/aGz9jUBgzrmF+yAWgZvVOJugWjHrbF/JQKO5XCyqXJOE8O7ECU1pb2y3R7cLbp/FuwUbCJMrtHYEY6clP3PTCDNiNqEfDQMDUdNm2BzGLkv8+wEO6B8ItOTt+JEQk8XHbpb4X/iLBXxmrHWNbRKXxsfY/FQvsdfwjoH3l8lstpRzaTAzNi/9XcdNh3d43GKHjgTCxH3VY0W86poNw4wHWbq39crnEByaG3HfkvcCKx/b82pgfiPyg4B9aFc++2jR/ObL+wzAAJhUsxoA8YuTB7B19hQwhy9H0vb0Jfo34qZVAgqIEwRCHQciO9XAzpvjf4VoNVb2l9WPdweDN0LgrjUP/y8wGoj7ptJ4cZwOHetUA+2RLufs1evzvhkX9QkJjdFFXyrpj94N9JahP5nRzmhfetw5GA7la0M3X1VHaA/7caB37Yvkg/3z42qg/1MMnB+kjg/OX1eFaHx4kbz5fT8HTqqAnX76ZvcoB36u1Jx7201DDj8Maz3XN4bDekC7PbioBey3B/2aQP+kWUvDPxe7v9YK8cNR3T9Mvz3/Z3w+3935DzRdjtJYpBy1AAAAAElFTkSuQmCC","Raikou":"iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAALVBMVEUAAAAQEBBSKWpqamqDaqSLYhCc1f+kpKS9i8XFAADVnCnV1dX/zUH/7pT///9XZc9cAAAAAXRSTlMAQObYZgAABDtJREFUWMPtljFr40gUx+XTmoOrNKucfWeHcGdcbGkxWIY4GDaocJlwpPG5MQZde4sKFQuBMy70Fa4UXjdjbyFECNwsB0GkCfMRNoVJkSLHfIZ7b+RsHHkjJ81xhR8uZJjfvPd//zcjado2trGN/0c4zgvXB0Ft0xqd6vT++VUAYWwAOvJUNpbPXQT+2JBA3kq5eCFws1ipKBg/XZPe0HSrfCMtYqwAztNA2SN7NxYxfX8FGNVyAJ8SYtLWEnjlIPAmR4Tpmz6lX4BuAKLHeY01LR8B6nuNtKB6EBzmAi3qIUDf3aTAyHEOu8H47VNAoXVrKmAPrfsmcJyac+g4ztOA5yvAkvJ3+FsPxkDUnfqTAPE8ACyyJyXU5KBkqKm2NIJml1MrLhNKSedYAuA4qc1YUwrYjQxQGrbLsP+f/4SUytsfgjRG9XsJ9jCrwB0CUPmR2O7wAYADsTwRtpttb8ltUWLarjvoyPMdrB+ndRQEPy2BbE2W+5vpQgxBtL/TVQq6MBrL2bBLg+ywllwVppTn/ut6KroLwCgFzKwI3R1gBusU1nvsQ031afzmfjZskq2pNLR8kDDwId4xRolCRjB/htrOsDOqSTWClbZbBqDC5pMD8Rpl17pjlX+orYloR1UexQQAi81FQkWyo+xWRugD/GUujIXVju7KvkcYE+IKp2oHZs+pNlKgAKqtRxkWhBBJSIVBAiEo7SdI/MzjJeAaj5PoiyKb/F3lPUwgxIQCZBHCqryhAM02Hg+UHhXZrFPlZymQILAPtf16D5TMzHgYALQRmItLFAE/rC3kHgI6LblZ7wCIOOe9uZigCJHsYyrrHAB7AMPmZvuk9WY8BajoY1XQXSF+KZcMPA4FmAPjq8DZHLY+AOBKIJCUwTK02XbJSwFjvaQYAZEciAPf/wRE0heXJswdAAX3KwDjbQSgO1POYS2igsBgAkDIOlBkPFaAENOIKAAev2xurwEFNuM0zdAEQ0QoLukBAJBCnYD1W7PCOKcA9K+sGY/CEJpKBRhdIGq/9csMrOO8KSb7yTE8VI0+DmGY88oqMEixC5U3MRdHQLA8AGqaAQA1fY9AWAQbehNtQwoAkssi5go1rKlp5KdguzBIFwDMACiKqyndDFBhgYnsrxAzskkuUEQggU0BYEdqA2ZsEAEOW4rElc8AwC00F4BpusE0/+uh9wCEKRDmA5WpEJfaC4Ai2HChrZb0TKCXqt0MoLm9I2UAe5CS1ybQXDlS7cSlfbGxJAUUTk56CMC/q/y2fvfxMwLtdgyXrBo+kW/cx+tr1NB678OdeaztbgKK19fXn8WFHsP1ERENK3seYPJ2jGc55l4lF3jfPAERF3DqCb4LOrE8XeQB397KOO4r41RU27fyjmh5wN3p3ZkwVl6t0srr0V4HvoyjlS2htHyb9yIZb/o+f/x6N8iL1m9jG/9l/AtBi2zueTPIEgAAAABJRU5ErkJggg==","Entei":"iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAMFBMVEUAAAAQEBBSKQBqamqDUkqcAACsrKy0g0rFlADNpGLV1dXmKQD/eyn/zQD/5pT///8TnC8uAAAAAXRSTlMAQObYZgAABKpJREFUWMPtlr9rI0cUx3clI670SIuOUwSOhGKhO9uxWLKBTUCWGBCuQjjuD5AXpnBjvBgGlec0qgxaDLopNwoOTArhpFw355QWhOvcOMVV5yICsyHFNpM3K9lnsmt5XV7wK4zFfD/7fux7b0dRHu3R/h/2+QP1T94rCsYbifUbT94vYOYkd4APzmuMJQ9rY/OgV2PUTkzgN3/1atRuo4T6hcGbD7192rbflRPpewsMgNfUXn1HExEH+/TgvFcur168bici1j6UD3r7FxcX5xpuJfGwOpkc9EDf6yENJylU6s/JRMp7yDtuZhMAEP1EPh55npZEr6x4pbXzH9AfL7wSThASqafOlt6em8Xiyvi0jJv36jmvr3y5pAd62TsZj8uL9+gzQnB+ctoQIvjG87zx+L6QdkD5y/g3ATb0Tj3v5DQBcHLWELoQ/xTPXnhoTpnS60qGSCA7bvhlXQLHc9s17Wd2gpHMYQWAV+YRAHNrlBaQaggUzasvXr0EoILnFqnhgzzgEnC/elknxTNtLpApCHM0Aj3Z+t0dfv+3UfS0ue9tpzDyuQ560nnb2UVa/lsvO6+9M2LIhdkwjwhBY/SU7uU/+7WP58SUES4f+Q0fgKcrx02E+v3jwzuzTuvrEgAXwgCgqGHcYv1jdmcSqvB10+U50x9dEePZLpYAy7K7ZzQ3AoQv+SYXuT5jgxBgrIVpfEwZXuBC6IbwC9ztS+lei00uWZ/eATSEa3JwwiVRkgBzJpPJHQBkvCM4EFxsS+LHG+ASgJiBaARDaAkd4pc28jdDoDYDdmOaTkBT+0Eo5z/hw1oIrEmAVWMAMwSEHjrA8PiPwCQWKEggEOIqx3E7DOYWUKF2BMiPAi74KHCZRsNs2XUOlxKIlknls+inQgkMQj8T55Jp7Wq0TNPq8GczAKSH8q8jUQ1XY8oU6o9ugEPW+ghUmvFAPU822U1MVdZlznINGK3URJHlkhZ8qKidUCyjdxy6uckcAoCj5f67adJDaCS+rihoGk6XHdoOrVWYw7e2nGVkrEdqBEuOQ+nUELDbdI9WqV2tORDoMskZVgSQq2VRSX8dRmTD6LQppVXbloUgOd2KvGg4cOH1/dwFPa0AUKXS8nybGx1dj2xL1eTDRUUlQ9pltIyAyEKLIpQbbvN6R69Hv0EqkhkQDg+25a8K0nWDk3qHDHNI13D8jSNFtofV6bCodQjS0uuLhgsBQUqxxELe4i6qTwGdWLpeVwwk9RjH3mqqu5ZOyBRAsJokoCqhHqoWXU6p7iCnS5EEcA48yMTg39Aq0UWQYoMmEOGB1oIaadPBqYRAMw6gFNapMgXC9xACsDIruJTvRHNmdEBni1drdQfXQArjEs5bUWCTgWg2vRpMQ5dOF5LaauW1eICxa0CVS2AwA1Bz27U6i9GIYGqul5wEoEtmfH77KNZB7XnFmUlS0lu3ujf9pKsG6cQUyfF3gufV6QEMZs2xt3Zvt1qk/74TQ+G705NU1kH9AjfmfqKXAiuwyEySQtwcicCdewsgHdK5GRV1JCzYznNd1NGtUAEIGkfGfXer27swIAbJPwBQDStvIeUBpiK0qDzao3269i8okYiIL+b1qwAAAABJRU5ErkJggg==","Suicune":"iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAMFBMVEUAAAAQEBAxQYtSOXtSUlJae9V7WrR7vf+Dg4OsatW9vb297v/FlN7VEBDe3t7///9AZWb+AAAAAXRSTlMAQObYZgAABItJREFUWMPtl8Fr40YUxke2N+RWy1hxyaHxGoQOpWyCQUtuMbg01SG21Q4pOXlxGRD0st6aCewhbQlUNx0MgoFcvDi06LCnFh98yG1P+TPayx4MLgYbAp2+GUvexLKa+NZCHsJI9vd773szI2mM0GM8xn8lUqX19IrRKa6np+sBBl0PeELXBAzapngNIEWpTe01Cmi0Y9AGQqT5QKBAsdFpIJO9az7QUceGFtKMXb97oCNsUJzdZ+wiAjbIv9krQIGOnXbKzsX1XLbhMD+ZSFGs085Ts+X4zhwAPfku2d7c0RYBS/7c0z4j7DoZkI4aRADMYVAiTUw4jewhEncEBZ6SFpNAF6VNecou5kDTjzmCAnirJbIy3/HLZmtfAmzej9+NOdIpbpRNIkU+IZFeAGYcUI47BhQgxAll5X3JOQJIs+YGuzu8OQUcYWiZsFvhO+Jopk3WdNju3Q70pQKhHj5Y1xTckiPN6Bzjxgt16wPghzDMnmgnBsCtU9KhRqRf1OqaZL/LnN1lgHZKGKvlshOmX4CkBd+VWRzAoAeZJIT7eT+kZcqRWJ6F3LHUC818aBjZU4WUZBXybfXL7u7yAwljW4VZI2G3PtnLuBW4riCk1vjkIPYE0+1nOn0VzQMhe+jwHCmqylXl0PX4bBnI/PXZzqfDIaR0RHryAqFDmXWHf+z+CDV+WAJqfPbTcDj8ihDf94VzlHEFUHo2ds/hYhlQOOfT4VB4chzQt0rFzDnI4Rb8BvTw+2wVAA9KOTCEPIdZKYFcPDrr0sFyE7XZ4d/i51dSX6Y34oLygSBWAko+eDsSmrKYWXompWdccvVVgCAqo18EUX4OqTmnV/QKfL6eJgAIWQeqJKjMPX0tDg5nwtNmbFghVDjehwCkp1cDejYVaBIg4pMgkkOVsBYHT14SkB9Jgk8pPXV/DoEBADOUBEgCsp56fGJdUgp9TOub3E16XB6NRn8KYODxqtW/lPC0vsrRpgvfudrXo9GlEM34+O12XzXkgJ3ycUyfgRXsulzDR+8BuALg6I98YBVkQzWejQE1LkPD/SA4hqwez2/3Aqsn2v5tVQE+gTXPK9pJYAFAuTfWTgB4AyW+X1Xgo0lW3F4IgL4YG3Cdwr2g/0YR+kp8dHbCHHq1GvRzAjhQcGD16yhf4+PPVy4LuQIPObeKsCE45VkFn2wH1aoV9Hdu6kkvoQz0PSnC+9rjOaSf9CwYgkrh7KadBIDd/AQKUW/SQRoOGqqqKsd02k4soAa9qlghfEyLGp7vU3LhTbcivDEOesGBWM1f0KISAmITlbDDqeXwib1dPdj0eEECdrTJSQAqKUi63f/VA0e3ACURgD5tpPQDDgXAth4C4CkJkBLVCipPaFvgxWhbVE8EhASWiLIEtBOBcIncBVJJAPR8G9Cj7Z+SBChRl5CzDleN+wBtIYFpgHr3AosWBKDoix2sQl8mFFgAhlxK2YXBlYBi6x88AKDfwhOAhekcmBZ3bLTRMVbPtKqGKVPDwcs7b1j9nv249jtt3M10z443Z+Psev9r7k35GI/xf4h/AN2Agx8wJ+WnAAAAAElFTkSuQmCC"}</script>
@@ -6090,13 +6180,89 @@ function mountLegends(button,host,exit){
  const cards=root.querySelectorAll('article'),shortcut=button.querySelectorAll('img');
  const sprite=name=>'data:image/png;base64,'+icons[name];
  const label=value=>{const el=document.createElement('span');el.textContent=value;return el};
+ const spots={
+   Kanto:[
+     ['Five Isle Meadow','Na Ilha 5, procure na grama. Com Lure, também pode aparecer Togetic.'],
+     ['Rota 3','A leste de Pewter, procure Charmander na grama com Lure.'],
+     ['Rota 24','Ao norte de Cerulean, atravesse a ponte. Use Lure na grama para encontrar Squirtle.'],
+     ['Rota 5','Ao sul de Cerulean, use Lure na grama para encontrar Ivysaur.'],
+     ['Rota 21 · Surf','Ao sul de Pallet, há Tentacruel. Jogadores também relatam encontrar as aves usando Surf.']
+   ],
+   Johto:[
+     ['Rota 45','Na grama ao sul de Blackthorn, há Quilava com Lure. Skarmory aparece de manhã e de dia.'],
+     ['Rota 47','Saia de Cliff Cave e use Surf e Waterfall para chegar à grama. Há Ditto mesmo sem Lure.'],
+     ['Rota 30','Ao norte de Cherrygrove, use Lure na grama para encontrar Pikachu.']
+   ]
+ };
+ const surfSpot=['Rota 45 · Surf','Surfe no lago para procurar Suicune. Magikarp é o encontro mais comum.'];
+ const tips={
+   Articuno:'Empoleon resiste a Gelo e Voador. Use False Swipe com ele antes de trocar para o Pokémon que vai pôr Articuno para dormir.',
+   Zapdos:'Sandslash é imune a golpes Elétricos e pode usar False Swipe para baixar o HP de Zapdos.',
+   Moltres:'Samurott resiste a Fogo e pode usar False Swipe. Evite expor Breloom a golpes de Fogo ou Voador.',
+   Entei:'Kingler resiste a Fogo e pode usar False Swipe. Guarde o usuário de Spore para quando Entei estiver com pouco HP.',
+   Suicune:'Breloom resiste a Água e pode usar False Swipe e Spore. Experimente a Net Ball, que tem bônus contra Pokémon de Água.',
+   Raikou:'Breloom resiste a golpes Elétricos e pode usar False Swipe e Spore sem precisar trocar.'
+ };
+ const guide=get('legend-guide'),list=get('body'),title=root.querySelector('h1');
+ const unlock=Array.from(cards,card=>card.querySelector('p').textContent);
+ const nameFor=hash=>hash.startsWith('#legends/')&&Object.prototype.hasOwnProperty.call(tips,hash.slice(9))?hash.slice(9):'';
+ function link(name,...children){
+   const a=document.createElement('a');
+   a.href='#legends/'+name;a.append(...children);
+   return a;
+ }
+ let shown='',opener,scroll=0;
+ root.addEventListener('click',event=>{
+   const a=event.target.closest('a');
+   if(!a||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   opener=a;
+   location.hash=a.hash;
+   history.replaceState({fromLegendList:true},'');
+ });
+ function updateStatus(month){
+   const active=cycle[month%cycle.length].includes(shown);
+   get('legend-active').textContent=active?'Na rotação atual':'Fora da rotação';
+   get('legend-active').classList.toggle('in-season',active);
+ }
+ function renderGuide(){
+   const slot=cycle.find(pair=>pair.includes(shown)).indexOf(shown);
+   const region=slot===0?'Kanto':'Johto';
+   guide.dataset.region=region;
+   guide.querySelector('img').src=sprite(shown);
+   get('legend-species').textContent=shown;
+   get('legend-region').textContent=region;
+   get('legend-unlock').textContent=unlock[slot];
+   const dates=get('legend-months');
+   dates.replaceChildren();
+   months.forEach((month,i)=>{
+     if(!cycle[i%cycle.length].includes(shown))return;
+     if(dates.childNodes.length)dates.append(' · ');
+     dates.append(label(month));
+   });
+   updateStatus(new Date(Date.now()).getUTCMonth());
+   get('legend-method').textContent=slot===0?'Procure ao ar livre em Kanto, inclusive nas Ilhas Sevii.':
+     shown==='Suicune'?'Grama ou Surf ao ar livre em Johto, fora da Safari Zone.':'Grama ao ar livre em Johto, fora da Safari Zone.';
+   const routes=shown==='Suicune'?[spots.Johto[0],surfSpot,...spots.Johto.slice(1)]:spots[region];
+   get('legend-spots').replaceChildren(...routes.map(([place,detail])=>{
+     const li=document.createElement('li'),strong=document.createElement('strong');
+     strong.textContent=place;
+     li.append(strong,' · ',label(detail));
+     return li;
+   }));
+   get('legend-tip').textContent=tips[shown];
+ }
+ for(const card of cards){
+   const action=label('Spots e captura');action.className='action';
+   card.append(link('',...card.childNodes,action));
+ }
  for(const [i,month] of months.entries()){
    const row=body.insertRow(),head=document.createElement('th');
    head.scope='row';head.textContent=month;row.append(head);
    for(const name of cycle[i%3]){
      const pic=new Image(),text=label(name);
      pic.alt='';pic.src=sprite(name);text.prepend(pic);
-     row.insertCell().append(text);
+     row.insertCell().append(link(name,text));
    }
  }
  let timer,current;
@@ -6111,9 +6277,11 @@ function mountLegends(button,host,exit){
      cycle[month%3].forEach((name,i)=>{
        shortcut[i].src=cards[i].querySelector('img').src=sprite(name);
        cards[i].querySelector('h3').textContent=name;
+       cards[i].querySelector('a').href='#legends/'+name;
      });
      const [bird,beast]=cycle[(month+1)%3];
-     get('next-pair').replaceChildren(label(bird),' · ',label(beast));
+     get('next-pair').replaceChildren(link(bird,bird),' · ',link(beast,beast));
+     if(shown)updateStatus(month);
      body.querySelector('[aria-current]')?.removeAttribute('aria-current');
      body.rows[month].setAttribute('aria-current','date');
    }
@@ -6130,7 +6298,19 @@ function mountLegends(button,host,exit){
  window.addEventListener('focus',refresh);
  document.addEventListener('visibilitychange',refresh);
  refresh();
- return {show(){refresh();get('body').scrollTop=0;get('back').focus({preventScroll:true})}};
+ return {nameFor,show(name){
+   const returning=!!shown&&!name;
+   if(!shown&&name)scroll=list.scrollTop;
+   shown=name;
+   refresh();
+   list.hidden=!!name;guide.hidden=!name;
+   title.textContent=name?'Spots e captura':'Rotação de Lendários';
+   if(name){
+     renderGuide();
+     guide.scrollTop=0;
+   }else list.scrollTop=returning?scroll:0;
+   (returning&&opener?.isConnected?opener:get('back')).focus({preventScroll:true});
+ }};
 }
 
 // Um dia de jogo a cada seis horas UTC. O calendário normal segue o mês real.
@@ -6892,6 +7072,11 @@ function connect(root,data){
    window.history.replaceState({fromLegendsMenu:true},'');
  },legendsButton);
  function leaveLegends(){
+   if(legendsUI.nameFor(loc.hash)){
+     if(window.history.state?.fromLegendList&&window.history.length>1)window.history.back();
+     else loc.replace('#legends');
+     return;
+   }
    if(window.history.state?.fromLegendsMenu&&window.history.length>1)window.history.back();
    else loc.replace(wideMenu?.matches?'#home':'#plantation');
  }
@@ -7016,7 +7201,7 @@ function connect(root,data){
   else loc.replace('#home');
  }
  let last='',busy=false,opening=true;
- const rank=page=>raidPages.get(page)?.depth??(page==='#dance'?3:page==='#squad'||page==='#colored'?2:(page==='#gym'||page==='#red'||page==='#calc'||page==='#eggs'||page==='#shiny'||page==='#legends'||page==='#iv'||page==='#elite'||page==='#hooh'||page==='#berries')?1:0);
+ const rank=page=>legendsUI.nameFor(page)?2:raidPages.get(page)?.depth??(page==='#dance'?3:page==='#squad'||page==='#colored'?2:(page==='#gym'||page==='#red'||page==='#calc'||page==='#eggs'||page==='#shiny'||page==='#legends'||page==='#iv'||page==='#elite'||page==='#hooh'||page==='#berries')?1:0);
  function display(){
  if(opening)return;
  const page=loc.hash,run=page==='#gym',view=page==='#dance',old=last;
@@ -7029,7 +7214,7 @@ function connect(root,data){
  if(view&&old!=='#dance')guideFromTeam=old==='#squad';
  star.hidden=!isTeam;
  if(isTeam){starUI.refresh();if(old!=='#dance')star.querySelector('.gs-body').scrollTop=0}
- const isRaid=page==='#raids',isEgg=page==='#eggs',isShiny=page==='#shiny',isLegends=page==='#legends',isBerries=page==='#berries',isIV=page==='#iv',isElite=page==='#elite',isHooh=page==='#hooh';
+ const isRaid=page==='#raids',isEgg=page==='#eggs',isShiny=page==='#shiny',isLegends=page==='#legends'||!!legendsUI.nameFor(page),isBerries=page==='#berries',isIV=page==='#iv',isElite=page==='#elite',isHooh=page==='#hooh';
  const isChristmas=page==='#christmas-raids';
  const raidPage=raidPages.get(page),raidMenu=!!raidPage&&!isRaid&&!isChristmas;
  rc.hidden=!isColored;home.hidden=isRaid||isChristmas||isEgg||isShiny||isLegends||isBerries||isIV||isElite||isHooh||view||isColored||isTeam||page==='#calc';guide.hidden=!view;const redPage=page==='#red';
@@ -7064,7 +7249,7 @@ function connect(root,data){
    (previous?.parent===page?previous.button:back).focus({preventScroll:true});
  }
  legendsPanel.hidden=!isLegends;
- if(isLegends&&old!==page)legendsUI.show();
+ if(isLegends&&old!==page)legendsUI.show(legendsUI.nameFor(page));
  shinyPanel.hidden=!isShiny;
  if(isShiny&&old!==page){
    if(!shinyUI)shinyUI=mountShiny(shinyPanel,leaveShiny);
@@ -7286,6 +7471,49 @@ for(const [pt,[en,es,zh]] of Object.entries({
  "RAIDS E CAÇADAS":["RAIDS & HUNTS","RAIDS Y CAZA","团体战与狩猎"],
  "Ir para Berries, Raids, Shiny Hunting e Lendários":["Go to Berries, Raids, Shiny Hunting and Legendaries","Ir a Bayas, Raids, Shiny Hunting y Legendarios","前往种植、团体战、闪光狩猎和传说宝可梦"],
  "Rotação de Lendários":["Legendary Rotation","Rotación de legendarios","传说宝可梦轮换"],
+ "Spots e captura":["Spots & catching","Zonas y captura","地点与捕捉"],
+ "Na rotação atual":["In rotation","En rotación","本月出现"],
+ "Fora da rotação":["Out of rotation","Fuera de rotación","本月不出现"],
+ "Spots recomendados":["Recommended spots","Zonas recomendadas","推荐地点"],
+ "Procure ao ar livre em Kanto, inclusive nas Ilhas Sevii.":["Search outdoors in Kanto, including the Sevii Islands.","Busca al aire libre en Kanto, incluidas las Islas Sete.","在关都的户外寻找，包括七之岛。"],
+ "Grama ou Surf ao ar livre em Johto, fora da Safari Zone.":["Search outdoor grass or use Surf in Johto, outside the Safari Zone.","Busca en la hierba o usa Surf al aire libre en Johto, fuera de la Zona Safari.","在城都的户外草丛或水面寻找，狩猎地带除外。"],
+ "Grama ao ar livre em Johto, fora da Safari Zone.":["Search outdoor grass in Johto, outside the Safari Zone.","Busca en la hierba al aire libre en Johto, fuera de la Zona Safari.","在城都的户外草丛寻找，狩猎地带除外。"],
+ "Os spots oferecem outros Pokémon interessantes. A rota não aumenta a chance do lendário. Lure é opcional.":["These spots offer useful side encounters. The route does not boost legendary odds. Lures are optional.","Aquí también puedes encontrar otros Pokémon de interés. La ruta no aumenta la probabilidad del legendario. El cebo es opcional.","这些地点还有其他值得捕捉的宝可梦。路线不会提高传说宝可梦的出现率，使用引虫香并非必要。"],
+ "Na Ilha 5, procure na grama. Com Lure, também pode aparecer Togetic.":["Search the grass on Five Island. With a Lure, you may also find Togetic.","Busca en la hierba de Isla Inta. Con cebo también puede aparecer Togetic.","在五之岛的草丛中寻找。使用引虫香还有机会遇见波克基古。"],
+ "A leste de Pewter, procure Charmander na grama com Lure.":["Use a Lure in the grass east of Pewter for Charmander.","Usa cebo en la hierba al este de Ciudad Plateada para encontrar a Charmander.","在深灰市以东的草丛使用引虫香，有机会遇见小火龙。"],
+ "Ao norte de Cerulean, atravesse a ponte. Use Lure na grama para encontrar Squirtle.":["Cross the bridge north of Cerulean. Use a Lure in the grass for Squirtle.","Cruza el puente al norte de Ciudad Celeste. Usa cebo en la hierba para encontrar a Squirtle.","过华蓝市北边的桥后，在草丛使用引虫香，有机会遇见杰尼龟。"],
+ "Ao sul de Cerulean, use Lure na grama para encontrar Ivysaur.":["Use a Lure in the grass south of Cerulean for Ivysaur.","Usa cebo en la hierba al sur de Ciudad Celeste para encontrar a Ivysaur.","在华蓝市以南的草丛使用引虫香，有机会遇见妙蛙草。"],
+ "Ao sul de Pallet, há Tentacruel. Jogadores também relatam encontrar as aves usando Surf.":["Find Tentacruel south of Pallet. Players also report finding the birds while surfing.","Hay Tentacruel al sur de Pueblo Paleta. Hay jugadores que han encontrado a las aves usando Surf.","真新镇以南有毒刺水母。也有玩家在冲浪时遇见过三圣鸟。"],
+ "Na grama ao sul de Blackthorn, há Quilava com Lure. Skarmory aparece de manhã e de dia.":["Use a Lure in the grass south of Blackthorn for Quilava. Skarmory appears in the morning and daytime.","Usa cebo en la hierba al sur de Ciudad Endrino para encontrar a Quilava. Skarmory aparece por la mañana y de día.","在烟墨市以南的草丛使用引虫香可遇见火岩鼠。早晨和白天还有盔甲鸟。"],
+ "Saia de Cliff Cave e use Surf e Waterfall para chegar à grama. Há Ditto mesmo sem Lure.":["Exit Cliff Cave and use Surf and Waterfall to reach the grass. Ditto appears even without a Lure.","Sal de Cueva Acantilado y usa Surf y Waterfall para llegar a la hierba. Ditto aparece incluso sin cebo.","离开断崖洞窟，用冲浪和攀瀑到达草丛。不用引虫香也能遇见百变怪。"],
+ "Ao norte de Cherrygrove, use Lure na grama para encontrar Pikachu.":["Use a Lure in the grass north of Cherrygrove for Pikachu.","Usa cebo en la hierba al norte de Ciudad Cerezo para encontrar a Pikachu.","在吉花市以北的草丛使用引虫香，有机会遇见皮卡丘。"],
+ "Surfe no lago para procurar Suicune. Magikarp é o encontro mais comum.":["Surf on the lake to look for Suicune. Magikarp is the most common encounter.","Usa Surf en el lago para buscar a Suicune. Magikarp es el encuentro más común.","在湖面冲浪寻找水君。最常见的是鲤鱼王。"],
+ "Chance de aparição":["Encounter odds","Probabilidad de aparición","遭遇概率"],
+ "0,0125% a 0,1%":["0.0125% to 0.1%","0,0125% a 0,1%","0.0125% 至 0.1%"],
+ "Chance base estimada de 1 em 8.000 a 1 em 1.000 por encontro válido. A taxa exata não foi divulgada.":["Estimated base odds of 1 in 8,000 to 1 in 1,000 per eligible encounter. The exact rate is undisclosed.","Probabilidad base estimada de 1 en 8.000 a 1 en 1.000 por encuentro válido. La tasa exacta no es pública.","每次有效遭遇的基础概率估计为 1/8000 至 1/1000。确切概率尚未公布。"],
+ "Por 300 passos, aumenta em 15% os encontros gerais e em 30% a chance do lendário ainda não capturado no mês. O bônus multiplica a chance base por 1,30.":["For 300 steps, increases overall encounters by 15% and the odds of a legendary you haven't caught this month by 30%. This multiplies the base odds by 1.30.","Durante 300 pasos, aumenta los encuentros generales un 15% y la probabilidad del legendario que aún no has capturado este mes un 30%. Multiplica la probabilidad base por 1,30.","持续 300 步，总遭遇率提高 15%，本月尚未捕获的游走传说宝可梦出现率提高 30%，即基础概率的 1.30 倍。"],
+ "Alternativa para ter 10% mais encontros comuns, sem bônus específico para o lendário.":["An alternative for 10% more regular encounters, with no specific legendary bonus.","Alternativa para tener un 10% más de encuentros normales, sin bonificación específica para el legendario.","普通遭遇率提高 10%，对传说宝可梦没有额外加成。"],
+ "Illuminate ou Swarm":["Illuminate or Swarm","Illuminate o Swarm","发光或虫之预感"],
+ "Coloque um Pokémon com uma dessas habilidades na primeira vaga para gerar mais encontros.":["Lead with a Pokémon with one of these abilities for more encounters.","Lleva primero a un Pokémon con una de estas habilidades para tener más encuentros.","将拥有其中一个特性的宝可梦放在队首，可增加遭遇次数。"],
+ "Hordas chamadas com Sweet Scent não contam. O truque do Repel não melhora a chance.":["Hordes summoned with Sweet Scent do not count. The Repel trick does not improve your odds.","Las hordas invocadas con Sweet Scent no cuentan. El truco de Repel no mejora la probabilidad.","甜甜香气引来的群怪不算。使用喷雾剂的技巧也无法提高概率。"],
+ "Dicas de captura":["Catching tips","Consejos de captura","捕捉技巧"],
+ "Empoleon resiste a Gelo e Voador. Use False Swipe com ele antes de trocar para o Pokémon que vai pôr Articuno para dormir.":["Empoleon resists Ice and Flying. Use False Swipe before switching to a Pokémon that can put Articuno to sleep.","Empoleon resiste Hielo y Volador. Usa False Swipe antes de cambiar al Pokémon que dormirá a Articuno.","帝王拿波抵抗冰和飞行属性。先用点到为止，再换上能让急冻鸟睡眠的宝可梦。"],
+ "Sandslash é imune a golpes Elétricos e pode usar False Swipe para baixar o HP de Zapdos.":["Sandslash is immune to Electric moves and can use False Swipe to lower Zapdos's HP.","Sandslash es inmune a los ataques Eléctricos y puede usar False Swipe para bajar los PS de Zapdos.","穿山王免疫电属性招式，能用点到为止削减闪电鸟的体力。"],
+ "Samurott resiste a Fogo e pode usar False Swipe. Evite expor Breloom a golpes de Fogo ou Voador.":["Samurott resists Fire and can use False Swipe. Keep Breloom away from Fire and Flying attacks.","Samurott resiste Fuego y puede usar False Swipe. Evita exponer a Breloom a ataques de Fuego o Volador.","大剑鬼抵抗火属性并能使用点到为止。避免让斗笠菇承受火或飞行属性攻击。"],
+ "Kingler resiste a Fogo e pode usar False Swipe. Guarde o usuário de Spore para quando Entei estiver com pouco HP.":["Kingler resists Fire and can use False Swipe. Save your Spore user until Entei is low on HP.","Kingler resiste Fuego y puede usar False Swipe. Guarda al usuario de Spore hasta que le queden pocos PS a Entei.","巨钳蟹抵抗火属性并能使用点到为止。等炎帝体力较低时再派出会蘑菇孢子的宝可梦。"],
+ "Breloom resiste a Água e pode usar False Swipe e Spore. Experimente a Net Ball, que tem bônus contra Pokémon de Água.":["Breloom resists Water and can use False Swipe and Spore. Try a Net Ball for its bonus against Water types.","Breloom resiste Agua y puede usar False Swipe y Spore. Prueba la Net Ball, que tiene ventaja contra el tipo Agua.","斗笠菇抵抗水属性并能使用点到为止和蘑菇孢子。可以试试对水属性有加成的捕网球。"],
+ "Breloom resiste a golpes Elétricos e pode usar False Swipe e Spore sem precisar trocar.":["Breloom resists Electric moves and can use False Swipe and Spore without switching.","Breloom resiste los ataques Eléctricos y puede usar False Swipe y Spore sin cambiar.","斗笠菇抵抗电属性招式，无需换人即可使用点到为止和蘑菇孢子。"],
+ "Use False Swipe até restar 1 HP. Evite veneno e queimadura no alvo.":["Use False Swipe down to 1 HP. Avoid poisoning or burning the target.","Usa False Swipe hasta dejar 1 PS. Evita envenenar o quemar al objetivo.","用点到为止将体力降至 1。避免使目标中毒或灼伤。"],
+ "Use Spore com Smeargle ou Breloom. Repita quando o lendário acordar.":["Use Spore with Smeargle or Breloom. Repeat when the legendary wakes up.","Usa Spore con Smeargle o Breloom. Repite cuando el legendario despierte.","让图图犬或斗笠菇使用蘑菇孢子。目标醒来后再次使用。"],
+ "Comece com Ultra Ball. A partir do turno 11, a Timer Ball atinge o bônus máximo de 4×.":["Start with Ultra Balls. From turn 11, Timer Balls reach their maximum 4× bonus.","Empieza con Ultra Ball. A partir del turno 11, la Timer Ball alcanza su bonificación máxima de 4×.","先用高级球。从第 11 回合起，计时球达到最高 4 倍加成。"],
+ "Rota 3":["Route 3","Ruta 3","3号道路"],
+ "Rota 5":["Route 5","Ruta 5","5号道路"],
+ "Rota 24":["Route 24","Ruta 24","24号道路"],
+ "Rota 30":["Route 30","Ruta 30","30号道路"],
+ "Rota 45":["Route 45","Ruta 45","45号道路"],
+ "Rota 47":["Route 47","Ruta 47","47号道路"],
+ "Rota 21 · Surf":["Route 21 · Surf","Ruta 21 · Surf","21号道路 · 冲浪"],
+ "Rota 45 · Surf":["Route 45 · Surf","Ruta 45 · Surf","45号道路 · 冲浪"],
  "Mês atual":["Current month","Mes actual","本月"],
  "Obtenha as 8 insígnias de Kanto.":["Earn all 8 Kanto badges.","Consigue las 8 medallas de Kanto.","获得关都的 8 枚徽章。"],
  "Derrote Ho-Oh na história de Johto.":["Defeat Ho-Oh in the Johto story.","Derrota a Ho-Oh en la historia de Johto.","在城都剧情中击败凤王。"],

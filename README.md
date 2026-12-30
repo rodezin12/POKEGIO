@@ -16,6 +16,23 @@ O [calendário do PikaMMO](https://www.pikammo.fr/Pokemmo/en/guide/erratiques) r
 
 A [troca mensal](https://www.pokemewcanicos.com/rotacion-de-legendarios-errantes-pokemmo/) ocorre às **00:00 UTC do dia 1º**. Em Brasília (UTC−3), a dupla de janeiro já aparece às 21h de 31 de dezembro. A atualização funciona offline e usa a data e a hora do aparelho. Ao voltar de uma suspensão, o POKEGIO confere a rotação novamente.
 
+### Spots e captura
+
+Toque em um Pokémon nos cartões do mês, na próxima dupla ou no calendário anual. A ficha mostra os meses em que ele aparece, os requisitos, os spots recomendados, a chance estimada e as dicas de captura. Você pode consultar as seis fichas offline. Ao voltar, o calendário mantém a posição de leitura.
+
+O [FAQ de lendários errantes](https://forums.pokemmo.com/index.php?/topic/160729-roaming-legendaries-faq/) explica onde procurar. Segundo a [resposta de Damian no fórum](https://forums.pokemmo.com/index.php?/topic/160729-roaming-legendaries-faq/page/2/), a rota não aumenta a chance do lendário. Priorizamos locais onde você pode procurar outros Pokémon enquanto espera.
+
+| Lendários | Onde começar | Outras opções |
+| --- | --- | --- |
+| Articuno, Zapdos e Moltres | [Five Isle Meadow](https://mmobreeder.com/locations/kanto-five-isle-meadow), na Ilha 5, com chance de Togetic usando Lure | Na grama com Lure, procure Charmander na [Rota 3](https://mmobreeder.com/locations/kanto-route-3), Squirtle na [24](https://mmobreeder.com/locations/kanto-route-24) ou Ivysaur na [5](https://mmobreeder.com/locations/kanto-route-5). A [Rota 21](https://mmobreeder.com/locations/kanto-sea-route-21) tem Tentacruel e há [relatos de aves com Surf](https://www.reddit.com/r/pokemmo/comments/1fzgn0f/). |
+| Entei, Raikou e Suicune | [Rota 45](https://mmobreeder.com/locations/johto-route-45), ao sul de Blackthorn. Quilava com Lure e Skarmory de manhã ou de dia | Ditto na grama da [Rota 47](https://mmobreeder.com/locations/johto-route-47) ou Pikachu com Lure na [Rota 30](https://mmobreeder.com/locations/johto-route-30). Para Suicune, você também pode usar Surf no lago da Rota 45. A Safari Zone fica de fora. |
+
+**Chance de encontro.** A [estimativa do fórum](https://forums.pokemmo.com/index.php?/topic/160729-roaming-legendaries-faq/page/2/) para o primeiro encontro é de 1 em 8.000 a 1 em 1.000 por encontro válido (0,0125% a 0,1%). A taxa exata não foi divulgada. Não há garantia de encontrar o Pokémon após um número fixo de tentativas. Procure encontros naturais. Hordas invocadas com Sweet Scent não contam e Repel não aumenta a chance.
+
+**Como aumentar as chances.** A [Legendary Lure](https://pokemmohub.com/items/legendary-lure/) dura 300 passos, aumenta os encontros gerais em 15% e multiplica a chance do lendário ainda não capturado no mês por 1,30. A [Expert Lure](https://forums.pokemmo.com/index.php?/topic/153397-lures-a-comprehensive-guide/) aumenta em 10% os encontros gerais. Para gerar mais encontros, use um [líder com Illuminate ou Swarm](https://forum.missingno.club/showthread.php?pid=77&tid=10). A isca é opcional para encontrar o lendário.
+
+**Captura.** Use False Swipe para deixar o alvo com 1 HP e Spore para fazê-lo dormir. [Smeargle](https://forums.pokemmo.com/index.php?/topic/154451-the-smeargle-guide/) e [Breloom](https://mmobreeder.com/pokemon/breloom) podem combinar os dois golpes. Evite dano residual. A [Timer Ball](https://pokemmo.wiki/locations/pokemmo-timer-ball) chega a 4× no turno 11. Para Suicune, a [Net Ball](https://forums.pokemmo.com/index.php?/topic/80817-changelog-13082018/) também tem bônus pelo tipo Água.
+
 ## Shiny Hunting
 
 Toque no **Typhlosion shiny**. No menu de duas páginas, ele fica ao lado do Raid HUB na segunda página. Busque pelo nome ou pelo número da Pokédex e selecione uma das 320 espécies com hordas catalogadas. A consulta funciona offline.

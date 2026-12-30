@@ -17,6 +17,10 @@ O próximo limite é `Date.UTC(ano, mês + 1, 1)`, inclusive em dezembro. Só a 
 
 Ao alterar a sequência, confira primeiro os meses nas fontes e atualize os testes em `tools/legends-test.mjs`. A suíte `node tools/browser.mjs` testa as 12 transições de um ano bissexto, os ícones do menu, as regiões e o retorno por botão e teclado.
 
+Os links `#legends/<nome>` abrem uma ficha sem alterar o mês ativo. Em `mountLegends`, `spots` agrupa as rotas por região, `surfSpot` acrescenta o lago de Johto apenas para Suicune e `tips` associa cada nome aceito à dica de captura. A disponibilidade e os quatro meses de cada espécie vêm do mesmo `cycle` do calendário. Mantenha as frases no dicionário do guia e as referências em [Spots e captura](README.md#spots-e-captura). A estimativa é da chance base do primeiro encontro. Não a use como taxa de reencontro.
+
+As sugestões de False Swipe consideram resistências, imunidades e golpes disponíveis para [Empoleon](https://mmobreeder.com/pokemon/empoleon), [Sandslash](https://mmobreeder.com/pokemon/sandslash), [Samurott](https://mmobreeder.com/pokemon/samurott), [Kingler](https://mmobreeder.com/pokemon/kingler) e [Breloom](https://mmobreeder.com/pokemon/breloom). Revise-as caso mudem os tipos ou golpes. Os testes das fichas cobrem as seis espécies, os três pontos de entrada, a atualização com a ficha aberta, a rolagem, o foco e o retorno ao calendário.
+
 ## Shiny Hunting
 
 O catálogo de 29/12/2026 reúne 320 espécies e 677 spots. Os locais, níveis e taxas vêm da [Pokédex do PokeMMO Hub](https://pokemmohub.com/tools/pokedex/). Para conferir as janelas e o rendimento, consulte o [guia sazonal](https://forums.pokemmo.com/index.php?/topic/200533-the-seasonal-shiny-hunting-guide/), o [levantamento de Kanto](https://forums.pokemmo.com/index.php?/topic/200701-the-ultimate-2026-all-hordes-kanto-summer-edition/) e o [guia do MMOBreeder](https://mmobreeder.com/guides/shiny-hunting). O botão usa o [sprite shiny de Typhlosion do PokeAPI](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/shiny/157.png).
