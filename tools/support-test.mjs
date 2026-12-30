@@ -4,14 +4,17 @@ async function testSupportKeys(page,field){
  const keys=async(...codes)=>{
    for(const key of codes)await field('keys').locator('[data-key="'+key+'"]').click();
  };
- await field('message').click();
  if(!new URL(page.url()).searchParams.has('floating')){
+   assert(!await field('key-message').isVisible());
+   await field('message').click();
    assert(!await field('editor').isVisible());
    assert(await field('message').evaluate(el=>el===document.activeElement&&el.inputMode!=='none'));
    return;
  }
+ assert((await field('info').textContent()).includes('APK 2.0.5'));
+ assert(await field('key-email').isVisible());
+ await field('key-message').click();
  await field('editor').waitFor();
- assert((await field('upgrade').textContent()).includes('APK 2.0.4'));
  const size=page.viewportSize();
  await page.setViewportSize({width:200,height:130});
  assert(await field('editor').evaluate(root=>Array.from(root.querySelectorAll('button,textarea')).every(el=>{
@@ -42,7 +45,7 @@ async function testSupportKeys(page,field){
      window.prompt=(request,value)=>{calls.push([request,value]);return values.shift()};
      get('message').click();
      get('message').click();
-     get('email').click();
+     get('key-email').click();
      return [calls,get('message').value,get('email').value,get('editor').hidden];
    }finally{
      window.prompt=original;

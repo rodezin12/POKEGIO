@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
 <title>POKEGIO</title>
-<meta name="pokegio-version" content="1.30.5">
+<meta name="pokegio-version" content="1.30.6">
 <style>
 :root{
  --bg:#05070d;--panel:#0a1220;--panel2:#101d31;--line:#24445c;--text:#f2f6ff;
@@ -2177,6 +2177,25 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
 .pg-support-card h2{margin:0 42px 8px 0;font-size:22px;color:#8de5f5}.pg-support-card p{font-size:13px;line-height:1.45;color:#b7c8d7;margin:8px 0 14px}
 .pg-support-close{position:absolute;right:12px;top:12px;width:38px;height:38px;padding:0;font-size:22px}.pg-support-card label{display:block;margin:12px 0 5px;font-size:14px;font-weight:750;color:#e9f6ff}
 .pg-support-card textarea,.pg-support-card input[type=email]{display:block;width:100%;border:1px solid #36516a;border-radius:10px;background:#07101c;color:#fff;padding:11px;font:inherit;font-size:15px}
+
+#pg-support-modal .pg-support-line{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 0 5px}
+#pg-support-modal .pg-support-line label{margin:0}
+.pg-support-keyboard{flex:none;min-height:36px;padding:5px 10px;background:#143651;border:1px solid #2c91af;color:#8de5f5;border-radius:10px;font-size:13px;font-weight:750}
+.pg-support-keyboard[hidden],#pg-support-info[hidden]{display:none!important}
+#pg-support-modal #pg-support-info{font-size:12px;color:#8de5f5;line-height:1.35;margin:0 0 6px}
+#pg-support-modal #pg-support-info.legacy{color:#ffd79b}
+@media(max-width:400px),(max-height:400px){
+ #pg-support-modal{padding:5px}
+ #pg-support-modal .pg-support-card{padding:10px;max-height:calc(100dvh - 10px);border-radius:13px}
+ #pg-support-modal h2{font-size:17px;margin:0 34px 4px 0}
+ #pg-support-close{top:6px;right:6px;width:32px;height:32px}
+ #pg-support-modal .pg-support-line{margin:4px 0}
+ #pg-support-modal .pg-support-line label{font-size:13px}
+ #pg-support-modal .pg-support-card>p:not(#pg-support-info){display:none}
+ #pg-support-message{min-height:68px;height:25dvh;padding:7px}
+ #pg-support-email{padding:7px}
+ .pg-support-keyboard{padding:4px 8px;min-height:32px}
+}
 .pg-support-card textarea{min-height:130px;resize:vertical}.pg-support-card textarea:focus,.pg-support-card input:focus{outline:2px solid #20d8f5;outline-offset:1px}
 .pg-support-submit{width:100%;margin-top:14px;background:#08758e;border-color:#20d8f5;font-weight:850}.pg-support-status{min-height:1.4em;margin-bottom:0!important}.pg-support-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 @media(orientation:landscape) and (max-height:550px){.pg-support-open{padding:5px 8px;font-size:11px}}
@@ -2306,11 +2325,16 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
  <section class="pg-support-card" role="dialog" aria-modal="true" aria-labelledby="pg-support-title">
   <button type="button" id="pg-support-close" class="pg-support-close" aria-label="Fechar">×</button>
   <h2 id="pg-support-title">Fale com o suporte</h2>
+  <p id="pg-support-info" hidden></p>
   <p>Envie uma mensagem à equipe do POKEGIO. A mensagem será encaminhada ao suporte.</p>
   <form id="pg-support-form" action="https://formspree.io/f/xeakvjpd" method="POST">
-   <label for="pg-support-message">Mensagem</label>
+   <div class="pg-support-line"><label for="pg-support-message">Mensagem</label>
+    <button type="button" class="pg-support-keyboard" id="pg-support-key-message" aria-label="Abrir teclado para mensagem" hidden>Teclado</button>
+   </div>
    <textarea id="pg-support-message" name="message" required maxlength="5000" autocomplete="off"></textarea>
-   <label for="pg-support-email">Seu e-mail de retorno (opcional)</label>
+   <div class="pg-support-line"><label for="pg-support-email">Seu e-mail de retorno (opcional)</label>
+    <button type="button" class="pg-support-keyboard" id="pg-support-key-email" aria-label="Abrir teclado para e-mail" hidden>Teclado</button>
+   </div>
    <input id="pg-support-email" type="email" name="email" maxlength="254" autocomplete="email">
    <label class="pg-support-trap" aria-hidden="true" for="pg-support-website">Não preencha este campo</label><input class="pg-support-trap" id="pg-support-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
    <p>O e-mail informado é opcional e será usado somente para responder à sua solicitação.</p>
@@ -2346,7 +2370,7 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
   <p id="pg-pix-status" class="pg-support-status" role="status" aria-live="polite"></p>
  </section>
 </div>
-<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.30.5</div>
+<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.30.6</div>
 <div class="intro-cover" aria-label="Pular abertura"><canvas class="intro-motion" width="1" height="1"></canvas></div>
 </section>
 <section id="pg-christmas-panel" aria-labelledby="pg-christmas-title" hidden>
@@ -7812,11 +7836,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){pane
      add(',');add(' ','Espaço','','space');add('.');add('enter','↵','Nova linha','op');
    }
  }
- function edit(field){
+ function edit(field,windowMode=false){
    if(field.readOnly||editing)return;
    editing=field;
    if(nativeEditor()){
-     const value=window.prompt('POKEGIO.support/1/'+field.name,field.value);
+     const separate=windowMode&&params.get('supportWindow')==='1';
+     const value=window.prompt('POKEGIO.support/1/'+(separate?'window/':'')+field.name,field.value);
      if(value!==null)draft.value=value;
      finish(value!==null);
      return;
@@ -7848,6 +7873,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){pane
    for(const field of [message,email]){
      field.inputMode='none';
      field.addEventListener('click',()=>edit(field));
+     const button=get('key-'+field.name);
+     button.hidden=false;
+     button.addEventListener('click',()=>edit(field,true));
    }
    get('cancel').onclick=()=>finish(false);
    get('done').onclick=()=>finish(true);
@@ -7881,13 +7909,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){pane
  get('open').addEventListener('click',()=>{
    prior=document.activeElement;
    modal.hidden=false;
-   if(!floating)message.focus();
-   else if(!nativeEditor()&&location.hostname==='appassets.androidplatform.net'&&!get('upgrade')){
-     const note=document.createElement('p');
-     note.id='pg-support-upgrade';
-     note.textContent='Para usar o teclado do celular, instale o APK 2.0.4 ou mais recente. Esta janela usa o teclado interno.';
-     form.before(note);
+   modal.querySelector('.pg-support-card').scrollTop=0;
+   const info=get('info');
+   if(location.origin==='https://appassets.androidplatform.net'){
+     const version=params.get('apk');
+     const legacy=floating&&!nativeEditor();
+     const apk=/^\d+\.\d+\.\d+$/.test(version)?'APK '+version:'Android';
+     info.hidden=false;
+     info.classList.toggle('legacy',legacy);
+     info.textContent=legacy?
+       'Teclado interno. Para usar o do celular, feche a janela e instale o APK 2.0.5 ou mais recente pelo navegador. O menu Atualizar troca só o guia.':
+       apk+(floating?' · Janela flutuante':' · Sem sobreposição');
    }
+   if(!floating)message.focus();
  });
  get('close').addEventListener('click',hide);
  modal.addEventListener('click',e=>{if(e.target===modal&&!editing)hide()});

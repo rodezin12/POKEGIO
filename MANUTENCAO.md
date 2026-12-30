@@ -11,6 +11,8 @@ A referência oficial é a branch `main` de [rodezin12/POKEGIO](https://github.c
 
 ## Suporte
 
+No APK 2.0.5, `apk` na URL local informa a versão instalada e `supportWindow=1` habilita a abertura direta da janela do Android. Na sobreposição, os botões **Teclado** enviam `POKEGIO.support/1/window/message` ou `POKEGIO.support/1/window/email` pelo mesmo canal local dos campos. Sem essa capacidade, o guia mantém o comportamento da versão instalada. As versões sem editor nativo exibem um aviso de atualização.
+
 No Android com `?floating=1`, a janela usa `FLAG_NOT_FOCUSABLE` para manter o foco no jogo. A partir do APK 2.0.3, a WebView flutuante anuncia `POKEGIO-Support/1`. A página local solicita um `EditText` com `POKEGIO.support/1/message` ou `POKEGIO.support/1/email`. Durante a edição, a janela aceita o foco do teclado. Ao terminar, restaura as configurações anteriores. O formulário continua responsável pela validação e pelo envio. Mantenha as teclas internas para sobreposições antigas.
 
 O APK 2.0.4 sinaliza o editor também com `supportIme=1` na URL local. A sobreposição aguarda o foco e repete o pedido de teclado por tempo limitado. No Android 11 ou superior, consulta a visibilidade da IME pelos insets. O botão **Teclado** transfere o editor para a atividade privada `SupportWindow`, mantendo o texto em memória. O teste em `tools/support-test.mjs` cobre o protocolo, cancelamento e a compatibilidade com o guia. Em `tools/overlay-test.py`, o APK de teste usa `OverlayProbe` para verificar a digitação e a devolução do foco nos dois campos e nos dois modos, mantendo a preferência original de teclado do emulador.
@@ -51,7 +53,11 @@ O guia (`app/index.html`) e a janela nativa têm versões separadas. Mudanças n
 
 O fluxo `instaladores.yml` gera os pacotes, testa o Setup no Windows, publica a release `native-vX.Y.Z` e só então atualiza `native.properties` na branch `native-channel`. Uma versão publicada não é recompilada. Os links fixos ficam na release `instaladores`. Nenhuma dessas releases é marcada como *latest*.
 
-Os apps conferem tamanho e SHA-256 do manifesto antes de instalar. Isso detecta arquivo corrompido ou trocado na release, mas não protege contra quem tiver acesso de escrita ao repositório: essa pessoa passa a poder executar código nos computadores dos jogadores. Proteja `main`, `native-channel`, `stable` e use autenticação em dois fatores.
+Os apps conferem tamanho e SHA-256 do manifesto antes de instalar. A segurança também depende de quem tem acesso de escrita ao repositório. Proteja `main`, `native-channel`, `stable` e use autenticação em dois fatores.
+
+No Android, `Updater` tenta instalar o APK verificado ao fechar. Se o sistema pedir permissão ou confirmação, a notificação é opcional. Na próxima abertura pelo ícone, a atividade principal oferece **Atualizar APK** antes de iniciar a sobreposição. A resposta do instalador só vale para a sessão ativa. **Depois** libera o guia e adia a instalação. As instalações anteriores à 2.0.5 ainda dependem do atualizador antigo e podem precisar do APK pelo navegador.
+
+Em `tools/overlay-test.py`, o emulador instala duas versões de teste assinadas com a mesma chave descartável. O arquivo e o manifesto vêm de dados locais. Confira o resultado pelo número da versão no gerenciador de pacotes do Android, inclusive sem permissão para notificações. O teste também verifica os botões do formulário, o teclado do sistema e a preservação dos dois rascunhos.
 
 No Windows, a atualização só age na cópia instalada pelo Setup (arquivo `instalado.txt`). No Linux, vale para o `.run`, o DEB e o RPM. No Android, só para `br.com.pokegio.app`, que exige a chave permanente.
 

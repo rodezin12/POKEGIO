@@ -90,9 +90,9 @@ Abra **Ho-oH** e toque em **Time de farm**. Selecione **Shuckle**, **Rotom-Heat*
 
 ## Suporte
 
-No **POKEGIO 2.0.4 para Android**, toque em **Mensagem** ou no campo de e-mail para abrir o teclado do celular. Se o teclado não aparecer na janela flutuante, toque em **Teclado** entre **Cancelar** e **Pronto**. O editor abre em uma janela do Android com o mesmo rascunho. A mensagem aceita várias linhas. **Pronto** confirma o texto e volta ao formulário. **Cancelar** mantém o valor anterior. Só **Enviar mensagem** faz o envio.
+No **POKEGIO 2.0.5 para Android**, abra **Suporte** e confira a versão do APK abaixo do título. Toque no campo de mensagem ou e-mail para digitar na janela flutuante. Para abrir o editor em uma janela do Android, toque em **Teclado** ao lado do campo ou entre **Cancelar** e **Pronto**. O rascunho acompanha você. A mensagem aceita várias linhas. **Pronto** confirma o texto e volta ao formulário. **Cancelar** mantém o valor anterior. Só **Enviar mensagem** faz o envio.
 
-Se aparecer o teclado azul do guia, confira a versão em **Configurações → Aplicativos → POKEGIO**. A versão indicada no menu é a do guia. Para receber a correção do teclado, instale o [APK atualizado](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Android.apk) sobre a instalação atual.
+Se aparecer o teclado azul, confira a versão em **Configurações → Aplicativos → POKEGIO**. O botão **Atualizar** do menu atualiza só o guia. Se o APK continuar na versão 2.0.1, feche a janela pelo **×**, baixe o [APK atualizado](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Android.apk) pelo navegador do celular, abra o arquivo e escolha **Atualizar**. Mantenha o aplicativo instalado para preservar os dados. Se o Android indicar um conflito ou oferecer outra instalação, confira a edição antes de prosseguir.
 
 No menu, abra **Suporte**, escreva a mensagem e toque em **Enviar mensagem**. Informe um e-mail se quiser receber uma resposta. O envio requer internet e usa o Formspree. Se o envio falhar, o texto fica no formulário enquanto o guia estiver aberto. Copie a mensagem antes de reiniciar ou atualizar o aplicativo.
 
@@ -108,7 +108,7 @@ A correção do suporte requer o **aplicativo 2.0.2** ou posterior, ou o **HTML 
 | Linux x86_64, por usuário | [POKEGIO-Linux-x86_64.run](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Linux-x86_64.run) (`sh POKEGIO-Linux-x86_64.run`) | Baixa ao abrir e instala em silêncio ao fechar |
 | Ubuntu, Mint, Debian | [DEB](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Linux-x86_64.deb) | Ao fechar, o sistema pede a senha de administrador |
 | Fedora | [RPM](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Linux-x86_64.rpm) | Ao fechar, o sistema pede a senha de administrador |
-| Android 8 ou superior | [POKEGIO-Android.apk](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Android.apk) | Permita “instalar apps” uma vez. No Android 12+ costuma instalar sem perguntar; antes disso, pede confirmação |
+| Android 8 ou superior | [POKEGIO-Android.apk](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Android.apk) | Baixa ao abrir e tenta instalar ao fechar. Se o Android pedir autorização, na próxima abertura toque em **Atualizar APK**, autorize o POKEGIO se necessário e confirme no Android. **Depois** abre o guia. |
 
 A primeira instalação é manual. O ZIP, o TAR.GZ e o HTML não instalam nada sozinhos. O progresso não é apagado pelas atualizações. No `.run`, `--remover` desinstala.
 

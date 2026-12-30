@@ -148,8 +148,9 @@ public final class BerryAlarm extends BroadcastReceiver {
      result.cancel();return true;
     }
     Context c=view.getContext();
-    if(overlay!=null&&("POKEGIO.support/1/message".equals(message)||"POKEGIO.support/1/email".equals(message))){
-     overlay.editSupport(view,message.endsWith("/email"),data,result);
+    boolean window="POKEGIO.support/1/window/message".equals(message)||"POKEGIO.support/1/window/email".equals(message);
+    if(overlay!=null&&(window||"POKEGIO.support/1/message".equals(message)||"POKEGIO.support/1/email".equals(message))){
+     overlay.editSupport(view,message.endsWith("/email"),data,result,window);
      return true;
     }
     if(!SYNC.equals(message)){result.cancel();return true;}

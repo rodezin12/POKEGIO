@@ -71,23 +71,23 @@ public class Main extends Activity {
    }
   });
   boolean plant=floating?((Overlay)c).wantLots:BerryAlarm.OPEN.equals(((Main)c).getIntent().getAction());
-  w.loadUrl(LOCAL+(floating?"?floating=1&supportIme=1":"")+(plant?"#berries":""));return w;
+  w.loadUrl(LOCAL+"?apk="+Uri.encode(Updater.version(c))+(floating?"&floating=1&supportIme=1&supportWindow=1":"")+(plant?"#berries":""));return w;
  }
  static void openLots(WebView view){
   if(view!=null)view.evaluateJavascript("window.dispatchEvent(new Event('pg-alert'));location.hash='berries';",null);
  }
  @Override protected void onNewIntent(Intent i){
   super.onNewIntent(i);setIntent(i);
-  if(BerryAlarm.OPEN.equals(i.getAction())){
+  if(update==null&&BerryAlarm.OPEN.equals(i.getAction())){
    if(standalone!=null)openLots(standalone);
    else if(!Settings.canDrawOverlays(this))regular();
   }
  }
  boolean normal=false;
+ Updater.Prompt update;
  WebView standalone;
  @Override public void onCreate(Bundle saved){
   super.onCreate(saved);
-  Updater.onLaunch(this);
   LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);
   int p=dp(this,18);box.setPadding(p,p,p,p);box.setBackgroundColor(0xff081523);
   box.addView(text(this,"POKEGIO",25));
@@ -102,6 +102,7 @@ public class Main extends Activity {
   });
   skip.setOnClickListener(v->regular());
   ScrollView intro=new ScrollView(this);intro.addView(box);setContentView(intro);
+  update=Updater.onLaunch(this);
   if(BerryAlarm.OPEN.equals(getIntent().getAction())&&!Settings.canDrawOverlays(this))regular();
  }
  void regular(){
@@ -115,13 +116,21 @@ public class Main extends Activity {
  }
  @Override public void onResume(){
   super.onResume();
+  if(update==null)openGuide();
+ }
+ void openGuide(){
   if(!normal&&Settings.canDrawOverlays(this)){
    try{startForegroundService(new Intent(this,Overlay.class).setAction(BerryAlarm.OPEN.equals(getIntent().getAction())?BerryAlarm.OPEN:null));finish();}
    catch(RuntimeException e){regular();}
   }
  }
+ @Override protected void onActivityResult(int request,int result,Intent data){
+  super.onActivityResult(request,result,data);
+  if(request==Updater.PERMISSION&&update!=null)update.returnedFromSettings();
+ }
  @Override public void onBackPressed(){if(standalone!=null&&standalone.canGoBack())standalone.goBack();else super.onBackPressed();}
  @Override public void onDestroy(){
+  if(update!=null)update.dialog.dismiss();
   if(standalone!=null){release(standalone);standalone=null;if(isFinishing())Updater.install(this);}
   super.onDestroy();
  }
@@ -145,6 +154,7 @@ public class Main extends Activity {
  }
 
  public static class Overlay extends Service {
+  static boolean running;
   WindowManager wm;WindowManager.LayoutParams lp;
   LinearLayout panel;FrameLayout shell,content;ImageView icon;WebView web;
   PanelSize bounds;
@@ -161,7 +171,7 @@ public class Main extends Activity {
   int d(int n){return dp(this,n);}
   @Override public IBinder onBind(Intent i){return null;}
   @Override public void onCreate(){
-   super.onCreate();String id="guia";
+   super.onCreate();running=true;String id="guia";
    NotificationManager nm=getSystemService(NotificationManager.class);
    nm.createNotificationChannel(new NotificationChannel(id,"Janela flutuante",NotificationManager.IMPORTANCE_LOW));
    int flags=PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT;
@@ -351,12 +361,13 @@ public class Main extends Activity {
    }
   }
   // Enquanto o formulário aguarda o resultado, só o EditText recebe as teclas.
-  void editSupport(WebView source,boolean email,String value,JsPromptResult result){
+  void editSupport(WebView source,boolean email,String value,JsPromptResult result,boolean window){
    if(source!=web||!attached||small||editor!=null||value.length()>(email?254:5000)){
     result.cancel();return;
    }
    editor=new SupportEditor(email,value,result);
    editor.open();
+   if(window&&editor!=null)editor.openWindow();
   }
   final class SupportEditor {
    final JsPromptResult result;
@@ -608,7 +619,7 @@ public class Main extends Activity {
    shell.postOnAnimation(refreshBounds);
   }
   @Override public void onDestroy(){
-   attached=false;
+   running=false;attached=false;
    if(editor!=null)editor.finish(false);
    handler.removeCallbacks(retryWindow);
    if(shell!=null){

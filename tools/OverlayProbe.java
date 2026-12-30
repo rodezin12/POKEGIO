@@ -12,7 +12,7 @@ import android.webkit.WebViewRenderProcess;
 public class OverlayProbe extends Main.Overlay {
  static final String TAG="OverlayProbe";
  int scenario;
- boolean alternative;
+ boolean alternative,direct;
  WebView previous;
 
  @Override public int onStartCommand(Intent intent,int flags,int startId){
@@ -26,7 +26,8 @@ public class OverlayProbe extends Main.Overlay {
   if(web==null||attempts<=0)return;
   web.evaluateJavascript("(()=>{const el=id=>document.getElementById('pg-support-'+id);"+
     "if(!el('open'))return null;if(el('modal').hidden)el('open').click();"+
-    "const f=el('"+name+"');f.scrollIntoView({block:'center'});const b=f.getBoundingClientRect();"+
+    "if(!el('info').textContent.includes('APK "+Updater.version(this)+"'))return null;"+
+    "const f=el('"+(direct?"key-":"")+name+"');f.scrollIntoView({block:'center'});const b=f.getBoundingClientRect();"+
     "return b.width?[(b.x+b.width/2)/innerWidth,(b.y+b.height/2)/innerHeight]:null})()",value->{
      if(value==null||"null".equals(value)){
       shell.postDelayed(()->locateField(name,attempts-1),500);return;
@@ -40,7 +41,7 @@ public class OverlayProbe extends Main.Overlay {
      }catch(org.json.JSONException e){throw new AssertionError(e);}
   });
  }
- String step(String name){return (alternative?"janela-":"")+name;}
+ String step(String name){return (direct?"direto-":alternative?"janela-":"")+name;}
  void watchEditor(String name,int attempts){
   if(attempts<=0)return;
   if(editor==null||!editor.field.hasWindowFocus()||!editor.field.hasFocus()){
@@ -52,6 +53,7 @@ public class OverlayProbe extends Main.Overlay {
      (email?(type&InputType.TYPE_MASK_VARIATION)!=InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS:
        (type&InputType.TYPE_TEXT_FLAG_MULTI_LINE)==0))throw new AssertionError("Foco ou tipo incorreto");
   if(alternative&&editor.activity==null){
+   if(direct){shell.postDelayed(()->watchEditor(name,attempts-1),250);return;}
    View key=editor.keyboard;
    int[] pos=new int[2];key.getLocationOnScreen(pos);
    Log.i(TAG,"Teclado "+step(name)+" "+(pos[0]+key.getWidth()/2)+" "+(pos[1]+key.getHeight()/2));
@@ -61,7 +63,7 @@ public class OverlayProbe extends Main.Overlay {
   if(alternative&&(!editor.activity.hasWindowFocus()||shell.isShown())){
    shell.postDelayed(()->watchEditor(name,attempts-1),250);return;
   }
-  if(alternative&&!"teste".equalsIgnoreCase(editor.field.getText().toString()))
+  if(alternative&&!(direct?"testeteste":"teste").equalsIgnoreCase(editor.field.getText().toString()))
    throw new AssertionError("Rascunho não preservado");
   java.util.ArrayList<View> buttons=new java.util.ArrayList<>();
   editor.container.findViewsWithText(buttons,"Pronto",View.FIND_VIEWS_WITH_TEXT);
@@ -76,12 +78,13 @@ public class OverlayProbe extends Main.Overlay {
    shell.postDelayed(()->checkResult(name,attempts-1),250);return;
   }
   if((lp.flags&WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)==0)throw new AssertionError("Janela reteve o foco");
-  String expected=alternative?"testeteste":"teste";
+  String expected=direct?"testetesteteste":alternative?"testeteste":"teste";
   web.evaluateJavascript("document.getElementById('pg-support-"+name+"').value.toLowerCase()==='"+expected+"'",value->{
    if(!"true".equals(value)){shell.postDelayed(()->checkResult(name,attempts-1),250);return;}
    Log.i(TAG,"Edição confirmada "+step(name));
    if("message".equals(name))locateField("email",5);
    else if(!alternative){alternative=true;locateField("message",5);}
+   else if(!direct){direct=true;locateField("message",5);}
    else web.evaluateJavascript("document.getElementById('pg-support-close').click()",null);
   });
  }
