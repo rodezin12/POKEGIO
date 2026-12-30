@@ -71,6 +71,79 @@ function matchesGuide(boss,mon,move){
  }
 }
 
+async function testSuicune(page,info,activate){
+ const {teams,turns}=JSON.parse(await page.locator('#pg-suicune-data').textContent());
+ assert.deepEqual(teams.map(team=>team.map(m=>m.name).join(' ')),[
+   'Jynx Vileplume Cradily Murkrow Zapdos 6º Pokémon',
+   'Exeggutor Shaymin-Sky Zapdos Cradily Sableye Roserade',
+   'Murkrow Virizion Roserade Ampharos Shaymin-Sky Zapdos',
+   'Ninetales Shaymin-Sky Virizion Ampharos Zapdos Roserade'
+ ]);
+ assert.deepEqual(turns.map(t=>t.hp),[98,89,74,63,59,45,35,25,13,0,null]);
+ assert.deepEqual(turns.map(t=>t.actions.map(a=>a?.order??'-').join(' ')),[
+   '3 2 1 4','2 1 4 3','2 1 3/4 3/4','4 1 2/3 2/3','4 2 1 3','1 3 2 4',
+   '1 3 2 4','2 1 3 4','1 4 2 3','1 - 3 2','- - - -'
+ ]);
+ for(const turn of turns)turn.actions.forEach((action,i)=>{
+   for(const opt of [action,action?.alternative]){
+     if(opt?.slot)assert(teams[i][opt.slot-1].moves.includes(opt.move),'P'+(i+1)+' · '+opt.move);
+   }
+ });
+ const root=info.locator('#pg-suicune'),tabs=root.locator('.su-modes button'),players=root.locator('.su-players button');
+ const rows=root.locator('.su-turn'),cards=root.locator('.su-set');
+ await root.waitFor();
+ assert.equal(await info.locator('.christmas-stars i').count(),5);
+ assert(await info.locator('#pg-christmas-pending').isHidden());
+ assert.equal(await rows.count(),11);
+ assert.match(await rows.nth(1).textContent(),/Seed Flare.*Não é preciso reduzir a SpD/);
+ assert.deepEqual(await rows.nth(4).locator('.su-option').allTextContents(),[
+   'JynxFake Tears','CradilyAssault VestWrap','RoseradeCaptivate','AmpharosCaptivate',
+   'AmpharosChoice SpecsThunder','VirizionLife OrbClose Combat'
+ ]);
+ assert.match(await rows.nth(7).textContent(),/Seismic Toss1,4%/);
+ assert.match(await rows.nth(8).textContent(),/RoseradeChoice SpecsLeaf Storm\*/);
+ assert.match(await rows.nth(9).textContent(),/≈ 0% HP.*dano adicional se necessário/);
+ assert.match(await rows.last().textContent(),/6º Pokémon.*Golpe de Planta.*acima de 255.*Roserade ou Virizion/);
+ await activate(players.nth(3));
+ assert.equal(await root.locator('.su-action:visible').count(),10);
+ await rows.nth(7).scrollIntoViewIfNeeded();
+ const scroll=await root.locator('#pg-suicune-turns').evaluate(el=>el.scrollTop);
+ await activate(tabs.last());
+ assert.equal(await root.locator('.su-team-title').textContent(),'Jogador 3');
+ for(const [i,team] of teams.entries()){
+   await activate(players.nth(i+1));
+   const sets=await cards.evaluateAll(els=>els.map(el=>({
+     name:el.dataset.mon,fields:Array.from(el.querySelectorAll('.su-field'),f=>f.lastElementChild.textContent),
+     stats:Array.from(el.querySelectorAll('tr'),row=>Array.from(row.cells).slice(1).map(c=>c.textContent).join('/')),
+     moves:Array.from(el.querySelectorAll('.su-moves span'),m=>m.textContent)
+   })));
+   assert.equal(sets.length,6);
+   for(const [n,m] of team.entries()){
+     assert.equal(sets[n].name,m.name);
+     if(!m.item){assert.equal(sets[n].stats.length,0);continue}
+     assert.deepEqual(sets[n].fields,[m.item,m.ability,m.nature]);
+     assert.deepEqual(sets[n].moves,m.moves);
+     assert.deepEqual(sets[n].stats,['HP/Atk/Def/SpA/SpD/Spe',m.ev,m.iv]);
+     assert.equal(m.ev.split('/').length,6);
+     assert.equal(m.iv.split('/').length,6);
+   }
+   if(i===0)assert.equal(await cards.locator('mark').textContent(),'Suction Cups');
+   if(i===1)assert.match(await cards.nth(3).textContent(),/Storm Drain/);
+   if(i===3)assert.equal(await cards.nth(1).locator('tr').last().locator('td').last().textContent(),'29');
+ }
+ await activate(tabs.first());
+ assert.equal(await root.locator('#pg-suicune-turns').evaluate(el=>el.scrollTop),scroll);
+ await activate(players.first());
+ for(const [width,height] of [[200,130],[318,244],[864,764]]){
+   await page.setViewportSize({width,height});
+   for(const tab of [tabs.last(),tabs.first()]){
+     await activate(tab);
+     assert(await info.evaluate(el=>[el,...el.querySelectorAll('.su-tools,.su-body,.su-action,.su-set')].every(n=>n.scrollWidth<=n.clientWidth+1)),'Suicune Alfa em '+width);
+   }
+ }
+ await activate(info.locator('form button'));await info.waitFor({state:'hidden'});
+}
+
 async function testChristmas(page,dimensions,overlay){
  const dex=raidEngine(fs.readFileSync('app/index.html','utf8')).Generations.get(5);
  const panel=page.locator('#pg-christmas-panel'),grid=panel.locator('.rc-grid');
@@ -81,6 +154,7 @@ async function testChristmas(page,dimensions,overlay){
  assert.equal(await panel.locator('#pg-christmas-title').textContent(),'Raids de Natal');
  await checkPalette(page,'#pg-red','#pg-christmas-panel','.rc-grid button,.rc-search');
  const names='Glaceon Raichu Stantler Chimecho Sawsbuck Beartic Clefable Tangrowth Vanilluxe Togekiss Gardevoir Salamence Jirachi Jirachi'.split(' ');
+ names.push('Suicune Alfa');
  const actual=await cards.evaluateAll(buttons=>buttons.map(b=>[
    b.querySelector('b').textContent,b.querySelectorAll('.christmas-stars i').length,
    b.querySelector('[role=img]').getAttribute('aria-label'),b.querySelector('img').naturalWidth
@@ -280,6 +354,8 @@ async function testChristmas(page,dimensions,overlay){
  }
  for(const mon of ['Typhlosion','Charizard','Ninetales','Suicune','Entei','Raikou','Moltres','Flygon','Garchomp','Smeargle','Camerupt','Rapidash'])assert(recommended.has(mon),mon);
  console.log('Natal · '+checks.length+' guias, marcos de HP, turnos, sprites e '+total+' recomendações do Raid HUB');
+ await activate(grid.locator('[data-raid="Suicune Alfa"]'));
+ await testSuicune(page,info,activate);
  await page.setViewportSize({width:318,height:244});
  if(overlay){
    await activate(field);
@@ -292,6 +368,7 @@ async function testChristmas(page,dimensions,overlay){
    assert.equal(await info.locator('b').textContent(),'Jirachi');
    assert.equal(await info.locator('.christmas-stars i').count(),4+i);
    assert(await guide.isHidden());
+   assert(await info.locator('#pg-suicune').isHidden());
    if(i)await activate(info.locator('form button'));else await page.keyboard.press('Escape');
    await info.waitFor({state:'hidden'});
    assert.equal(await pair.count(),2);
@@ -308,7 +385,7 @@ async function testChristmas(page,dimensions,overlay){
  assert.equal(await field.inputValue(),'');
  assert.equal(await pair.first().locator('b').textContent(),'Glaceon');
  await activate(panel.locator('#pg-christmas-back'));
- console.log('Natal · 14 raids, três colunas, busca e dificuldades em '+dimensions.length+' tamanhos');
+ console.log('Natal · '+names.length+' raids, três colunas, busca e dificuldades em '+dimensions.length+' tamanhos');
 }
 
 export async function testRaidHub(page,dimensions,overlay){

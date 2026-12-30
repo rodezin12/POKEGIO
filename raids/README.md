@@ -16,11 +16,21 @@ A grade de três colunas segue a ordem dos grupos de `initChristmas`. Cada ficha
 | --- | --- |
 | ★★★ | Glaceon, Raichu, Stantler, Chimecho, Sawsbuck, Beartic, Clefable |
 | ★★★★ | Tangrowth, Vanilluxe, Togekiss, Gardevoir, Salamence, Jirachi |
-| ★★★★★ | Jirachi |
+| ★★★★★ | Jirachi, Suicune Alfa |
+
+#### Suicune Alfa
+
+O [guia do Natal de 2026](https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/) indica cinco estrelas. A estratégia segue as duas tabelas fornecidas para o POKEGIO. A imagem de [Shaymin-Sky](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/10006.png) também fica embutida para uso offline.
+
+Em `pg-suicune-data`, cada entrada de `teams` corresponde a um jogador. Mantenha as seis posições na ordem original e os atributos em HP, Atk, Def, SpA, SpD e Spe. Preserve os valores parciais, os IVs marcados com `x` e as restrições de natureza. A sexta vaga do P1 aceita qualquer Pokémon de Planta com Velocidade acima de 255 e um golpe forte de Planta. Roserade e Virizion são as opções preferidas.
+
+As quatro posições de `turns[].actions` correspondem a P1, P2, P3 e P4. O campo `slot` identifica a vaga na equipe daquele jogador, de 1 a 6. O campo `order` indica a ordem da ação, inclusive 3/4 no turno 3 e 2/3 no turno 4. O item vem da ficha da equipe. O campo `omitItem` preserva os espaços sem item da tabela de turnos.
+
+No turno 5, P3 pode usar Captivate com Roserade ou Ampharos. P4 escolhe Thunder com Ampharos ou Close Combat com Virizion. O asterisco de Leaf Storm do P2 no turno 9 foi mantido sem explicação adicional porque a tabela não inclui uma nota para ele. O HP aproximado chega a 0% no turno 10. O turno 11 só indica ação para P1 e não informa HP.
 
 #### Notas e recomendações
 
-As sete raids de três estrelas e Tangrowth de quatro estrelas têm guias em `pg-christmas-guides` no HTML. A chave combina o nome e a dificuldade, como `Tangrowth/4`. As demais fichas mantêm o aviso de estratégia pendente. Em `events`, só os rótulos terminados em `%` recebem o sufixo de HP. As listas têm 11 opções para Glaceon, 13 para Raichu, 15 para Stantler, 10 para Chimecho, 11 para Sawsbuck, 12 para Beartic, 11 para Clefable e 14 para Tangrowth.
+As sete raids de três estrelas e Tangrowth de quatro estrelas têm guias em `pg-christmas-guides` no HTML. A chave combina o nome e a dificuldade, como `Tangrowth/4`. As fichas sem guia mantêm o aviso de estratégia pendente. Em `events`, só os rótulos terminados em `%` recebem o sufixo de HP. As listas têm 11 opções para Glaceon, 13 para Raichu, 15 para Stantler, 10 para Chimecho, 11 para Sawsbuck, 12 para Beartic, 11 para Clefable e 14 para Tangrowth.
 
 No Raid HUB, a opção **Tangrowth** de Volcarona mantém os atributos do conjunto original e reúne Incinerate, Fiery Dance e Flamethrower. O conjunto original continua em **Especial**. Para Serperior, selecione **Especial** para usar Leaf Storm após a inversão. A opção **Suporte** mantém Glare.
 

@@ -31,6 +31,10 @@ As sete raids de três estrelas têm notas de estratégia e **10 a 15 Pokémon r
 
 A ficha de **Tangrowth ★★★★** traz seis turnos e 14 Pokémon recomendados. Volcarona pode usar Incinerate, Fiery Dance e Flamethrower. Serperior usa Leaf Storm após a inversão. Tangrowth inverte as fraquezas aos **40% de HP**. No turno 4, use um Pokémon de Fogo se a inversão ainda não aconteceu. Após a inversão, ataque com Planta ou Terra. Elimine Cherrim para impedir Heal Pulse e, sem Cherrim em campo, use golpes de alvo único em Tangrowth. Exeggutor pode usar Explosion.
 
+Em **Suicune Alfa ★★★★★**, a aba **Turnos** mostra o HP aproximado e a ordem das ações. Use **Todos** para acompanhar o grupo ou **P1** a **P4** para ver só as ações do seu jogador. Em **Equipes**, confira o item, a habilidade, a natureza, os EVs, os IVs e os golpes de cada Pokémon. Ao voltar para **Turnos**, você continua de onde parou.
+
+Cada equipe tem requisitos próprios. O Cradily do P1 usa **Suction Cups** e o do P2 usa **Storm Drain**. O Shaymin-Sky do P4 precisa de **29 IVs de Velocidade**. Na sexta vaga do P1, leve um Pokémon de Planta com Velocidade acima de 255 e um golpe forte de Planta, de preferência Roserade ou Virizion.
+
 Em janelas pequenas, alterne entre as notas e as recomendações. **Set do HUB** indica uma configuração completa. **Golpes do HUB** identifica os golpes cadastrados sem os demais atributos. **Preparar** sinaliza um ajuste de golpe, habilidade ou item para a raid.
 
 Use **Voltar** ou **Esc** para retornar um nível.
