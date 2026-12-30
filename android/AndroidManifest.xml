@@ -14,6 +14,7 @@
   <activity android:name=".Main" android:exported="true" android:launchMode="singleTop" android:theme="@android:style/Theme.Material.Dialog.NoActionBar" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>
+  <activity android:name=".Main$SupportWindow" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="br.com.pokegio.berries.support" android:theme="@android:style/Theme.Material.Dialog.NoActionBar" android:windowSoftInputMode="stateAlwaysVisible|adjustResize" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"/>
   <activity android:name=".BerryAlarm$Access" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="br.com.pokegio.berries.access" android:theme="@android:style/Theme.Material.Dialog.NoActionBar"/>
   <receiver android:name=".BerryAlarm" android:exported="false">
    <intent-filter>

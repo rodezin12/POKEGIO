@@ -130,10 +130,13 @@ def check_keyboard(logs):
         x, y = pattern.search(logs()).groups()
         shell("input", "tap", x, y)
 
-    for name in ("message", "email"):
+    for name in ("message", "email", "janela-message", "janela-email"):
         tap("Campo " + name)
+        if name.startswith("janela-"):
+            tap("Teclado " + name)
         wait_for("Teclado Android em " + name, lambda _: "Pronto " + name in logs()
                  and "mInputShown=true" in shell("dumpsys", "input_method"), 20)
+        shell("input", "keyevent", "KEYCODE_MOVE_END")
         shell("input", "text", "teste")
         tap("Pronto " + name)
         wait_for("Foco devolvido após " + name, lambda _: "Edição confirmada " + name in logs()
@@ -144,7 +147,8 @@ def check_recovery():
     global package
     package = install_probe()
     check_alarms(package)
-    shell("settings", "put", "secure", "show_ime_with_hard_keyboard", 1)
+    print("Preferência original de teclado virtual com teclado físico:",
+          shell("settings", "get", "secure", "show_ime_with_hard_keyboard"), flush=True)
     adb("logcat", "-c")
     def logs():
         return adb("logcat", "-d", "-s", "OverlayProbe:I")
