@@ -31,6 +31,27 @@ async function testSupportKeys(page,field){
  assert.equal(await field('email').inputValue(),'a_1@t.com');
  assert.equal(await field('draft').inputValue(),'');
  await field('email').fill('');
+ // O APK 2.0.3 responde ao prompt local com o texto do EditText ou null ao cancelar.
+ const native=await page.evaluate(()=>{
+   const original=window.prompt,ua=navigator.userAgent;
+   const get=name=>document.getElementById('pg-support-'+name);
+   const calls=[],values=['Linha 1\nLinha 2',null,'teste@example.invalid'];
+   try{
+     Object.defineProperty(navigator,'userAgent',{configurable:true,value:ua+' POKEGIO-Support/1'});
+     window.prompt=(request,value)=>{calls.push([request,value]);return values.shift()};
+     get('message').click();
+     get('message').click();
+     get('email').click();
+     return [calls,get('message').value,get('email').value,get('editor').hidden];
+   }finally{
+     window.prompt=original;
+     delete navigator.userAgent;
+     get('email').value='';
+   }
+ });
+ assert.deepEqual(native,[[['POKEGIO.support/1/message','Olá \nação'],
+   ['POKEGIO.support/1/message','Linha 1\nLinha 2'],['POKEGIO.support/1/email','']],
+   'Linha 1\nLinha 2','teste@example.invalid',true]);
 }
 
 // Exercita a política de conexão do pacote real. O teste nunca envia mensagens ao serviço.

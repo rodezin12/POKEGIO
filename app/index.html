@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
 <title>POKEGIO</title>
-<meta name="pokegio-version" content="1.30.3">
+<meta name="pokegio-version" content="1.30.4">
 <style>
 :root{
  --bg:#05070d;--panel:#0a1220;--panel2:#101d31;--line:#24445c;--text:#f2f6ff;
@@ -2346,7 +2346,7 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
   <p id="pg-pix-status" class="pg-support-status" role="status" aria-live="polite"></p>
  </section>
 </div>
-<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.30.3</div>
+<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.30.4</div>
 <div class="intro-cover" aria-label="Pular abertura"><canvas class="intro-motion" width="1" height="1"></canvas></div>
 </section>
 <section id="pg-christmas-panel" aria-labelledby="pg-christmas-title" hidden>
@@ -7775,7 +7775,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){pane
  const modal=get('modal'),form=get('form'),message=get('message'),email=get('email');
  const status=get('status'),submit=form.querySelector('button[type=submit]');
  let prior=null;
- // A sobreposição deixa o foco de sistema no jogo. Só ela usa o teclado do guia.
+ // O APK 2.0.3 oferece um editor nativo. Sobreposições antigas usam as teclas do guia.
  const floating=new URLSearchParams(location.search).get('floating')==='1';
  const editor=get('editor'),draft=get('draft'),keys=get('keys');
  let editing=null,layout='abc',shift=false;
@@ -7812,6 +7812,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){pane
  function edit(field){
    if(field.readOnly||editing)return;
    editing=field;
+   if(navigator.userAgent.includes('POKEGIO-Support/1')){
+     const value=window.prompt('POKEGIO.support/1/'+field.name,field.value);
+     if(value!==null)draft.value=value;
+     finish(value!==null);
+     return;
+   }
    layout='abc';shift=false;
    get('caption').textContent=field===email?'E-mail':'Mensagem';
    draft.maxLength=field.maxLength;

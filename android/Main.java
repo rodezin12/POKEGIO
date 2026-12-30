@@ -14,6 +14,10 @@ import android.hardware.display.DisplayManager;
 import br.com.pokegio.berries.PanelSize.Box;
 import br.com.pokegio.berries.PanelSize.Handle;
 import android.view.*;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.text.InputType;
+import android.text.InputFilter;
 import android.webkit.*;
 import android.widget.*;
 import java.io.*;
@@ -44,8 +48,8 @@ public class Main extends Activity {
   WebSettings s=w.getSettings();s.setAllowFileAccess(false);s.setAllowContentAccess(false);
   s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setGeolocationEnabled(false);
   s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-  s.setUserAgentString(s.getUserAgentString()+" POKEGIO-Alarms/1");
-  w.setWebChromeClient(BerryAlarm.client());
+  s.setUserAgentString(s.getUserAgentString()+" POKEGIO-Alarms/1"+(floating?" POKEGIO-Support/1":""));
+  w.setWebChromeClient(BerryAlarm.client(floating?(Overlay)c:null));
   w.setWebViewClient(new WebViewClient(){
    @Override public boolean onRenderProcessGone(WebView view,RenderProcessGoneDetail detail){
     Log.w(TAG,"Renderizador do guia encerrado. Falha interna="+detail.didCrash());
@@ -134,6 +138,7 @@ public class Main extends Activity {
   LinearLayout edge;
   GradientDrawable background;
   boolean small,maximized,attached,wantLots;
+  SupportEditor editor;
   SharedPreferences pref;
   int d(int n){return dp(this,n);}
   @Override public IBinder onBind(Intent i){return null;}
@@ -164,6 +169,11 @@ public class Main extends Activity {
   }
   void setup(){
    shell=new FrameLayout(this);shell.setMotionEventSplittingEnabled(false);
+   shell.setOnTouchListener((v,event)->{
+    if(editor==null||event.getActionMasked()!=MotionEvent.ACTION_OUTSIDE)return false;
+    editor.finish(true);
+    return true;
+   });
    background=new GradientDrawable();background.setColor(0xff0a1a2d);background.setStroke(d(1),0xff33546b);
    shell.setBackground(background);shell.setClipToOutline(true);
    panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);
@@ -175,7 +185,7 @@ public class Main extends Activity {
    bar.addView(drag,new LinearLayout.LayoutParams(0,-1,1));
    TextView toggle=text(this,"◐",23);
    toggle.setTextColor(0xff84e8fa);toggle.setContentDescription("Ajustar opacidade");
-   toggle.setOnClickListener(v->opacityBar.setVisibility(opacityBar.isShown()?View.GONE:View.VISIBLE));
+   toggle.setOnClickListener(v->{if(editor==null)opacityBar.setVisibility(opacityBar.isShown()?View.GONE:View.VISIBLE);});
    bar.addView(toggle,d(40),-1);
    TextView minus=text(this,"−",25),close=text(this,"×",24);
    minus.setContentDescription("Minimizar");minus.setOnClickListener(v->collapse(true));
@@ -304,6 +314,7 @@ public class Main extends Activity {
    web=browser(this,true,view->{
     if(web!=view)return;
     web=null;
+    if(editor!=null)editor.finish(false);
     // Enquanto só o ícone está visível, não recrie o renderizador.
     // Se o guia estava aberto, evite um ciclo de recargas após uma falha.
     if(attached&&panel.getVisibility()==View.VISIBLE)offerReload();
@@ -321,8 +332,92 @@ public class Main extends Activity {
     offerReload();
    }
   }
+  // Enquanto o formulário aguarda o resultado, só o EditText recebe as teclas.
+  void editSupport(WebView source,boolean email,String value,JsPromptResult result){
+   if(source!=web||!attached||small||editor!=null||value.length()>(email?254:5000)){
+    result.cancel();return;
+   }
+   editor=new SupportEditor(email,value,result);
+   editor.open();
+  }
+  final class SupportEditor {
+   final JsPromptResult result;
+   final LinearLayout container=new LinearLayout(Overlay.this);
+   final EditText field;
+   final int oldFlags=lp.flags,oldMode=lp.softInputMode,oldBar=opacityBar.getVisibility();
+   SupportEditor(boolean email,String value,JsPromptResult reply){
+    result=reply;
+    String label=email?"E-mail":"Mensagem";
+    container.setOrientation(LinearLayout.VERTICAL);
+    container.setBackgroundColor(0xff0b1524);
+    container.setPadding(d(5),0,d(5),d(5));
+    LinearLayout controls=new LinearLayout(Overlay.this);
+    TextView cancel=text(Overlay.this,"Cancelar",13),done=text(Overlay.this,"Pronto",13);
+    TextView title=text(Overlay.this,label,13);
+    title.setTextColor(0xff8de5f5);
+    done.setBackgroundColor(0xff08758e);
+    cancel.setOnClickListener(v->finish(false));
+    done.setOnClickListener(v->finish(true));
+    controls.addView(cancel,d(58),-1);
+    controls.addView(title,new LinearLayout.LayoutParams(0,-1,1));
+    controls.addView(done,d(54),-1);
+    container.addView(controls,-1,d(40));
+    field=new EditText(Overlay.this){
+     @Override public void onWindowFocusChanged(boolean focused){
+      super.onWindowFocusChanged(focused);
+      if(focused)post(()->{
+       if(editor==SupportEditor.this&&hasWindowFocus()&&isFocused())
+        getSystemService(InputMethodManager.class).showSoftInput(this,0);
+      });
+     }
+     @Override public boolean onKeyPreIme(int key,KeyEvent event){
+      if(key!=KeyEvent.KEYCODE_BACK)return super.onKeyPreIme(key,event);
+      if(event.getAction()==KeyEvent.ACTION_UP&&!event.isCanceled())finish(true);
+      return true;
+     }
+    };
+    field.setHint(label);field.setTextSize(16);
+    field.setBackgroundColor(0xff06111f);field.setTextColor(Color.WHITE);field.setHintTextColor(0xff9db7d4);
+    field.setPadding(d(8),d(6),d(8),d(6));
+    field.setGravity(Gravity.START|Gravity.TOP);
+    field.setSingleLine(email);
+    field.setInputType(InputType.TYPE_CLASS_TEXT|(email?InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS:
+      InputType.TYPE_TEXT_FLAG_MULTI_LINE|InputType.TYPE_TEXT_FLAG_CAP_SENTENCES));
+    field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(email?254:5000)});
+    field.setImeOptions(EditorInfo.IME_FLAG_NO_EXTRACT_UI|(email?EditorInfo.IME_ACTION_DONE:EditorInfo.IME_ACTION_NONE));
+    if(email)field.setOnEditorActionListener((v,id,e)->{
+     if(id!=EditorInfo.IME_ACTION_DONE)return false;
+     finish(true);return true;
+    });
+    field.setText(value);field.setSelection(field.length());
+    container.addView(field,new LinearLayout.LayoutParams(-1,0,1));
+   }
+   void open(){
+    opacityBar.setVisibility(View.GONE);
+    content.addView(container,new FrameLayout.LayoutParams(-1,-1));
+    lp.flags=(oldFlags&~WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)|WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH;
+    lp.softInputMode=WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE;
+    field.requestFocus();
+    showMode();
+   }
+   void finish(boolean save){
+    if(editor!=this)return;
+    editor=null;
+    String value=field.getText().toString();
+    if(field.hasWindowFocus())getSystemService(InputMethodManager.class).hideSoftInputFromWindow(field.getWindowToken(),0);
+    field.clearFocus();
+    content.removeView(container);
+    lp.flags=oldFlags;lp.softInputMode=oldMode;
+    opacityBar.setVisibility(oldBar);
+    if(attached)showMode();
+    if(web!=null){
+     if(save)result.confirm(value);else result.cancel();
+    }
+   }
+  }
   void collapse(boolean now){
    if(!attached||small==now)return;
+   if(now&&editor!=null)editor.finish(true);
    small=now;
    showMode();
   }
@@ -343,7 +438,7 @@ public class Main extends Activity {
    }
   }
   void showMode(){
-   edge.setVisibility(maximized?View.GONE:View.VISIBLE);
+   edge.setVisibility(maximized||editor!=null?View.GONE:View.VISIBLE);
    background.setCornerRadius(small?d(16):maximized?0:d(14));
    drag.setContentDescription(maximized?"POKEGIO":"Mover janela");
    maximize.setContentDescription(maximized?"Restaurar janela":"Maximizar");
@@ -356,6 +451,11 @@ public class Main extends Activity {
    boolean full=maximized&&!small;
    lp.width=full?WindowManager.LayoutParams.MATCH_PARENT:box.w;
    lp.height=full?WindowManager.LayoutParams.MATCH_PARENT:box.h;
+   // A edição ocupa a parte de cima da tela sem alterar o tamanho salvo da janela.
+   if(editor!=null){
+    lp.y=0;
+    lp.height=Math.min(box.h,Math.max(d(144),bounds.screenH/2));
+   }
    String title=full?"POKEGIO":box.w<d(282)?"⠿":"⠿  POKEGIO";
    if(!title.contentEquals(drag.getText()))drag.setText(title);
    if(attached&&!retryPending)applyWindow();
@@ -400,6 +500,7 @@ public class Main extends Activity {
     public boolean onTouch(View v,MotionEvent ev){
      int action=ev.getActionMasked();
      if(action==MotionEvent.ACTION_DOWN){
+      if(editor!=null)return false;
       if(maximized&&!small)return false;
       display=bounds;start=small?bubble:window;
       a=ev.getRawX();b=ev.getRawY();moved=false;return true;
@@ -433,6 +534,7 @@ public class Main extends Activity {
   }
   @Override public void onDestroy(){
    attached=false;
+   if(editor!=null)editor.finish(false);
    handler.removeCallbacks(retryWindow);
    if(shell!=null){
     shell.removeCallbacks(refreshBounds);

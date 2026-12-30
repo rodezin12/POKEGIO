@@ -123,10 +123,29 @@ def check_alarms(probe):
         shell("am", "force-stop", probe)
 
 
+def check_keyboard(logs):
+    def tap(label):
+        pattern = re.compile(label + r" (\d+) (\d+)")
+        wait_for(label, lambda _: pattern.search(logs()), 25)
+        x, y = pattern.search(logs()).groups()
+        shell("input", "tap", x, y)
+
+    for name in ("message", "email"):
+        tap("Campo " + name)
+        wait_for("Teclado Android em " + name, lambda _: "Pronto " + name in logs()
+                 and "mInputShown=true" in shell("dumpsys", "input_method"), 20)
+        shell("input", "text", "teste")
+        tap("Pronto " + name)
+        wait_for("Foco devolvido após " + name, lambda _: "Edição confirmada " + name in logs()
+                 and "mInputShown=true" not in shell("dumpsys", "input_method"), 15)
+
+
 def check_recovery():
     global package
     package = install_probe()
     check_alarms(package)
+    shell("settings", "put", "secure", "show_ime_with_hard_keyboard", 1)
+    adb("logcat", "-c")
     def logs():
         return adb("logcat", "-d", "-s", "OverlayProbe:I")
 
@@ -139,6 +158,8 @@ def check_recovery():
             original = wait_for("Guia de teste", lambda b: b and b[2] >= 400, 30)
             time.sleep(5)
             pid = shell("pidof", package)
+            if number == 1:
+                check_keyboard(logs)
             title(original, 2)
             time.sleep(1)
             assert event in logs(), ("Falha não simulada", event, logs())
