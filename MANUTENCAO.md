@@ -11,7 +11,9 @@ A referência oficial é a branch `main` de [rodezin12/POKEGIO](https://github.c
 
 ## Suporte
 
-No Android com `?floating=1`, a janela usa `FLAG_NOT_FOCUSABLE` para manter o foco no jogo. O teclado de suporte edita uma cópia temporária do texto no próprio guia. **Pronto** copia o texto para o campo original e preserva a validação de e-mail. O teste em `tools/support-test.mjs` cobre edição, acentos, cancelamento, e-mail, tamanho mínimo e foco sem sobreposição.
+No Android com `?floating=1`, a janela usa `FLAG_NOT_FOCUSABLE` para manter o foco no jogo. A partir do APK 2.0.3, a WebView flutuante anuncia `POKEGIO-Support/1`. A página local solicita um `EditText` com `POKEGIO.support/1/message` ou `POKEGIO.support/1/email`. Durante a edição, a janela aceita o foco do teclado. Ao terminar, restaura as configurações anteriores. O formulário continua responsável pela validação e pelo envio. Mantenha as teclas internas para sobreposições antigas.
+
+O teste em `tools/support-test.mjs` cobre o protocolo, cancelamento e a compatibilidade com o guia. Em `tools/overlay-test.py`, o APK de teste usa `OverlayProbe` para verificar os dois campos com o teclado Android, a digitação e a devolução de foco sobre outro aplicativo.
 
 O formulário em `app/index.html` usa `fetch` com POST, `FormData` e resposta JSON. O destino do Formspree precisa coincidir no formulário, no `connect-src` de `tools/check.mjs` e em `SUPPORT` de `android/Main.java`. Mantenha a permissão limitada ao endereço exato e, no Android, ao POST fora da navegação principal. A política continua bloqueando a navegação por formulário. O carregador em `shell/loader.html` aplica a política embutida mesmo quando abre um guia mais recente do cache.
 

@@ -138,16 +138,21 @@ public final class BerryAlarm extends BroadcastReceiver {
   try{check(c);}catch(Exception e){Log.e("BerryAlarm","Erro ao verificar prazos",e);}
  }
 
- // A janela só aceita este protocolo da página local, sem expor objetos Java ao guia.
- static WebChromeClient client(){
+ // Só a página local pode iniciar uma edição ou solicitar alarmes.
+ static WebChromeClient client(Main.Overlay overlay){
   return new WebChromeClient(){
    @Override public boolean onJsPrompt(WebView view,String url,String message,String data,JsPromptResult result){
     String page=view.getUrl();
-    if(!SYNC.equals(message)||url==null||page==null||!Main.LOCAL.equals(url.split("[?#]",2)[0])
+    if(url==null||page==null||!Main.LOCAL.equals(url.split("[?#]",2)[0])
         ||!Main.LOCAL.equals(page.split("[?#]",2)[0])||data==null||data.length()>400000){
      result.cancel();return true;
     }
     Context c=view.getContext();
+    if(overlay!=null&&("POKEGIO.support/1/message".equals(message)||"POKEGIO.support/1/email".equals(message))){
+     overlay.editSupport(view,message.endsWith("/email"),data,result);
+     return true;
+    }
+    if(!SYNC.equals(message)){result.cancel();return true;}
     try{
      JSONObject q=new JSONObject(data);
      channel(c);
