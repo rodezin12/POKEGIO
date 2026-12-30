@@ -22,7 +22,7 @@ A grade de três colunas segue a ordem dos grupos de `initChristmas`. Cada ficha
 
 As sete raids de três estrelas e Tangrowth de quatro estrelas têm guias em `pg-christmas-guides` no HTML. A chave combina o nome e a dificuldade, como `Tangrowth/4`. As demais fichas mantêm o aviso de estratégia pendente. Em `events`, só os rótulos terminados em `%` recebem o sufixo de HP. As listas têm 11 opções para Glaceon, 13 para Raichu, 15 para Stantler, 10 para Chimecho, 11 para Sawsbuck, 12 para Beartic, 11 para Clefable e 14 para Tangrowth.
 
-Na ficha de Tangrowth, Volcarona combina Incinerate, Fiery Dance e Flamethrower. Serperior usa Leaf Storm após a inversão. As duas opções recebem o selo **Preparar** porque os golpes sugeridos para essa raid diferem dos conjuntos cadastrados no HUB.
+No Raid HUB, a opção **Tangrowth** de Volcarona mantém os atributos do conjunto original e reúne Incinerate, Fiery Dance e Flamethrower. O conjunto original continua em **Especial**. Para Serperior, selecione **Especial** para usar Leaf Storm após a inversão. A opção **Suporte** mantém Glare.
 
 Contra Tangrowth, abra com Tailwind e Incinerate. Use Fogo no turno 2 e combine Fogo com Heal Block no turno 3. Aos 40% de HP, Tangrowth inverte as fraquezas. No turno 4, mantenha um Pokémon de Fogo se a inversão ainda não ocorreu. Após a inversão, ataque com Planta ou Terra até o turno 6. No turno 5, renove Tailwind e use Heal Block se necessário. Priorize Cherrim para impedir Heal Pulse. Sem Cherrim, use golpes de alvo único em Tangrowth. Exeggutor pode usar Explosion.
 

@@ -50,3 +50,4 @@ Emboar | | Focus Blast
 Rapidash | | Flare Blitz
 Kingdra | | Hydro Pump, Brine
 Blastoise | | Water Spout
+Serperior | Especial | Leaf Storm

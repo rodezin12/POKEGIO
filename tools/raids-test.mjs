@@ -234,8 +234,16 @@ async function testChristmas(page,dimensions,overlay){
      assert.deepEqual(roster.get('Serperior'),['Leaf Storm']);
      assert.deepEqual(roster.get('Nidoking'),['Earth Power']);
      assert.equal(roster.size,14);
-     assert.deepEqual(recs.filter(r=>r[3]==='prepare').map(r=>r[0]),['Volcarona','Serperior']);
-     assert(await team.locator('.cg-help').evaluate(el=>!el.hidden));
+     assert.equal(await team.locator('[data-source="prepare"]').count(),0);
+     assert(await team.locator('.cg-help').evaluate(el=>el.hidden));
+     assert.equal(await team.locator('[data-mon="Volcarona"] small').textContent(),'Set do HUB');
+     assert.equal(await team.locator('[data-mon="Serperior"] small').textContent(),'Golpes do HUB');
+     const volcarona=hub.find(m=>m.name==='Volcarona').builds;
+     assert.deepEqual(volcarona[0].moves,['Bug Buzz','Overheat','Incinerate','Fiery Dance']);
+     assert.deepEqual(volcarona.find(b=>b.label==='Tangrowth')?.moves,roster.get('Volcarona'));
+     const serperior=hub.find(m=>m.name==='Serperior').builds;
+     assert(serperior.some(b=>b.role==='Especial'&&b.moves.includes('Leaf Storm')));
+     assert(serperior.some(b=>b.role==='Suporte'&&b.moves.includes('Glare')));
    }
    if(name==='Clefable'){
      const attack='Ataque do tipo Lutador.',block='Heal Block + ataque do tipo Lutador.';

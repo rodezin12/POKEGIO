@@ -269,3 +269,14 @@ Adamant Nature
 IVs: 0 HP / 0 Def / 0 SpA / 0 SpD
 - Icicle Spear
 - Waterfall
+
+# Variante do POKEGIO para Tangrowth de Natal, com os atributos da Volcarona original.
+Volcarona
+Label: Tangrowth
+Ability: Flame Body
+EVs: 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpD
+- Incinerate
+- Fiery Dance
+- Flamethrower
