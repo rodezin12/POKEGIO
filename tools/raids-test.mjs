@@ -229,9 +229,13 @@ async function testChristmas(page,dimensions,overlay){
      assert.match(turns[5],/Planta ou Terra/);
      assert.match(await guide.locator('.cg-plan').textContent(),/Elimine Cherrim.*Heal Pulse.*Sem Cherrim.*alvo único.*Tangrowth.*Exeggutor.*Explosion/);
      assert.deepEqual(roster.get('Smeargle'),['Heal Block']);
+     assert.deepEqual(roster.get('Volcarona'),['Incinerate','Fiery Dance','Flamethrower']);
      assert.deepEqual(roster.get('Roserade'),['Leaf Storm']);
+     assert.deepEqual(roster.get('Serperior'),['Leaf Storm']);
      assert.deepEqual(roster.get('Nidoking'),['Earth Power']);
-     assert.equal(await team.locator('[data-source="prepare"]').count(),0);
+     assert.equal(roster.size,14);
+     assert.deepEqual(recs.filter(r=>r[3]==='prepare').map(r=>r[0]),['Volcarona','Serperior']);
+     assert(await team.locator('.cg-help').evaluate(el=>!el.hidden));
    }
    if(name==='Clefable'){
      const attack='Ataque do tipo Lutador.',block='Heal Block + ataque do tipo Lutador.';
