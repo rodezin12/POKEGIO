@@ -9,6 +9,12 @@ A referência oficial é a branch `main` de [rodezin12/POKEGIO](https://github.c
 - O ZIP mantém a janela original 1.5 como `POKEGIO-Janela.exe`. `windows/Opacidade.cs` compila o novo `POKEGIO.exe` para Windows x64. Ele inicia o executável original e só ajusta a opacidade da janela do processo iniciado. A compilação de `tools/check.mjs` requer SDK .NET e acesso ao pacote de referências do .NET Framework 4.7.2.
 - `android/` contém o projeto nativo para Android 8 ou mais recente. Para construir localmente, use JDK 17, SDK Android 35, Node 20 ou superior, zip, Git e Bash. Execute `node tools/check.mjs` e depois `bash tools/android.sh`.
 
+## Suporte
+
+O formulário em `app/index.html` usa `fetch` com POST, `FormData` e resposta JSON. O destino do Formspree precisa coincidir no formulário, no `connect-src` de `tools/check.mjs` e em `SUPPORT` de `android/Main.java`. Mantenha a permissão limitada ao endereço exato e, no Android, ao POST fora da navegação principal. A política continua bloqueando a navegação por formulário. O carregador em `shell/loader.html` aplica a política embutida mesmo quando abre um guia mais recente do cache.
+
+Ao trocar o destino, atualize também `tools/support-test.mjs` e publique juntos o guia e os instaladores com uma nova versão em `native/VERSION`. O teste no Chrome intercepta os envios no pacote local e na origem simulada do Android. Confere a mensagem com e sem e-mail, a recuperação de falhas de rede, HTTP 429 e 503 e o reenvio, sem encaminhar conteúdo real ao suporte.
+
 ## Rotação de Lendários
 
 O atalho `pg-legends` abre `#legends`. Em `mountLegends`, cada par de `cycle` está na ordem Kanto e Johto. Janeiro usa o índice zero. O resto da divisão de `getUTCMonth()` por três identifica o par do mês. A sequência segue o [calendário anual do PikaMMO](https://www.pikammo.fr/Pokemmo/en/guide/erratiques) e a [referência de troca às 00:00 UTC](https://www.pokemewcanicos.com/rotacion-de-legendarios-errantes-pokemmo/). Os [sprites frontais da PokéAPI](https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon) ficam em `pg-legends-icons` para funcionar offline.

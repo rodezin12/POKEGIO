@@ -88,6 +88,12 @@ Com a Plantação aberta, escolha uma das 64 berries na lista paginada. A tela s
 
 Abra **Ho-oH** e toque em **Time de farm**. Selecione **Shuckle**, **Rotom-Heat** ou **Ducklett** para consultar a ficha e os golpes. Toque em **Iniciar run** para seguir os turnos das duas fases. O botão **Preparo** volta à ficha selecionada e o logotipo do POKEGIO leva ao menu.
 
+## Suporte
+
+No menu, abra **Suporte**, escreva a mensagem e toque em **Enviar mensagem**. Informe um e-mail se quiser receber uma resposta. O envio requer internet e usa o Formspree. Se o envio falhar, o texto fica no formulário enquanto o guia estiver aberto. Copie a mensagem antes de reiniciar ou atualizar o aplicativo.
+
+A correção do suporte requer o **aplicativo 2.0.2** ou posterior, ou o **HTML do guia 1.30.2** ou posterior. O botão de atualização do guia sozinho não troca as permissões de rede do pacote antigo. Se aparecer o aviso para atualizar o aplicativo, use os [instaladores](#instaladores-com-atualização-automática) ou baixe novamente o pacote portátil que você utiliza.
+
 ## Downloads
 
 ### Instaladores com atualização automática

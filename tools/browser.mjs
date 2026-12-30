@@ -1,5 +1,6 @@
 import {checkPalette} from './palette.mjs';
 import {testDamage} from './damage.mjs';
+import {testSupport} from './support-test.mjs';
 import {chromium} from '../work/node_modules/playwright-core/index.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -65,6 +66,7 @@ async function choose(index){
  });
  await p.goto(target);
  await p.locator('#pg-check').filter({hasText:'Em dia'}).waitFor();
+ await testSupport(p);
  await p.locator('#pg-donate-open').click();
  await p.locator('#pg-pix-modal').waitFor({state:'visible'});
  assert.equal(await p.locator('#pg-pix-message').textContent(),'Apoie o projeto Pokegio para podermos continuar trazendo o melhor conteúdo para vocês');

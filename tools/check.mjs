@@ -16,7 +16,11 @@ assert(!/libfile_|chatgpt\.com\/library|account_id=|BEGIN [A-Z ]*PRIVATE KEY/.te
 const logo=src.match(/<link rel="icon" href="data:image\/png;base64,([^"]+)"/)[1];
 const exe=fs.readFileSync('windows/POKEGIO.exe');
 assert.equal(exe.readUInt16LE(),0x5a4d);
-const policy='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; connect-src https://raw.githubusercontent.com; base-uri \'none\'; form-action \'none\'; object-src \'none\'">';
+// O suporte usa fetch. A navegação por formulários continua desativada.
+const support='https://formspree.io/f/xeakvjpd';
+assert(src.includes('id="pg-support-form" action="'+support+'" method="POST"'),'Confira o destino do suporte');
+assert(fs.readFileSync('android/Main.java','utf8').includes('SUPPORT="'+support+'"'),'Confira o destino do suporte no Android');
+const policy=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://raw.githubusercontent.com ${support}; base-uri 'none'; form-action 'none'; object-src 'none'">`;
 const page=fs.readFileSync('shell/loader.html','utf8').replace('<!-- POLICY -->',()=>policy).replace('__VERSION__',version).replace('__BUNDLE__',()=>Buffer.from(src).toString('base64'));
 for(const source of [page,src])for(const m of source.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(m[1]);
 fs.mkdirSync('work/res/drawable',{recursive:true});fs.mkdirSync('work/assets',{recursive:true});fs.mkdirSync('dist',{recursive:true});

@@ -21,6 +21,7 @@ import java.io.*;
 public class Main extends Activity {
  static final String LOCAL="https://appassets.androidplatform.net/assets/index.html";
  static final String REMOTE="https://raw.githubusercontent.com/rodezin12/POKEGIO/";
+ static final String SUPPORT="https://formspree.io/f/xeakvjpd";
  static int dp(Context c,int n){return Math.round(n*c.getResources().getDisplayMetrics().density);}
  static TextView text(Context c,String s,int size){
   TextView t=new TextView(c);t.setGravity(Gravity.CENTER);t.setText(s);t.setTextSize(size);
@@ -58,6 +59,7 @@ public class Main extends Activity {
    @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){
     String u=r.getUrl().toString();
     if(u.startsWith(REMOTE)&&"GET".equals(r.getMethod()))return null;
+    if(SUPPORT.equals(u)&&!r.isForMainFrame()&&"POST".equals(r.getMethod()))return null;
     if(LOCAL.equals(u.split("[?#]",2)[0])&&r.isForMainFrame()){
      try{return new WebResourceResponse("text/html","UTF-8",c.getAssets().open("index.html"));}catch(IOException ignore){}
     }
