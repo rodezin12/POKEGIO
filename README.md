@@ -1,6 +1,20 @@
 # POKEGIO
 
-Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp, o farm de **Ho-oH**, as calculadoras de **dano**, **IV** e **Egg Moves**, a **Plantação de Berries**, o **Raid HUB** e o **Shiny Hunting**.
+Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp, o farm de **Ho-oH**, as calculadoras de **dano**, **IV** e **Egg Moves**, a **Plantação de Berries**, o **Raid HUB**, o **Shiny Hunting** e a **Rotação de Lendários**.
+
+## Rotação de Lendários
+
+No menu, toque em **Rotação de Lendários**, ao lado de **Shiny Hunting**. Em uma janela pequena ou no Android, use a seta para abrir a segunda página. O ícone mostra a dupla do mês. O painel destaca o mês atual no calendário e informa a próxima dupla, quanto tempo falta e o horário da troca no seu aparelho.
+
+| Meses do ano real | Ave de Kanto | Cão de Johto |
+| --- | --- | --- |
+| Janeiro, abril, julho e outubro | Zapdos | Entei |
+| Fevereiro, maio, agosto e novembro | Moltres | Suicune |
+| Março, junho, setembro e dezembro | Articuno | Raikou |
+
+O [calendário do PikaMMO](https://www.pikammo.fr/Pokemmo/en/guide/erratiques) registra o ciclo de três meses. Para liberar as aves, obtenha as oito insígnias de Kanto. Para os cães, derrote Ho-Oh na história de Johto.
+
+A [troca mensal](https://www.pokemewcanicos.com/rotacion-de-legendarios-errantes-pokemmo/) ocorre às **00:00 UTC do dia 1º**. Em Brasília (UTC−3), a dupla de janeiro já aparece às 21h de 31 de dezembro. A atualização funciona offline e usa a data e a hora do aparelho. Ao voltar de uma suspensão, o POKEGIO confere a rotação novamente.
 
 ## Shiny Hunting
 
@@ -107,7 +121,7 @@ Ao abrir o novo app, permita a sobreposição para usar o guia por cima do jogo.
 
 ## Tamanho da janela no PC
 
-No Windows e no Linux, arraste a borda da janela para ajustar o tamanho do guia. Na janela padrão e no Android, o menu tem duas páginas. Ao atingir pelo menos **540 pixels de largura e 480 de altura** na área interna da janela do PC, o menu reúne os dez atalhos. **Shiny Hunting** ocupa uma faixa abaixo das três linhas a seguir.
+No Windows e no Linux, arraste a borda da janela para ajustar o tamanho do guia. Na janela padrão e no Android, o menu tem duas páginas. Ao atingir pelo menos **540 pixels de largura e 480 de altura** na área interna da janela do PC, o menu reúne os onze atalhos. **Shiny Hunting** e **Rotação de Lendários** ficam lado a lado abaixo das três linhas a seguir.
 
 | | | |
 | --- | --- | --- |

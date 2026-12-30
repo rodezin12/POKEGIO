@@ -9,6 +9,14 @@ A referência oficial é a branch `main` de [rodezin12/POKEGIO](https://github.c
 - O ZIP mantém a janela original 1.5 como `POKEGIO-Janela.exe`. `windows/Opacidade.cs` compila o novo `POKEGIO.exe` para Windows x64. Ele inicia o executável original e só ajusta a opacidade da janela do processo iniciado. A compilação de `tools/check.mjs` requer SDK .NET e acesso ao pacote de referências do .NET Framework 4.7.2.
 - `android/` contém o projeto nativo para Android 8 ou mais recente. Para construir localmente, use JDK 17, SDK Android 35, Node 20 ou superior, zip, Git e Bash. Execute `node tools/check.mjs` e depois `bash tools/android.sh`.
 
+## Rotação de Lendários
+
+O atalho `pg-legends` abre `#legends`. Em `mountLegends`, cada par de `cycle` está na ordem Kanto e Johto. Janeiro usa o índice zero. O resto da divisão de `getUTCMonth()` por três identifica o par do mês. A sequência segue o [calendário anual do PikaMMO](https://www.pikammo.fr/Pokemmo/en/guide/erratiques) e a [referência de troca às 00:00 UTC](https://www.pokemewcanicos.com/rotacion-de-legendarios-errantes-pokemmo/). Os [sprites frontais da PokéAPI](https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon) ficam em `pg-legends-icons` para funcionar offline.
+
+O próximo limite é `Date.UTC(ano, mês + 1, 1)`, inclusive em dezembro. Só a hora exibida ao jogador usa o fuso local. O temporizador recalcula na próxima virada de minuto enquanto o documento estiver visível. A abertura da tela, a retomada, o foco e a mudança de visibilidade também atualizam os dados. A data UTC vem do aparelho e independe da hora acelerada do jogo.
+
+Ao alterar a sequência, confira primeiro os meses nas fontes e atualize os testes em `tools/legends-test.mjs`. A suíte `node tools/browser.mjs` testa as 12 transições de um ano bissexto, os ícones do menu, as regiões e o retorno por botão e teclado.
+
 ## Shiny Hunting
 
 O catálogo de 29/12/2026 reúne 320 espécies e 677 spots. Os locais, níveis e taxas vêm da [Pokédex do PokeMMO Hub](https://pokemmohub.com/tools/pokedex/). Para conferir as janelas e o rendimento, consulte o [guia sazonal](https://forums.pokemmo.com/index.php?/topic/200533-the-seasonal-shiny-hunting-guide/), o [levantamento de Kanto](https://forums.pokemmo.com/index.php?/topic/200701-the-ultimate-2026-all-hordes-kanto-summer-edition/) e o [guia do MMOBreeder](https://mmobreeder.com/guides/shiny-hunting). O botão usa o [sprite shiny de Typhlosion do PokeAPI](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/shiny/157.png).

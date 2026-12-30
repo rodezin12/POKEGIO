@@ -1,5 +1,6 @@
 import {testRaidHub} from './raids-test.mjs';
 import {testShiny} from './shiny-test.mjs';
+import {testLegends} from './legends-test.mjs';
 import assert from 'node:assert/strict';
 
 export async function testHomePages(page,dimensions,overlay){
@@ -19,6 +20,14 @@ export async function testHomePages(page,dimensions,overlay){
        &&(r.top>=raid.bottom||r.left>=raid.right)
        &&inside(el.querySelector('img').getBoundingClientRect())&&inside(el.querySelector('span').getBoundingClientRect());
    }),'Atalho do Shiny Hunting em '+width+' × '+height);
+   assert(await page.locator('#pg-legends').evaluate(el=>{
+     const r=el.getBoundingClientRect(),shiny=document.getElementById('pg-shiny').getBoundingClientRect();
+     return r.width>0&&r.left>=shiny.right-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1
+       &&Array.from(el.querySelectorAll('img,span')).every(child=>{
+         const t=child.getBoundingClientRect();
+         return t.width>0&&t.height>0&&t.top>=r.top-1&&t.bottom<=r.bottom+1&&t.left>=r.left-1&&t.right<=r.right+1;
+       });
+   }),'Rotação de Lendários em '+width+' × '+height);
    if(!overlay&&width>=540&&height>=480){
      assert(await page.locator('#pg-choices #pg-berries').isVisible());
      assert(await page.locator('#pg-choices #pg-raids').isVisible());
@@ -31,11 +40,11 @@ export async function testHomePages(page,dimensions,overlay){
      const b=id=>document.getElementById(id).getBoundingClientRect();
      const title=b('pg-plantation-title'),fruit=b('pg-berries'),left=b('pg-prev-menu');
      const heading=b('pg-raids-title'),raid=b('pg-raids');
-     const grid=b('pg-raids-grid'),guide=b('pg-gym');
+     const grid=b('pg-raids-grid'),shiny=b('pg-shiny'),legends=b('pg-legends');
      const icon=document.querySelector('#pg-raids .raid-badge').getBoundingClientRect();
      const label=document.querySelector('#pg-raids > span').getBoundingClientRect();
-     const square=Math.abs(raid.width-raid.height)<1&&Math.abs(raid.height-guide.height)<1;
-     const space=Math.abs(grid.left-raid.left)<1&&grid.right-raid.right>=raid.width;
+     const square=[raid,shiny,legends].every(r=>Math.abs(r.width-r.height)<1&&Math.abs(r.height-raid.height)<1);
+     const space=Math.abs(grid.left-raid.left)<1&&Math.abs(grid.right-legends.right)<1&&raid.right<shiny.left&&shiny.right<legends.left;
      const stacked=icon.height>0&&icon.bottom<=label.top+1&&label.bottom<=raid.bottom+1;
      return square&&space&&stacked&&document.getElementById('pg-main').inert&&!document.getElementById('pg-plantation').inert
        &&title.bottom<=fruit.top+1&&fruit.height>=30&&fruit.width>=60&&left.right<=fruit.left+1
@@ -45,6 +54,7 @@ export async function testHomePages(page,dimensions,overlay){
    });
    assert(valid,'Plantação ou Raid HUB fora da segunda página em '+width+' × '+height);
  }
+ await testLegends(page,overlay);
  await testShiny(page,overlay);
  await testRaidHub(page,dimensions,overlay);
  if(!overlay)await page.setViewportSize({width:478,height:921});
