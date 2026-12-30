@@ -26,7 +26,7 @@ export async function testLegends(page,overlay){
      assert.deepEqual(await at('article h3').allTextContents(),[birds[month],beasts[month]]);
      assert.equal(await at('tr[aria-current] th').textContent(),months[month]);
      assert.equal(await at('#local').getAttribute('datetime'),new Date(end).toISOString());
-     assert.equal(await at('#next').textContent(),birds[next]+' · '+beasts[next]);
+     assert.equal(await at('#next-pair').textContent(),birds[next]+' · '+beasts[next]);
      await setClock(end,month%2?'visibilitychange':'pageshow');
      assert.deepEqual(await at('article h3').allTextContents(),[birds[next],beasts[next]]);
      assert.equal(await at('#current').textContent(),months[next]+' '+(month===11?2029:2028));

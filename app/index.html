@@ -2894,7 +2894,7 @@ article p{font-size:.86em;color:var(--dim);margin-top:5px;text-wrap:balance}
 #change{padding:11px 13px;background:linear-gradient(105deg,#11324b,#122137);border:1px solid #305573;border-radius:12px}
 #change h2{font-size:.96em;color:var(--ice)}
 #remaining{font-size:.95em;font-weight:700;font-variant-numeric:tabular-nums}
-#next{font-size:1.08em;font-weight:750;margin:4px 0}
+#next-pair{font-size:1.08em;font-weight:750;margin:4px 0}
 #change p{font-size:.86em;color:var(--dim)}
 #local{font-weight:650;color:#fff;white-space:nowrap}
 #calendar{margin:calc(1.35 * var(--gap)) 0 7px}
@@ -2948,7 +2948,7 @@ td img{height:25px;width:25px;transform:scale(1.22)}
   </div>
   <section id="change">
    <div class="line"><h2>Próxima troca</h2><span id="remaining"></span></div>
-   <div id="next"></div>
+   <div id="next-pair"></div>
    <p><span>Horário local</span> · <time id="local"></time></p>
   </section>
   <div class="line" id="calendar"><h2>Calendário anual</h2><span id="clock">Dia 1º de cada mês às 00:00 UTC</span></div>
@@ -6113,7 +6113,7 @@ function mountLegends(button,host,exit){
        cards[i].querySelector('h3').textContent=name;
      });
      const [bird,beast]=cycle[(month+1)%3];
-     get('next').replaceChildren(label(bird),' · ',label(beast));
+     get('next-pair').replaceChildren(label(bird),' · ',label(beast));
      body.querySelector('[aria-current]')?.removeAttribute('aria-current');
      body.rows[month].setAttribute('aria-current','date');
    }
