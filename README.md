@@ -90,7 +90,9 @@ Abra **Ho-oH** e toque em **Time de farm**. Selecione **Shuckle**, **Rotom-Heat*
 
 ## Suporte
 
-No **POKEGIO 2.0.3 para Android**, toque em **Mensagem** ou no campo de e-mail para abrir o teclado do celular, inclusive na janela flutuante. A mensagem aceita várias linhas. **Pronto** confirma o texto e volta ao formulário. **Cancelar** mantém o valor anterior. Ao minimizar a janela durante a edição, o texto fica no formulário. Só **Enviar mensagem** faz o envio. Em APKs anteriores, o modo flutuante continua usando o teclado interno do guia.
+No **POKEGIO 2.0.4 para Android**, toque em **Mensagem** ou no campo de e-mail para abrir o teclado do celular. Se o teclado não aparecer na janela flutuante, toque em **Teclado** entre **Cancelar** e **Pronto**. O editor abre em uma janela do Android com o mesmo rascunho. A mensagem aceita várias linhas. **Pronto** confirma o texto e volta ao formulário. **Cancelar** mantém o valor anterior. Só **Enviar mensagem** faz o envio.
+
+Se aparecer o teclado azul do guia, confira a versão em **Configurações → Aplicativos → POKEGIO**. A versão indicada no menu é a do guia. Para receber a correção do teclado, instale o [APK atualizado](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Android.apk) sobre a instalação atual.
 
 No menu, abra **Suporte**, escreva a mensagem e toque em **Enviar mensagem**. Informe um e-mail se quiser receber uma resposta. O envio requer internet e usa o Formspree. Se o envio falhar, o texto fica no formulário enquanto o guia estiver aberto. Copie a mensagem antes de reiniciar ou atualizar o aplicativo.
 

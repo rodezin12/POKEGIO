@@ -11,6 +11,7 @@ async function testSupportKeys(page,field){
    return;
  }
  await field('editor').waitFor();
+ assert((await field('upgrade').textContent()).includes('APK 2.0.4'));
  const size=page.viewportSize();
  await page.setViewportSize({width:200,height:130});
  assert(await field('editor').evaluate(root=>Array.from(root.querySelectorAll('button,textarea')).every(el=>{

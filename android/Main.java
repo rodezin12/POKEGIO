@@ -71,7 +71,7 @@ public class Main extends Activity {
    }
   });
   boolean plant=floating?((Overlay)c).wantLots:BerryAlarm.OPEN.equals(((Main)c).getIntent().getAction());
-  w.loadUrl(LOCAL+(floating?"?floating=1":"")+(plant?"#berries":""));return w;
+  w.loadUrl(LOCAL+(floating?"?floating=1&supportIme=1":"")+(plant?"#berries":""));return w;
  }
  static void openLots(WebView view){
   if(view!=null)view.evaluateJavascript("window.dispatchEvent(new Event('pg-alert'));location.hash='berries';",null);
@@ -126,6 +126,24 @@ public class Main extends Activity {
   super.onDestroy();
  }
 
+ // Alternativa acionada pelo usuário em aparelhos que impedem o teclado em sobreposições.
+ // A atividade é privada. Nenhum rascunho passa pelo Intent nem é gravado no aparelho.
+ public static final class SupportWindow extends Activity {
+  static java.lang.ref.WeakReference<Overlay.SupportEditor> pending;
+  Overlay.SupportEditor session;
+  @Override public void onCreate(Bundle state){
+   super.onCreate(state);
+   session=pending==null?null:pending.get();
+   pending=null;
+   if(session==null||!session.moveTo(this)){session=null;finish();return;}
+   getWindow().setLayout(WindowManager.LayoutParams.MATCH_PARENT,WindowManager.LayoutParams.WRAP_CONTENT);
+  }
+  @Override protected void onStop(){
+   super.onStop();
+   if(session!=null&&!isChangingConfigurations())session.finish(true);
+  }
+ }
+
  public static class Overlay extends Service {
   WindowManager wm;WindowManager.LayoutParams lp;
   LinearLayout panel;FrameLayout shell,content;ImageView icon;WebView web;
@@ -170,7 +188,7 @@ public class Main extends Activity {
   void setup(){
    shell=new FrameLayout(this);shell.setMotionEventSplittingEnabled(false);
    shell.setOnTouchListener((v,event)->{
-    if(editor==null||event.getActionMasked()!=MotionEvent.ACTION_OUTSIDE)return false;
+    if(editor==null||editor.activity!=null||event.getActionMasked()!=MotionEvent.ACTION_OUTSIDE)return false;
     editor.finish(true);
     return true;
    });
@@ -344,6 +362,10 @@ public class Main extends Activity {
    final JsPromptResult result;
    final LinearLayout container=new LinearLayout(Overlay.this);
    final EditText field;
+   final TextView keyboard;
+   SupportWindow activity;
+   int attempts;
+   final Runnable requestIme=this::showKeyboard;
    final int oldFlags=lp.flags,oldMode=lp.softInputMode,oldBar=opacityBar.getVisibility();
    SupportEditor(boolean email,String value,JsPromptResult reply){
     result=reply;
@@ -353,22 +375,21 @@ public class Main extends Activity {
     container.setPadding(d(5),0,d(5),d(5));
     LinearLayout controls=new LinearLayout(Overlay.this);
     TextView cancel=text(Overlay.this,"Cancelar",13),done=text(Overlay.this,"Pronto",13);
-    TextView title=text(Overlay.this,label,13);
-    title.setTextColor(0xff8de5f5);
+    keyboard=text(Overlay.this,"Teclado",13);
+    keyboard.setContentDescription("Abrir teclado em uma janela do Android");
+    keyboard.setTextColor(0xff8de5f5);keyboard.setBackgroundColor(0xff143651);
+    keyboard.setOnClickListener(v->openWindow());
     done.setBackgroundColor(0xff08758e);
     cancel.setOnClickListener(v->finish(false));
     done.setOnClickListener(v->finish(true));
     controls.addView(cancel,d(58),-1);
-    controls.addView(title,new LinearLayout.LayoutParams(0,-1,1));
+    controls.addView(keyboard,new LinearLayout.LayoutParams(0,-1,1));
     controls.addView(done,d(54),-1);
     container.addView(controls,-1,d(40));
     field=new EditText(Overlay.this){
      @Override public void onWindowFocusChanged(boolean focused){
       super.onWindowFocusChanged(focused);
-      if(focused)post(()->{
-       if(editor==SupportEditor.this&&hasWindowFocus()&&isFocused())
-        getSystemService(InputMethodManager.class).showSoftInput(this,0);
-      });
+      if(focused)requestKeyboard();
      }
      @Override public boolean onKeyPreIme(int key,KeyEvent event){
       if(key!=KeyEvent.KEYCODE_BACK)return super.onKeyPreIme(key,event);
@@ -377,6 +398,8 @@ public class Main extends Activity {
      }
     };
     field.setHint(label);field.setTextSize(16);
+    field.setSaveEnabled(false);
+    field.setOnClickListener(v->requestKeyboard());
     field.setBackgroundColor(0xff06111f);field.setTextColor(Color.WHITE);field.setHintTextColor(0xff9db7d4);
     field.setPadding(d(8),d(6),d(8),d(6));
     field.setGravity(Gravity.START|Gravity.TOP);
@@ -392,24 +415,76 @@ public class Main extends Activity {
     field.setText(value);field.setSelection(field.length());
     container.addView(field,new LinearLayout.LayoutParams(-1,0,1));
    }
+   void requestKeyboard(){
+    if(editor!=this)return;
+    handler.removeCallbacks(requestIme);
+    attempts=0;
+    handler.post(requestIme);
+   }
+   void showKeyboard(){
+    if(editor!=this||!attached||small||!field.isAttachedToWindow())return;
+    if(!field.isFocused())field.requestFocus();
+    if(field.hasWindowFocus()&&field.isFocused()){
+     if(Build.VERSION.SDK_INT>=30){
+      WindowInsets insets=field.getRootWindowInsets();
+      if(insets!=null&&insets.isVisible(WindowInsets.Type.ime()))return;
+      WindowInsetsController control=field.getWindowInsetsController();
+      if(control!=null&&attempts==0)control.show(WindowInsets.Type.ime());
+      else getSystemService(InputMethodManager.class).showSoftInput(field,0);
+     }else if(getSystemService(InputMethodManager.class).showSoftInput(field,0))return;
+    }
+    if(++attempts<4)handler.postDelayed(requestIme,attempts*140L);
+   }
+   void openWindow(){
+    if(editor!=this||activity!=null)return;
+    SupportWindow.pending=new java.lang.ref.WeakReference<>(this);
+    try{
+     startActivity(new Intent(Overlay.this,SupportWindow.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+    }catch(RuntimeException e){
+     SupportWindow.pending=null;
+     requestKeyboard();
+    }
+   }
+   boolean moveTo(SupportWindow target){
+    if(editor!=this||!attached||small||activity!=null)return false;
+    activity=target;
+    handler.removeCallbacks(requestIme);
+    content.removeView(container);
+    shell.setVisibility(View.INVISIBLE);
+    keyboard.setText(field.getHint());
+    keyboard.setContentDescription(null);
+    keyboard.setOnClickListener(v->requestKeyboard());
+    target.setContentView(container,new ViewGroup.LayoutParams(-1,d(field.getMaxLines()==1?108:206)));
+    field.requestFocus();
+    requestKeyboard();
+    return true;
+   }
    void open(){
     opacityBar.setVisibility(View.GONE);
+    web.clearFocus();
     content.addView(container,new FrameLayout.LayoutParams(-1,-1));
     lp.flags=(oldFlags&~WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)|WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH;
     lp.softInputMode=WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE;
-    field.requestFocus();
     showMode();
+    requestKeyboard();
    }
    void finish(boolean save){
     if(editor!=this)return;
     editor=null;
+    handler.removeCallbacks(requestIme);
+    if(SupportWindow.pending!=null&&SupportWindow.pending.get()==this)SupportWindow.pending=null;
     String value=field.getText().toString();
     if(field.hasWindowFocus())getSystemService(InputMethodManager.class).hideSoftInputFromWindow(field.getWindowToken(),0);
     field.clearFocus();
-    content.removeView(container);
+    if(activity==null)content.removeView(container);
+    else{
+     activity.session=null;
+     activity.finish();
+     activity=null;
+    }
     lp.flags=oldFlags;lp.softInputMode=oldMode;
     opacityBar.setVisibility(oldBar);
-    if(attached)showMode();
+    if(attached){showMode();shell.setVisibility(View.VISIBLE);}
     if(web!=null){
      if(save)result.confirm(value);else result.cancel();
     }
