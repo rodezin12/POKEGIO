@@ -1,6 +1,7 @@
 import {checkPalette} from './palette.mjs';
 import {testDamage} from './damage.mjs';
 import {testSupport} from './support-test.mjs';
+import {testGymGuides} from './gym-test.mjs';
 import {chromium} from '../work/node_modules/playwright-core/index.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -86,7 +87,8 @@ async function choose(index){
  assert.equal(await p.locator('#pg-pix-status').textContent(),'Chave Pix copiada.');
  await p.keyboard.press('Escape');await p.locator('#pg-pix-modal').waitFor({state:'hidden'});
  await p.locator('#pg-gym').click();await p.locator('#pg-dance').waitFor();
- await checkPalette(p,'#pg-gym','#pg-home','#pg-dance,#pg-homeback');
+ await checkPalette(p,'#pg-gym','#pg-home','#pg-dance,#pg-six,#pg-seven,#pg-homeback');
+ if(!android)await testGymGuides(p);
  await p.locator('#pg-dance').click();
  async function report(name,sel){
   const result=await p.locator(sel).evaluate(box=>{

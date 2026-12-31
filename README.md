@@ -1,6 +1,6 @@
 # POKEGIO
 
-Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os 33 ginásios de **Delibird’s Starry Dance**, as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp, o farm de **Ho-oH**, as calculadoras de **dano**, **IV** e **Egg Moves**, a **Plantação de Berries**, o **Raid HUB**, o **Shiny Hunting** e a **Rotação de Lendários**.
+Guia de PokeMMO da Lobos Brancos Guild para Android, Windows e Linux. Inclui os guias de **Gym Rerun** (Delibird’s Starry Dance, Six Pillars e Seven Hells), as estratégias de **Red · Colored**, a **Elite 4** com as equipes DingXianYou e Oni Swamp, o farm de **Ho-oH**, as calculadoras de **dano**, **IV** e **Egg Moves**, a **Plantação de Berries**, o **Raid HUB**, o **Shiny Hunting** e a **Rotação de Lendários**.
 
 ## Rotação de Lendários
 
@@ -227,6 +227,18 @@ Na janela flutuante do Android, toque no campo desejado. Use **A–Z** para nave
 Os resultados usam as regras de batalhas individuais da Geração V (Black/White). As mecânicas próprias do PokeMMO podem mudar o resultado. Os cálculos funcionam offline.
 
 ## Gym Rerun
+
+Escolha o guia e a rota antes de tocar em **Iniciar run**. Cada rota salva o ginásio atual e as marcações separadamente no aparelho. Consulte o [catálogo de times, itens, ginásios e fontes](docs/gym-rerun.md).
+
+| Guia | Ícone | Rotas e número de batalhas |
+| --- | --- | --- |
+| Delibird’s Starry Dance | Meloetta | Original (33) |
+| Six Pillars | Weezing | Básica (29), Padrão (31), Potencial (34) |
+| Seven Hells | Aerodactyl | Principal (28), Com extras (32) |
+
+Em **Itens da run**, confira os equipamentos, a reserva de consumíveis, os golpes com PP MAX e as adaptações de cada guia. Durante a corrida, escolha a variação correspondente ao adversário ou ao clima. Toque em **Rota** para pesquisar ginásios e conferir o progresso por região.
+
+### Delibird’s Starry Dance
 
 Abra **Delibird’s Starry Dance** e toque em **Itens da run** para conferir as quantidades. O inventário cobre uma rota inteira desde Mahogany. Com a equipe montada, separe uma Choice Band, uma Choice Scarf e a reserva de consumíveis. A quantidade de itens X usada depende das RNGs.
 
