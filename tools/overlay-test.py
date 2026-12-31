@@ -111,7 +111,7 @@ def check_update(dest, probe):
             shell("uiautomator", "dump", "/sdcard/update.xml")
             root = ET.fromstring(shell("cat", "/sdcard/update.xml"))
             for node in root.iter("node"):
-                if (node.get("package") == package_name and node.get("resource-id") == "android:id/button1"
+                if (node.get("package") == package_name and node.get("resource-id", "").endswith(":id/button1")
                         and node.get("enabled") == "true" and node.get("text", "").lower() == label):
                     x, y, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
                     shell("input", "tap", (x + right) // 2, (y + bottom) // 2)
