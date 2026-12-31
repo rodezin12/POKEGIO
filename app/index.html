@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
 <title>POKEGIO</title>
-<meta name="pokegio-version" content="1.30.6">
+<meta name="pokegio-version" content="1.30.7">
 <style>
 :root{
  --bg:#05070d;--panel:#0a1220;--panel2:#101d31;--line:#24445c;--text:#f2f6ff;
@@ -2370,7 +2370,7 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
   <p id="pg-pix-status" class="pg-support-status" role="status" aria-live="polite"></p>
  </section>
 </div>
-<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.30.6</div>
+<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.30.7</div>
 <div class="intro-cover" aria-label="Pular abertura"><canvas class="intro-motion" width="1" height="1"></canvas></div>
 </section>
 <section id="pg-christmas-panel" aria-labelledby="pg-christmas-title" hidden>
@@ -7918,7 +7918,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){pane
      info.hidden=false;
      info.classList.toggle('legacy',legacy);
      info.textContent=legacy?
-       'Teclado interno. Para usar o do celular, feche a janela e instale o APK 2.0.5 ou mais recente pelo navegador. O menu Atualizar troca só o guia.':
+       'Teclado interno. Na versão 2.0.1, aguarde o download com internet, feche pelo × e reabra o POKEGIO. Se o Android pedir, escolha Verificar app.':
        apk+(floating?' · Janela flutuante':' · Sem sobreposição');
    }
    if(!floating)message.focus();

@@ -108,7 +108,7 @@ def check_public_upgrade():
 
 
 def check_update(dest, probe):
-    # Dois builds locais com a mesma chave de teste e um APK já baixado.
+    # Três builds locais com a mesma chave. Cada versão de teste contém a próxima.
     # O emulador usa o PackageInstaller real. Não consulta o canal público.
     app = probe + ".update"
     script = dest / "tools/android.sh"
@@ -125,19 +125,24 @@ def check_update(dest, probe):
     target = version.read_text().strip()
     apk = dest / "dist/POKEGIO-Android.apk"
     subprocess.run(["bash", script], cwd=dest, check=True, env=env)
-    candidate = apk.read_bytes()
-    (dest / "work/assets/test.apk").write_bytes(candidate)
-    manifest = (f"protocol=1\\nversion={target}\\napk.size={len(candidate)}"
-                f"\\napk.sha256={hashlib.sha256(candidate).hexdigest()}\\n")
-    code = updater.read_text().replace("fetch(CHANNEL,8192)", f'"{manifest}".getBytes("UTF-8")')
-    code = code.replace('fetch(RELEASES+version+"/POKEGIO-Android.apk",size)',
-                        'new byte[size];try(InputStream input=c.getAssets().open("test.apk"))'
-                        '{new DataInputStream(input).readFully(data);}')
-    code = code.replace("if(p.getLong(\"code\",0)>current(c)&&apk(c).isFile())",
-                        "download(c);if(p.getLong(\"code\",0)>current(c)&&apk(c).isFile())")
-    updater.write_text(code)
-    version.write_text("0.0.1\n")
-    subprocess.run(["bash", script], cwd=dest, check=True, env=env)
+    template = updater.read_text()
+    for before in ("0.0.2", "0.0.1"):
+        candidate = apk.read_bytes()
+        (dest / "work/assets/test.apk").write_bytes(candidate)
+        manifest = (f"protocol=1\\nversion={version.read_text().strip()}\\napk.size={len(candidate)}"
+                    f"\\napk.sha256={hashlib.sha256(candidate).hexdigest()}\\n")
+        code = template.replace("fetch(CHANNEL,8192)", f'"{manifest}".getBytes("UTF-8")')
+        code = code.replace('fetch(RELEASES+version+"/POKEGIO-Android.apk",size)',
+                            'new byte[size];try(InputStream input=c.getAssets().open("test.apk"))'
+                            '{new DataInputStream(input).readFully(data);}')
+        if before == "0.0.2":
+            # Simule um Android que sempre exige confirmação na segunda atualização.
+            code = code.replace("SessionParams.USER_ACTION_NOT_REQUIRED", "SessionParams.USER_ACTION_REQUIRED")
+            code = code.replace("if(p.getLong(\"code\",0)>current(c)&&apk(c).isFile())",
+                                "download(c);if(p.getLong(\"code\",0)>current(c)&&apk(c).isFile())")
+        updater.write_text(code)
+        version.write_text(before + "\n")
+        subprocess.run(["bash", script], cwd=dest, check=True, env=env)
     print(adb("install", apk))
     shell("appops", "set", app, "SYSTEM_ALERT_WINDOW", "allow")
     shell("appops", "set", app, "REQUEST_INSTALL_PACKAGES", "allow")
@@ -158,7 +163,12 @@ def check_update(dest, probe):
         print(adb("logcat", "-d", "-s", "PokegioUpdate")[-1400:])
         raise AssertionError([(n.get("package"), n.get("resource-id"), n.get("text")) for n in root.iter("node")][-15:])
 
-    confirm(app, "atualizar apk")
+    rect = wait_for("Aplicativo de teste aberto", lambda b: b and b[2] > 400, 30)
+    time.sleep(4)
+    title(rect, 0)
+    wait_for("Atualização automática local sem tocar no instalador",
+             lambda _: "versionName=0.0.2" in shell("dumpsys", "package", app), 30)
+    shell("am", "start", "-W", "-n", app + "/" + probe + ".Main")
     confirm("com.android.packageinstaller", "update")
     wait_for("APK instalado pelo Android sem notificações: " + target,
              lambda _: "versionName=" + target in shell("dumpsys", "package", app), 30)

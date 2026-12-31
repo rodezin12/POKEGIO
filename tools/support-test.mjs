@@ -11,7 +11,7 @@ async function testSupportKeys(page,field){
    assert(await field('message').evaluate(el=>el===document.activeElement&&el.inputMode!=='none'));
    return;
  }
- assert((await field('info').textContent()).includes('APK 2.0.5'));
+ assert((await field('info').textContent()).includes('Verificar app'));
  assert(await field('key-email').isVisible());
  await field('key-message').click();
  await field('editor').waitFor();

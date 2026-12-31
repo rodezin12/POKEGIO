@@ -61,7 +61,7 @@ public class Updater extends BroadcastReceiver {
   }
   SharedPreferences pstore=store(c);
   SharedPreferences.Editor edit=pstore.edit().putLong("code",code).putString("sha",sha).putString("version",version);
-  if(pstore.getLong("code",0)!=code)edit.remove("ask").remove("failure");
+  if(pstore.getLong("code",0)!=code)edit.remove("ask").remove("failure").remove("deferred");
   edit.apply();
  }
  static byte[] fetch(String url,int limit)throws IOException{
@@ -98,29 +98,29 @@ public class Updater extends BroadcastReceiver {
    pending(c,"Não foi possível instalar o APK. Abra o POKEGIO para tentar de novo.");
   }}).start();
  }
- static synchronized void commit(Context c,boolean manual)throws Exception{
+ static synchronized void commit(Context c,boolean foreground)throws Exception{
   SharedPreferences p=store(c);
-  if(!manual&&p.getBoolean("ask",false))return;
+  if(!foreground&&p.getBoolean("ask",false))return;
   if(p.getLong("code",0)<=current(c)||!apk(c).isFile()||!hash(apk(c)).equals(p.getString("sha",""))){
-   if(manual)throw new IOException("Atualização indisponível ou inválida");
+   if(foreground)throw new IOException("Atualização indisponível ou inválida");
    return;
   }
   if(!c.getPackageManager().canRequestPackageInstalls()){
-   if(manual)throw new IOException("Permissão de instalação ausente");
+   if(foreground)throw new IOException("Permissão de instalação ausente");
    pending(c,"Abra o POKEGIO para autorizar a atualização do APK.");
    return;
   }
   PackageInstaller installer=c.getPackageManager().getPackageInstaller();
   int previous=p.getInt("session",-1);
   if(previous!=-1){
-   if(!manual)return;
+   if(!foreground)return;
    p.edit().remove("session").apply();
    try{installer.abandonSession(previous);}catch(RuntimeException ignored){}
   }
   PackageInstaller.SessionParams params=new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
   params.setAppPackageName(c.getPackageName());
-  if(Build.VERSION.SDK_INT>=31)params.setRequireUserAction(manual?
-   PackageInstaller.SessionParams.USER_ACTION_REQUIRED:PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
+  // A decisão final é do Android, inclusive ao voltar da permissão de instalação.
+  if(Build.VERSION.SDK_INT>=31)params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
   int id=installer.createSession(params);
   try(PackageInstaller.Session session=installer.openSession(id)){
    try(InputStream in=new FileInputStream(apk(c));OutputStream out=session.openWrite("base.apk",0,apk(c).length())){
@@ -130,11 +130,15 @@ public class Updater extends BroadcastReceiver {
    }
    // O sistema acrescenta o resultado ao intent, por isso ele precisa ser mutável.
    int flags=PendingIntent.FLAG_UPDATE_CURRENT|(Build.VERSION.SDK_INT>=31?PendingIntent.FLAG_MUTABLE:0);
-   p.edit().putInt("session",id).remove("failure").commit();
+   p.edit().putInt("session",id).putLong("sessionCode",p.getLong("code",0)).remove("failure").commit();
    session.commit(PendingIntent.getBroadcast(c,id,new Intent(c,Updater.class),flags).getIntentSender());
   }catch(Exception e){p.edit().remove("session").apply();installer.abandonSession(id);throw e;}
  }
 
+ // Guarde só em memória a tela de confirmação da sessão, sem recriar o pedido
+ // enquanto o Android espera a verificação ou uma escolha do usuário.
+ static Intent confirmation;
+ static int confirmationId=-1;
  @Override public void onReceive(Context c,Intent i){
   SharedPreferences p=store(c);
   int id=i.getIntExtra(PackageInstaller.EXTRA_SESSION_ID,-1);
@@ -143,17 +147,16 @@ public class Updater extends BroadcastReceiver {
   Prompt prompt=active.get();
   if(prompt!=null&&(!prompt.dialog.isShowing()||prompt.host.isFinishing()))prompt=null;
   if(status==PackageInstaller.STATUS_PENDING_USER_ACTION){
-   Intent confirm=i.getParcelableExtra(Intent.EXTRA_INTENT);
-   if(confirm!=null&&prompt!=null&&prompt.busy&&prompt.dialog.getWindow().getDecorView().hasWindowFocus()){
-    try{prompt.host.startActivity(confirm);return;}
-    catch(RuntimeException e){Log.w(TAG,"Confirmação indisponível",e);}
-   }
+   confirmation=i.getParcelableExtra(Intent.EXTRA_INTENT);
+   confirmationId=id;
+   if(confirmation!=null&&prompt!=null&&prompt.busy){prompt.confirmWhenReady();return;}
    String message="Abra o POKEGIO para confirmar a atualização do APK.";
    if(prompt!=null)prompt.retry("Toque em Atualizar APK para confirmar a instalação.");
    else pending(c,message);
    return;
   }
-  p.edit().remove("session").apply();
+  confirmation=null;
+  p.edit().remove("session").remove("sessionCode").apply();
   if(status==PackageInstaller.STATUS_SUCCESS){clear(c);return;}
   Log.w(TAG,"Instalação recusada: "+i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE));
   String message;
@@ -169,6 +172,7 @@ public class Updater extends BroadcastReceiver {
   else if(status!=PackageInstaller.STATUS_FAILURE_ABORTED)pending(c,message);
  }
  static void clear(Context c){
+  confirmation=null;
   store(c).edit().clear().apply();
   c.getSystemService(NotificationManager.class).cancel(18);
  }
@@ -208,13 +212,21 @@ public class Updater extends BroadcastReceiver {
    p.edit().putBoolean("ask",true).apply();
    c.getSystemService(NotificationManager.class).cancel(18);
    versions="APK instalado "+version(c)+"    →    "+p.getString("version","nova versão")+"\n\n";
+   boolean allowed=c.getPackageManager().canRequestPackageInstalls();
+   boolean auto=allowed&&!p.getBoolean("deferred",false)&&!p.contains("failure");
+   String tip=allowed?"O APK já foi baixado.":"O APK já foi baixado. Autorize o POKEGIO como fonte de instalação para atualizar automaticamente.";
    dialog=new AlertDialog.Builder(c).setTitle("Atualizar o POKEGIO")
-    .setMessage(versions+p.getString("failure","O APK já foi baixado. Confirme a atualização no Android antes de abrir a janela flutuante."))
+    .setMessage(versions+p.getString("failure",tip))
     .setPositiveButton("Atualizar APK",null).setNegativeButton("Depois",(d,w)->later())
     .setOnCancelListener(d->later()).show();
    dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->begin());
+   dialog.getWindow().getDecorView().getViewTreeObserver().addOnWindowFocusChangeListener(focused->{
+    if(focused&&busy)confirmWhenReady();
+   });
+   if(auto)begin();
   }
   void later(){
+   store(host).edit().putBoolean("deferred",true).apply();
    active.clear();
    host.update=null;
    check(host);
@@ -229,8 +241,14 @@ public class Updater extends BroadcastReceiver {
     return;
    }
    busy=true;
+   SharedPreferences p=store(host);
+   p.edit().remove("deferred").apply();
    dialog.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false);
-   dialog.setMessage(versions+"Aguardando confirmação do Android…");
+   dialog.setMessage(versions+"Atualizando o POKEGIO…");
+   if(confirmation!=null&&confirmationId==p.getInt("session",-1)&&p.getLong("sessionCode",0)==p.getLong("code",0)){
+    confirmWhenReady();return;
+   }
+   confirmation=null;
    new Thread(()->{
     try{commit(host.getApplicationContext(),true);}
     catch(Exception e){
@@ -238,6 +256,14 @@ public class Updater extends BroadcastReceiver {
      host.runOnUiThread(()->retry("Não foi possível instalar. Toque em Depois para buscar o APK de novo."));
     }
    }).start();
+  }
+  void confirmWhenReady(){
+   if(confirmation==null||!dialog.isShowing()||!dialog.getWindow().getDecorView().hasWindowFocus())return;
+   Intent request=confirmation;
+   confirmation=null;
+   dialog.setMessage(versions+"Aguardando a verificação do Android…");
+   try{host.startActivity(request);}
+   catch(RuntimeException e){retry("O Android não conseguiu abrir a confirmação. Tente novamente.");}
   }
   void returnedFromSettings(){
    if(host.getPackageManager().canRequestPackageInstalls())begin();
