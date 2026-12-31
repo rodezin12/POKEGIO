@@ -69,8 +69,46 @@ def check_alpha(low, high):
     raise AssertionError(("Opacidade fora do intervalo", low, high))
 
 
+def check_public_upgrade():
+    # Use exclusivamente o emulador descartável. Só a instalação inicial usa adb.
+    global package
+    original, package = package, "br.com.pokegio.app"
+    source = "https://github.com/rodezin12/POKEGIO/releases/download/native-v2.0.1/POKEGIO-Android.apk"
+    expected = "b166a12c932f8d96e039df6536b9d1496b6c5a7a3919b1b8430b8a573978ca65"
+    try:
+        with tempfile.TemporaryDirectory() as temp:
+            apk = Path(temp) / "POKEGIO-2.0.1.apk"
+            subprocess.run(["curl", "-fsSL", "--retry", "3", "--max-time", "60", source, "-o", apk], check=True)
+            assert hashlib.sha256(apk.read_bytes()).hexdigest() == expected
+            assert "package:" + package not in shell("pm", "list", "packages").splitlines()
+            print(adb("install", apk))
+        assert "versionName=2.0.1" in shell("dumpsys", "package", package)
+        shell("appops", "set", package, "SYSTEM_ALERT_WINDOW", "allow")
+        shell("appops", "set", package, "REQUEST_INSTALL_PACKAGES", "allow")
+        adb("logcat", "-c")
+        shell("am", "start", "-W", "-n", package + "/br.com.pokegio.berries.Main")
+        wait_for("APK público 2.0.1 aberto com permissão de instalação", lambda b: b and b[2] > 400, 30)
+        time.sleep(22)
+        title(window(), 0)
+        wait_for("APK público 2.0.1 fechado pelo X", lambda b: b is None)
+        for _ in range(35):
+            time.sleep(1)
+            info = shell("dumpsys", "package", package)
+            match = re.search(r"versionName=(\d+\.\d+\.\d+)", info)
+            if match and tuple(map(int, match[1].split("."))) >= (2, 0, 5):
+                print("Atualização automática confirmada sem toque no instalador: 2.0.1 →", match[1], flush=True)
+                return
+        print(adb("logcat", "-d", "-s", "PokegioUpdate")[-1500:])
+        print("\n".join(line for line in adb("logcat", "-d").splitlines()
+                        if package in line and any(key in line for key in ("install", "frozen", "freeze", "died")))[-1700:])
+        print(shell("appops", "get", package, "REQUEST_INSTALL_PACKAGES"))
+        raise AssertionError("O APK público não mudou de versão ao fechar")
+    finally:
+        package = original
+
+
 def check_update(dest, probe):
-    # Dois builds locais com a mesma chave de teste e um APK já baixado.
+    # Três builds locais com a mesma chave. Cada versão de teste contém a próxima.
     # O emulador usa o PackageInstaller real. Não consulta o canal público.
     app = probe + ".update"
     script = dest / "tools/android.sh"
@@ -87,19 +125,24 @@ def check_update(dest, probe):
     target = version.read_text().strip()
     apk = dest / "dist/POKEGIO-Android.apk"
     subprocess.run(["bash", script], cwd=dest, check=True, env=env)
-    candidate = apk.read_bytes()
-    (dest / "work/assets/test.apk").write_bytes(candidate)
-    manifest = (f"protocol=1\\nversion={target}\\napk.size={len(candidate)}"
-                f"\\napk.sha256={hashlib.sha256(candidate).hexdigest()}\\n")
-    code = updater.read_text().replace("fetch(CHANNEL,8192)", f'"{manifest}".getBytes("UTF-8")')
-    code = code.replace('fetch(RELEASES+version+"/POKEGIO-Android.apk",size)',
-                        'new byte[size];try(InputStream input=c.getAssets().open("test.apk"))'
-                        '{new DataInputStream(input).readFully(data);}')
-    code = code.replace("if(p.getLong(\"code\",0)>current(c)&&apk(c).isFile())",
-                        "download(c);if(p.getLong(\"code\",0)>current(c)&&apk(c).isFile())")
-    updater.write_text(code)
-    version.write_text("0.0.1\n")
-    subprocess.run(["bash", script], cwd=dest, check=True, env=env)
+    template = updater.read_text()
+    for before in ("0.0.2", "0.0.1"):
+        candidate = apk.read_bytes()
+        (dest / "work/assets/test.apk").write_bytes(candidate)
+        manifest = (f"protocol=1\\nversion={version.read_text().strip()}\\napk.size={len(candidate)}"
+                    f"\\napk.sha256={hashlib.sha256(candidate).hexdigest()}\\n")
+        code = template.replace("fetch(CHANNEL,8192)", f'"{manifest}".getBytes("UTF-8")')
+        code = code.replace('fetch(RELEASES+version+"/POKEGIO-Android.apk",size)',
+                            'new byte[size];try(InputStream input=c.getAssets().open("test.apk"))'
+                            '{new DataInputStream(input).readFully(data);}')
+        if before == "0.0.2":
+            # Simule um Android que sempre exige confirmação na segunda atualização.
+            code = code.replace("SessionParams.USER_ACTION_NOT_REQUIRED", "SessionParams.USER_ACTION_REQUIRED")
+            code = code.replace("if(p.getLong(\"code\",0)>current(c)&&apk(c).isFile())",
+                                "download(c);if(p.getLong(\"code\",0)>current(c)&&apk(c).isFile())")
+        updater.write_text(code)
+        version.write_text(before + "\n")
+        subprocess.run(["bash", script], cwd=dest, check=True, env=env)
     print(adb("install", apk))
     shell("appops", "set", app, "SYSTEM_ALERT_WINDOW", "allow")
     shell("appops", "set", app, "REQUEST_INSTALL_PACKAGES", "allow")
@@ -120,7 +163,12 @@ def check_update(dest, probe):
         print(adb("logcat", "-d", "-s", "PokegioUpdate")[-1400:])
         raise AssertionError([(n.get("package"), n.get("resource-id"), n.get("text")) for n in root.iter("node")][-15:])
 
-    confirm(app, "atualizar apk")
+    rect = wait_for("Aplicativo de teste aberto", lambda b: b and b[2] > 400, 30)
+    time.sleep(4)
+    title(rect, 0)
+    wait_for("Atualização automática local sem tocar no instalador",
+             lambda _: "versionName=0.0.2" in shell("dumpsys", "package", app), 30)
+    shell("am", "start", "-W", "-n", app + "/" + probe + ".Main")
     confirm("com.android.packageinstaller", "update")
     wait_for("APK instalado pelo Android sem notificações: " + target,
              lambda _: "versionName=" + target in shell("dumpsys", "package", app), 30)
@@ -329,6 +377,7 @@ def run():
 
 try:
     run()
+    check_public_upgrade()
     check_recovery()
 except Exception:
     for entry in re.split(r"(?m)^\s*Window #\d+ ", shell("dumpsys", "window", "windows")):

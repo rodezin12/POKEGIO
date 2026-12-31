@@ -90,9 +90,9 @@ Abra **Ho-oH** e toque em **Time de farm**. Selecione **Shuckle**, **Rotom-Heat*
 
 ## Suporte
 
-No **POKEGIO 2.0.5 para Android**, abra **Suporte** e confira a versão do APK abaixo do título. Toque no campo de mensagem ou e-mail para digitar na janela flutuante. Para abrir o editor em uma janela do Android, toque em **Teclado** ao lado do campo ou entre **Cancelar** e **Pronto**. O rascunho acompanha você. A mensagem aceita várias linhas. **Pronto** confirma o texto e volta ao formulário. **Cancelar** mantém o valor anterior. Só **Enviar mensagem** faz o envio.
+A partir do **POKEGIO 2.0.5 para Android**, abra **Suporte** e confira a versão do APK abaixo do título. Toque no campo de mensagem ou e-mail para digitar na janela flutuante. Para abrir o editor em uma janela do Android, toque em **Teclado** ao lado do campo ou entre **Cancelar** e **Pronto**. O rascunho acompanha você. A mensagem aceita várias linhas. **Pronto** confirma o texto e volta ao formulário. **Cancelar** mantém o valor anterior. Só **Enviar mensagem** faz o envio.
 
-Se aparecer o teclado azul, confira a versão em **Configurações → Aplicativos → POKEGIO**. O botão **Atualizar** do menu atualiza só o guia. Se o APK continuar na versão 2.0.1, feche a janela pelo **×**, baixe o [APK atualizado](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Android.apk) pelo navegador do celular, abra o arquivo e escolha **Atualizar**. Mantenha o aplicativo instalado para preservar os dados. Se o Android indicar um conflito ou oferecer outra instalação, confira a edição antes de prosseguir.
+Se aparecer o teclado azul, confira a versão em **Configurações → Aplicativos → POKEGIO**. O botão **Atualizar** do menu atualiza só o guia. Na versão 2.0.1, abra o aplicativo com internet, aguarde o download, feche pelo **×** e reabra pelo ícone para concluir a atualização automática. Se o Android solicitar autorização, confira se a fonte é o POKEGIO. Mantenha o aplicativo instalado para preservar os dados.
 
 No menu, abra **Suporte**, escreva a mensagem e toque em **Enviar mensagem**. Informe um e-mail se quiser receber uma resposta. O envio requer internet e usa o Formspree. Se o envio falhar, o texto fica no formulário enquanto o guia estiver aberto. Copie a mensagem antes de reiniciar ou atualizar o aplicativo.
 
@@ -108,7 +108,9 @@ A correção do suporte requer o **aplicativo 2.0.2** ou posterior, ou o **HTML 
 | Linux x86_64, por usuário | [POKEGIO-Linux-x86_64.run](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Linux-x86_64.run) (`sh POKEGIO-Linux-x86_64.run`) | Baixa ao abrir e instala em silêncio ao fechar |
 | Ubuntu, Mint, Debian | [DEB](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Linux-x86_64.deb) | Ao fechar, o sistema pede a senha de administrador |
 | Fedora | [RPM](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Linux-x86_64.rpm) | Ao fechar, o sistema pede a senha de administrador |
-| Android 8 ou superior | [POKEGIO-Android.apk](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Android.apk) | Baixa ao abrir e tenta instalar ao fechar. Se o Android pedir autorização, na próxima abertura toque em **Atualizar APK**, autorize o POKEGIO se necessário e confirme no Android. **Depois** abre o guia. |
+| Android 8 ou superior | [POKEGIO-Android.apk](https://github.com/rodezin12/POKEGIO/releases/download/instaladores/POKEGIO-Android.apk) | Baixa ao abrir e instala ao fechar quando o Android permite. Na versão 2.0.6, a próxima abertura retoma uma instalação pendente. **Depois** adia a atualização. |
+
+No Android, a permissão de instalação é concedida ao próprio POKEGIO. A partir do Android 12, o sistema pode aplicar as atualizações sem pedir confirmação. Se aparecer **Verificar app**, escolha a verificação e aguarde o resultado. Respeite os alertas de segurança. [Orientações do Google Play Protect](https://support.google.com/googleplay/answer/2812853?hl=pt-BR).
 
 A primeira instalação é manual. O ZIP, o TAR.GZ e o HTML não instalam nada sozinhos. O progresso não é apagado pelas atualizações. No `.run`, `--remover` desinstala.
 

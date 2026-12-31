@@ -65,6 +65,14 @@ public class OverlayProbe extends Main.Overlay {
   }
   if(alternative&&!(direct?"testeteste":"teste").equalsIgnoreCase(editor.field.getText().toString()))
    throw new AssertionError("Rascunho não preservado");
+  // A caixa do Android muda de posição quando o teclado ocupa a tela.
+  // Meça o botão após a janela receber os insets finais da IME.
+  if(alternative&&!editor.field.getRootWindowInsets().isVisible(android.view.WindowInsets.Type.ime())){
+   shell.postDelayed(()->watchEditor(name,attempts-1),250);return;
+  }
+  editor.container.postDelayed(()->locateDone(name),350);
+ }
+ void locateDone(String name){
   java.util.ArrayList<View> buttons=new java.util.ArrayList<>();
   editor.container.findViewsWithText(buttons,"Pronto",View.FIND_VIEWS_WITH_TEXT);
   View done=buttons.get(0);
