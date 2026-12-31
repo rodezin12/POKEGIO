@@ -69,6 +69,44 @@ def check_alpha(low, high):
     raise AssertionError(("Opacidade fora do intervalo", low, high))
 
 
+def check_public_upgrade():
+    # Use exclusivamente o emulador descartável. Só a instalação inicial usa adb.
+    global package
+    original, package = package, "br.com.pokegio.app"
+    source = "https://github.com/rodezin12/POKEGIO/releases/download/native-v2.0.1/POKEGIO-Android.apk"
+    expected = "b166a12c932f8d96e039df6536b9d1496b6c5a7a3919b1b8430b8a573978ca65"
+    try:
+        with tempfile.TemporaryDirectory() as temp:
+            apk = Path(temp) / "POKEGIO-2.0.1.apk"
+            subprocess.run(["curl", "-fsSL", "--retry", "3", "--max-time", "60", source, "-o", apk], check=True)
+            assert hashlib.sha256(apk.read_bytes()).hexdigest() == expected
+            assert "package:" + package not in shell("pm", "list", "packages").splitlines()
+            print(adb("install", apk))
+        assert "versionName=2.0.1" in shell("dumpsys", "package", package)
+        shell("appops", "set", package, "SYSTEM_ALERT_WINDOW", "allow")
+        shell("appops", "set", package, "REQUEST_INSTALL_PACKAGES", "allow")
+        adb("logcat", "-c")
+        shell("am", "start", "-W", "-n", package + "/br.com.pokegio.berries.Main")
+        wait_for("APK público 2.0.1 aberto com permissão de instalação", lambda b: b and b[2] > 400, 30)
+        time.sleep(22)
+        title(window(), 0)
+        wait_for("APK público 2.0.1 fechado pelo X", lambda b: b is None)
+        for _ in range(35):
+            time.sleep(1)
+            info = shell("dumpsys", "package", package)
+            match = re.search(r"versionName=(\d+\.\d+\.\d+)", info)
+            if match and tuple(map(int, match[1].split("."))) >= (2, 0, 5):
+                print("Atualização automática confirmada sem toque no instalador: 2.0.1 →", match[1], flush=True)
+                return
+        print(adb("logcat", "-d", "-s", "PokegioUpdate")[-1500:])
+        print("\n".join(line for line in adb("logcat", "-d").splitlines()
+                        if package in line and any(key in line for key in ("install", "frozen", "freeze", "died")))[-1700:])
+        print(shell("appops", "get", package, "REQUEST_INSTALL_PACKAGES"))
+        raise AssertionError("O APK público não mudou de versão ao fechar")
+    finally:
+        package = original
+
+
 def check_update(dest, probe):
     # Dois builds locais com a mesma chave de teste e um APK já baixado.
     # O emulador usa o PackageInstaller real. Não consulta o canal público.
@@ -329,6 +367,7 @@ def run():
 
 try:
     run()
+    check_public_upgrade()
     check_recovery()
 except Exception:
     for entry in re.split(r"(?m)^\s*Window #\d+ ", shell("dumpsys", "window", "windows")):
