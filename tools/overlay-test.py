@@ -1,11 +1,15 @@
 """Exercita a janela real em um emulador Android descartável do CI."""
 from pathlib import Path
+import base64
+import hashlib
 import os
+import secrets
 import shutil
 import tempfile
 import re
 import subprocess
 import time
+import xml.etree.ElementTree as ET
 
 serial = os.environ["ANDROID_SERIAL"]
 if not serial.startswith("emulator-"):
@@ -65,6 +69,63 @@ def check_alpha(low, high):
     raise AssertionError(("Opacidade fora do intervalo", low, high))
 
 
+def check_update(dest, probe):
+    # Dois builds locais com a mesma chave de teste e um APK já baixado.
+    # O emulador usa o PackageInstaller real. Não consulta o canal público.
+    app = probe + ".update"
+    script = dest / "tools/android.sh"
+    script.write_text(script.read_text().replace("br.com.pokegio.app", app))
+    updater = dest / "android/Updater.java"
+    updater.write_text(updater.read_text().replace("br.com.pokegio.app", app))
+    env = dict(os.environ, STORE_PASSWORD=secrets.token_hex(24))
+    key = dest / "test.p12"
+    subprocess.run(["keytool", "-genkeypair", "-alias", "pokegio", "-keystore", key,
+                    "-storepass:env", "STORE_PASSWORD", "-keyalg", "RSA", "-dname", "CN=Test"],
+                   check=True, env=env)
+    env["ANDROID_KEYSTORE_B64"] = base64.b64encode(key.read_bytes()).decode()
+    version = dest / "native/VERSION"
+    target = version.read_text().strip()
+    apk = dest / "dist/POKEGIO-Android.apk"
+    subprocess.run(["bash", script], cwd=dest, check=True, env=env)
+    candidate = apk.read_bytes()
+    (dest / "work/assets/test.apk").write_bytes(candidate)
+    manifest = (f"protocol=1\\nversion={target}\\napk.size={len(candidate)}"
+                f"\\napk.sha256={hashlib.sha256(candidate).hexdigest()}\\n")
+    code = updater.read_text().replace("fetch(CHANNEL,8192)", f'"{manifest}".getBytes("UTF-8")')
+    code = code.replace('fetch(RELEASES+version+"/POKEGIO-Android.apk",size)',
+                        'new byte[size];try(InputStream input=c.getAssets().open("test.apk"))'
+                        '{new DataInputStream(input).readFully(data);}')
+    code = code.replace("if(p.getLong(\"code\",0)>current(c)&&apk(c).isFile())",
+                        "download(c);if(p.getLong(\"code\",0)>current(c)&&apk(c).isFile())")
+    updater.write_text(code)
+    version.write_text("0.0.1\n")
+    subprocess.run(["bash", script], cwd=dest, check=True, env=env)
+    print(adb("install", apk))
+    shell("appops", "set", app, "SYSTEM_ALERT_WINDOW", "allow")
+    shell("appops", "set", app, "REQUEST_INSTALL_PACKAGES", "allow")
+    shell("am", "start", "-W", "-n", app + "/" + probe + ".Main")
+
+    def confirm(package_name, label):
+        for _ in range(8):
+            time.sleep(.7)
+            shell("uiautomator", "dump", "/sdcard/update.xml")
+            root = ET.fromstring(shell("cat", "/sdcard/update.xml"))
+            for node in root.iter("node"):
+                if (node.get("package") == package_name and node.get("resource-id", "").endswith(":id/button1")
+                        and node.get("enabled") == "true" and node.get("text", "").lower() == label):
+                    x, y, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
+                    shell("input", "tap", (x + right) // 2, (y + bottom) // 2)
+                    print("Confirmado", package_name, label, flush=True)
+                    return
+        print(adb("logcat", "-d", "-s", "PokegioUpdate")[-1400:])
+        raise AssertionError([(n.get("package"), n.get("resource-id"), n.get("text")) for n in root.iter("node")][-15:])
+
+    confirm(app, "atualizar apk")
+    confirm("com.android.packageinstaller", "update")
+    wait_for("APK instalado pelo Android sem notificações: " + target,
+             lambda _: "versionName=" + target in shell("dumpsys", "package", app), 30)
+
+
 def install_probe():
     # A cópia isolada usa o mesmo código do app. Só o emulador recebe a subclasse
     # que provoca falhas. O APK de distribuição e seu manifesto ficam intactos.
@@ -89,6 +150,7 @@ def install_probe():
             (dest / name).write_text(code)
         subprocess.run(["bash", "tools/android.sh"], cwd=dest, check=True)
         print(adb("install", dest / "dist/POKEGIO-Android.apk"))
+        check_update(dest, probe)
     shell("appops", "set", probe, "SYSTEM_ALERT_WINDOW", "allow")
     return probe
 
@@ -130,7 +192,7 @@ def check_keyboard(logs):
         x, y = pattern.search(logs()).groups()
         shell("input", "tap", x, y)
 
-    for name in ("message", "email", "janela-message", "janela-email"):
+    for name in ("message", "email", "janela-message", "janela-email", "direto-message", "direto-email"):
         tap("Campo " + name)
         if name.startswith("janela-"):
             tap("Teclado " + name)
