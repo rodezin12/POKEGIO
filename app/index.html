@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
 <title>POKEGIO</title>
-<meta name="pokegio-version" content="1.30.8">
+<meta name="pokegio-version" content="1.30.9">
 <style>
 :root{
  --bg:#05070d;--panel:#0a1220;--panel2:#101d31;--line:#24445c;--text:#f2f6ff;
@@ -1917,6 +1917,8 @@ html.pg-pc body{background:var(--pg-sky)}
 #pg-christmas-notes dt{background:#13394e;color:#96edff;text-align:center;font-weight:700;font-size:.88em;
  font-variant-numeric:tabular-nums;border-radius:6px;padding:3px 0}
 #pg-christmas-notes .cg-plan{--accent:#78edbf}
+#pg-christmas-notes .cg-plan dt{background:#133b36;color:var(--accent)}
+#pg-christmas-notes .cg-alert div>div+div{margin-top:6px}
 #pg-christmas-notes .cg-plan ul{padding-left:1.13em;list-style:disc}
 #pg-christmas-notes .cg-plan li::marker{color:var(--accent)}
 #pg-christmas-notes .cg-plan li+li{margin-top:6px}
@@ -1938,6 +1940,9 @@ html.pg-pc body{background:var(--pg-sky)}
 #pg-christmas-team li[data-source="prepare"] small{color:#ffce82}
 #pg-christmas-team em{font-style:normal;font-weight:650;color:#d8bbff}
 #pg-christmas-team .cg-help{font-size:.89em;color:#b0c7dc;line-height:1.4;margin-top:9px}
+#pg-christmas-team .cg-utility li{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px}
+#pg-christmas-team .cg-utility li>span{margin-left:auto;color:#96edff;font-weight:700}
+#pg-christmas-team .cg-sun h4{margin:14px 0 8px;color:#ffd183;font-size:1em}
 @media(max-width:760px),(max-height:580px){
  #pg-christmas-info.with-guide{--cg-gap:8px;--cg-pad:10px;font-size:13px}
  #pg-christmas-info.with-guide h2{font-size:16px;padding:2px 6px;gap:4px}
@@ -2418,7 +2423,7 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
   <p id="pg-pix-status" class="pg-support-status" role="status" aria-live="polite"></p>
  </section>
 </div>
-<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.30.8</div>
+<div class="pg-sign">POKEGIO &nbsp; · &nbsp; 1.30.9</div>
 <div class="intro-cover" aria-label="Pular abertura"><canvas class="intro-motion" width="1" height="1"></canvas></div>
 </section>
 <section id="pg-christmas-panel" aria-labelledby="pg-christmas-title" hidden>
@@ -2452,6 +2457,7 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
      </section>
      <section class="cg-plan">
       <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="4.5"/><path d="m11 13 10-10m-4 0v4h4"/></svg>Estratégia</h3>
+<dl hidden></dl>
       <ul></ul>
      </section>
      <section class="cg-alert">
@@ -2462,7 +2468,8 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
     <section id="pg-christmas-team">
      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6m8 0h6"/></svg>Pokémons recomendados</h3>
      <ul></ul>
-     <div class="cg-help">“Preparar” indica uma combinação que ainda não está cadastrada no Raid HUB.</div>
+<div class="cg-sun" hidden><h4>Time de Sol</h4><ul></ul></div>
+<div class="cg-help">“Preparar” indica uma combinação que ainda não está cadastrada no Raid HUB.</div>
     </section>
    </div>
   </div>
@@ -2807,6 +2814,37 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
       {"name":"Nidoking","moves":["Earth Power"]},
       {"name":"Flygon","moves":["Earth Power"]}
     ]
+},
+"Vanilluxe/4": {
+"events": [
+["Início","Neve permanente e Velocidade +2."],
+["75%","Acid Armor."],
+["60%","Bolha física (Physical Bubble)."],
+["35%","Velocidade +2."]
+],
+"turns": [
+"Haze + ataque de Fogo.",
+"Ataque com Fogo.",
+"Ataque físico de Fogo ou Lutador.",
+"Ataque físico de Fogo ou Lutador.",
+"Ataque com Fogo.",
+"Haze + ataque de Fogo.",
+"Ataque com Fogo."
+],
+"alert": ["Atenção",[
+"Elimine Beartic. Ele tem golpes de prioridade.",
+"Delibird pode usar Brave Bird.",
+"Sem Beartic em campo, use golpes de alvo único.",
+"A sequência dos turnos pode variar bastante conforme a batalha."
+]],
+"team": [
+{"name":"Murkrow","role":"Suporte","moves":["Haze"],"uses":2}
+],
+"sunTeam": [
+["Flareon",136],["Magmortar",467],["Charizard",6],["Emboar",500],
+["Blaziken",257],["Chandelure",609],["Moltres",146],["Ninetales",38],
+["Volcarona",637],["Entei",244],["Heatran",485],["Infernape",392]
+]
   }
 }
 </script>
@@ -7335,8 +7373,9 @@ function connect(root,data){
    const hub=new Map(JSON.parse(id('raids-data').textContent).map(m=>[m.name,m]));
    const guide=id('christmas-guide'),notes=id('christmas-notes'),team=id('christmas-team');
    const body=guide.querySelector('.cg-content'),tabs=guide.querySelectorAll('.cg-tabs button');
-   const events=notes.querySelector('dl'),plan=notes.querySelector('ul'),picks=team.querySelector('ul');
-   raidSprites(picks);
+ const events=notes.querySelector('.cg-events dl'),turns=notes.querySelector('.cg-plan dl'),plan=notes.querySelector('.cg-plan ul');
+ const picks=team.querySelector('ul'),sun=team.querySelector('.cg-sun');
+ raidSprites(team);
    function select(index){
      guide.classList.toggle('show-team',index===1);
      tabs.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
@@ -7348,7 +7387,19 @@ function connect(root,data){
      if(value)el.textContent=value;
      return el;
    }
-   function recommend(pick){
+ function card(name,number,subtitle){
+   const box=element('li'),sprite=element('span'),head=element('div'),labels=element('div');
+   box.dataset.mon=name;
+   sprite.className='cg-sprite';
+   sprite.setAttribute('aria-hidden','true');
+   sprite.style.backgroundPosition=raidSpritePosition(number);
+   labels.append(element('strong',name));
+   if(subtitle)labels.append(element('small',subtitle));
+   head.append(sprite,labels);
+   box.append(head);
+   return box;
+ }
+ function recommend(pick){
      const mon=hub.get(pick.name);
      if(!mon)return;
      // Golpes da mesma opção precisam coexistir no HUB. Alternativas usam sets separados.
@@ -7356,17 +7407,9 @@ function connect(root,data){
      const general=mon.builds.filter(b=>!b.player);
      const builds=options.map(moves=>general.find(b=>moves.every(move=>b.moves.includes(move))&&
        (!pick.ability||b.ability?.split(' / ').includes(pick.ability))&&(!pick.item||b.item===pick.item)));
-     const box=element('li'),sprite=element('span'),head=element('div');
-     box.dataset.mon=mon.name;
      const source=builds.every(b=>b?.level)?'hub':builds.every(Boolean)?'moves':'prepare';
+   const box=card(mon.name,mon.id,source==='hub'?'Set do HUB':source==='moves'?'Golpes do HUB':'Preparar');
      box.dataset.source=source;
-     sprite.className='cg-sprite';
-     sprite.setAttribute('aria-hidden','true');
-     sprite.style.backgroundPosition=raidSpritePosition(mon.id);
-     const labels=element('div');
-     labels.append(element('strong',mon.name),element('small',source==='hub'?'Set do HUB':source==='moves'?'Golpes do HUB':'Preparar'));
-     head.append(sprite,labels);
-     box.append(head);
      options.forEach((moves,i)=>{
        const role=pick.role||((pick.alternatives||general.length>1)&&builds[i]?.role);
        const features=[role,pick.ability,pick.item].filter(Boolean);
@@ -7379,6 +7422,7 @@ function connect(root,data){
        const list=element('span',moves.join(' · '));
        list.className='cg-moves';
        line.append(list);
+     if(pick.uses)line.append(' ×'+pick.uses);
        box.append(line);
      });
      picks.append(box);
@@ -7399,17 +7443,24 @@ function connect(root,data){
      id('christmas-pending').hidden=!!entry||special;
      christmasInfo.classList.toggle('with-guide',!!entry||special);
      if(!entry)return;
-     events.replaceChildren();
-     for(const [when,effect] of entry.events){
-       const row=element('div');
-       row.append(element('dt',when.endsWith('%')?when+' HP':when),element('dd',effect));
-       events.append(row);
-     }
-     plan.replaceChildren(...entry.plan.map(line=>element('li',line)));
-     notes.querySelector('.cg-alert h3 span').textContent=entry.alert[0];
-     notes.querySelector('.cg-alert div').textContent=entry.alert[1];
+   const row=(label,text)=>{
+     const line=element('div');
+     line.append(element('dt',label),element('dd',text));
+     return line;
+   };
+   events.replaceChildren(...entry.events.map(([when,effect])=>row(when.endsWith('%')?when+' HP':when,effect)));
+   turns.hidden=!entry.turns;
+   turns.replaceChildren(...(entry.turns||[]).map((action,i)=>row('Turno '+(i+1),action)));
+   plan.hidden=!entry.plan;
+   plan.replaceChildren(...(entry.plan||[]).map(line=>element('li',line)));
+   const [title,alert]=entry.alert;
+   notes.querySelector('.cg-alert h3 span').textContent=title;
+   notes.querySelector('.cg-alert div').replaceChildren(...[alert].flat().map(text=>element('div',text)));
      picks.replaceChildren();
+   picks.classList.toggle('cg-utility',!!entry.sunTeam);
      entry.team.forEach(recommend);
+   sun.hidden=!entry.sunTeam;
+   sun.querySelector('ul').replaceChildren(...(entry.sunTeam||[]).map(([name,id])=>card(name,id)));
      team.querySelector('.cg-help').hidden=!picks.querySelector('[data-source="prepare"]');
      select(0);
    };
@@ -8130,6 +8181,17 @@ for(const [pt,[en,es,zh]] of Object.entries({
  "Atenção":["Watch out","Atención","注意"],
  "Haze não remove o buff da Clefable.":["Haze does not remove Clefable’s buff.","Haze no elimina la mejora de Clefable.","Haze 无法消除 Clefable 的强化效果。"],
  "Ataque com Fogo.":["Use a Fire attack.","Ataca con Fuego.","使用火系招式攻击。"],
+ "Neve permanente e Velocidade +2.":["Permanent snow and +2 Speed.","Nieve permanente y Velocidad +2.","永久降雪，速度提升 2 级。"],
+ "Acid Armor.":["Acid Armor.","Acid Armor.","Acid Armor。"],
+ "Bolha física (Physical Bubble).":["Physical Bubble.","Burbuja física (Physical Bubble).","物理护盾（Physical Bubble）。"],
+ "Velocidade +2.":["Speed +2.","Velocidad +2.","速度提升 2 级。"],
+ "Haze + ataque de Fogo.":["Haze + a Fire attack.","Haze + ataque de Fuego.","Haze + 火系攻击。"],
+ "Ataque físico de Fogo ou Lutador.":["Physical Fire or Fighting attack.","Ataque físico de Fuego o Lucha.","使用火系或格斗系物理招式。"],
+ "Elimine Beartic. Ele tem golpes de prioridade.":["Take out Beartic. It has priority moves.","Elimina a Beartic. Tiene movimientos de prioridad.","优先击倒 Beartic。它有先制招式。"],
+ "Delibird pode usar Brave Bird.":["Delibird can use Brave Bird.","Delibird puede usar Brave Bird.","Delibird 会使用 Brave Bird。"],
+ "Sem Beartic em campo, use golpes de alvo único.":["Use single-target moves when Beartic is absent.","Si Beartic no está en el campo, usa ataques de un solo objetivo.","Beartic 不在场时，使用单体招式。"],
+ "A sequência dos turnos pode variar bastante conforme a batalha.":["The turn sequence can vary considerably depending on the battle.","La secuencia de turnos puede variar mucho según el combate.","回合顺序可能随战况发生较大变化。"],
+ "Time de Sol":["Sun Team","Equipo de sol","晴天队"],
  "Ataque com Fogo e use Heal Block. Tangrowth já pode inverter as fraquezas se chegar a 40% de HP.":["Use Fire attacks and Heal Block. Tangrowth can already reverse its weaknesses this turn if it reaches 40% HP.","Ataca con Fuego y usa Heal Block. Tangrowth ya puede invertir sus debilidades si llega al 40% de PS.","使用火系招式攻击并使用 Heal Block。若 Tangrowth 的 HP 降至 40%，本回合就可能反转弱点。"],
  "Se ainda não houve inversão, use um Pokémon de Fogo. Se já houve, ataque com Planta ou Terra.":["If Tangrowth hasn’t reversed its weaknesses yet, use a Fire-type Pokémon. After the reversal, use Grass or Ground attacks.","Si aún no ha invertido sus debilidades, usa un Pokémon de tipo Fuego. Si ya lo hizo, ataca con Planta o Tierra.","如果弱点尚未反转，使用火系宝可梦。反转后用草系或地面系招式攻击。"],
  "Renove Tailwind e use Heal Block se necessário. Após a inversão, ataque com Planta ou Terra.":["Refresh Tailwind and use Heal Block if needed. After the reversal, use Grass or Ground attacks.","Renueva Tailwind y usa Heal Block si es necesario. Tras la inversión, ataca con Planta o Tierra.","再次使用 Tailwind，必要时使用 Heal Block。弱点反转后用草系或地面系招式攻击。"],
