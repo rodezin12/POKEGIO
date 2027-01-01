@@ -144,6 +144,47 @@ async function testSuicune(page,info,activate){
  await activate(info.locator('form button'));await info.waitFor({state:'hidden'});
 }
 
+async function testVanilluxe(page,grid,info,activate){
+ const guide=info.locator('#pg-christmas-guide'),team=info.locator('#pg-christmas-team');
+ await activate(grid.locator('[data-raid="Vanilluxe"]'));
+ await guide.waitFor();
+ assert.equal(await info.locator('.christmas-stars i').count(),4);
+ assert(await info.locator('#pg-christmas-pending').isHidden());
+ const lines=section=>guide.locator(section+' dl > div').evaluateAll(rows=>
+   rows.map(row=>[row.querySelector('dt').textContent,row.querySelector('dd').textContent]));
+ assert.deepEqual(await lines('.cg-events'),[
+   ['Início','Neve permanente e Velocidade +2.'],['75% HP','Acid Armor.'],
+   ['60% HP','Bolha física (Physical Bubble).'],['35% HP','Velocidade +2.']
+ ]);
+ const haze='Haze + ataque de Fogo.',fire='Ataque com Fogo.',physical='Ataque físico de Fogo ou Lutador.';
+ assert.deepEqual(await lines('.cg-plan'),[haze,fire,physical,physical,fire,haze,fire].map((move,i)=>['Turno '+(i+1),move]));
+ assert.match(await guide.locator('.cg-alert').textContent(),/Elimine Beartic.*prioridade.*Delibird.*Brave Bird.*Sem Beartic.*alvo único.*turnos pode variar/);
+ assert.equal(await team.locator('[data-mon="Murkrow"] > span').textContent(),'Haze ×2');
+ assert.equal(await team.locator('.cg-sun h4').textContent(),'Time de Sol');
+ assert.deepEqual(await team.locator('.cg-sun strong').allTextContents(),
+   'Flareon Magmortar Charizard Emboar Blaziken Chandelure Moltres Ninetales Volcarona Entei Heatran Infernape'.split(' '));
+ assert.equal(await team.locator('.cg-moves').count(),1);
+ const sprites=await team.locator('.cg-sprite').evaluateAll(list=>list.map(el=>getComputedStyle(el).backgroundPosition));
+ assert.deepEqual(sprites,[198,136,467,6,500,257,609,146,38,637,244,485,392].map(n=>-(n%12)*40+'px '+(-Math.floor(n/12)*30)+'px'));
+ for(const [width,height] of [[200,130],[318,244],[864,764]]){
+   await page.setViewportSize({width,height});
+   assert(await guide.locator('.cg-content').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   if(width<=318)await activate(guide.locator('.cg-tabs button').last());
+   await team.waitFor();
+   assert(await info.evaluate(el=>[el,...el.querySelectorAll('.cg-content,li')].every(n=>n.scrollWidth<=n.clientWidth+1)));
+   if(width<=318)await activate(guide.locator('.cg-tabs button').first());
+ }
+ await activate(info.locator('form button'));
+ await page.setViewportSize({width:464,height:915});
+ await activate(grid.locator('[data-raid="Tangrowth"]'));
+ await guide.waitFor();
+ assert.equal(await guide.locator('dt').count(),6);
+ assert.equal(await team.locator('li').count(),14);
+ assert(await team.locator('.cg-sun').isHidden());
+ await activate(info.locator('form button'));
+ console.log('Vanilluxe · quatro mecânicas, sete turnos, Haze ×2 e 12 Pokémon do Time de Sol');
+}
+
 async function testChristmas(page,dimensions,overlay){
  const dex=raidEngine(fs.readFileSync('app/index.html','utf8')).Generations.get(5);
  const panel=page.locator('#pg-christmas-panel'),grid=panel.locator('.rc-grid');
@@ -354,6 +395,7 @@ async function testChristmas(page,dimensions,overlay){
  }
  for(const mon of ['Typhlosion','Charizard','Ninetales','Suicune','Entei','Raikou','Moltres','Flygon','Garchomp','Smeargle','Camerupt','Rapidash'])assert(recommended.has(mon),mon);
  console.log('Natal · '+checks.length+' guias, marcos de HP, turnos, sprites e '+total+' recomendações do Raid HUB');
+ await testVanilluxe(page,grid,info,activate);
  await activate(grid.locator('[data-raid="Suicune Alfa"]'));
  await testSuicune(page,info,activate);
  await page.setViewportSize({width:318,height:244});
