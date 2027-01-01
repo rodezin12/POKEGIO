@@ -1933,7 +1933,7 @@ html.pg-pc body{background:var(--pg-sky)}
  padding:9px;display:flex;flex-direction:column;gap:4px;line-height:1.35;font-size:.94em;color:#c6dcf2
 }
 #pg-christmas-team li>div{display:flex;align-items:center;gap:6px}
-#pg-christmas-team .cg-sprite,#pg-suicune .cg-sprite{width:40px;height:30px;flex:none;background:var(--raid-atlas) no-repeat;image-rendering:pixelated;filter:drop-shadow(0 2px 2px #0009)}
+#pg-christmas-info .cg-sprite{width:40px;height:30px;flex:none;background:var(--raid-atlas) no-repeat;image-rendering:pixelated;filter:drop-shadow(0 2px 2px #0009)}
 #pg-christmas-team strong{display:block;color:#fff;font-size:1.06em}
 #pg-christmas-team li>span{text-wrap:balance}
 #pg-christmas-team small{display:block;font-weight:650;color:#73eacc}
@@ -1942,7 +1942,7 @@ html.pg-pc body{background:var(--pg-sky)}
 #pg-christmas-team .cg-help{font-size:.89em;color:#b0c7dc;line-height:1.4;margin-top:9px}
 #pg-christmas-team .cg-utility li{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px}
 #pg-christmas-team .cg-utility li>span{margin-left:auto;color:#96edff;font-weight:700}
-#pg-christmas-team .cg-sun h4{margin:14px 0 8px;color:#ffd183;font-size:1em}
+#pg-christmas-team .cg-groups h4{margin:14px 0 8px;color:#ffd183;font-size:1em}
 @media(max-width:760px),(max-height:580px){
  #pg-christmas-info.with-guide{--cg-gap:8px;--cg-pad:10px;font-size:13px}
  #pg-christmas-info.with-guide h2{font-size:16px;padding:2px 6px;gap:4px}
@@ -1992,81 +1992,94 @@ html.pg-pc body{background:var(--pg-sky)}
  #pg-christmas-team li{padding-block:1px;line-height:1.15}
  #pg-christmas-guide.show-team .cg-content{padding-block:2px}
 }
-/* Suicune Alfa */
+/* Raids com ações por jogador */
 #pg-christmas-info.su-open{height:96vh;height:calc(96dvh / var(--pc-scale,1))}
 #pg-christmas-info .su-legend{color:#ffd681;font-size:.73em;letter-spacing:.02em;margin-left:4px}
-#pg-suicune{
+#pg-suicune,#pg-raid-steps{
  grid-column:1/-1;min-height:0;display:flex;flex-direction:column;container-type:inline-size;
  --su-mint:#87f4ce;--su-gold:#ffda91;--su-dim:#b7cce2;--su-line:#2c455e
 }
-#pg-suicune .su-tools,#pg-suicune .su-modes,#pg-suicune .su-players{display:flex;align-items:center;gap:5px}
-#pg-suicune .su-tools{padding:8px var(--cg-gap);border-block:1px solid var(--cg-line);justify-content:space-between}
-#pg-suicune .su-tools button{width:auto;min-width:42px;min-height:32px;padding:4px 10px;font:bold .96em/1.2 system-ui}
-#pg-suicune .su-modes button{min-width:96px}
-#pg-suicune .su-tools button[aria-pressed="true"]{background:var(--pg-lit);box-shadow:var(--pg-selected);color:white}
-#pg-suicune .su-body{position:relative;overflow:auto;overscroll-behavior:contain;padding:var(--cg-gap);scrollbar-width:thin;scrollbar-color:#50718f transparent}
-#pg-suicune :focus-visible{outline:2px solid #96edff;outline-offset:-2px}
-#pg-suicune .su-turn{display:grid;grid-template-columns:6.6em repeat(4,minmax(0,1fr));gap:7px}
-#pg-suicune .su-turn+.su-turn{margin-top:var(--cg-gap)}
-#pg-suicune .su-label{
+#pg-christmas-info .su-tools,#pg-christmas-info .su-modes,#pg-christmas-info .su-players{display:flex;align-items:center;gap:5px}
+#pg-christmas-info .su-tools{padding:8px var(--cg-gap);border-block:1px solid var(--cg-line);justify-content:space-between}
+#pg-christmas-info .su-tools button{width:auto;min-width:42px;min-height:32px;padding:4px 10px;font:bold .96em/1.2 system-ui}
+#pg-christmas-info .su-modes button{min-width:96px}
+#pg-christmas-info .su-tools button[aria-pressed="true"]{background:var(--pg-lit);box-shadow:var(--pg-selected);color:white}
+#pg-christmas-info .su-body{position:relative;overflow:auto;overscroll-behavior:contain;padding:var(--cg-gap);scrollbar-width:thin;scrollbar-color:#50718f transparent}
+#pg-suicune :focus-visible,#pg-raid-steps :focus-visible{outline:2px solid #96edff;outline-offset:-2px}
+#pg-raid-steps .su-tools>strong{color:#90edff;font-size:1.03em}
+#pg-raid-steps .su-hint{display:flex;align-items:center;gap:8px;padding:9px var(--cg-pad);margin-bottom:var(--cg-gap);
+  background:linear-gradient(120deg,#2d231d,#1b1b26);border:1px solid #654731;border-radius:10px;color:#ffe9d1;overflow-wrap:anywhere}
+#pg-raid-steps .su-hint strong{display:block;color:var(--su-gold)}
+#pg-raid-steps .su-label{padding:4px}
+#pg-raid-steps .su-players{flex-wrap:wrap;justify-content:center}
+@container(max-width:370px){
+  #pg-raid-steps .su-tools>strong,#pg-raid-steps .su-hint .cg-sprite{display:none}
+  #pg-raid-steps .su-tools .su-players{display:grid;width:100%;grid-template-columns:1.5fr repeat(4,minmax(0,1fr));gap:3px}
+  #pg-raid-steps .su-tools .su-players button{padding-inline:1px}
+  #pg-raid-steps .su-single .su-label{padding-inline:0}
+  #pg-raid-steps .su-hint{padding:6px 8px}
+}
+#pg-christmas-info .su-turn{display:grid;grid-template-columns:6.6em repeat(4,minmax(0,1fr));gap:7px}
+#pg-christmas-info .su-turn+.su-turn{margin-top:var(--cg-gap)}
+#pg-christmas-info .su-label{
  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0;
  background:#10334b;border:1px solid #26546c;color:#90edff;font-size:1em;border-radius:10px
 }
-#pg-suicune .su-label small{font:600 .88em/1.3 system-ui;color:white;font-variant-numeric:tabular-nums}
-#pg-suicune .su-action,#pg-suicune .su-set{
+#pg-christmas-info .su-label small{font:600 .88em/1.3 system-ui;color:white;font-variant-numeric:tabular-nums}
+#pg-christmas-info .su-action,#pg-christmas-info .su-set{
  padding:8px 10px;background:linear-gradient(125deg,#162c44,#101e33);border:1px solid var(--su-line);
  border-radius:10px;line-height:1.3;overflow-wrap:anywhere;min-width:0
 }
-#pg-suicune .su-head,#pg-suicune .su-field{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
-#pg-suicune .su-head{color:#a4defb;font-size:.87em;margin-bottom:2px;flex-wrap:wrap}
-#pg-suicune .su-order{background:#362e2b;color:var(--su-gold);border-radius:5px;padding:2px 5px;font-weight:700}
-#pg-suicune .su-mon{display:flex;align-items:center;gap:3px;font-size:1.08em;color:white}
-#pg-suicune .cg-sprite{margin-left:-4px}
+#pg-christmas-info .su-head,#pg-christmas-info .su-field{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+#pg-christmas-info .su-head{color:#a4defb;font-size:.87em;margin-bottom:2px;flex-wrap:wrap}
+#pg-christmas-info .su-order{background:#362e2b;color:var(--su-gold);border-radius:5px;padding:2px 5px;font-weight:700}
+#pg-christmas-info .su-mon{display:flex;align-items:center;gap:3px;font-size:1.08em;color:white}
+#pg-christmas-info .su-mon .cg-sprite{margin-left:-4px}
 :root{--pg-shaymin-sky:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAJFBMVEUAAAAQEBA5ahBSUlp7OVJ7rCCUlKyc1SC9SlrNzdX2SkH///9zd/zMAAAAAXRSTlMAQObYZgAAAoVJREFUWMPtlrFr20AUxk8WFRmlOq4pXWwXoaGLqKmp0OLBS7fIxZjQxcUgMJ7iot7QpYUMIZusVnB4KnQo2lIlAvH+ub6T7HaprGe66gMbDd9P9717d6djrFGjRo3+U48uTgWC3mlAi/8lfJsE8A3TloUfKADrct5TAQkNUvzz/cUx96AngQvmgq3tINT8HUBYbdcW3WCgyEwOpGuAEf4gPJLLWaB7wItMGUCKdsj0ipdjVFXYCHALgedwkFHxchcyfylsWUGAmd4e/JUFqC5AvoqYDDTnG3fvj/TK/EMExNYsSuB8D2SVfs2HHQjR5aU+lv58B34FIOcPgdDCCrCGD+JP0RVt09YyERLtDQ9m3BG7fc1GVRcUpwBEZPFLmIkSaA+PNE0x2hKILf4OMicyHIiHNavOkYBhBZA60PHUZ2mNXxX42kj5FqROBqbHlFrA0Jlja/nl6CGFXx5jbcJeUG3sWNwpAZoQyKyMDgxX2I9POWx1dnZz87keaO/7G+tnt0nyc1ILPC3s6zyUftT1uAZQZIeXIN6X/iT5XjfEk102xP6dJ3tiXF+FL1fUa0wj/RPCRBm4RFZQDnBOmlplJOBr8gPz0/zqSAhfzukXndjrbCXub6kFyBHWuL1LYkxcTWvcr5Pb5NqgDQB3rjwS7idvBOm0x2nNyjNG+MQa9gdGHkdEIIa8PKVsIiD8vEhEB+IRwEqsREgDHBGpuMSHDhV4uQ2xF3e2uu3TgFdmn7kPCEyntMVkznT2Yu6VD1SgNb/CT/yMdIlozabyOrCRTx4N8IoLh04HZBCLY35zSirB1A9Ax6QU0S92QSvw5DfmhFvT5urEi9njE+9ljRo1avRP/QZ4SUndt0wDEQAAAABJRU5ErkJggg==)}
-#pg-suicune .su-sky{background-image:var(--pg-shaymin-sky);background-position:center;background-size:48px}
-#pg-suicune .su-item{font-size:.92em;color:var(--su-dim)}
-#pg-suicune .su-move{display:block;margin-top:2px;color:var(--su-mint)}
-#pg-suicune .su-note{font-size:.94em;color:var(--su-gold);margin-top:5px}
-#pg-suicune .su-or{display:flex;gap:8px;align-items:center;font-size:.88em;color:var(--su-dim);margin-top:3px}
-#pg-suicune .su-or::before,#pg-suicune .su-or::after{content:"";height:1px;background:#426282;flex:1}
-#pg-suicune .su-single .su-turn{grid-template-columns:6.6em minmax(0,1fr)}
-#pg-suicune .su-single .su-option{display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px}
-#pg-suicune .su-single .su-note{flex-basis:100%}
+#pg-christmas-info .su-sky{background-image:var(--pg-shaymin-sky);background-position:center;background-size:48px}
+#pg-christmas-info .su-item{font-size:.92em;color:var(--su-dim)}
+#pg-christmas-info .su-move{display:block;margin-top:2px;color:var(--su-mint)}
+#pg-christmas-info .su-note{font-size:.94em;color:var(--su-gold);margin-top:5px}
+#pg-christmas-info .su-or{display:flex;gap:8px;align-items:center;font-size:.88em;color:var(--su-dim);margin-top:3px}
+#pg-christmas-info .su-or::before,#pg-christmas-info .su-or::after{content:"";height:1px;background:#426282;flex:1}
+#pg-christmas-info .su-single .su-turn{grid-template-columns:6.6em minmax(0,1fr)}
+#pg-christmas-info .su-single .su-option{display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px}
+#pg-christmas-info .su-single .su-note{flex-basis:100%}
 #pg-suicune-sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:var(--cg-gap);align-content:start}
-#pg-suicune .su-team-title{grid-column:1/-1;margin:0;font-size:1.1em;color:#90edff}
-#pg-suicune .su-set{padding:var(--cg-pad)}
-#pg-suicune .su-set .su-mon{font-size:1.14em;margin-bottom:6px}
-#pg-suicune .su-field{font-size:.95em;line-height:1.55;text-align:right}
-#pg-suicune .su-field span{color:var(--su-dim)}
+#pg-christmas-info .su-team-title{grid-column:1/-1;margin:0;font-size:1.1em;color:#90edff}
+#pg-christmas-info .su-set{padding:var(--cg-pad)}
+#pg-christmas-info .su-set .su-mon{font-size:1.14em;margin-bottom:6px}
+#pg-christmas-info .su-field{font-size:.95em;line-height:1.55;text-align:right}
+#pg-christmas-info .su-field span{color:var(--su-dim)}
 #pg-suicune table{border-spacing:0;width:100%;table-layout:fixed;text-align:center;background:#0b192b;border-radius:6px;margin:9px 0;font-size:.91em;font-variant-numeric:tabular-nums}
 #pg-suicune th,#pg-suicune td{padding:2px 0}
 #pg-suicune th{color:#9fd5f9;font-size:.93em}
 #pg-suicune mark{background:#4c3924;border-radius:4px;color:var(--su-gold);padding:0 3px;font-weight:bold}
-#pg-suicune .su-moves{display:flex;gap:5px;flex-wrap:wrap}
-#pg-suicune .su-moves span{padding:3px 7px;background:#123b40;color:var(--su-mint);border-radius:6px;font-size:.94em;font-weight:650}
+#pg-christmas-info .su-moves{display:flex;gap:5px;flex-wrap:wrap}
+#pg-christmas-info .su-moves span{padding:3px 7px;background:#123b40;color:var(--su-mint);border-radius:6px;font-size:.94em;font-weight:650}
 @container(max-width:825px){
- #pg-suicune .su-turn{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
- #pg-suicune :not(.su-single)>.su-turn .su-label{grid-column:1/-1;flex-direction:row;justify-content:space-between;padding:4px 9px;border-radius:7px}
+ #pg-christmas-info .su-turn{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ #pg-christmas-info :not(.su-single)>.su-turn .su-label{grid-column:1/-1;flex-direction:row;justify-content:space-between;padding:4px 9px;border-radius:7px}
 }
 @container(max-width:525px){
- #pg-suicune .su-tools{padding:5px var(--cg-gap);gap:4px}
- #pg-suicune .su-tools button{min-height:29px;min-width:0;padding:3px 6px;font-size:.93em}
- #pg-suicune .su-action{padding:6px}
- #pg-suicune .su-head{gap:1px;font-size:.85em}
- #pg-suicune .su-mon{font-size:1em}
- #pg-suicune .su-order{padding:1px 3px}
+ #pg-christmas-info .su-tools{padding:5px var(--cg-gap);gap:4px}
+ #pg-christmas-info .su-tools button{min-height:29px;min-width:0;padding:3px 6px;font-size:.93em}
+ #pg-christmas-info .su-action{padding:6px}
+ #pg-christmas-info .su-head{gap:1px;font-size:.85em}
+ #pg-christmas-info .su-mon{font-size:1em}
+ #pg-christmas-info .su-order{padding:1px 3px}
 }
 @container(max-width:370px){
- #pg-suicune .su-tools button{padding-inline:3px}
- #pg-suicune .su-tools,#pg-suicune .su-modes,#pg-suicune .su-players{gap:2px}
- #pg-suicune .su-action .cg-sprite{display:none}
- #pg-suicune .su-single .su-turn{grid-template-columns:5.7em minmax(0,1fr)}
+ #pg-christmas-info .su-tools button{padding-inline:3px}
+ #pg-christmas-info .su-tools,#pg-christmas-info .su-modes,#pg-christmas-info .su-players{gap:2px}
+ #pg-christmas-info .su-action .cg-sprite{display:none}
+ #pg-christmas-info .su-single .su-turn{grid-template-columns:5.7em minmax(0,1fr)}
 }
 @container(max-width:285px){
- #pg-suicune .su-tools{flex-direction:column;padding:2px}
- #pg-suicune .su-tools button{min-height:20px;padding:1px 5px}
- #pg-suicune .su-turn,#pg-suicune .su-single .su-turn{grid-template-columns:minmax(0,1fr)}
- #pg-suicune .su-single .su-label{flex-direction:row;justify-content:space-between;padding:1px 5px}
+ #pg-christmas-info .su-tools{flex-direction:column;padding:2px}
+ #pg-christmas-info .su-tools button{min-height:20px;padding:1px 5px}
+ #pg-christmas-info .su-turn,#pg-christmas-info .su-single .su-turn{grid-template-columns:minmax(0,1fr)}
+ #pg-christmas-info .su-single .su-label{flex-direction:row;justify-content:space-between;padding:1px 5px}
 }
 @media(max-width:490px){#pg-christmas-info .su-legend{display:none}}
 @media(max-width:460px),(max-height:570px){
@@ -2468,7 +2481,7 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
     <section id="pg-christmas-team">
      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6m8 0h6"/></svg>Pokémons recomendados</h3>
      <ul></ul>
-<div class="cg-sun" hidden><h4>Time de Sol</h4><ul></ul></div>
+<div class="cg-groups" hidden></div>
 <div class="cg-help">“Preparar” indica uma combinação que ainda não está cadastrada no Raid HUB.</div>
     </section>
    </div>
@@ -2490,6 +2503,10 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
     <div id="pg-suicune-turns" class="su-body" tabindex="0"></div>
     <div id="pg-suicune-sets" class="su-body" tabindex="0" hidden></div>
    </section>
+<section id="pg-raid-steps" hidden>
+  <div class="su-tools"><strong>Turnos</strong></div>
+  <div class="su-body" tabindex="0"></div>
+</section>
  </dialog>
 </section>
 <script type="application/json" id="pg-suicune-data">
@@ -2840,10 +2857,136 @@ html:not(.pg-pc) #pg-home.pg-grid .pg-lockup .pg-avatar{width:min(10vh,calc(.125
 "team": [
 {"name":"Murkrow","role":"Suporte","moves":["Haze"],"uses":2}
 ],
-"sunTeam": [
+"groups": [
+{"title":"Time de Sol","members":[
 ["Flareon",136],["Magmortar",467],["Charizard",6],["Emboar",500],
 ["Blaziken",257],["Chandelure",609],["Moltres",146],["Ninetales",38],
 ["Volcarona",637],["Entei",244],["Heatran",485],["Infernape",392]
+]}
+]
+},
+"Togekiss/4": {
+"events": [
+["Início","Rainbow Field."],
+["80%","Togekiss usa Calm Mind."],
+["65%","Togekiss usa Tailwind."],
+["35%","Togekiss usa Wish."]
+],
+"plan": [
+"Para iniciar a chuva, escolha Politoed com Drizzle e Damp Rock e use Captivate.",
+"Outra opção é abrir com Pelipper equipado com Choice Scarf e usar Tailwind.",
+"Murkrow e Whimsicott também podem usar Tailwind.",
+"Na chuva, ataque com Thunder usando Pokémon elétricos.",
+"Rotom pode usar Thunder na forma normal e nas formas Heat, Wash, Frost, Fan e Mow."
+],
+"alert": ["Respostas obrigatórias",[
+"Aos 80% de HP, quando Togekiss usar Calm Mind, use Fake Tears com Whimsicott.",
+"Aos 35% de HP, quando Togekiss usar Wish, use Heal Block com Sableye ou Smeargle."
+]],
+"team": [
+{"name":"Politoed","ability":"Drizzle","item":"Damp Rock","moves":["Captivate"]},
+{"name":"Pelipper","item":"Choice Scarf","moves":["Tailwind"]},
+{"name":"Murkrow","role":"Suporte","moves":["Tailwind"]},
+{"name":"Whimsicott","role":"Suporte","moves":["Tailwind","Fake Tears"]},
+{"name":"Sableye","role":"Suporte","moves":["Heal Block"]},
+{"name":"Smeargle","role":"Suporte","moves":["Heal Block"]},
+{"name":"Raikou","moves":["Thunder"]},
+{"name":"Zapdos","moves":["Thunder"]},
+{"name":"Ampharos","moves":["Thunder"]},
+{"name":"Plusle","moves":["Thunder"]},
+{"name":"Minun","moves":["Thunder"]},
+{"name":"Rotom","moves":["Thunder"]},
+{"name":"Galvantula","moves":["Thunder"]},
+{"name":"Raichu","moves":["Thunder"]},
+{"name":"Jolteon","id":135,"moves":["Thunder"]}
+]
+},
+"Gardevoir/4": {
+"events": [
+["Início","A eficácia dos tipos se inverte a cada turno."],
+["75%","Gardevoir usa Calm Mind."],
+["50%","Gardevoir usa Wonder Room."],
+["35%","Gardevoir usa Trick Room."]
+],
+"turns": [
+"Ataque do tipo Sombrio ou Inseto.",
+"Ataque do tipo Lutador.",
+"Ataque do tipo Sombrio ou Inseto (Wonder Room).",
+"Ataque do tipo Lutador + Trick Room + Quash.",
+"Ataque do tipo Sombrio ou Inseto.",
+"Ataque do tipo Lutador."
+],
+"alert": ["Wonder Room",[
+"Após o turno 3, a equipe do guia usou ataques especiais. Ataques físicos também podem funcionar.",
+"Para dano do tipo Sombrio, use Sucker Punch ou Assurance. Você também pode usar Lutadores físicos.",
+"Adapte a sequência à sua equipe. O dano causado pode alterar o momento de cada ação."
+]],
+"team": [
+{"name":"Gothitelle","role":"Suporte","moves":["Trick Room"]},
+{"name":"Murkrow","role":"Suporte","moves":["Quash"]}
+],
+"groups": [
+{"title":"Tipo Sombrio","members":[
+["Hydreigon",635],["Honchkrow",430],["Krookodile",553],["Weavile",461],["Zoroark",571],["Crawdaunt",342],
+["Darkrai",491],["Spiritomb",442],["Tyranitar",248],["Absol",359],["Bisharp",625],["Shiftry",275]
+]},
+{"title":"Tipo Inseto","members":[["Galvantula",596],["Volcarona",637]]},
+{"title":"Tipo Lutador","members":[["Infernape",392],["Medicham",308],["Gallade",475]]}
+]
+},
+"Salamence/4": {
+"events": [
+["Início","Salamence usa Roar."],
+["70%","Salamence recebe Omni Boost."],
+["50%","Salamence usa Tailwind."],
+["35%","Salamence usa Wish."]
+],
+"turns": [
+"Abra com os suportes para que Roar os tire de campo. Use Tailwind com Xatu e ative a neve com Vanilluxe.",
+"Ataque com Gelo. Fique atento a Heal Pulse.",
+"Ataque com Gelo. Use Haze contra o Omni Boost e Icy Wind para reduzir a Velocidade de Salamence.",
+"Ataque com Gelo usando Pokémon rápidos.",
+"Use Heal Block e Tailwind. Ataque com Gelo usando Pokémon rápidos.",
+"Ataque com Gelo usando Pokémon rápidos."
+],
+"alert": ["Velocidade de Salamence · 228",[
+"Clefable e Chimecho usam Heal Pulse. Elimine-os com Blizzard. Sem eles, use golpes de alvo único.",
+"Se Xatu for lento, use Choice Scarf. Com esse item, Cloyster ainda atinge o limite de dano.",
+"Os turnos podem variar com o dano causado."
+]],
+"team": [
+{"name":"Sableye","ability":"Prankster","moves":["Heal Block"],"uses":2},
+{"name":"Vanilluxe","task":"Ativa a neve"},
+{"name":"Murkrow","role":"Suporte","moves":["Tailwind","Haze"],"uses":2},
+{"name":"Xatu","ability":"Magic Bounce","item":"Choice Scarf","moves":["Tailwind"]}
+],
+"groups": [
+{"title":"Tipo Gelo","members":[
+["Jynx",124],["Weavile",461],["Beartic",614],["Cryogonal",615],
+["Articuno",144],["Glaceon",471],
+["Vanilluxe",584],["Mamoswine",473],["Walrein",365],["Abomasnow",460]
+]}
+]
+},
+"Jirachi/4": {
+"notice":{"title":"RNG recomendada","icon":25,"text":"Para garantir que Jirachi derrote Ninetales no turno 1, prefira uma RNG com Pikachu à direita de Jirachi."},
+"rounds":[
+  {"actions":[
+    {"name":"Murkrow","move":"Defog"},
+    {"name":"Ninetales","item":"Choice Specs","move":"Heat Wave"},
+    {"name":"Murkrow","move":"Defog"},
+    {"name":"Jynx","item":"Flame Orb","move":"Trick"}
+  ]},
+  {"actions":[
+    {"name":"Charizard","item":"Choice Specs","move":"Blast Burn"},
+    {"name":"Charizard","item":"Fire Gem","move":"Blast Burn"},
+    {"name":"Charizard","item":"Choice Specs","move":"Blast Burn"},
+    {"name":"Charizard","item":"Choice Specs","move":"Blast Burn"}
+  ]},
+  {"all":{"name":"Darmanitan","item":"Focus Sash","move":"Flare Blitz"}},
+  {"all":{"name":"Archeops","item":"Choice Band","move":"Head Smash ou golpe Psíquico de alto dano"}},
+  {"all":{"name":"Volcarona","item":"Assault Vest","move":"Golpe de Fogo de alto dano"}},
+  {"all":{"name":"Gallade","item":"Choice Scarf","move":"Psycho Cut"}}
 ]
   }
 }
@@ -7253,9 +7396,11 @@ function connect(root,data){
  const raidChoices=id('raid-choices'),raidCatalog=id('raid-catalog'),seasonal=id('seasonal-raids');
  const christmas=id('christmas-raids'),christmasPanel=id('christmas-panel'),christmasInfo=id('christmas-info');
  raidCatalog.querySelector('img').src='data:image/png;base64,'+dex.Infernape[0];
- function suicuneGuide(hub,element){
-   const root=id('suicune'),turnsBox=id('suicune-turns'),setsBox=id('suicune-sets');
-   const {teams,turns}=JSON.parse(id('suicune-data').textContent);
+ function playerGuide(root,hub,element,{teams,turns,rounds,notice}){
+   const turnsBox=root.querySelector('.su-body'),setsBox=root.querySelector('#pg-suicune-sets');
+   if(!root.querySelector('.su-players')){
+     root.querySelector('.su-tools').append(id('suicune').querySelector('.su-players').cloneNode(true));
+   }
    const modes=root.querySelectorAll('.su-modes button'),players=root.querySelectorAll('.su-players button');
    const playerName=i=>'Jogador '+(i+1);
    let filter=0,team=1;
@@ -7267,11 +7412,12 @@ function connect(root,data){
    }
    function pokemon(mon){
      const line=make('div','su-mon');
-     if(mon.item){
+     const spriteId=mon.name==='Vileplume'?45:hub.get(mon.name)?.id;
+     if(spriteId||mon.name==='Shaymin-Sky'){
        const sprite=make('span','cg-sprite');
        sprite.setAttribute('aria-hidden','true');
        if(mon.name==='Shaymin-Sky')sprite.classList.add('su-sky');
-       else sprite.style.backgroundPosition=raidSpritePosition(mon.name==='Vileplume'?45:hub.get(mon.name).id);
+       else sprite.style.backgroundPosition=raidSpritePosition(spriteId);
        line.append(sprite);
      }
      line.append(element('strong',mon.name));
@@ -7315,8 +7461,9 @@ function connect(root,data){
        head.append(order);
      }
      card.append(head);
-     function option({slot,move,asterisk}){
-       const mon=teams[i][slot-1],line=make('div','su-option');
+     function option(choice){
+       const {slot,move,asterisk}=choice;
+       const mon=slot?teams[i][slot-1]:choice,line=make('div','su-option');
        line.append(pokemon(mon));
        if(mon.item&&!action.omitItem)line.append(make('div','su-item',mon.item));
        const attack=make('strong','su-move',move);
@@ -7325,7 +7472,7 @@ function connect(root,data){
        if(mon.note)line.append(make('div','su-note',mon.note));
        card.append(line);
      }
-     if(action.slot)option(action);
+     if(action.slot||action.name)option(action);
      if(action.alternative){
        card.append(make('div','su-or','ou'));
        option(action.alternative);
@@ -7333,38 +7480,57 @@ function connect(root,data){
      if(action.note)card.append(make('div','su-note',action.note));
      return card;
    }
-   for(const [i,turn] of turns.entries()){
+   turnsBox.replaceChildren();
+   turnsBox.classList.remove('su-single');
+   if(notice){
+     const hint=make('aside','su-hint'),text=element('div');
+     if(notice.icon){
+       const icon=make('span','cg-sprite');
+       icon.setAttribute('aria-hidden','true');
+       icon.style.backgroundPosition=raidSpritePosition(notice.icon);
+       hint.append(icon);
+     }
+     text.append(element('strong',notice.title),element('span',notice.text));
+     hint.append(text);
+     turnsBox.append(hint);
+   }
+   for(const [i,turn] of (turns||rounds).entries()){
      const row=make('section','su-turn'),title=make('h3','su-label');
      title.append(element('span','Turno '+(i+1)));
-     if(turn.hp!==null)title.append(element('small','≈ '+turn.hp+'% HP'));
+     if(turn.hp!=null)title.append(element('small','≈ '+turn.hp+'% HP'));
      row.append(title);
-     turn.actions.forEach((action,p)=>{if(action)row.append(actionCard(action,p))});
+     const actions=turn.all?Array(4).fill(turn.all):turn.actions;
+     actions.forEach((action,p)=>{if(action)row.append(actionCard(action,p))});
      turnsBox.append(row);
    }
+   const rows=Array.from(turnsBox.querySelectorAll('.su-turn'));
    function select(sets,p){
      modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(sets))));
      players.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===p)));
      players[0].hidden=sets;
      turnsBox.hidden=sets;
-     setsBox.hidden=!sets;
+     if(setsBox)setsBox.hidden=!sets;
      if(sets){
        team=p;
        setsBox.replaceChildren(make('h3','su-team-title',playerName(p-1)),...teams[p-1].map(build));
        setsBox.scrollTop=0;
      }else if(p!==filter){
-       const visibleRow=Array.from(turnsBox.children).find(row=>row.offsetTop+row.offsetHeight>turnsBox.scrollTop);
+       const visibleRow=rows.find(row=>!row.hidden&&row.offsetTop+row.offsetHeight>turnsBox.scrollTop);
+       const atStart=turnsBox.scrollTop<=rows[0].offsetTop;
        filter=p;
        if(p)team=p;
        turnsBox.classList.toggle('su-single',p!==0);
-       for(const row of turnsBox.children){
+       for(const row of rows){
          for(const cell of row.querySelectorAll('.su-action'))cell.hidden=!!p&&Number(cell.dataset.player)!==p;
          row.hidden=!row.querySelector('.su-action:not([hidden])');
        }
-       if(visibleRow)turnsBox.scrollTop=visibleRow.hidden?turnsBox.scrollHeight:visibleRow.offsetTop;
+       if(visibleRow&&!atStart)turnsBox.scrollTop=visibleRow.hidden?turnsBox.scrollHeight:visibleRow.offsetTop;
      }
    }
-   modes[0].onclick=()=>select(false,filter);
-   modes[1].onclick=()=>select(true,team);
+   if(setsBox){
+     modes[0].onclick=()=>select(false,filter);
+     modes[1].onclick=()=>select(true,team);
+   }
    players.forEach((button,p)=>button.onclick=()=>select(turnsBox.hidden,p));
    return ()=>{team=1;select(false,0);turnsBox.scrollTop=0};
  }
@@ -7374,7 +7540,7 @@ function connect(root,data){
    const guide=id('christmas-guide'),notes=id('christmas-notes'),team=id('christmas-team');
    const body=guide.querySelector('.cg-content'),tabs=guide.querySelectorAll('.cg-tabs button');
  const events=notes.querySelector('.cg-events dl'),turns=notes.querySelector('.cg-plan dl'),plan=notes.querySelector('.cg-plan ul');
- const picks=team.querySelector('ul'),sun=team.querySelector('.cg-sun');
+ const picks=team.querySelector('ul'),groups=team.querySelector('.cg-groups');
  raidSprites(team);
    function select(index){
      guide.classList.toggle('show-team',index===1);
@@ -7400,8 +7566,15 @@ function connect(root,data){
    return box;
  }
  function recommend(pick){
-     const mon=hub.get(pick.name);
+   // Um guia pode indicar uma espécie que ainda não possui uma ficha no HUB.
+   const mon=hub.get(pick.name)||(pick.id&&{name:pick.name,id:pick.id,builds:[]});
      if(!mon)return;
+   if(pick.task){
+     const box=card(mon.name,mon.id,'Suporte');
+     box.append(element('span',pick.task));
+     picks.append(box);
+     return;
+   }
      // Golpes da mesma opção precisam coexistir no HUB. Alternativas usam sets separados.
      const options=pick.alternatives?pick.moves.map(move=>[move]):[pick.moves];
      const general=mon.builds.filter(b=>!b.player);
@@ -7419,30 +7592,36 @@ function connect(root,data){
          if(pick.alternatives)line.append(label,' · ');
          else box.append(label);
        }
-       const list=element('span',moves.join(' · '));
+     const list=element('span',moves.map(move=>pick.uses?move+' ×'+pick.uses:move).join(' · '));
        list.className='cg-moves';
        line.append(list);
-     if(pick.uses)line.append(' ×'+pick.uses);
        box.append(line);
      });
      picks.append(box);
    }
    let openSuicune;
+   const steps=id('raid-steps');
    return function show(name,stars){
      const entry=guides[name+'/'+stars],special=name==='Suicune Alfa'&&stars===5;
      id('suicune').hidden=!special;
-     christmasInfo.classList.toggle('su-open',special);
+     steps.hidden=!entry?.rounds;
+     christmasInfo.classList.toggle('su-open',special||!!entry?.rounds);
      if(special){
        const label=element('span','Lendária');
        label.className='su-legend';
        id('christmas-name').append(label);
-       if(!openSuicune)openSuicune=suicuneGuide(hub,element);
+       if(!openSuicune)openSuicune=playerGuide(id('suicune'),hub,element,JSON.parse(id('suicune-data').textContent));
        openSuicune();
      }
-     guide.hidden=!entry;
+     guide.hidden=!entry||!!entry.rounds;
      id('christmas-pending').hidden=!!entry||special;
      christmasInfo.classList.toggle('with-guide',!!entry||special);
      if(!entry)return;
+     if(entry.rounds){
+       const open=playerGuide(steps,hub,element,entry);
+       open();
+       return;
+     }
    const row=(label,text)=>{
      const line=element('div');
      line.append(element('dt',label),element('dd',text));
@@ -7457,10 +7636,15 @@ function connect(root,data){
    notes.querySelector('.cg-alert h3 span').textContent=title;
    notes.querySelector('.cg-alert div').replaceChildren(...[alert].flat().map(text=>element('div',text)));
      picks.replaceChildren();
-   picks.classList.toggle('cg-utility',!!entry.sunTeam);
+   picks.classList.toggle('cg-utility',!!entry.groups);
      entry.team.forEach(recommend);
-   sun.hidden=!entry.sunTeam;
-   sun.querySelector('ul').replaceChildren(...(entry.sunTeam||[]).map(([name,id])=>card(name,id)));
+   groups.hidden=!entry.groups;
+   groups.replaceChildren();
+   for(const {title,members} of entry.groups||[]){
+     const list=element('ul');
+     list.append(...members.map(([name,id])=>card(name,id)));
+     groups.append(element('h4',title),list);
+   }
      team.querySelector('.cg-help').hidden=!picks.querySelector('[data-source="prepare"]');
      select(0);
    };
@@ -8192,6 +8376,50 @@ for(const [pt,[en,es,zh]] of Object.entries({
  "Sem Beartic em campo, use golpes de alvo único.":["Use single-target moves when Beartic is absent.","Si Beartic no está en el campo, usa ataques de un solo objetivo.","Beartic 不在场时，使用单体招式。"],
  "A sequência dos turnos pode variar bastante conforme a batalha.":["The turn sequence can vary considerably depending on the battle.","La secuencia de turnos puede variar mucho según el combate.","回合顺序可能随战况发生较大变化。"],
  "Time de Sol":["Sun Team","Equipo de sol","晴天队"],
+ "Tipo Sombrio":["Dark types","Tipo Siniestro","恶系"],
+ "Tipo Inseto":["Bug types","Tipo Bicho","虫系"],
+ "Tipo Lutador":["Fighting types","Tipo Lucha","格斗系"],
+ "Tipo Gelo":["Ice types","Tipo Hielo","冰系"],
+ "RNG recomendada":["Recommended RNG","RNG recomendada","推荐开局"],
+ "Para garantir que Jirachi derrote Ninetales no turno 1, prefira uma RNG com Pikachu à direita de Jirachi.":["To make sure Jirachi knocks out Ninetales on turn 1, look for a start with Pikachu to the right of Jirachi.","Para asegurar que Jirachi debilite a Ninetales en el turno 1, busca un inicio con Pikachu a la derecha de Jirachi.","为了确保 Jirachi 在第 1 回合击倒 Ninetales，建议选择 Pikachu 位于 Jirachi 右侧的开局。"],
+ "Head Smash ou golpe Psíquico de alto dano":["Head Smash or a high-damage Psychic move","Head Smash o ataque Psíquico de alto daño","Head Smash 或高伤害超能力系招式"],
+ "Golpe de Fogo de alto dano":["High-damage Fire move","Ataque de Fuego de alto daño","高伤害火系招式"],
+ "Ativa a neve":["Sets snow","Activa la nieve","开启雪天"],
+ "Salamence usa Roar.":["Salamence uses Roar.","Salamence usa Roar.","Salamence 使用 Roar。"],
+ "Salamence recebe Omni Boost.":["Salamence gets an Omni Boost.","Salamence recibe un Omni Boost.","Salamence 获得全能力提升（Omni Boost）。"],
+ "Salamence usa Tailwind.":["Salamence uses Tailwind.","Salamence usa Tailwind.","Salamence 使用 Tailwind。"],
+ "Salamence usa Wish.":["Salamence uses Wish.","Salamence usa Wish.","Salamence 使用 Wish。"],
+ "Abra com os suportes para que Roar os tire de campo. Use Tailwind com Xatu e ative a neve com Vanilluxe.":["Lead with your supports so Roar forces them out. Use Tailwind with Xatu and set snow with Vanilluxe.","Empieza con los Pokémon de apoyo para que Roar los saque del campo. Usa Tailwind con Xatu y activa la nieve con Vanilluxe.","让辅助宝可梦首发，以便 Roar 将它们换下。让 Xatu 使用 Tailwind，Vanilluxe 开启雪天。"],
+ "Ataque com Gelo. Fique atento a Heal Pulse.":["Use Ice attacks. Watch out for Heal Pulse.","Ataca con Hielo. Ten cuidado con Heal Pulse.","用冰系招式攻击。留意 Heal Pulse。"],
+ "Ataque com Gelo. Use Haze contra o Omni Boost e Icy Wind para reduzir a Velocidade de Salamence.":["Use Ice attacks. Use Haze to clear the Omni Boost and Icy Wind to lower Salamence’s Speed.","Ataca con Hielo. Usa Haze para eliminar el Omni Boost e Icy Wind para reducir la Velocidad de Salamence.","用冰系招式攻击。使用 Haze 清除全能力提升，再用 Icy Wind 降低 Salamence 的速度。"],
+ "Ataque com Gelo usando Pokémon rápidos.":["Use fast Pokémon to deal Ice damage.","Ataca con Hielo usando Pokémon rápidos.","用速度快的宝可梦进行冰系攻击。"],
+ "Use Heal Block e Tailwind. Ataque com Gelo usando Pokémon rápidos.":["Use Heal Block and Tailwind. Use fast Pokémon to deal Ice damage.","Usa Heal Block y Tailwind. Ataca con Hielo usando Pokémon rápidos.","使用 Heal Block 和 Tailwind。用速度快的宝可梦进行冰系攻击。"],
+ "Velocidade de Salamence · 228":["Salamence’s Speed · 228","Velocidad de Salamence · 228","Salamence 的速度 · 228"],
+ "Clefable e Chimecho usam Heal Pulse. Elimine-os com Blizzard. Sem eles, use golpes de alvo único.":["Clefable and Chimecho use Heal Pulse. Use Blizzard to take them out. When neither is present, use single-target moves.","Clefable y Chimecho usan Heal Pulse. Usa Blizzard para eliminarlos. Si ninguno está en el campo, usa ataques de un solo objetivo.","Clefable 和 Chimecho 会使用 Heal Pulse。用 Blizzard 击倒它们。两者都不在场时，使用单体招式。"],
+ "Se Xatu for lento, use Choice Scarf. Com esse item, Cloyster ainda atinge o limite de dano.":["Give Xatu a Choice Scarf if it is slow. Cloyster can also hold a Choice Scarf and still reach the damage cap.","Si Xatu es lento, equípalo con Choice Scarf. Cloyster también puede llevar Choice Scarf y alcanzar el límite de daño.","如果 Xatu 速度慢，就让它携带 Choice Scarf。Cloyster 携带 Choice Scarf 也能达到伤害上限。"],
+ "Os turnos podem variar com o dano causado.":["Turn timing can vary with the damage dealt.","La secuencia de turnos puede variar según el daño infligido.","回合顺序可能随伤害量而变化。"],
+ "A eficácia dos tipos se inverte a cada turno.":["Type effectiveness reverses every turn.","La eficacia de los tipos se invierte cada turno.","每回合都会反转属性相克关系。"],
+ "Gardevoir usa Calm Mind.":["Gardevoir uses Calm Mind.","Gardevoir usa Calm Mind.","Gardevoir 使用 Calm Mind。"],
+ "Gardevoir usa Wonder Room.":["Gardevoir uses Wonder Room.","Gardevoir usa Wonder Room.","Gardevoir 使用 Wonder Room。"],
+ "Gardevoir usa Trick Room.":["Gardevoir uses Trick Room.","Gardevoir usa Trick Room.","Gardevoir 使用 Trick Room。"],
+ "Ataque do tipo Sombrio ou Inseto.":["Dark- or Bug-type attack.","Ataque de tipo Siniestro o Bicho.","使用恶系或虫系招式攻击。"],
+ "Ataque do tipo Sombrio ou Inseto (Wonder Room).":["Dark- or Bug-type attack (Wonder Room).","Ataque de tipo Siniestro o Bicho (Wonder Room).","使用恶系或虫系招式攻击（Wonder Room）。"],
+ "Ataque do tipo Lutador + Trick Room + Quash.":["Fighting-type attack + Trick Room + Quash.","Ataque de tipo Lucha + Trick Room + Quash.","格斗系攻击 + Trick Room + Quash。"],
+ "Após o turno 3, a equipe do guia usou ataques especiais. Ataques físicos também podem funcionar.":["The guide team used special attacks after turn 3. Physical attacks may also work.","El equipo de la guía usó ataques especiales después del turno 3. Los ataques físicos también podrían funcionar.","攻略中的队伍在第 3 回合后使用了特殊攻击。物理攻击也可能有效。"],
+ "Para dano do tipo Sombrio, use Sucker Punch ou Assurance. Você também pode usar Lutadores físicos.":["For Dark damage, use Sucker Punch or Assurance. You can also use physical Fighting types.","Para hacer daño de tipo Siniestro, usa Sucker Punch o Assurance. También puedes usar atacantes físicos de tipo Lucha.","恶系攻击可用 Sucker Punch 或 Assurance。也可使用格斗系物攻手。"],
+ "Adapte a sequência à sua equipe. O dano causado pode alterar o momento de cada ação.":["Adapt the sequence to your team. The timing can shift depending on the damage dealt.","Adapta la secuencia a tu equipo. El daño infligido puede cambiar el momento de cada acción.","请根据队伍调整行动顺序。伤害量可能影响各个行动的时机。"],
+ "Rainbow Field.":["Rainbow Field.","Campo arcoíris.","彩虹场地。"],
+ "Togekiss usa Calm Mind.":["Togekiss uses Calm Mind.","Togekiss usa Calm Mind.","Togekiss 使用 Calm Mind。"],
+ "Togekiss usa Tailwind.":["Togekiss uses Tailwind.","Togekiss usa Tailwind.","Togekiss 使用 Tailwind。"],
+ "Togekiss usa Wish.":["Togekiss uses Wish.","Togekiss usa Wish.","Togekiss 使用 Wish。"],
+ "Para iniciar a chuva, escolha Politoed com Drizzle e Damp Rock e use Captivate.":["To start the rain, lead with Politoed with Drizzle and Damp Rock and use Captivate.","Para activar la lluvia, empieza con Politoed con Drizzle y Damp Rock y usa Captivate.","首发携带 Damp Rock、特性为 Drizzle 的 Politoed 开启雨天，使用 Captivate。"],
+ "Outra opção é abrir com Pelipper equipado com Choice Scarf e usar Tailwind.":["Alternatively, lead with Pelipper holding Choice Scarf and use Tailwind.","También puedes empezar con Pelipper equipado con Choice Scarf y usar Tailwind.","也可以首发携带 Choice Scarf 的 Pelipper，使用 Tailwind。"],
+ "Murkrow e Whimsicott também podem usar Tailwind.":["Murkrow and Whimsicott can also use Tailwind.","Murkrow y Whimsicott también pueden usar Tailwind.","Murkrow 和 Whimsicott 也可以使用 Tailwind。"],
+ "Na chuva, ataque com Thunder usando Pokémon elétricos.":["In rain, attack with Thunder using Electric-type Pokémon.","Bajo la lluvia, ataca con Thunder con Pokémon de tipo Eléctrico.","雨天让电系宝可梦使用 Thunder。"],
+ "Rotom pode usar Thunder na forma normal e nas formas Heat, Wash, Frost, Fan e Mow.":["Rotom can use Thunder in its base form and its Heat, Wash, Frost, Fan and Mow forms.","Rotom puede usar Thunder en su forma normal y en las formas Calor, Lavado, Frío, Ventilador y Corte.","普通形态及加热、清洗、结冰、旋转、切割形态的 Rotom 都可以使用 Thunder。"],
+ "Respostas obrigatórias":["Required responses","Respuestas obligatorias","必要应对"],
+ "Aos 80% de HP, quando Togekiss usar Calm Mind, use Fake Tears com Whimsicott.":["At 80% HP, when Togekiss uses Calm Mind, use Fake Tears with Whimsicott.","Al 80% de PS, cuando Togekiss use Calm Mind, usa Fake Tears con Whimsicott.","HP 降至 80% 时，Togekiss 使用 Calm Mind 后，让 Whimsicott 使用 Fake Tears。"],
+ "Aos 35% de HP, quando Togekiss usar Wish, use Heal Block com Sableye ou Smeargle.":["At 35% HP, when Togekiss uses Wish, use Heal Block with Sableye or Smeargle.","Al 35% de PS, cuando Togekiss use Wish, usa Heal Block con Sableye o Smeargle.","HP 降至 35% 时，Togekiss 使用 Wish 后，让 Sableye 或 Smeargle 使用 Heal Block。"],
  "Ataque com Fogo e use Heal Block. Tangrowth já pode inverter as fraquezas se chegar a 40% de HP.":["Use Fire attacks and Heal Block. Tangrowth can already reverse its weaknesses this turn if it reaches 40% HP.","Ataca con Fuego y usa Heal Block. Tangrowth ya puede invertir sus debilidades si llega al 40% de PS.","使用火系招式攻击并使用 Heal Block。若 Tangrowth 的 HP 降至 40%，本回合就可能反转弱点。"],
  "Se ainda não houve inversão, use um Pokémon de Fogo. Se já houve, ataque com Planta ou Terra.":["If Tangrowth hasn’t reversed its weaknesses yet, use a Fire-type Pokémon. After the reversal, use Grass or Ground attacks.","Si aún no ha invertido sus debilidades, usa un Pokémon de tipo Fuego. Si ya lo hizo, ataca con Planta o Tierra.","如果弱点尚未反转，使用火系宝可梦。反转后用草系或地面系招式攻击。"],
  "Renove Tailwind e use Heal Block se necessário. Após a inversão, ataque com Planta ou Terra.":["Refresh Tailwind and use Heal Block if needed. After the reversal, use Grass or Ground attacks.","Renueva Tailwind y usa Heal Block si es necesario. Tras la inversión, ataca con Planta o Tierra.","再次使用 Tailwind，必要时使用 Heal Block。弱点反转后用草系或地面系招式攻击。"],

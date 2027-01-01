@@ -144,6 +144,20 @@ async function testSuicune(page,info,activate){
  await activate(info.locator('form button'));await info.waitFor({state:'hidden'});
 }
 
+async function checkRaidLayoutAndClose(page,info,activate){
+ const guide=info.locator('#pg-christmas-guide'),team=info.locator('#pg-christmas-team');
+ for(const [width,height] of [[200,130],[318,244],[864,764]]){
+   await page.setViewportSize({width,height});
+   assert(await guide.locator('.cg-content').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   if(width<=318)await activate(guide.locator('.cg-tabs button').last());
+   await team.waitFor();
+   assert(await info.evaluate(el=>[el,...el.querySelectorAll('.cg-content,li')].every(n=>n.scrollWidth<=n.clientWidth+1)));
+   if(width<=318)await activate(guide.locator('.cg-tabs button').first());
+ }
+ await activate(info.locator('form button'));
+ await page.setViewportSize({width:464,height:915});
+}
+
 async function testVanilluxe(page,grid,info,activate){
  const guide=info.locator('#pg-christmas-guide'),team=info.locator('#pg-christmas-team');
  await activate(grid.locator('[data-raid="Vanilluxe"]'));
@@ -160,29 +174,157 @@ async function testVanilluxe(page,grid,info,activate){
  assert.deepEqual(await lines('.cg-plan'),[haze,fire,physical,physical,fire,haze,fire].map((move,i)=>['Turno '+(i+1),move]));
  assert.match(await guide.locator('.cg-alert').textContent(),/Elimine Beartic.*prioridade.*Delibird.*Brave Bird.*Sem Beartic.*alvo único.*turnos pode variar/);
  assert.equal(await team.locator('[data-mon="Murkrow"] > span').textContent(),'Haze ×2');
- assert.equal(await team.locator('.cg-sun h4').textContent(),'Time de Sol');
- assert.deepEqual(await team.locator('.cg-sun strong').allTextContents(),
+ assert.equal(await team.locator('.cg-groups h4').textContent(),'Time de Sol');
+ assert.deepEqual(await team.locator('.cg-groups strong').allTextContents(),
    'Flareon Magmortar Charizard Emboar Blaziken Chandelure Moltres Ninetales Volcarona Entei Heatran Infernape'.split(' '));
  assert.equal(await team.locator('.cg-moves').count(),1);
  const sprites=await team.locator('.cg-sprite').evaluateAll(list=>list.map(el=>getComputedStyle(el).backgroundPosition));
  assert.deepEqual(sprites,[198,136,467,6,500,257,609,146,38,637,244,485,392].map(n=>-(n%12)*40+'px '+(-Math.floor(n/12)*30)+'px'));
- for(const [width,height] of [[200,130],[318,244],[864,764]]){
-   await page.setViewportSize({width,height});
-   assert(await guide.locator('.cg-content').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
-   if(width<=318)await activate(guide.locator('.cg-tabs button').last());
-   await team.waitFor();
-   assert(await info.evaluate(el=>[el,...el.querySelectorAll('.cg-content,li')].every(n=>n.scrollWidth<=n.clientWidth+1)));
-   if(width<=318)await activate(guide.locator('.cg-tabs button').first());
- }
- await activate(info.locator('form button'));
- await page.setViewportSize({width:464,height:915});
+ await checkRaidLayoutAndClose(page,info,activate);
  await activate(grid.locator('[data-raid="Tangrowth"]'));
  await guide.waitFor();
  assert.equal(await guide.locator('dt').count(),6);
  assert.equal(await team.locator('li').count(),14);
- assert(await team.locator('.cg-sun').isHidden());
+ assert(await team.locator('.cg-groups').isHidden());
  await activate(info.locator('form button'));
  console.log('Vanilluxe · quatro mecânicas, sete turnos, Haze ×2 e 12 Pokémon do Time de Sol');
+}
+
+async function testTogekiss(page,grid,info,activate){
+ const guide=info.locator('#pg-christmas-guide'),team=info.locator('#pg-christmas-team');
+ await activate(grid.locator('[data-raid="Togekiss"]'));
+ await guide.waitFor();
+ assert.equal(await info.locator('.christmas-stars i').count(),4);
+ assert.deepEqual(await guide.locator('dt').allTextContents(),['Início','80% HP','65% HP','35% HP']);
+ assert.deepEqual(await guide.locator('dd').allTextContents(),
+   ['Rainbow Field.','Togekiss usa Calm Mind.','Togekiss usa Tailwind.','Togekiss usa Wish.']);
+ assert.match(await guide.locator('.cg-plan').textContent(),/chuva.*Politoed.*Drizzle.*Damp Rock.*Captivate.*Pelipper.*Choice Scarf.*Tailwind.*Murkrow.*Whimsicott.*Thunder.*Rotom.*Heat, Wash, Frost, Fan e Mow/);
+ assert.match(await guide.locator('.cg-alert').textContent(),/80%.*Calm Mind.*Fake Tears.*Whimsicott.*35%.*Wish.*Heal Block.*Sableye.*Smeargle/);
+ const mon=name=>team.locator('[data-mon="'+name+'"]');
+ assert.equal(await mon('Politoed').locator('em').textContent(),'Drizzle · Damp Rock');
+ assert.equal(await mon('Pelipper').locator('em').textContent(),'Choice Scarf');
+ const moves=await team.locator('li').evaluateAll(cards=>cards.map(el=>[el.dataset.mon,el.querySelector('.cg-moves').textContent]));
+ assert.deepEqual(moves,[
+   ['Politoed','Captivate'],['Pelipper','Tailwind'],['Murkrow','Tailwind'],['Whimsicott','Tailwind · Fake Tears'],
+   ['Sableye','Heal Block'],['Smeargle','Heal Block'],
+   ...'Raikou Zapdos Ampharos Plusle Minun Rotom Galvantula Raichu Jolteon'.split(' ').map(name=>[name,'Thunder'])
+ ]);
+ assert.equal(await mon('Jolteon').locator('.cg-sprite').evaluate(el=>getComputedStyle(el).backgroundPosition),'-120px -330px');
+ assert(await team.locator('.cg-groups').isHidden());
+ await checkRaidLayoutAndClose(page,info,activate);
+ console.log('Togekiss · chuva, quatro mecânicas, 15 recomendações e respostas a Calm Mind e Wish');
+}
+
+async function testGardevoir(page,grid,info,activate){
+ const guide=info.locator('#pg-christmas-guide'),team=info.locator('#pg-christmas-team');
+ await activate(grid.locator('[data-raid="Gardevoir"]'));
+ await guide.waitFor();
+ assert.equal(await info.locator('.christmas-stars i').count(),4);
+ assert(await info.locator('#pg-christmas-pending').isHidden());
+ assert.deepEqual(await guide.locator('.cg-events dt').allTextContents(),['Início','75% HP','50% HP','35% HP']);
+ assert.deepEqual(await guide.locator('.cg-events dd').allTextContents(),[
+   'A eficácia dos tipos se inverte a cada turno.','Gardevoir usa Calm Mind.','Gardevoir usa Wonder Room.','Gardevoir usa Trick Room.'
+ ]);
+ const dark='Ataque do tipo Sombrio ou Inseto.',fight='Ataque do tipo Lutador.';
+ assert.deepEqual(await guide.locator('.cg-plan dt').allTextContents(),[1,2,3,4,5,6].map(n=>'Turno '+n));
+ assert.deepEqual(await guide.locator('.cg-plan dd').allTextContents(),[
+   dark,fight,'Ataque do tipo Sombrio ou Inseto (Wonder Room).','Ataque do tipo Lutador + Trick Room + Quash.',dark,fight
+ ]);
+ assert.equal(await guide.locator('.cg-alert h3 span').textContent(),'Wonder Room');
+ assert.match(await guide.locator('.cg-alert > div').textContent(),/turno 3.*especiais.*físicos também podem.*Sucker Punch ou Assurance.*Lutadores físicos.*dano causado/);
+ assert.deepEqual(await team.locator('.cg-utility li').evaluateAll(list=>list.map(el=>[
+   el.dataset.mon,el.querySelector('.cg-moves').textContent
+ ])),[['Gothitelle','Trick Room'],['Murkrow','Quash']]);
+ assert.deepEqual(await team.locator('.cg-groups h4').allTextContents(),['Tipo Sombrio','Tipo Inseto','Tipo Lutador']);
+ assert.deepEqual(await team.locator('.cg-groups ul').evaluateAll(lists=>lists.map(ul=>
+   Array.from(ul.querySelectorAll('strong'),el=>el.textContent))),[
+   'Hydreigon Honchkrow Krookodile Weavile Zoroark Crawdaunt Darkrai Spiritomb Tyranitar Absol Bisharp Shiftry'.split(' '),
+   ['Galvantula','Volcarona'],['Infernape','Medicham','Gallade']
+ ]);
+ const ids=[576,198,635,430,553,461,571,342,491,442,248,359,625,275,596,637,392,308,475];
+ const positions=await team.locator('.cg-sprite').evaluateAll(list=>list.map(el=>getComputedStyle(el).backgroundPosition));
+ assert.deepEqual(positions,ids.map(n=>-(n%12)*40+'px '+(-Math.floor(n/12)*30)+'px'));
+ await checkRaidLayoutAndClose(page,info,activate);
+ console.log('Gardevoir · inversão, seis turnos, dois suportes e 17 atacantes');
+}
+
+async function testSalamence(page,grid,info,activate){
+ const guide=info.locator('#pg-christmas-guide'),team=info.locator('#pg-christmas-team');
+ await activate(grid.locator('[data-raid="Salamence"]'));
+ await guide.waitFor();
+ assert.equal(await info.locator('.christmas-stars i').count(),4);
+ assert(await info.locator('#pg-christmas-pending').isHidden());
+ assert.deepEqual(await guide.locator('.cg-events dt').allTextContents(),['Início','70% HP','50% HP','35% HP']);
+ assert.deepEqual(await guide.locator('.cg-events dd').allTextContents(),[
+   'Salamence usa Roar.','Salamence recebe Omni Boost.','Salamence usa Tailwind.','Salamence usa Wish.'
+ ]);
+ assert.deepEqual(await guide.locator('.cg-plan dt').allTextContents(),[1,2,3,4,5,6].map(n=>'Turno '+n));
+ const turns=await guide.locator('.cg-plan dd').allTextContents();
+ assert.match(turns[0],/suportes.*Roar.*Tailwind.*Xatu.*neve.*Vanilluxe/);
+ assert.match(turns[1],/Gelo.*Heal Pulse/);
+ assert.match(turns[2],/Gelo.*Haze.*Omni Boost.*Icy Wind.*Velocidade/);
+ for(const i of [3,4,5])assert.match(turns[i],/Gelo.*rápidos/);
+ assert.match(turns[4],/Heal Block.*Tailwind/);
+ assert.equal(await guide.locator('.cg-alert h3 span').textContent(),'Velocidade de Salamence · 228');
+ assert.match(await guide.locator('.cg-alert > div').textContent(),/Clefable.*Chimecho.*Heal Pulse.*Blizzard.*alvo único.*Xatu.*Choice Scarf.*Cloyster.*limite de dano.*turnos.*dano causado/);
+ assert.deepEqual(await team.locator('.cg-utility li').evaluateAll(list=>list.map(el=>[
+   el.dataset.mon,el.querySelector('em')?.textContent||'',el.querySelector(':scope > span').textContent
+ ])),[
+   ['Sableye','Prankster','Heal Block ×2'],['Vanilluxe','','Ativa a neve'],
+   ['Murkrow','Suporte','Tailwind ×2 · Haze ×2'],['Xatu','Magic Bounce · Choice Scarf','Tailwind']
+ ]);
+ assert.equal(await team.locator('.cg-groups h4').textContent(),'Tipo Gelo');
+ assert.deepEqual(await team.locator('.cg-groups strong').allTextContents(),
+   'Jynx Weavile Beartic Cryogonal Articuno Glaceon Vanilluxe Mamoswine Walrein Abomasnow'.split(' '));
+ const ids=[302,584,198,178,124,461,614,615,144,471,584,473,365,460];
+ const positions=await team.locator('.cg-sprite').evaluateAll(list=>list.map(el=>getComputedStyle(el).backgroundPosition));
+ assert.deepEqual(positions,ids.map(n=>-(n%12)*40+'px '+(-Math.floor(n/12)*30)+'px'));
+ await checkRaidLayoutAndClose(page,info,activate);
+ console.log('Salamence · seis turnos, quatro suportes, dez opções de Gelo e Velocidade 228');
+}
+
+async function testJirachiFour(page,info,activate){
+ const root=info.locator('#pg-raid-steps'),players=root.locator('.su-players button'),rows=root.locator('.su-turn');
+ await root.waitFor();
+ assert(await info.locator('#pg-christmas-pending').isHidden());
+ assert.match(await root.locator('.su-hint').textContent(),/Jirachi derrote Ninetales no turno 1.*Pikachu à direita de Jirachi/);
+ assert(await root.locator('.su-body').evaluate(box=>box.firstElementChild.matches('.su-hint')&&box.scrollTop===0));
+ assert.deepEqual(await rows.locator('.su-label').allTextContents(),[1,2,3,4,5,6].map(t=>'Turno '+t));
+ const actual=await rows.evaluateAll(els=>els.map(row=>Array.from(row.querySelectorAll('.su-action'),card=>[
+   +card.dataset.player,card.querySelector('.su-mon strong').textContent,
+   card.querySelector('.su-item')?.textContent||'',card.querySelector('.su-move').textContent
+ ])));
+ const all=[1,2,3,4];
+ assert.deepEqual(actual,[
+   [[1,'Murkrow','','Defog'],[2,'Ninetales','Choice Specs','Heat Wave'],[3,'Murkrow','','Defog'],[4,'Jynx','Flame Orb','Trick']],
+   all.map(p=>[p,'Charizard',p===2?'Fire Gem':'Choice Specs','Blast Burn']),
+   all.map(p=>[p,'Darmanitan','Focus Sash','Flare Blitz']),
+   all.map(p=>[p,'Archeops','Choice Band','Head Smash ou golpe Psíquico de alto dano']),
+   all.map(p=>[p,'Volcarona','Assault Vest','Golpe de Fogo de alto dano']),
+   all.map(p=>[p,'Gallade','Choice Scarf','Psycho Cut'])
+ ]);
+ for(const p of [...all,0]){
+   await activate(players.nth(p));
+   assert.equal(await players.nth(p).getAttribute('aria-pressed'),'true');
+   const visible=await root.locator('.su-action:visible').evaluateAll(cards=>cards.map(c=>+c.dataset.player));
+   assert.deepEqual(visible,actual.flatMap(row=>p?[p]:row.map(c=>c[0])));
+ }
+ for(const [width,height] of [[200,130],[864,764],[318,244]]){
+   await page.setViewportSize({width,height});
+   for(const p of [2,0]){
+     await activate(players.nth(p));
+     assert(await root.evaluate(el=>[el,...el.querySelectorAll('.su-tools,.su-body,.su-action:not([hidden]),.su-hint')]
+       .every(n=>n.scrollWidth<=n.clientWidth+1)),'Largura da ficha do Jirachi 4★ em '+width);
+   }
+ }
+ const body=root.locator('.su-body');
+ assert.equal(await body.evaluate(box=>box.scrollTop),0);
+ await body.evaluate(box=>{box.scrollTop=box.querySelectorAll('.su-turn')[2].offsetTop});
+ for(const p of [2,0]){
+   await activate(players.nth(p));
+   assert(await body.evaluate(box=>Math.abs(box.scrollTop-box.querySelectorAll('.su-turn')[2].offsetTop)<=1),'Manter o turno 3 ao filtrar');
+ }
+ console.log('Natal · Jirachi 4★, aviso da RNG, seis turnos e filtros dos quatro jogadores');
 }
 
 async function testChristmas(page,dimensions,overlay){
@@ -395,6 +537,9 @@ async function testChristmas(page,dimensions,overlay){
  }
  for(const mon of ['Typhlosion','Charizard','Ninetales','Suicune','Entei','Raikou','Moltres','Flygon','Garchomp','Smeargle','Camerupt','Rapidash'])assert(recommended.has(mon),mon);
  console.log('Natal · '+checks.length+' guias, marcos de HP, turnos, sprites e '+total+' recomendações do Raid HUB');
+ await testSalamence(page,grid,info,activate);
+ await testGardevoir(page,grid,info,activate);
+ await testTogekiss(page,grid,info,activate);
  await testVanilluxe(page,grid,info,activate);
  await activate(grid.locator('[data-raid="Suicune Alfa"]'));
  await testSuicune(page,info,activate);
@@ -411,6 +556,11 @@ async function testChristmas(page,dimensions,overlay){
    assert.equal(await info.locator('.christmas-stars i').count(),4+i);
    assert(await guide.isHidden());
    assert(await info.locator('#pg-suicune').isHidden());
+   if(i===0)await testJirachiFour(page,info,activate);
+   else{
+     assert(await info.locator('#pg-raid-steps').isHidden());
+     assert(await info.locator('#pg-christmas-pending').isVisible());
+   }
    if(i)await activate(info.locator('form button'));else await page.keyboard.press('Escape');
    await info.waitFor({state:'hidden'});
    assert.equal(await pair.count(),2);
